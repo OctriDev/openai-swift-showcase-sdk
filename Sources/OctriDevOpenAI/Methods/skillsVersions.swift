@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include `files` with the
     /// version contents and optionally set `default` to make the new version the default. The response contains the
     /// created version details.
@@ -18,7 +18,7 @@ extension SkillsMethods {
     ///   - skillId: The identifier of the skill to version.
     ///   - files: Skill files to upload (directory upload) or a single zip file.
     ///   - `default`: Whether to set this version as the default.
-    public static func createSkillVersion(
+    static func createSkillVersion(
         config: ClientConfig,
         skillId: String,
         files: [Data],
@@ -49,7 +49,7 @@ extension SkillsMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ struct CreateSkillVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
-        try keyedContainer.encodeIfPresent(self.`default`, forKey: SdkCodingKey("default"))
+        try keyedContainer.encode(files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(self.default, forKey: SdkCodingKey("default"))
     }
 }

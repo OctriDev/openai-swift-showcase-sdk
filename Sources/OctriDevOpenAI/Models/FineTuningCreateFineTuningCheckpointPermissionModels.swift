@@ -19,9 +19,9 @@ public struct CreateFineTuningCheckpointPermissionRequest: Codable {
     }
 }
 
-extension CreateFineTuningCheckpointPermissionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateFineTuningCheckpointPermissionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectIds = try container.sdkDecodeRequired(.projectIds)
+        projectIds = try container.sdkDecodeRequired(.projectIds)
     }
 }

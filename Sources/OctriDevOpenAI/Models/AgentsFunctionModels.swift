@@ -11,7 +11,6 @@ public indirect enum FunctionCallOutputParam {
 }
 
 extension FunctionCallOutputParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -44,7 +43,6 @@ public indirect enum FunctionCallOutputResource {
 }
 
 extension FunctionCallOutputResource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -114,29 +112,29 @@ public struct FunctionCallItemResource: Codable {
         self.name = name
         self.arguments = arguments
         self.status = status
-            try sdkValidateRawEnum("type", self.type, FunctionCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("call_id", self.callId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, FunctionCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("call_id", self.callId, min: 0, max: nil)
+        try validateLength("name", self.name, min: 0, max: nil)
     }
 }
 
-extension FunctionCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension FunctionCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.status = try container.sdkDecodeRequired(.status)
-            try sdkValidateRawEnum("type", self.type, FunctionCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("call_id", self.callId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        status = try container.sdkDecodeRequired(.status)
+        try sdkValidateRawEnum("type", type, FunctionCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("call_id", callId, min: 0, max: nil)
+        try validateLength("name", name, min: 0, max: nil)
     }
 }
 
@@ -183,30 +181,30 @@ public struct FunctionCallOutputItemResource: Codable {
         self.status = status
         self.output = output
         self.error = error
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try sdkValidateRawEnum("type", self.type, FunctionCallOutputItemResourceType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, FunctionCallOutputItemResourceType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 0, max: nil)
         if let value = self.error {
             try validateLength("error", value, min: 0, max: nil)
         }
     }
 }
 
-extension FunctionCallOutputItemResource {
-    public init(from decoder: Decoder) throws {
+public extension FunctionCallOutputItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        status = try container.sdkDecodeRequired(.status)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try sdkValidateRawEnum("type", self.type, FunctionCallOutputItemResourceType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 0, max: nil)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", type, FunctionCallOutputItemResourceType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 0, max: nil)
         if let value = self.error {
             try validateLength("error", value, min: 0, max: nil)
         }

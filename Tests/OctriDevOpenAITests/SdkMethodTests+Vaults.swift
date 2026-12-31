@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVault")
         let actual = try await client.vaults.create(
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            name: "Example Name",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVault", "400")
         await example.expectError(400) {
-        try await client.vaults.create(
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            try await client.vaults.create(
+                name: "Example Name",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVaultCredential")
         let actual = try await client.vaults.createCredential(
-                    vaultId: "vault-1",
-                    name: "Example Name",
-                    auth: example.argument("auth"),
-                    metadata: example.argument("metadata")
-                )
+            vaultId: "vault-1",
+            name: "Example Name",
+            auth: example.argument("auth"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVaultCredential", "400")
         await example.expectError(400) {
-        try await client.vaults.createCredential(
-                    vaultId: "vault-1",
-                    name: "Example Name",
-                    auth: example.argument("auth"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.vaults.createCredential(
+                vaultId: "vault-1",
+                name: "Example Name",
+                auth: example.argument("auth"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -56,8 +56,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteVault")
         let actual = try await client.vaults.delete(
-                    vaultId: "vault-1"
-                )
+            vaultId: "vault-1"
+        )
         try example.expect(actual)
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteVault", "400")
         await example.expectError(400) {
-        try await client.vaults.delete(
-                    vaultId: "vault-1"
-                )
+            try await client.vaults.delete(
+                vaultId: "vault-1"
+            )
         }
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteVaultCredential")
         let actual = try await client.vaults.deleteCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1"
-                )
+            vaultId: "vault-1",
+            credentialId: "credential-1"
+        )
         try example.expect(actual)
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteVaultCredential", "400")
         await example.expectError(400) {
-        try await client.vaults.deleteCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1"
-                )
+            try await client.vaults.deleteCredential(
+                vaultId: "vault-1",
+                credentialId: "credential-1"
+            )
         }
     }
 
@@ -96,13 +96,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVaultCredentials")
         let actual = try await client.vaults.listCredentials(
-                    vaultId: "vault-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    metadata: example.argument("metadata"),
-                    status: example.argument("status")
-                )
+            vaultId: "vault-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            metadata: example.argument("metadata"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -110,14 +110,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listVaultCredentials", "400")
         await example.expectError(400) {
-        try await client.vaults.listCredentials(
-                    vaultId: "vault-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    metadata: example.argument("metadata"),
-                    status: example.argument("status")
-                )
+            try await client.vaults.listCredentials(
+                vaultId: "vault-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                metadata: example.argument("metadata"),
+                status: example.argument("status")
+            )
         }
     }
 
@@ -125,12 +125,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVaults")
         let actual = try await client.vaults.list(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    metadata: example.argument("metadata"),
-                    status: example.argument("status")
-                )
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            metadata: example.argument("metadata"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -138,13 +138,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listVaults", "400")
         await example.expectError(400) {
-        try await client.vaults.list(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    metadata: example.argument("metadata"),
-                    status: example.argument("status")
-                )
+            try await client.vaults.list(
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                metadata: example.argument("metadata"),
+                status: example.argument("status")
+            )
         }
     }
 
@@ -152,8 +152,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveVault")
         let actual = try await client.vaults.retrieve(
-                    vaultId: "vault-1"
-                )
+            vaultId: "vault-1"
+        )
         try example.expect(actual)
     }
 
@@ -161,9 +161,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveVault", "400")
         await example.expectError(400) {
-        try await client.vaults.retrieve(
-                    vaultId: "vault-1"
-                )
+            try await client.vaults.retrieve(
+                vaultId: "vault-1"
+            )
         }
     }
 
@@ -171,9 +171,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveVaultCredential")
         let actual = try await client.vaults.retrieveCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1"
-                )
+            vaultId: "vault-1",
+            credentialId: "credential-1"
+        )
         try example.expect(actual)
     }
 
@@ -181,10 +181,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveVaultCredential", "400")
         await example.expectError(400) {
-        try await client.vaults.retrieveCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1"
-                )
+            try await client.vaults.retrieveCredential(
+                vaultId: "vault-1",
+                credentialId: "credential-1"
+            )
         }
     }
 
@@ -192,11 +192,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("rotateVaultCredential")
         let actual = try await client.vaults.rotateCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1",
-                    auth: example.argument("auth"),
-                    metadata: example.argument("metadata")
-                )
+            vaultId: "vault-1",
+            credentialId: "credential-1",
+            auth: example.argument("auth"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -204,12 +204,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("rotateVaultCredential", "400")
         await example.expectError(400) {
-        try await client.vaults.rotateCredential(
-                    vaultId: "vault-1",
-                    credentialId: "credential-1",
-                    auth: example.argument("auth"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.vaults.rotateCredential(
+                vaultId: "vault-1",
+                credentialId: "credential-1",
+                auth: example.argument("auth"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -217,10 +217,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateVault")
         let actual = try await client.vaults.update(
-                    vaultId: "vault-1",
-                    metadata: example.argument("metadata"),
-                    name: "Example Name"
-                )
+            vaultId: "vault-1",
+            metadata: example.argument("metadata"),
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -228,11 +228,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateVault", "400")
         await example.expectError(400) {
-        try await client.vaults.update(
-                    vaultId: "vault-1",
-                    metadata: example.argument("metadata"),
-                    name: "Example Name"
-                )
+            try await client.vaults.update(
+                vaultId: "vault-1",
+                metadata: example.argument("metadata"),
+                name: "Example Name"
+            )
         }
     }
 }

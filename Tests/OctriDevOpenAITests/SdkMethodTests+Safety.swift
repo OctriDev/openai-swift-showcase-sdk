@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveSafetyAlert")
         let actual = try await client.safety.retrieveAlert(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveSafetyAlert", "400")
         await example.expectError(400) {
-        try await client.safety.retrieveAlert(
-                    id: "id-1"
-                )
+            try await client.safety.retrieveAlert(
+                id: "id-1"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveSafetyCase")
         let actual = try await client.safety.retrieveCase(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveSafetyCase", "400")
         await example.expectError(400) {
-        try await client.safety.retrieveCase(
-                    id: "id-1"
-                )
+            try await client.safety.retrieveCase(
+                id: "id-1"
+            )
         }
     }
 }

@@ -21,7 +21,6 @@ public indirect enum BetaAgentMessageContentItem {
 }
 
 extension BetaAgentMessageContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -57,19 +56,19 @@ extension BetaAgentMessageContentItem: Codable {
 extension BetaAgentMessageContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContent(try BetaInputTextContent(from: decoder))
-        case "output_text": return .betaOutputTextContent(try BetaOutputTextContent(from: decoder))
-        case "text": return .betaTextContent(try BetaTextContent(from: decoder))
-        case "summary_text": return .betaSummaryTextContent(try BetaSummaryTextContent(from: decoder))
-        case "reasoning_text": return .betaReasoningTextContent(try BetaReasoningTextContent(from: decoder))
-        case "refusal": return .betaRefusalContent(try BetaRefusalContent(from: decoder))
-        case "input_image": return .betaInputImageContent(try BetaInputImageContent(from: decoder))
-        case "computer_screenshot": return .betaComputerScreenshotContent(
-            try BetaComputerScreenshotContent(from: decoder)
-        )
-        case "input_file": return .betaInputFileContent(try BetaInputFileContent(from: decoder))
-        case "encrypted_content": return .betaEncryptedContent(try BetaEncryptedContent(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContent(BetaInputTextContent(from: decoder))
+        case "output_text": try .betaOutputTextContent(BetaOutputTextContent(from: decoder))
+        case "text": try .betaTextContent(BetaTextContent(from: decoder))
+        case "summary_text": try .betaSummaryTextContent(BetaSummaryTextContent(from: decoder))
+        case "reasoning_text": try .betaReasoningTextContent(BetaReasoningTextContent(from: decoder))
+        case "refusal": try .betaRefusalContent(BetaRefusalContent(from: decoder))
+        case "input_image": try .betaInputImageContent(BetaInputImageContent(from: decoder))
+        case "computer_screenshot": try .betaComputerScreenshotContent(
+                BetaComputerScreenshotContent(from: decoder)
+            )
+        case "input_file": try .betaInputFileContent(BetaInputFileContent(from: decoder))
+        case "encrypted_content": try .betaEncryptedContent(BetaEncryptedContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -83,7 +82,6 @@ public indirect enum BetaAgentMessageItemParamContentItem {
 }
 
 extension BetaAgentMessageItemParamContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -112,12 +110,12 @@ extension BetaAgentMessageItemParamContentItem: Codable {
 extension BetaAgentMessageItemParamContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContentParam(try BetaInputTextContentParam(from: decoder))
-        case "input_image": return .betaInputImageContentParamAutoParam(
-            try BetaInputImageContentParamAutoParam(from: decoder)
-        )
-        case "encrypted_content": return .betaEncryptedContentParam(try BetaEncryptedContentParam(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContentParam(BetaInputTextContentParam(from: decoder))
+        case "input_image": try .betaInputImageContentParamAutoParam(
+                BetaInputImageContentParamAutoParam(from: decoder)
+            )
+        case "encrypted_content": try .betaEncryptedContentParam(BetaEncryptedContentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -170,25 +168,25 @@ public struct BetaAgentMessageItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaAgentMessageItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAgentMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAgentMessageItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaAgentMessageItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.recipient = try container.sdkDecodeRequired(.recipient)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, BetaAgentMessageItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        author = try container.sdkDecodeRequired(.author)
+        recipient = try container.sdkDecodeRequired(.recipient)
+        content = try container.sdkDecodeRequired(.content)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, BetaAgentMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAgentMessageItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaAgentMessageItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(author, forKey: .author)
@@ -214,10 +212,10 @@ public struct BetaAgentTagParam: Codable {
     }
 }
 
-extension BetaAgentTagParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaAgentTagParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentName = try container.sdkDecodeRequired(.agentName)
+        agentName = try container.sdkDecodeRequired(.agentName)
     }
 }
 
@@ -235,10 +233,10 @@ public struct BetaAgentTag: Codable {
     }
 }
 
-extension BetaAgentTag {
-    public init(from decoder: Decoder) throws {
+public extension BetaAgentTag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentName = try container.sdkDecodeRequired(.agentName)
+        agentName = try container.sdkDecodeRequired(.agentName)
     }
 }
 
@@ -280,20 +278,20 @@ public struct BetaAgentMessage: Codable {
         self.recipient = recipient
         self.content = content
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaAgentMessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAgentMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAgentMessage {
-    public init(from decoder: Decoder) throws {
+public extension BetaAgentMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.recipient = try container.sdkDecodeRequired(.recipient)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaAgentMessageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        author = try container.sdkDecodeRequired(.author)
+        recipient = try container.sdkDecodeRequired(.recipient)
+        content = try container.sdkDecodeRequired(.content)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaAgentMessageType.allCases.map(\.rawValue))
     }
 }
 

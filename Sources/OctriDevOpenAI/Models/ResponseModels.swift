@@ -33,26 +33,26 @@ public struct ResponseCompactionCompactingEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.outputIndex = outputIndex
         self.itemId = itemId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseCompactionCompactingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCompactionCompactingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -90,19 +90,19 @@ public struct ResponseWsError: Codable {
         self.status = status
         self.sequenceNumber = sequenceNumber
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseWsErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWsErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWsError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWsError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         self.error = try container.sdkDecodeRequired(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sequenceNumber = try container.sdkDecodeIfPresent(.sequenceNumber)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseWsErrorType.allCases.map(\.rawValue))
+        status = try container.sdkDecodeIfPresent(.status)
+        sequenceNumber = try container.sdkDecodeIfPresent(.sequenceNumber)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseWsErrorType.allCases.map(\.rawValue))
     }
 }
 

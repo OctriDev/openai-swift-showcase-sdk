@@ -24,17 +24,17 @@ public struct FilePath: Codable {
         self.type = type
         self.fileId = fileId
         self.index = index
-            try sdkValidateRawEnum("type", self.type, FilePathType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FilePathType.allCases.map(\.rawValue))
     }
 }
 
-extension FilePath {
-    public init(from decoder: Decoder) throws {
+public extension FilePath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.index = try container.sdkDecodeRequired(.index)
-            try sdkValidateRawEnum("type", self.type, FilePathType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        index = try container.sdkDecodeRequired(.index)
+        try sdkValidateRawEnum("type", type, FilePathType.allCases.map(\.rawValue))
     }
 }
 
@@ -61,18 +61,18 @@ public struct FileCitationBody: Codable {
         self.fileId = fileId
         self.index = index
         self.filename = filename
-            try sdkValidateRawEnum("type", self.type, FileCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension FileCitationBody {
-    public init(from decoder: Decoder) throws {
+public extension FileCitationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try sdkValidateRawEnum("type", self.type, FileCitationBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        index = try container.sdkDecodeRequired(.index)
+        filename = try container.sdkDecodeRequired(.filename)
+        try sdkValidateRawEnum("type", type, FileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -118,24 +118,24 @@ public struct FileSearchToolCall: Codable {
         self.queries = queries
         self.results = results
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, FileSearchToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension FileSearchToolCall {
-    public init(from decoder: Decoder) throws {
+public extension FileSearchToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.queries = try container.sdkDecodeRequired(.queries)
-        self.results = try container.sdkDecodeIfPresent(.results)
-            try sdkValidateRawEnum("type", self.type, FileSearchToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        queries = try container.sdkDecodeRequired(.queries)
+        results = try container.sdkDecodeIfPresent(.results)
+        try sdkValidateRawEnum("type", type, FileSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension FileSearchToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension FileSearchToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -188,24 +188,24 @@ public struct FileSearchTool: Codable {
         self.rankingOptions = rankingOptions
         self.filters = filters
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, FileSearchToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension FileSearchTool {
-    public init(from decoder: Decoder) throws {
+public extension FileSearchTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.vectorStoreIds = try container.sdkDecodeRequired(.vectorStoreIds)
-        self.maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
-        self.rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-            try sdkValidateRawEnum("type", self.type, FileSearchToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        vectorStoreIds = try container.sdkDecodeRequired(.vectorStoreIds)
+        maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
+        rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        try sdkValidateRawEnum("type", type, FileSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension FileSearchTool {
-    public func encode(to encoder: Encoder) throws {
+public extension FileSearchTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(vectorStoreIds, forKey: .vectorStoreIds)
@@ -233,32 +233,32 @@ public struct FileExpirationAfter: Codable {
     public init(anchor: FileExpirationAfterAnchor, seconds: Int) throws {
         self.anchor = anchor
         self.seconds = seconds
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 3600,
-                max: 2592000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "seconds",
+            Double(self.seconds),
+            min: 3600,
+            max: 2_592_000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension FileExpirationAfter {
-    public init(from decoder: Decoder) throws {
+public extension FileExpirationAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 3600,
-                max: 2592000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        anchor = try container.sdkDecodeRequired(.anchor)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try validateRange(
+            "seconds",
+            Double(seconds),
+            min: 3600,
+            max: 2_592_000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -310,19 +310,19 @@ public struct FileSearchToolCallResultsItem: Codable {
     }
 }
 
-extension FileSearchToolCallResultsItem {
-    public init(from decoder: Decoder) throws {
+public extension FileSearchToolCallResultsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.score = try container.sdkDecodeIfPresent(.score)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        text = try container.sdkDecodeIfPresent(.text)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        score = try container.sdkDecodeIfPresent(.score)
     }
 }
 
-extension FileSearchToolCallResultsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension FileSearchToolCallResultsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileId, forKey: .fileId)
         try container.encodeIfPresent(text, forKey: .text)

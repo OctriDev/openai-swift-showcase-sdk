@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GroupsMethods {
+public extension GroupsMethods {
     /// Updates a group's display name in the organization. Supply `name` as a string between 1 and 255 characters. The
     /// response includes the group's identifier, updated name, creation timestamp, and SCIM management status.
     ///
@@ -16,7 +16,7 @@ extension GroupsMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to update.
     ///   - name: New display name for the group.
-    public static func updateGroup(
+    static func updateGroup(
         config: ClientConfig,
         groupId: String,
         name: String,
@@ -39,7 +39,7 @@ extension GroupsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension GroupsMethods {
     ///
     /// - Parameters:
     ///   - groupId: The ID of the group to delete.
-    public static func deleteGroup(
+    static func deleteGroup(
         config: ClientConfig,
         groupId: String,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension GroupsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,6 +80,6 @@ struct UpdateGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

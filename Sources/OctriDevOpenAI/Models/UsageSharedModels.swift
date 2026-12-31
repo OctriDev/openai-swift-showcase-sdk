@@ -22,7 +22,6 @@ public indirect enum UsageTimeBucketResultsItem {
 }
 
 extension UsageTimeBucketResultsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
@@ -59,34 +58,34 @@ extension UsageTimeBucketResultsItem: Codable {
 extension UsageTimeBucketResultsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "organization.usage.completions.result": return .usageCompletionsResult(
-            try UsageCompletionsResult(from: decoder)
-        )
-        case "organization.usage.embeddings.result": return .usageEmbeddingsResult(
-            try UsageEmbeddingsResult(from: decoder)
-        )
-        case "organization.usage.moderations.result": return .usageModerationsResult(
-            try UsageModerationsResult(from: decoder)
-        )
-        case "organization.usage.images.result": return .usageImagesResult(try UsageImagesResult(from: decoder))
-        case "organization.usage.audio_speeches.result": return .usageAudioSpeechesResult(
-            try UsageAudioSpeechesResult(from: decoder)
-        )
+        case "organization.usage.completions.result": try .usageCompletionsResult(
+                UsageCompletionsResult(from: decoder)
+            )
+        case "organization.usage.embeddings.result": try .usageEmbeddingsResult(
+                UsageEmbeddingsResult(from: decoder)
+            )
+        case "organization.usage.moderations.result": try .usageModerationsResult(
+                UsageModerationsResult(from: decoder)
+            )
+        case "organization.usage.images.result": try .usageImagesResult(UsageImagesResult(from: decoder))
+        case "organization.usage.audio_speeches.result": try .usageAudioSpeechesResult(
+                UsageAudioSpeechesResult(from: decoder)
+            )
         case "organization.usage.audio_transcriptions.result":
-        return .usageAudioTranscriptionsResult(try UsageAudioTranscriptionsResult(from: decoder))
-        case "organization.usage.vector_stores.result": return .usageVectorStoresResult(
-            try UsageVectorStoresResult(from: decoder)
-        )
+            try .usageAudioTranscriptionsResult(UsageAudioTranscriptionsResult(from: decoder))
+        case "organization.usage.vector_stores.result": try .usageVectorStoresResult(
+                UsageVectorStoresResult(from: decoder)
+            )
         case "organization.usage.code_interpreter_sessions.result":
-        return .usageCodeInterpreterSessionsResult(try UsageCodeInterpreterSessionsResult(from: decoder))
-        case "organization.usage.file_searches.result": return .usageFileSearchCallsResult(
-            try UsageFileSearchCallsResult(from: decoder)
-        )
-        case "organization.usage.web_searches.result": return .usageWebSearchCallsResult(
-            try UsageWebSearchCallsResult(from: decoder)
-        )
-        case "organization.costs.result": return .costsResult(try CostsResult(from: decoder))
-        default: return nil
+            try .usageCodeInterpreterSessionsResult(UsageCodeInterpreterSessionsResult(from: decoder))
+        case "organization.usage.file_searches.result": try .usageFileSearchCallsResult(
+                UsageFileSearchCallsResult(from: decoder)
+            )
+        case "organization.usage.web_searches.result": try .usageWebSearchCallsResult(
+                UsageWebSearchCallsResult(from: decoder)
+            )
+        case "organization.costs.result": try .costsResult(CostsResult(from: decoder))
+        default: nil
         }
     }
 }
@@ -134,21 +133,21 @@ public struct UsageAudioTranscriptionsResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.model = model
-            try sdkValidateRawEnum("object", self.object, UsageAudioTranscriptionsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageAudioTranscriptionsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageAudioTranscriptionsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageAudioTranscriptionsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("object", self.object, UsageAudioTranscriptionsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("object", object, UsageAudioTranscriptionsResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -170,11 +169,11 @@ public struct CostsResultAmount: Codable {
     }
 }
 
-extension CostsResultAmount {
-    public init(from decoder: Decoder) throws {
+public extension CostsResultAmount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
+        value = try container.sdkDecodeIfPresent(.value)
+        currency = try container.sdkDecodeIfPresent(.currency)
     }
 }
 
@@ -221,21 +220,21 @@ public struct UsageModerationsResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.model = model
-            try sdkValidateRawEnum("object", self.object, UsageModerationsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageModerationsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageModerationsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageModerationsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("object", self.object, UsageModerationsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("object", object, UsageModerationsResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -258,25 +257,25 @@ public struct UsageCodeInterpreterSessionsResult: Codable {
         self.object = object
         self.numSessions = numSessions
         self.projectId = projectId
-            try sdkValidateRawEnum(
-                "object",
-                self.object,
-                UsageCodeInterpreterSessionsResultObject.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "object",
+            self.object,
+            UsageCodeInterpreterSessionsResultObject.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UsageCodeInterpreterSessionsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageCodeInterpreterSessionsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.numSessions = try container.sdkDecodeRequired(.numSessions)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-            try sdkValidateRawEnum(
-                "object",
-                self.object,
-                UsageCodeInterpreterSessionsResultObject.allCases.map(\.rawValue)
-            )
+        object = try container.sdkDecodeRequired(.object)
+        numSessions = try container.sdkDecodeRequired(.numSessions)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        try sdkValidateRawEnum(
+            "object",
+            object,
+            UsageCodeInterpreterSessionsResultObject.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -333,23 +332,23 @@ public struct UsageImagesResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.model = model
-            try sdkValidateRawEnum("object", self.object, UsageImagesResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageImagesResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageImagesResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageImagesResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.images = try container.sdkDecodeRequired(.images)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("object", self.object, UsageImagesResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        images = try container.sdkDecodeRequired(.images)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        source = try container.sdkDecodeIfPresent(.source)
+        size = try container.sdkDecodeIfPresent(.size)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("object", object, UsageImagesResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -408,23 +407,23 @@ public struct CostsResult: Codable {
         self.apiKeyId = apiKeyId
         self.quantity = quantity
         self.quantityUnit = quantityUnit
-            try sdkValidateRawEnum("object", self.object, CostsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, CostsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension CostsResult {
-    public init(from decoder: Decoder) throws {
+public extension CostsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.apiSource = try container.sdkDecodeIfPresent(.apiSource)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.lineItem = try container.sdkDecodeIfPresent(.lineItem)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.quantity = try container.sdkDecodeIfPresent(.quantity)
-        self.quantityUnit = try container.sdkDecodeIfPresent(.quantityUnit)
-            try sdkValidateRawEnum("object", self.object, CostsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        apiSource = try container.sdkDecodeIfPresent(.apiSource)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        lineItem = try container.sdkDecodeIfPresent(.lineItem)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        quantity = try container.sdkDecodeIfPresent(.quantity)
+        quantityUnit = try container.sdkDecodeIfPresent(.quantityUnit)
+        try sdkValidateRawEnum("object", object, CostsResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -454,13 +453,13 @@ public struct UsageTimeBucket: Codable {
     }
 }
 
-extension UsageTimeBucket {
-    public init(from decoder: Decoder) throws {
+public extension UsageTimeBucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.startTime = try container.sdkDecodeRequired(.startTime)
-        self.endTime = try container.sdkDecodeRequired(.endTime)
-        self.results = try container.sdkDecodeRequired(.results)
+        object = try container.sdkDecodeRequired(.object)
+        startTime = try container.sdkDecodeRequired(.startTime)
+        endTime = try container.sdkDecodeRequired(.endTime)
+        results = try container.sdkDecodeRequired(.results)
     }
 }
 
@@ -507,20 +506,20 @@ public struct UsageEmbeddingsResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.model = model
-            try sdkValidateRawEnum("object", self.object, UsageEmbeddingsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageEmbeddingsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageEmbeddingsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageEmbeddingsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("object", self.object, UsageEmbeddingsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("object", object, UsageEmbeddingsResultObject.allCases.map(\.rawValue))
     }
 }

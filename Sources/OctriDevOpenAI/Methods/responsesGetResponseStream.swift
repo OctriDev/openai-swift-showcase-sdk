@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
     /// to receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
     ///
@@ -29,7 +29,7 @@ extension ResponsesMethods {
     ///     add a small amount of overhead to the data stream. You can set
     ///     `include_obfuscation` to false to optimize for bandwidth if you trust the
     ///     network links between your application and the OpenAI API.
-    public static func getResponseStream(
+    static func getResponseStream(
         config: ClientConfig,
         responseId: String,
         include: [IncludeEnum]? = nil,
@@ -38,7 +38,6 @@ extension ResponsesMethods {
         includeObfuscation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ResponseStreamEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "GET",
             ["/responses/", sdkPathParameter("response_id", responseId)].joined(),

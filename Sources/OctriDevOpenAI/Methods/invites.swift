@@ -9,7 +9,7 @@ import Foundation
 
 public enum InvitesMethods {}
 
-extension InvitesMethods {
+public extension InvitesMethods {
     /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number
     /// of results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help
     /// you paginate.
@@ -23,7 +23,7 @@ extension InvitesMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listInvites(
+    static func listInvites(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -44,8 +44,9 @@ extension InvitesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension InvitesMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listInvitesPaginated(
+    static func listInvitesPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -73,19 +74,19 @@ extension InvitesMethods {
         ) { $0.items }
     }
 
-    public struct ListInvitesPage {
+    struct ListInvitesPage {
         public let data: InviteListResponse
         public let items: [Invite]
         public let hasMore: Bool
     }
 
-    public static func listInvitesPages(
+    static func listInvitesPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListInvitesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listInvites(
@@ -95,11 +96,17 @@ extension InvitesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListInvitesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

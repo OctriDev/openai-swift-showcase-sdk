@@ -53,27 +53,27 @@ public struct ApplyPatchToolCallItemParam: Codable {
         self.id = id
         self.caller = caller
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
     }
 }
 
-extension ApplyPatchToolCallItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchToolCallItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        status = try container.sdkDecodeRequired(.status)
+        operation = try container.sdkDecodeRequired(.operation)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        try sdkValidateRawEnum("type", type, ApplyPatchToolCallItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
     }
 }
 
-extension ApplyPatchToolCallItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ApplyPatchToolCallItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)

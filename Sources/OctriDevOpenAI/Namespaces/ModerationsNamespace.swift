@@ -13,9 +13,10 @@ public class ModerationsNamespace {
         self.config = config
     }
 
-/// Classifies text and image inputs for potentially harmful content. Supply `input` as a string, an array of strings,
-/// or supported multimodal input; `model` defaults to `omni-moderation-latest`. Use the returned results to review
-/// moderation flags, categories, and category scores.
+    /// Classifies text and image inputs for potentially harmful content. Supply `input` as a string, an array of
+    /// strings,
+    /// or supported multimodal input; `model` defaults to `omni-moderation-latest`. Use the returned results to review
+    /// moderation flags, categories, and category scores.
     ///
     /// Classifies if text and/or image inputs are potentially harmful. Learn more in the [moderation
     /// guide](https://developers.openai.com/api/docs/guides/moderation).
@@ -24,7 +25,7 @@ public class ModerationsNamespace {
         model: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateModerationResponse {
-        return try await ModerationsMethods.createModeration(
+        try await ModerationsMethods.createModeration(
             config: config,
             input: input,
             model: model,

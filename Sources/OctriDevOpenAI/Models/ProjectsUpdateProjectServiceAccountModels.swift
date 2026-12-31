@@ -23,11 +23,11 @@ public struct UpdateProjectServiceAccountBody: Codable {
     }
 }
 
-extension UpdateProjectServiceAccountBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectServiceAccountBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        name = try container.sdkDecodeIfPresent(.name)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 

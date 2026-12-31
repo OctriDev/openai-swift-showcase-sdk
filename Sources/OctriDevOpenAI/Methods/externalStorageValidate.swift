@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ExternalStorageMethods {
+public extension ExternalStorageMethods {
     /// Validates a customer-managed external storage configuration. Use `external_storage_id` to select the
     /// configuration whose provider setup you want to validate. The response returns the configuration and its status.
     ///
     /// Validate one customer-managed external storage configuration.
-    public static func validateExternalStorage(
+    static func validateExternalStorage(
         config: ClientConfig,
         externalStorageId: String,
         requestOptions: RequestOptions? = nil
@@ -22,7 +22,7 @@ extension ExternalStorageMethods {
             [
                 "/organization/external_storage/",
                 sdkPathParameter("external_storage_id", externalStorageId),
-                "/validate"
+                "/validate",
             ].joined(),
             config: config,
             decoder: .json,
@@ -32,7 +32,7 @@ extension ExternalStorageMethods {
                 "400": ErrorResponse.self,
                 "403": ErrorResponse.self,
                 "404": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

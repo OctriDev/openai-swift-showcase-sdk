@@ -11,14 +11,11 @@ public indirect enum CreateTranslationResponse {
 }
 
 extension CreateTranslationResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -42,7 +39,7 @@ extension CreateTranslationResponse {
             return .createTranslationResponseJson(value)
         }
         if let value = try? container.decode(CreateTranslationResponseVerboseJson.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createTranslationResponseVerboseJson(value)
         }
         return nil
@@ -57,7 +54,7 @@ extension CreateTranslationResponse {
         if let value = try? container.decode(
             CreateTranslationResponseVerboseJson.self
         ) {
-            return             .createTranslationResponseVerboseJson(value)
+            return .createTranslationResponseVerboseJson(value)
         }
         return nil
     }
@@ -89,13 +86,13 @@ public struct CreateTranslationResponseVerboseJson: Codable {
     }
 }
 
-extension CreateTranslationResponseVerboseJson {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranslationResponseVerboseJson {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.language = try container.sdkDecodeRequired(.language)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
+        language = try container.sdkDecodeRequired(.language)
+        duration = try container.sdkDecodeRequired(.duration)
+        text = try container.sdkDecodeRequired(.text)
+        segments = try container.sdkDecodeIfPresent(.segments)
     }
 }
 
@@ -113,10 +110,10 @@ public struct CreateTranslationResponseJson: Codable {
     }
 }
 
-extension CreateTranslationResponseJson {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranslationResponseJson {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
+        text = try container.sdkDecodeRequired(.text)
     }
 }
 
@@ -163,14 +160,14 @@ public struct CreateTranslationRequest: Codable {
     }
 }
 
-extension CreateTranslationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranslationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
+        file = try container.sdkDecodeRequired(.file)
+        model = try container.sdkDecodeRequired(.model)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
     }
 }
 

@@ -28,12 +28,12 @@ public struct DeleteEvalResponse: Codable {
     }
 }
 
-extension DeleteEvalResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteEvalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.evalId = try container.sdkDecodeRequired(.evalId)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        evalId = try container.sdkDecodeRequired(.evalId)
     }
 }
 
@@ -58,11 +58,11 @@ public struct DeleteEvalRunResponse: Codable {
     }
 }
 
-extension DeleteEvalRunResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteEvalRunResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        runId = try container.sdkDecodeIfPresent(.runId)
     }
 }

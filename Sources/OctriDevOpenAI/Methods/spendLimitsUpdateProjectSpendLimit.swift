@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpendLimitsMethods {
+public extension SpendLimitsMethods {
     /// Creates or replaces a project's hard spend limit. Supply `threshold_amount`, `currency`, and `interval` to set
     /// the spending threshold and the period used to evaluate it. The response includes the resulting limit and its
     /// enforcement state.
@@ -21,7 +21,7 @@ extension SpendLimitsMethods {
     ///     supported.
     ///   - interval: The time interval for evaluating spend against the threshold.
     ///     Currently, only `month` is supported.
-    public static func updateProjectSpendLimit(
+    static func updateProjectSpendLimit(
         config: ClientConfig,
         projectId: String,
         thresholdAmount: Int,
@@ -58,8 +58,8 @@ struct UpdateProjectSpendLimitRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
-        try keyedContainer.encode(self.currency, forKey: SdkCodingKey("currency"))
-        try keyedContainer.encode(self.interval, forKey: SdkCodingKey("interval"))
+        try keyedContainer.encode(thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
+        try keyedContainer.encode(currency, forKey: SdkCodingKey("currency"))
+        try keyedContainer.encode(interval, forKey: SdkCodingKey("interval"))
     }
 }

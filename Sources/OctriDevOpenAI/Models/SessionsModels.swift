@@ -39,19 +39,19 @@ public struct CreateChatSessionBody: Codable {
         self.expiresAfter = expiresAfter
         self.rateLimits = rateLimits
         self.chatkitConfiguration = chatkitConfiguration
-            try validateLength("user", self.user, min: 1, max: nil)
+        try validateLength("user", self.user, min: 1, max: nil)
     }
 }
 
-extension CreateChatSessionBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatSessionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflow = try container.sdkDecodeRequired(.workflow)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.rateLimits = try container.sdkDecodeIfPresent(.rateLimits)
-        self.chatkitConfiguration = try container.sdkDecodeIfPresent(.chatkitConfiguration)
-            try validateLength("user", self.user, min: 1, max: nil)
+        workflow = try container.sdkDecodeRequired(.workflow)
+        user = try container.sdkDecodeRequired(.user)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        rateLimits = try container.sdkDecodeIfPresent(.rateLimits)
+        chatkitConfiguration = try container.sdkDecodeIfPresent(.chatkitConfiguration)
+        try validateLength("user", user, min: 1, max: nil)
     }
 }
 
@@ -80,11 +80,11 @@ public struct RateLimitsParam: Codable {
     }
 }
 
-extension RateLimitsParam {
-    public init(from decoder: Decoder) throws {
+public extension RateLimitsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxRequestsPer1Minute = try container.sdkDecodeIfPresent(.maxRequestsPer1Minute)
-        if let value = self.maxRequestsPer1Minute {
+        maxRequestsPer1Minute = try container.sdkDecodeIfPresent(.maxRequestsPer1Minute)
+        if let value = maxRequestsPer1Minute {
             try validateRange(
                 "max_requests_per_1_minute",
                 Double(value),
@@ -113,32 +113,32 @@ public struct ExpiresAfterParam: Codable {
     public init(anchor: ExpiresAfterParamAnchor, seconds: Int) throws {
         self.anchor = anchor
         self.seconds = seconds
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 1,
-                max: 600,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "seconds",
+            Double(self.seconds),
+            min: 1,
+            max: 600,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ExpiresAfterParam {
-    public init(from decoder: Decoder) throws {
+public extension ExpiresAfterParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 1,
-                max: 600,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        anchor = try container.sdkDecodeRequired(.anchor)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try validateRange(
+            "seconds",
+            Double(seconds),
+            min: 1,
+            max: 600,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -171,12 +171,12 @@ public struct HistoryParam: Codable {
     }
 }
 
-extension HistoryParam {
-    public init(from decoder: Decoder) throws {
+public extension HistoryParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.recentThreads = try container.sdkDecodeIfPresent(.recentThreads)
-        if let value = self.recentThreads {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        recentThreads = try container.sdkDecodeIfPresent(.recentThreads)
+        if let value = recentThreads {
             try validateRange(
                 "recent_threads",
                 Double(value),
@@ -198,7 +198,6 @@ public indirect enum WorkflowParamStateVariablesValue {
 }
 
 extension WorkflowParamStateVariablesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -293,13 +292,13 @@ public struct FileUploadParam: Codable {
     }
 }
 
-extension FileUploadParam {
-    public init(from decoder: Decoder) throws {
+public extension FileUploadParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.maxFileSize = try container.sdkDecodeIfPresent(.maxFileSize)
-        self.maxFiles = try container.sdkDecodeIfPresent(.maxFiles)
-        if let value = self.maxFileSize {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        maxFileSize = try container.sdkDecodeIfPresent(.maxFileSize)
+        maxFiles = try container.sdkDecodeIfPresent(.maxFiles)
+        if let value = maxFileSize {
             try validateRange(
                 "max_file_size",
                 Double(value),
@@ -310,7 +309,7 @@ extension FileUploadParam {
                 multipleOf: nil
             )
         }
-        if let value = self.maxFiles {
+        if let value = maxFiles {
             try validateRange(
                 "max_files",
                 Double(value),
@@ -338,10 +337,10 @@ public struct WorkflowTracingParam: Codable {
     }
 }
 
-extension WorkflowTracingParam {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowTracingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -377,13 +376,13 @@ public struct WorkflowParam: Codable {
     }
 }
 
-extension WorkflowParam {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.stateVariables = try container.sdkDecodeIfPresent(.stateVariables)
-        self.tracing = try container.sdkDecodeIfPresent(.tracing)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        stateVariables = try container.sdkDecodeIfPresent(.stateVariables)
+        tracing = try container.sdkDecodeIfPresent(.tracing)
     }
 }
 
@@ -401,10 +400,10 @@ public struct AutomaticThreadTitlingParam: Codable {
     }
 }
 
-extension AutomaticThreadTitlingParam {
-    public init(from decoder: Decoder) throws {
+public extension AutomaticThreadTitlingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -436,12 +435,12 @@ public struct ChatkitConfigurationParam: Codable {
     }
 }
 
-extension ChatkitConfigurationParam {
-    public init(from decoder: Decoder) throws {
+public extension ChatkitConfigurationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.automaticThreadTitling = try container.sdkDecodeIfPresent(.automaticThreadTitling)
-        self.fileUpload = try container.sdkDecodeIfPresent(.fileUpload)
-        self.history = try container.sdkDecodeIfPresent(.history)
+        automaticThreadTitling = try container.sdkDecodeIfPresent(.automaticThreadTitling)
+        fileUpload = try container.sdkDecodeIfPresent(.fileUpload)
+        history = try container.sdkDecodeIfPresent(.history)
     }
 }
 

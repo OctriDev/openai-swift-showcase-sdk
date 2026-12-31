@@ -209,11 +209,11 @@ public struct BetaResponsesClientEventResponseCreate: Codable {
         self.contextManagement = contextManagement
         self.maxOutputTokens = maxOutputTokens
         self.multiAgent = multiAgent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponsesClientEventResponseCreateType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponsesClientEventResponseCreateType.allCases.map(\.rawValue)
+        )
         if let value = self.streamId {
             try validateLength("stream_id", value, min: 1, max: 256)
             try sdkValidatePattern("stream_id", value, #"^[A-Za-z0-9_.-]+$"#)
@@ -235,54 +235,54 @@ public struct BetaResponsesClientEventResponseCreate: Codable {
     }
 }
 
-extension BetaResponsesClientEventResponseCreate {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesClientEventResponseCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
-        self.contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponsesClientEventResponseCreateType.allCases.map(\.rawValue)
-            )
-        if let value = self.streamId {
+        type = try container.sdkDecodeRequired(.type)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        model = try container.sdkDecodeIfPresent(.model)
+        background = try container.sdkDecodeIfPresent(.background)
+        maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
+        text = try container.sdkDecodeIfPresent(.text)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        input = try container.sdkDecodeIfPresent(.input)
+        include = try container.sdkDecodeIfPresent(.include)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        store = try container.sdkDecodeIfPresent(.store)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
+        contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponsesClientEventResponseCreateType.allCases.map(\.rawValue)
+        )
+        if let value = streamId {
             try validateLength("stream_id", value, min: 1, max: 256)
             try sdkValidatePattern("stream_id", value, #"^[A-Za-z0-9_.-]+$"#)
         }
-        if let value = self.topLogprobs {
+        if let value = topLogprobs {
             try validateRange(
                 "top_logprobs",
                 Double(value),
@@ -293,7 +293,7 @@ extension BetaResponsesClientEventResponseCreate {
                 multipleOf: nil
             )
         }
-        if let value = self.contextManagement {
+        if let value = contextManagement {
             try validateItems("context_management", value, min: 1, max: nil)
         }
     }
@@ -348,22 +348,22 @@ public struct BetaResponsesServerEventBetaResponseContentPartWsDone: Codable {
         self.part = part
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseContentPartDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseContentPartDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponsesServerEventBetaResponseContentPartWsDone {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseContentPartWsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.part = try container.sdkDecodeRequired(.part)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseContentPartDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        part = try container.sdkDecodeRequired(.part)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseContentPartDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -414,19 +414,19 @@ public struct BetaResponsesServerEventBetaResponseWsFailed: Codable {
         self.response = response
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseFailedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseFailedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponsesServerEventBetaResponseWsFailed {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseWsFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseFailedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        response = try container.sdkDecodeRequired(.response)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseFailedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -484,31 +484,31 @@ public struct BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded: C
         self.annotation = annotation
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.annotation = try container.sdkDecodeIfPresent(.annotation)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        annotation = try container.sdkDecodeIfPresent(.annotation)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -556,28 +556,28 @@ public struct BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta: 
         self.delta = delta
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFunctionCallArgumentsDeltaEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseFunctionCallArgumentsDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFunctionCallArgumentsDeltaEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        delta = try container.sdkDecodeRequired(.delta)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseFunctionCallArgumentsDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }

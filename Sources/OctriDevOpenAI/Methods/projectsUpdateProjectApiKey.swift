@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned
     /// key. Requires permission to write project API keys. Provide at least one of `scopes` or `expires_in_seconds`.
     /// Omitted fields stay unchanged; neither field accepts `null`. Both changes are saved together. `scopes` replaces
@@ -31,7 +31,7 @@ extension ProjectsMethods {
     ///     subject to the owner's effective permissions. Use ["api.all.read"] for
     ///     read-only access. Scopes do not change the owner's roles or grant
     ///     administrative permissions.
-    public static func updateProjectApiKey(
+    static func updateProjectApiKey(
         config: ClientConfig,
         projectId: String,
         apiKeyId: String,
@@ -39,8 +39,8 @@ extension ProjectsMethods {
         scopes: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectApiKey {
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 31536000)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 31_536_000)
         }
 
         let requestBody = UpdateProjectApiKeyRequestBody(expiresInSeconds: expiresInSeconds, scopes: scopes)
@@ -51,7 +51,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/api_keys/",
-                sdkPathParameter("api_key_id", apiKeyId)
+                sdkPathParameter("api_key_id", apiKeyId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -75,7 +75,7 @@ struct UpdateProjectApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
-        try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+        try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
     }
 }

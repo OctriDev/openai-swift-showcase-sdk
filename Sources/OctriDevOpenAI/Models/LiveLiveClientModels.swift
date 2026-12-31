@@ -26,7 +26,6 @@ public indirect enum LiveClientEvent {
 }
 
 extension LiveClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,8 +41,12 @@ extension LiveClientEvent: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLiveSessionStartEvent(to: encoder) { return }
-        if try encodeBranchesFromLiveResponseItemCreateParam(to: encoder) { return }
+        if try encodeBranchesFromLiveSessionStartEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromLiveResponseItemCreateParam(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -54,31 +57,31 @@ extension LiveClientEvent: Codable {
 extension LiveClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "session.start": return .liveSessionStartEvent(try LiveSessionStartEvent(from: decoder))
-        case "session.update": return .liveSessionUpdateParam(try LiveSessionUpdateParam(from: decoder))
-        case "session.input_audio.append": return .liveInputAudioAppendEvent(
-            try LiveInputAudioAppendEvent(from: decoder)
-        )
-        case "session.input_audio.mute": return .liveInputAudioMuteParam(try LiveInputAudioMuteParam(from: decoder))
-        case "session.input_audio.unmute": return .liveInputAudioUnmuteParam(
-            try LiveInputAudioUnmuteParam(from: decoder)
-        )
+        case "session.start": try .liveSessionStartEvent(LiveSessionStartEvent(from: decoder))
+        case "session.update": try .liveSessionUpdateParam(LiveSessionUpdateParam(from: decoder))
+        case "session.input_audio.append": try .liveInputAudioAppendEvent(
+                LiveInputAudioAppendEvent(from: decoder)
+            )
+        case "session.input_audio.mute": try .liveInputAudioMuteParam(LiveInputAudioMuteParam(from: decoder))
+        case "session.input_audio.unmute": try .liveInputAudioUnmuteParam(
+                LiveInputAudioUnmuteParam(from: decoder)
+            )
         case "session.output_audio.fixture.play":
-        return .liveOutputAudioFixturePlayParam(try LiveOutputAudioFixturePlayParam(from: decoder))
-        case "session.instructions.append": return .liveInstructionsAppendParam(
-            try LiveInstructionsAppendParam(from: decoder)
-        )
-        case "session.thinking.append": return .liveThinkingAppendParam(try LiveThinkingAppendParam(from: decoder))
-        case "session.commentary.append": return .liveCommentaryAppendParam(
-            try LiveCommentaryAppendParam(from: decoder)
-        )
-        case "decision.create": return .liveDecisionCreateParam(try LiveDecisionCreateParam(from: decoder))
-        case "decision.item.create": return .liveDecisionItemCreateParam(try LiveDecisionItemCreateParam(from: decoder))
-        case "decision.item.delete": return .liveDecisionItemDeleteParam(try LiveDecisionItemDeleteParam(from: decoder))
-        case "response.item.create": return .liveResponseItemCreateParam(try LiveResponseItemCreateParam(from: decoder))
-        case "response.create": return .liveResponseCreateParam(try LiveResponseCreateParam(from: decoder))
-        case "session.close": return .liveSessionCloseParam(try LiveSessionCloseParam(from: decoder))
-        default: return nil
+            try .liveOutputAudioFixturePlayParam(LiveOutputAudioFixturePlayParam(from: decoder))
+        case "session.instructions.append": try .liveInstructionsAppendParam(
+                LiveInstructionsAppendParam(from: decoder)
+            )
+        case "session.thinking.append": try .liveThinkingAppendParam(LiveThinkingAppendParam(from: decoder))
+        case "session.commentary.append": try .liveCommentaryAppendParam(
+                LiveCommentaryAppendParam(from: decoder)
+            )
+        case "decision.create": try .liveDecisionCreateParam(LiveDecisionCreateParam(from: decoder))
+        case "decision.item.create": try .liveDecisionItemCreateParam(LiveDecisionItemCreateParam(from: decoder))
+        case "decision.item.delete": try .liveDecisionItemDeleteParam(LiveDecisionItemDeleteParam(from: decoder))
+        case "response.item.create": try .liveResponseItemCreateParam(LiveResponseItemCreateParam(from: decoder))
+        case "response.create": try .liveResponseCreateParam(LiveResponseCreateParam(from: decoder))
+        case "session.close": try .liveSessionCloseParam(LiveSessionCloseParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -131,10 +134,10 @@ public struct LiveClientConfigParam: Codable {
     }
 }
 
-extension LiveClientConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveClientConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataChannel = try container.sdkDecodeRequired(.dataChannel)
+        dataChannel = try container.sdkDecodeRequired(.dataChannel)
     }
 }
 
@@ -149,15 +152,15 @@ public struct LiveClientDelegationParam: Codable {
 
     public init(type: LiveClientDelegationParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveClientDelegationParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveClientDelegationParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveClientDelegationParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveClientDelegationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveClientDelegationParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveClientDelegationParamType.allCases.map(\.rawValue))
     }
 }
 

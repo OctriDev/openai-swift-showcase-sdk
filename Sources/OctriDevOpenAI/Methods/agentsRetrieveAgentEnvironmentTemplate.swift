@@ -7,23 +7,23 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves reusable environment configuration without returning confidential values. See reusing a hosted setup.
     ///
     /// - Parameters:
     ///   - environmentTemplateId: The ID of the reusable environment template.
-    public static func retrieveAgentEnvironmentTemplate(
+    static func retrieveAgentEnvironmentTemplate(
         config: ClientConfig,
         environmentTemplateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateResource {
-        try validateLength("environment_template_id", environmentTemplateId, min: 0, max: 1048576)
+        try validateLength("environment_template_id", environmentTemplateId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<EnvironmentTemplateResource> = try await sdkRequest(
             "GET",
             [
                 "/agents/environments/templates/",
-                sdkPathParameter("environment_template_id", environmentTemplateId)
+                sdkPathParameter("environment_template_id", environmentTemplateId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -35,7 +35,7 @@ extension AgentsMethods {
                 "403": ErrorResponse2.self,
                 "404": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

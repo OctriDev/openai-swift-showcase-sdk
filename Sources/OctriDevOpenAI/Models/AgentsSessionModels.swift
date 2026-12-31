@@ -79,37 +79,37 @@ public struct SessionResource: Codable, SdkResource {
         self.vaultIds = vaultIds
         self.usage = usage
         self.spendControl = spendControl
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("required_actions", self.requiredActions, min: 0, max: 2000)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateItems("required_actions", self.requiredActions, min: 0, max: 2000)
         if let value = self.error {
             try validateLength("error", value, min: 0, max: nil)
         }
-            try validateItems("vault_ids", self.vaultIds, min: 0, max: 2000)
+        try validateItems("vault_ids", self.vaultIds, min: 0, max: 2000)
     }
 }
 
-extension SessionResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastActiveAt = try container.sdkDecodeRequired(.lastActiveAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.requiredActions = try container.sdkDecodeRequired(.requiredActions)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastActiveAt = try container.sdkDecodeRequired(.lastActiveAt)
+        status = try container.sdkDecodeRequired(.status)
+        requiredActions = try container.sdkDecodeRequired(.requiredActions)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.agent = try container.sdkDecodeRequired(.agent)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.vaultIds = try container.sdkDecodeRequired(.vaultIds)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.spendControl = try container.sdkDecodeIfPresent(.spendControl)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("required_actions", self.requiredActions, min: 0, max: 2000)
+        agent = try container.sdkDecodeRequired(.agent)
+        environment = try container.sdkDecodeRequired(.environment)
+        vaultIds = try container.sdkDecodeRequired(.vaultIds)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        spendControl = try container.sdkDecodeIfPresent(.spendControl)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateItems("required_actions", requiredActions, min: 0, max: 2000)
         if let value = self.error {
             try validateLength("error", value, min: 0, max: nil)
         }
-            try validateItems("vault_ids", self.vaultIds, min: 0, max: 2000)
+        try validateItems("vault_ids", vaultIds, min: 0, max: 2000)
     }
 }
 
@@ -148,7 +148,7 @@ public struct SessionTraceListResource: Codable, SdkResource {
         self.firstId = firstId
         self.lastId = lastId
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
@@ -158,19 +158,19 @@ public struct SessionTraceListResource: Codable, SdkResource {
     }
 }
 
-extension SessionTraceListResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionTraceListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try validateLength("last_id", value, min: 0, max: nil)
         }
     }
@@ -211,7 +211,7 @@ public struct SessionListResource: Codable, SdkResource {
         self.firstId = firstId
         self.lastId = lastId
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
@@ -221,19 +221,19 @@ public struct SessionListResource: Codable, SdkResource {
     }
 }
 
-extension SessionListResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try validateLength("last_id", value, min: 0, max: nil)
         }
     }
@@ -262,30 +262,30 @@ public struct SessionErrorResource: Codable {
         self.code = code
         self.message = message
         self.param = param
-            try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("type", self.type, min: 0, max: nil)
         if let value = self.code {
             try validateLength("code", value, min: 0, max: nil)
         }
-            try validateLength("message", self.message, min: 0, max: nil)
+        try validateLength("message", self.message, min: 0, max: nil)
         if let value = self.param {
             try validateLength("param", value, min: 0, max: nil)
         }
     }
 }
 
-extension SessionErrorResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionErrorResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-            try validateLength("type", self.type, min: 0, max: nil)
-        if let value = self.code {
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        try validateLength("type", type, min: 0, max: nil)
+        if let value = code {
             try validateLength("code", value, min: 0, max: nil)
         }
-            try validateLength("message", self.message, min: 0, max: nil)
-        if let value = self.param {
+        try validateLength("message", message, min: 0, max: nil)
+        if let value = param {
             try validateLength("param", value, min: 0, max: nil)
         }
     }
@@ -326,7 +326,7 @@ public struct SessionItemListResource: Codable, SdkResource {
         self.firstId = firstId
         self.lastId = lastId
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
@@ -336,19 +336,19 @@ public struct SessionItemListResource: Codable, SdkResource {
     }
 }
 
-extension SessionItemListResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionItemListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try validateLength("last_id", value, min: 0, max: nil)
         }
     }

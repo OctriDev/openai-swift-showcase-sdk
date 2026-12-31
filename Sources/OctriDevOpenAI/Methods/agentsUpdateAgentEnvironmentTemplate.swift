@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
-    public struct UpdateAgentEnvironmentTemplateOptions: Codable {
+public extension AgentsMethods {
+    struct UpdateAgentEnvironmentTemplateOptions: Codable {
         public var environmentTemplateId: String
         public var name: String?
         public var packages: EnvironmentPackagesParam?
@@ -66,12 +66,12 @@ extension AgentsMethods {
     ///   - skills: Replacement skill configuration installed for each new session.
     ///   - plugins: Replacement plugin configuration installed for each new session.
     ///   - files: Replacement file configuration materialized for each new session.
-    public static func updateAgentEnvironmentTemplate(
+    static func updateAgentEnvironmentTemplate(
         config: ClientConfig,
         options: UpdateAgentEnvironmentTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateResource {
-        try validateLength("environment_template_id", options.environmentTemplateId, min: 0, max: 1048576)
+        try validateLength("environment_template_id", options.environmentTemplateId, min: 0, max: 1_048_576)
 
         if let name = options.name {
             try validateLength("name", name, min: 1, max: 256)
@@ -103,7 +103,7 @@ extension AgentsMethods {
             "POST",
             [
                 "/agents/environments/templates/",
-                sdkPathParameter("environment_template_id", options.environmentTemplateId)
+                sdkPathParameter("environment_template_id", options.environmentTemplateId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -117,7 +117,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -150,32 +150,32 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.packages, forKey: SdkCodingKey("packages"))
-            try keyedContainer.encodeIfPresent(self.setupCommands, forKey: SdkCodingKey("setup_commands"))
-            try keyedContainer.encodeIfPresent(self.network, forKey: SdkCodingKey("network"))
-            try keyedContainer.encodeIfPresent(self.desktop, forKey: SdkCodingKey("desktop"))
-            try keyedContainer.encodeIfPresent(self.env, forKey: SdkCodingKey("env"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(packages, forKey: SdkCodingKey("packages"))
+            try keyedContainer.encodeIfPresent(setupCommands, forKey: SdkCodingKey("setup_commands"))
+            try keyedContainer.encodeIfPresent(network, forKey: SdkCodingKey("network"))
+            try keyedContainer.encodeIfPresent(desktop, forKey: SdkCodingKey("desktop"))
+            try keyedContainer.encodeIfPresent(env, forKey: SdkCodingKey("env"))
             try keyedContainer.encodeIfPresent(
-                self.capabilityDirectories,
+                capabilityDirectories,
                 forKey: SdkCodingKey("capability_directories")
             )
-            try keyedContainer.encodeIfPresent(self.skills, forKey: SdkCodingKey("skills"))
-            try keyedContainer.encodeIfPresent(self.plugins, forKey: SdkCodingKey("plugins"))
-            try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+            try keyedContainer.encodeIfPresent(skills, forKey: SdkCodingKey("skills"))
+            try keyedContainer.encodeIfPresent(plugins, forKey: SdkCodingKey("plugins"))
+            try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
         }
 
         init(options: UpdateAgentEnvironmentTemplateOptions) {
-            self.name = options.name
-            self.packages = options.packages
-            self.setupCommands = options.setupCommands
-            self.network = options.network
-            self.desktop = options.desktop
-            self.env = options.env
-            self.capabilityDirectories = options.capabilityDirectories
-            self.skills = options.skills
-            self.plugins = options.plugins
-            self.files = options.files
+            name = options.name
+            packages = options.packages
+            setupCommands = options.setupCommands
+            network = options.network
+            desktop = options.desktop
+            env = options.env
+            capabilityDirectories = options.capabilityDirectories
+            skills = options.skills
+            plugins = options.plugins
+            files = options.files
         }
     }
 }

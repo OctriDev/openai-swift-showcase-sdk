@@ -46,14 +46,14 @@ public struct ProjectRateLimitUpdateRequest: Codable {
     }
 }
 
-extension ProjectRateLimitUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectRateLimitUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxRequestsPer1Minute = try container.sdkDecodeIfPresent(.maxRequestsPer1Minute)
-        self.maxTokensPer1Minute = try container.sdkDecodeIfPresent(.maxTokensPer1Minute)
-        self.maxImagesPer1Minute = try container.sdkDecodeIfPresent(.maxImagesPer1Minute)
-        self.maxAudioMegabytesPer1Minute = try container.sdkDecodeIfPresent(.maxAudioMegabytesPer1Minute)
-        self.maxRequestsPer1Day = try container.sdkDecodeIfPresent(.maxRequestsPer1Day)
-        self.batch1DayMaxInputTokens = try container.sdkDecodeIfPresent(.batch1DayMaxInputTokens)
+        maxRequestsPer1Minute = try container.sdkDecodeIfPresent(.maxRequestsPer1Minute)
+        maxTokensPer1Minute = try container.sdkDecodeIfPresent(.maxTokensPer1Minute)
+        maxImagesPer1Minute = try container.sdkDecodeIfPresent(.maxImagesPer1Minute)
+        maxAudioMegabytesPer1Minute = try container.sdkDecodeIfPresent(.maxAudioMegabytesPer1Minute)
+        maxRequestsPer1Day = try container.sdkDecodeIfPresent(.maxRequestsPer1Day)
+        batch1DayMaxInputTokens = try container.sdkDecodeIfPresent(.batch1DayMaxInputTokens)
     }
 }

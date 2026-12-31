@@ -14,7 +14,6 @@ public indirect enum McpOauthTokenEndpointAuthResource {
 }
 
 extension McpOauthTokenEndpointAuthResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,18 +42,18 @@ extension McpOauthTokenEndpointAuthResource: Codable {
 extension McpOauthTokenEndpointAuthResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "none": return .mcpOauthTokenEndpointAuthResourceNone(
-            try McpOauthTokenEndpointAuthResourceNone(from: decoder)
-        )
+        case "none": try .mcpOauthTokenEndpointAuthResourceNone(
+                McpOauthTokenEndpointAuthResourceNone(from: decoder)
+            )
         case "client_secret_basic":
-        return .mcpOauthTokenEndpointAuthResourceClientSecretBasic(
-            try McpOauthTokenEndpointAuthResourceClientSecretBasic(from: decoder)
-        )
+            try .mcpOauthTokenEndpointAuthResourceClientSecretBasic(
+                McpOauthTokenEndpointAuthResourceClientSecretBasic(from: decoder)
+            )
         case "client_secret_post":
-        return .mcpOauthTokenEndpointAuthResourceClientSecretPost(
-            try McpOauthTokenEndpointAuthResourceClientSecretPost(from: decoder)
-        )
-        default: return nil
+            try .mcpOauthTokenEndpointAuthResourceClientSecretPost(
+                McpOauthTokenEndpointAuthResourceClientSecretPost(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -92,8 +91,8 @@ public struct McpOauthRefreshResource: Codable {
         self.resource = resource
         self.scope = scope
         self.tokenEndpointAuth = tokenEndpointAuth
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: nil)
-            try validateLength("client_id", self.clientId, min: 0, max: nil)
+        try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: nil)
+        try validateLength("client_id", self.clientId, min: 0, max: nil)
         if let value = self.resource {
             try validateLength("resource", value, min: 0, max: nil)
         }
@@ -103,20 +102,20 @@ public struct McpOauthRefreshResource: Codable {
     }
 }
 
-extension McpOauthRefreshResource {
-    public init(from decoder: Decoder) throws {
+public extension McpOauthRefreshResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: nil)
-            try validateLength("client_id", self.clientId, min: 0, max: nil)
-        if let value = self.resource {
+        tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
+        try validateLength("token_endpoint", tokenEndpoint, min: 0, max: nil)
+        try validateLength("client_id", clientId, min: 0, max: nil)
+        if let value = resource {
             try validateLength("resource", value, min: 0, max: nil)
         }
-        if let value = self.scope {
+        if let value = scope {
             try validateLength("scope", value, min: 0, max: nil)
         }
     }
@@ -133,23 +132,23 @@ public struct McpOauthTokenEndpointAuthResourceClientSecretPost: Codable {
 
     public init(type: McpOauthTokenEndpointAuthResourceClientSecretPostType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceClientSecretPostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            McpOauthTokenEndpointAuthResourceClientSecretPostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension McpOauthTokenEndpointAuthResourceClientSecretPost {
-    public init(from decoder: Decoder) throws {
+public extension McpOauthTokenEndpointAuthResourceClientSecretPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceClientSecretPostType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            McpOauthTokenEndpointAuthResourceClientSecretPostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -164,23 +163,23 @@ public struct McpOauthTokenEndpointAuthResourceClientSecretBasic: Codable {
 
     public init(type: McpOauthTokenEndpointAuthResourceClientSecretBasicType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceClientSecretBasicType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            McpOauthTokenEndpointAuthResourceClientSecretBasicType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension McpOauthTokenEndpointAuthResourceClientSecretBasic {
-    public init(from decoder: Decoder) throws {
+public extension McpOauthTokenEndpointAuthResourceClientSecretBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceClientSecretBasicType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            McpOauthTokenEndpointAuthResourceClientSecretBasicType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -195,23 +194,23 @@ public struct McpOauthTokenEndpointAuthResourceNone: Codable {
 
     public init(type: McpOauthTokenEndpointAuthResourceNoneType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceNoneType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            McpOauthTokenEndpointAuthResourceNoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension McpOauthTokenEndpointAuthResourceNone {
-    public init(from decoder: Decoder) throws {
+public extension McpOauthTokenEndpointAuthResourceNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                McpOauthTokenEndpointAuthResourceNoneType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            McpOauthTokenEndpointAuthResourceNoneType.allCases.map(\.rawValue)
+        )
     }
 }
 

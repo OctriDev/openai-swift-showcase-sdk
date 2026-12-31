@@ -15,7 +15,6 @@ public indirect enum PromptCacheDiagnostics {
 }
 
 extension PromptCacheDiagnostics: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,16 +44,16 @@ extension PromptCacheDiagnostics: Codable {
 extension PromptCacheDiagnostics {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cache_miss": return .promptCacheMissDiagnosticsBody(try PromptCacheMissDiagnosticsBody(from: decoder))
-        case "cache_hit": return .promptCacheHitDiagnosticsBody(try PromptCacheHitDiagnosticsBody(from: decoder))
+        case "cache_miss": try .promptCacheMissDiagnosticsBody(PromptCacheMissDiagnosticsBody(from: decoder))
+        case "cache_hit": try .promptCacheHitDiagnosticsBody(PromptCacheHitDiagnosticsBody(from: decoder))
         case "comparison_response_not_found":
-        return .promptCacheComparisonResponseNotFoundDiagnosticsBody(
-            try PromptCacheComparisonResponseNotFoundDiagnosticsBody(from: decoder)
-        )
-        case "unavailable": return .promptCacheUnavailableDiagnosticsBody(
-            try PromptCacheUnavailableDiagnosticsBody(from: decoder)
-        )
-        default: return nil
+            try .promptCacheComparisonResponseNotFoundDiagnosticsBody(
+                PromptCacheComparisonResponseNotFoundDiagnosticsBody(from: decoder)
+            )
+        case "unavailable": try .promptCacheUnavailableDiagnosticsBody(
+                PromptCacheUnavailableDiagnosticsBody(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -81,12 +80,12 @@ public struct PromptCacheOptions: Codable {
     }
 }
 
-extension PromptCacheOptions {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeRequired(.ttl)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
+        ttl = try container.sdkDecodeRequired(.ttl)
+        mode = try container.sdkDecodeRequired(.mode)
+        comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
     }
 }
 
@@ -101,23 +100,23 @@ public struct PromptCacheUnavailableDiagnosticsBody: Codable {
 
     public init(type: PromptCacheUnavailableDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PromptCacheUnavailableDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheUnavailableDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -132,15 +131,15 @@ public struct PromptCacheHitDiagnosticsBody: Codable {
 
     public init(type: PromptCacheHitDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, PromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension PromptCacheHitDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheHitDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, PromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, PromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -155,23 +154,23 @@ public struct PromptCacheComparisonResponseNotFoundDiagnosticsBody: Codable {
 
     public init(type: PromptCacheComparisonResponseNotFoundDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PromptCacheComparisonResponseNotFoundDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheComparisonResponseNotFoundDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -203,18 +202,18 @@ public struct PromptCacheMissDiagnosticsBody: Codable {
         self.reason = reason
         self.cacheMissedTokens = cacheMissedTokens
         self.comparisonReusableTokens = comparisonReusableTokens
-            try sdkValidateRawEnum("type", self.type, PromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension PromptCacheMissDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheMissDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.cacheMissedTokens = try container.sdkDecodeRequired(.cacheMissedTokens)
-        self.comparisonReusableTokens = try container.sdkDecodeIfPresent(.comparisonReusableTokens)
-            try sdkValidateRawEnum("type", self.type, PromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeRequired(.reason)
+        cacheMissedTokens = try container.sdkDecodeRequired(.cacheMissedTokens)
+        comparisonReusableTokens = try container.sdkDecodeIfPresent(.comparisonReusableTokens)
+        try sdkValidateRawEnum("type", type, PromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 

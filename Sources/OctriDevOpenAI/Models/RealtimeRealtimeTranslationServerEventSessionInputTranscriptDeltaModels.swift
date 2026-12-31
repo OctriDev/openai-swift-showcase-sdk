@@ -35,26 +35,26 @@ public struct RealtimeTranslationServerEventSessionInputTranscriptDelta: Codable
         self.type = type
         self.delta = delta
         self.elapsedMs = elapsedMs
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionInputTranscriptDeltaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionInputTranscriptDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionInputTranscriptDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionInputTranscriptDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionInputTranscriptDeltaType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        delta = try container.sdkDecodeRequired(.delta)
+        elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionInputTranscriptDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -80,11 +80,11 @@ public struct RealtimeTranslationSessionUpdateRequestAudioInput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequestAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequestAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
     }
 }
 
@@ -111,25 +111,25 @@ public struct RealtimeTranslationServerEventSessionUpdated: Codable {
         self.eventId = eventId
         self.type = type
         self.session = session
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionUpdatedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionUpdated {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionUpdatedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -148,10 +148,10 @@ public struct RealtimeTranslationSessionUpdateRequestAudioInputTranscription: Co
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequestAudioInputTranscription {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequestAudioInputTranscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
+        model = try container.sdkDecodeRequired(.model)
     }
 }
 

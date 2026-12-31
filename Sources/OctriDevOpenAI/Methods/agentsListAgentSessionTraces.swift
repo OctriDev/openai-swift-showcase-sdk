@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
     /// skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON
     /// response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
@@ -18,7 +18,7 @@ extension AgentsMethods {
     ///     Defaults to 20.
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
-    public static func listAgentSessionTraces(
+    static func listAgentSessionTraces(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -26,14 +26,14 @@ extension AgentsMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionTraceListResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<SessionTraceListResource> = try await sdkRequest(
@@ -55,8 +55,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -70,7 +71,7 @@ extension AgentsMethods {
     ///     Defaults to 20.
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
-    public static func listAgentSessionTracesPaginated(
+    static func listAgentSessionTracesPaginated(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -90,13 +91,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListAgentSessionTracesPage {
+    struct ListAgentSessionTracesPage {
         public let data: SessionTraceListResource
         public let items: [SessionTurnTraceResource]
         public let hasMore: Bool
     }
 
-    public static func listAgentSessionTracesPages(
+    static func listAgentSessionTracesPages(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -104,7 +105,7 @@ extension AgentsMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAgentSessionTracesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAgentSessionTraces(
@@ -116,13 +117,19 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListAgentSessionTracesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

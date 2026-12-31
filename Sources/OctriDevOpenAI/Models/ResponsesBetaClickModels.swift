@@ -48,24 +48,24 @@ public struct BetaClickParam: Codable {
         self.y = y
         self.keys = keys
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaClickParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaClickParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClickParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaClickParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.button = try container.sdkDecodeRequired(.button)
-        self.x = try container.sdkDecodeRequired(.x)
-        self.y = try container.sdkDecodeRequired(.y)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-            try sdkValidateRawEnum("type", self.type, BetaClickParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        button = try container.sdkDecodeRequired(.button)
+        x = try container.sdkDecodeRequired(.x)
+        y = try container.sdkDecodeRequired(.y)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        try sdkValidateRawEnum("type", type, BetaClickParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClickParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaClickParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(button, forKey: .button)

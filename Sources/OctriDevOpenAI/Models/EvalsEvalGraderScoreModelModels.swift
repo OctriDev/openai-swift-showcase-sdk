@@ -49,21 +49,21 @@ public struct EvalGraderScoreModel: Codable {
         self.samplingParams = samplingParams
         self.range = range
         self.passThreshold = passThreshold
-            try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalGraderScoreModel {
-    public init(from decoder: Decoder) throws {
+public extension EvalGraderScoreModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
-        self.range = try container.sdkDecodeIfPresent(.range)
-        self.passThreshold = try container.sdkDecodeIfPresent(.passThreshold)
-            try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
+        range = try container.sdkDecodeIfPresent(.range)
+        passThreshold = try container.sdkDecodeIfPresent(.passThreshold)
+        try sdkValidateRawEnum("type", type, GraderScoreModelType.allCases.map(\.rawValue))
     }
 }
 
@@ -99,20 +99,20 @@ public struct EvalRunOutputItemResult: Codable {
     }
 }
 
-extension EvalRunOutputItemResult {
-    public init(from decoder: Decoder) throws {
+public extension EvalRunOutputItemResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.passed = try container.sdkDecodeRequired(.passed)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.sample = try container.sdkDecodeIfPresent(.sample)
+        name = try container.sdkDecodeRequired(.name)
+        score = try container.sdkDecodeRequired(.score)
+        passed = try container.sdkDecodeRequired(.passed)
+        type = try container.sdkDecodeIfPresent(.type)
+        sample = try container.sdkDecodeIfPresent(.sample)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension EvalRunOutputItemResult {
-    public func encode(to encoder: Encoder) throws {
+public extension EvalRunOutputItemResult {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
@@ -177,25 +177,25 @@ public struct EvalStoredCompletionsSource: Codable {
         self.createdBefore = createdBefore
         self.limit = limit
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, EvalStoredCompletionsSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, EvalStoredCompletionsSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalStoredCompletionsSource {
-    public init(from decoder: Decoder) throws {
+public extension EvalStoredCompletionsSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.createdAfter = try container.sdkDecodeIfPresent(.createdAfter)
-        self.createdBefore = try container.sdkDecodeIfPresent(.createdBefore)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-            try sdkValidateRawEnum("type", self.type, EvalStoredCompletionsSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        model = try container.sdkDecodeIfPresent(.model)
+        createdAfter = try container.sdkDecodeIfPresent(.createdAfter)
+        createdBefore = try container.sdkDecodeIfPresent(.createdBefore)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        try sdkValidateRawEnum("type", type, EvalStoredCompletionsSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalStoredCompletionsSource {
-    public func encode(to encoder: Encoder) throws {
+public extension EvalStoredCompletionsSource {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(metadata, forKey: .metadata)
@@ -225,11 +225,11 @@ public struct EvalJsonlFileContentSourceContentItem: Codable {
     }
 }
 
-extension EvalJsonlFileContentSourceContentItem {
-    public init(from decoder: Decoder) throws {
+public extension EvalJsonlFileContentSourceContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.sample = try container.sdkDecodeIfPresent(.sample)
+        item = try container.sdkDecodeRequired(.item)
+        sample = try container.sdkDecodeIfPresent(.sample)
     }
 }
 
@@ -272,20 +272,20 @@ public struct EvalGraderTextSimilarity: Codable {
         self.reference = reference
         self.evaluationMetric = evaluationMetric
         self.passThreshold = passThreshold
-            try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalGraderTextSimilarity {
-    public init(from decoder: Decoder) throws {
+public extension EvalGraderTextSimilarity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.reference = try container.sdkDecodeRequired(.reference)
-        self.evaluationMetric = try container.sdkDecodeRequired(.evaluationMetric)
-        self.passThreshold = try container.sdkDecodeRequired(.passThreshold)
-            try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
+        reference = try container.sdkDecodeRequired(.reference)
+        evaluationMetric = try container.sdkDecodeRequired(.evaluationMetric)
+        passThreshold = try container.sdkDecodeRequired(.passThreshold)
+        try sdkValidateRawEnum("type", type, GraderTextSimilarityType.allCases.map(\.rawValue))
     }
 }
 
@@ -350,19 +350,19 @@ public struct EvalRunOutputItemSample: Codable {
     }
 }
 
-extension EvalRunOutputItemSample {
-    public init(from decoder: Decoder) throws {
+public extension EvalRunOutputItemSample {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.finishReason = try container.sdkDecodeRequired(.finishReason)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        input = try container.sdkDecodeRequired(.input)
+        output = try container.sdkDecodeRequired(.output)
+        finishReason = try container.sdkDecodeRequired(.finishReason)
+        model = try container.sdkDecodeRequired(.model)
+        usage = try container.sdkDecodeRequired(.usage)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.temperature = try container.sdkDecodeRequired(.temperature)
-        self.maxCompletionTokens = try container.sdkDecodeRequired(.maxCompletionTokens)
-        self.topP = try container.sdkDecodeRequired(.topP)
-        self.seed = try container.sdkDecodeRequired(.seed)
+        temperature = try container.sdkDecodeRequired(.temperature)
+        maxCompletionTokens = try container.sdkDecodeRequired(.maxCompletionTokens)
+        topP = try container.sdkDecodeRequired(.topP)
+        seed = try container.sdkDecodeRequired(.seed)
     }
 }
 
@@ -428,19 +428,19 @@ public struct EvalRunOutputItem: Codable, SdkResource {
     }
 }
 
-extension EvalRunOutputItem {
-    public init(from decoder: Decoder) throws {
+public extension EvalRunOutputItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.runId = try container.sdkDecodeRequired(.runId)
-        self.evalId = try container.sdkDecodeRequired(.evalId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.datasourceItemId = try container.sdkDecodeRequired(.datasourceItemId)
-        self.datasourceItem = try container.sdkDecodeRequired(.datasourceItem)
-        self.results = try container.sdkDecodeRequired(.results)
-        self.sample = try container.sdkDecodeRequired(.sample)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        runId = try container.sdkDecodeRequired(.runId)
+        evalId = try container.sdkDecodeRequired(.evalId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        status = try container.sdkDecodeRequired(.status)
+        datasourceItemId = try container.sdkDecodeRequired(.datasourceItemId)
+        datasourceItem = try container.sdkDecodeRequired(.datasourceItem)
+        results = try container.sdkDecodeRequired(.results)
+        sample = try container.sdkDecodeRequired(.sample)
     }
 }
 
@@ -464,16 +464,16 @@ public struct EvalCustomDataSourceConfig: Codable {
     public init(type: EvalCustomDataSourceConfigType, schema: [String: JSONValue]) throws {
         self.type = type
         self.schema = schema
-            try sdkValidateRawEnum("type", self.type, EvalCustomDataSourceConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, EvalCustomDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalCustomDataSourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension EvalCustomDataSourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.schema = try container.sdkDecodeRequired(.schema)
-            try sdkValidateRawEnum("type", self.type, EvalCustomDataSourceConfigType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        schema = try container.sdkDecodeRequired(.schema)
+        try sdkValidateRawEnum("type", type, EvalCustomDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
@@ -510,18 +510,18 @@ public struct EvalGraderPython: Codable {
         self.source = source
         self.imageTag = imageTag
         self.passThreshold = passThreshold
-            try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalGraderPython {
-    public init(from decoder: Decoder) throws {
+public extension EvalGraderPython {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.imageTag = try container.sdkDecodeIfPresent(.imageTag)
-        self.passThreshold = try container.sdkDecodeIfPresent(.passThreshold)
-            try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        imageTag = try container.sdkDecodeIfPresent(.imageTag)
+        passThreshold = try container.sdkDecodeIfPresent(.passThreshold)
+        try sdkValidateRawEnum("type", type, GraderPythonType.allCases.map(\.rawValue))
     }
 }

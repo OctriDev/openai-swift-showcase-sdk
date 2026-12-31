@@ -19,10 +19,10 @@ public struct UpdateOrganizationDataRetentionBody: Codable {
     }
 }
 
-extension UpdateOrganizationDataRetentionBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOrganizationDataRetentionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.retentionType = try container.sdkDecodeRequired(.retentionType)
+        retentionType = try container.sdkDecodeRequired(.retentionType)
     }
 }
 
@@ -40,10 +40,10 @@ public struct UpdateProjectDataRetentionBody: Codable {
     }
 }
 
-extension UpdateProjectDataRetentionBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectDataRetentionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.retentionType = try container.sdkDecodeRequired(.retentionType)
+        retentionType = try container.sdkDecodeRequired(.retentionType)
     }
 }
 
@@ -66,11 +66,11 @@ public struct ProjectDataRetention: Codable, SdkResource {
     }
 }
 
-extension ProjectDataRetention {
-    public init(from decoder: Decoder) throws {
+public extension ProjectDataRetention {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.type = try container.sdkDecodeRequired(.type)
+        object = try container.sdkDecodeRequired(.object)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -93,11 +93,11 @@ public struct OrganizationDataRetention: Codable, SdkResource {
     }
 }
 
-extension OrganizationDataRetention {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationDataRetention {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.type = try container.sdkDecodeRequired(.type)
+        object = try container.sdkDecodeRequired(.object)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

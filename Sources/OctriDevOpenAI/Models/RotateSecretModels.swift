@@ -20,9 +20,9 @@ public struct PublicRotateSecretBody: Codable {
     }
 }
 
-extension PublicRotateSecretBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicRotateSecretBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keepOldSecretActiveFor24Hours = try container.sdkDecodeIfPresent(.keepOldSecretActiveFor24Hours)
+        keepOldSecretActiveFor24Hours = try container.sdkDecodeIfPresent(.keepOldSecretActiveFor24Hours)
     }
 }

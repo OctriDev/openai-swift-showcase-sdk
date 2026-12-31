@@ -14,7 +14,6 @@ public indirect enum BetaFunctionAndCustomToolCallOutput {
 }
 
 extension BetaFunctionAndCustomToolCallOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaFunctionAndCustomToolCallOutput: Codable {
 extension BetaFunctionAndCustomToolCallOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContent(try BetaInputTextContent(from: decoder))
-        case "input_image": return .betaInputImageContent(try BetaInputImageContent(from: decoder))
-        case "input_file": return .betaInputFileContent(try BetaInputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContent(BetaInputTextContent(from: decoder))
+        case "input_image": try .betaInputImageContent(BetaInputImageContent(from: decoder))
+        case "input_file": try .betaInputFileContent(BetaInputFileContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum BetaFunctionCallOutputItemParamOutputItem {
 }
 
 extension BetaFunctionCallOutputItemParamOutputItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -89,12 +87,12 @@ extension BetaFunctionCallOutputItemParamOutputItem: Codable {
 extension BetaFunctionCallOutputItemParamOutputItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContentParam(try BetaInputTextContentParam(from: decoder))
-        case "input_image": return .betaInputImageContentParamAutoParam(
-            try BetaInputImageContentParamAutoParam(from: decoder)
-        )
-        case "input_file": return .betaInputFileContentParam(try BetaInputFileContentParam(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContentParam(BetaInputTextContentParam(from: decoder))
+        case "input_image": try .betaInputImageContentParamAutoParam(
+                BetaInputImageContentParamAutoParam(from: decoder)
+            )
+        case "input_file": try .betaInputFileContentParam(BetaInputFileContentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -107,7 +105,6 @@ public indirect enum BetaFunctionShellCallEnvironment {
 }
 
 extension BetaFunctionShellCallEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -135,11 +132,11 @@ extension BetaFunctionShellCallEnvironment: Codable {
 extension BetaFunctionShellCallEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "local": return .betaLocalEnvironmentResource(try BetaLocalEnvironmentResource(from: decoder))
-        case "container_reference": return .betaContainerReferenceResource(
-            try BetaContainerReferenceResource(from: decoder)
-        )
-        default: return nil
+        case "local": try .betaLocalEnvironmentResource(BetaLocalEnvironmentResource(from: decoder))
+        case "container_reference": try .betaContainerReferenceResource(
+                BetaContainerReferenceResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -152,7 +149,6 @@ public indirect enum BetaFunctionShellCallItemParamEnvironment {
 }
 
 extension BetaFunctionShellCallItemParamEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -180,9 +176,9 @@ extension BetaFunctionShellCallItemParamEnvironment: Codable {
 extension BetaFunctionShellCallItemParamEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "local": return .betaLocalEnvironmentParam(try BetaLocalEnvironmentParam(from: decoder))
-        case "container_reference": return .betaContainerReferenceParam(try BetaContainerReferenceParam(from: decoder))
-        default: return nil
+        case "local": try .betaLocalEnvironmentParam(BetaLocalEnvironmentParam(from: decoder))
+        case "container_reference": try .betaContainerReferenceParam(BetaContainerReferenceParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -195,7 +191,6 @@ public indirect enum BetaFunctionShellCallOutputContentOutcome {
 }
 
 extension BetaFunctionShellCallOutputContentOutcome: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -223,13 +218,13 @@ extension BetaFunctionShellCallOutputContentOutcome: Codable {
 extension BetaFunctionShellCallOutputContentOutcome {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "timeout": return .betaFunctionShellCallOutputTimeoutOutcome(
-            try BetaFunctionShellCallOutputTimeoutOutcome(from: decoder)
-        )
-        case "exit": return .betaFunctionShellCallOutputExitOutcome(
-            try BetaFunctionShellCallOutputExitOutcome(from: decoder)
-        )
-        default: return nil
+        case "timeout": try .betaFunctionShellCallOutputTimeoutOutcome(
+                BetaFunctionShellCallOutputTimeoutOutcome(from: decoder)
+            )
+        case "exit": try .betaFunctionShellCallOutputExitOutcome(
+                BetaFunctionShellCallOutputExitOutcome(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -242,7 +237,6 @@ public indirect enum BetaFunctionShellCallOutputOutcomeParam {
 }
 
 extension BetaFunctionShellCallOutputOutcomeParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -271,13 +265,13 @@ extension BetaFunctionShellCallOutputOutcomeParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "timeout":
-        return .betaFunctionShellCallOutputTimeoutOutcomeParam(
-            try BetaFunctionShellCallOutputTimeoutOutcomeParam(from: decoder)
-        )
-        case "exit": return .betaFunctionShellCallOutputExitOutcomeParam(
-            try BetaFunctionShellCallOutputExitOutcomeParam(from: decoder)
-        )
-        default: return nil
+            try .betaFunctionShellCallOutputTimeoutOutcomeParam(
+                BetaFunctionShellCallOutputTimeoutOutcomeParam(from: decoder)
+            )
+        case "exit": try .betaFunctionShellCallOutputExitOutcomeParam(
+                BetaFunctionShellCallOutputExitOutcomeParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -291,7 +285,6 @@ public indirect enum BetaFunctionShellToolParamEnvironment {
 }
 
 extension BetaFunctionShellToolParamEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -320,10 +313,10 @@ extension BetaFunctionShellToolParamEnvironment: Codable {
 extension BetaFunctionShellToolParamEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "container_auto": return .betaContainerAutoParam(try BetaContainerAutoParam(from: decoder))
-        case "local": return .betaLocalEnvironmentParam(try BetaLocalEnvironmentParam(from: decoder))
-        case "container_reference": return .betaContainerReferenceParam(try BetaContainerReferenceParam(from: decoder))
-        default: return nil
+        case "container_auto": try .betaContainerAutoParam(BetaContainerAutoParam(from: decoder))
+        case "local": try .betaLocalEnvironmentParam(BetaLocalEnvironmentParam(from: decoder))
+        case "container_reference": try .betaContainerReferenceParam(BetaContainerReferenceParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -334,7 +327,6 @@ public indirect enum BetaFunctionToolCallOutputOutput {
 }
 
 extension BetaFunctionToolCallOutputOutput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -429,28 +421,28 @@ public struct BetaFunctionCallOutputItemParam: Codable {
         self.caller = caller
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaFunctionCallOutputItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFunctionCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionCallOutputItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        name = try container.sdkDecodeIfPresent(.name)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaFunctionCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFunctionCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(output, forKey: .output)
@@ -501,17 +493,17 @@ public struct BetaFunctionShellActionParam: Codable {
     }
 }
 
-extension BetaFunctionShellActionParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellActionParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commands = try container.sdkDecodeRequired(.commands)
-        self.timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
-        self.maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
+        commands = try container.sdkDecodeRequired(.commands)
+        timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
+        maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
     }
 }
 
-extension BetaFunctionShellActionParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFunctionShellActionParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(commands, forKey: .commands)
         try container.encodeIfPresent(timeoutMs, forKey: .timeoutMs)
@@ -526,7 +518,6 @@ public indirect enum BetaFunctionCallOutputItemParamOutput {
 }
 
 extension BetaFunctionCallOutputItemParamOutput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -568,23 +559,23 @@ public struct BetaFunctionShellCallOutputExitOutcomeParam: Codable {
     public init(type: BetaFunctionShellCallOutputExitOutcomeParamType, exitCode: Int) throws {
         self.type = type
         self.exitCode = exitCode
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaFunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaFunctionShellCallOutputExitOutcomeParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellCallOutputExitOutcomeParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.exitCode = try container.sdkDecodeRequired(.exitCode)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        exitCode = try container.sdkDecodeRequired(.exitCode)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaFunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }

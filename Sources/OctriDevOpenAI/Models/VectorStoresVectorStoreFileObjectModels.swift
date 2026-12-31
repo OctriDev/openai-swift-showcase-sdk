@@ -66,18 +66,18 @@ public struct VectorStoreFileObject: Codable, SdkResource {
     }
 }
 
-extension VectorStoreFileObject {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usageBytes = try container.sdkDecodeRequired(.usageBytes)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.vectorStoreId = try container.sdkDecodeRequired(.vectorStoreId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.lastError = try container.sdkDecodeIfPresent(.lastError)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        usageBytes = try container.sdkDecodeRequired(.usageBytes)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        vectorStoreId = try container.sdkDecodeRequired(.vectorStoreId)
+        status = try container.sdkDecodeRequired(.status)
+        lastError = try container.sdkDecodeIfPresent(.lastError)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
@@ -111,20 +111,20 @@ public struct VectorStoreObjectFileCounts: Codable {
     }
 }
 
-extension VectorStoreObjectFileCounts {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreObjectFileCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inProgress = try container.sdkDecodeRequired(.inProgress)
-        self.completed = try container.sdkDecodeRequired(.completed)
-        self.failed = try container.sdkDecodeRequired(.failed)
-        self.cancelled = try container.sdkDecodeRequired(.cancelled)
-        self.total = try container.sdkDecodeRequired(.total)
+        inProgress = try container.sdkDecodeRequired(.inProgress)
+        completed = try container.sdkDecodeRequired(.completed)
+        failed = try container.sdkDecodeRequired(.failed)
+        cancelled = try container.sdkDecodeRequired(.cancelled)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
 /// Always `static`.
 public enum StaticChunkingStrategyResponseParamType: String, CaseIterable, Codable {
-    case `static` = "static"
+    case `static`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)
@@ -209,7 +209,7 @@ public struct VectorStoreFileObjectStatus: SdkOpenEnum {
 
 /// Always `static`.
 public enum StaticChunkingStrategyRequestParamType: String, CaseIterable, Codable {
-    case `static` = "static"
+    case `static`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

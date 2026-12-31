@@ -41,14 +41,14 @@ public struct RealtimeBetaResponseUsageInputTokenDetails: Codable {
     }
 }
 
-extension RealtimeBetaResponseUsageInputTokenDetails {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaResponseUsageInputTokenDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
-        self.cachedTokensDetails = try container.sdkDecodeIfPresent(.cachedTokensDetails)
+        cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        cachedTokensDetails = try container.sdkDecodeIfPresent(.cachedTokensDetails)
     }
 }
 

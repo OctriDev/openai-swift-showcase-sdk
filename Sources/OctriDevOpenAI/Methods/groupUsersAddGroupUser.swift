@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GroupUsersMethods {
+public extension GroupUsersMethods {
     /// Adds a user to a group in the organization. Supply the user's identifier in `user_id` to specify the membership
     /// to create. The response confirms the added user and the group they were added to.
     ///
@@ -16,7 +16,7 @@ extension GroupUsersMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to update.
     ///   - userId: Identifier of the user to add to the group.
-    public static func addGroupUser(
+    static func addGroupUser(
         config: ClientConfig,
         groupId: String,
         userId: String,
@@ -37,7 +37,7 @@ extension GroupUsersMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension GroupUsersMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to inspect.
     ///   - userId: The ID of the user to retrieve from the group.
-    public static func retrieveGroupUser(
+    static func retrieveGroupUser(
         config: ClientConfig,
         groupId: String,
         userId: String,
@@ -64,7 +64,7 @@ extension GroupUsersMethods {
                 "/organization/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/users/",
-                sdkPathParameter("user_id", userId)
+                sdkPathParameter("user_id", userId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -74,7 +74,7 @@ extension GroupUsersMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -86,6 +86,6 @@ struct AddGroupUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
     }
 }

@@ -52,18 +52,18 @@ public struct CreateFineTuningJobRequestIntegrationsItemWandb: Codable {
     }
 }
 
-extension CreateFineTuningJobRequestIntegrationsItemWandb {
-    public init(from decoder: Decoder) throws {
+public extension CreateFineTuningJobRequestIntegrationsItemWandb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.entity = try container.sdkDecodeIfPresent(.entity)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        project = try container.sdkDecodeRequired(.project)
+        name = try container.sdkDecodeIfPresent(.name)
+        entity = try container.sdkDecodeIfPresent(.entity)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension CreateFineTuningJobRequestIntegrationsItemWandb {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateFineTuningJobRequestIntegrationsItemWandb {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(project, forKey: .project)
         try container.encodeIfPresent(name, forKey: .name)
@@ -79,7 +79,6 @@ public indirect enum CreateFineTuningJobRequestHyperparametersLearningRateMultip
 }
 
 extension CreateFineTuningJobRequestHyperparametersLearningRateMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -138,11 +137,11 @@ public struct CreateFineTuningJobRequestIntegrationsItem: Codable {
     }
 }
 
-extension CreateFineTuningJobRequestIntegrationsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateFineTuningJobRequestIntegrationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.wandb = try container.sdkDecodeRequired(.wandb)
+        type = try container.sdkDecodeRequired(.type)
+        wandb = try container.sdkDecodeRequired(.wandb)
     }
 }
 
@@ -174,12 +173,12 @@ public struct CreateFineTuningJobRequestHyperparameters: Codable {
     }
 }
 
-extension CreateFineTuningJobRequestHyperparameters {
-    public init(from decoder: Decoder) throws {
+public extension CreateFineTuningJobRequestHyperparameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchSize = try container.sdkDecodeIfPresent(.batchSize)
-        self.learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
-        self.nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
+        batchSize = try container.sdkDecodeIfPresent(.batchSize)
+        learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
+        nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
     }
 }
 
@@ -274,7 +273,7 @@ public struct CreateFineTuningJobRequest: Codable {
                 "seed",
                 Double(value),
                 min: 0,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -283,27 +282,27 @@ public struct CreateFineTuningJobRequest: Codable {
     }
 }
 
-extension CreateFineTuningJobRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateFineTuningJobRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.trainingFile = try container.sdkDecodeRequired(.trainingFile)
-        self.hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
-        self.suffix = try container.sdkDecodeIfPresent(.suffix)
-        self.validationFile = try container.sdkDecodeIfPresent(.validationFile)
-        self.integrations = try container.sdkDecodeIfPresent(.integrations)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        if let value = self.suffix {
+        model = try container.sdkDecodeRequired(.model)
+        trainingFile = try container.sdkDecodeRequired(.trainingFile)
+        hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
+        suffix = try container.sdkDecodeIfPresent(.suffix)
+        validationFile = try container.sdkDecodeIfPresent(.validationFile)
+        integrations = try container.sdkDecodeIfPresent(.integrations)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        method = try container.sdkDecodeIfPresent(.method)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        if let value = suffix {
             try validateLength("suffix", value, min: 1, max: 64)
         }
-        if let value = self.seed {
+        if let value = seed {
             try validateRange(
                 "seed",
                 Double(value),
                 min: 0,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -312,8 +311,8 @@ extension CreateFineTuningJobRequest {
     }
 }
 
-extension CreateFineTuningJobRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateFineTuningJobRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(trainingFile, forKey: .trainingFile)
@@ -334,7 +333,6 @@ public indirect enum CreateFineTuningJobRequestHyperparametersBatchSize {
 }
 
 extension CreateFineTuningJobRequestHyperparametersBatchSize: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -380,7 +378,6 @@ public indirect enum CreateFineTuningJobRequestHyperparametersNEpochs {
 }
 
 extension CreateFineTuningJobRequestHyperparametersNEpochs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -425,7 +422,6 @@ public indirect enum CreateFineTuningJobRequestIntegrationsItemType {
 }
 
 extension CreateFineTuningJobRequestIntegrationsItemType: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

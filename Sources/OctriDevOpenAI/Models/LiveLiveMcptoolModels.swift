@@ -16,15 +16,15 @@ public struct LiveMCPToolInputParam: Codable {
 
     public init(type: LiveMCPToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveMCPToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveMCPToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveMCPToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveMCPToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveMCPToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveMCPToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -60,22 +60,22 @@ public struct LiveMCPToolChoiceParam: Codable {
         self.serverLabel = serverLabel
         self.name = name
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveMCPToolChoiceParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveMCPToolChoiceParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveMCPToolChoiceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveMCPToolChoiceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, LiveMCPToolChoiceParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, LiveMCPToolChoiceParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveMCPToolChoiceParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveMCPToolChoiceParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverLabel, forKey: .serverLabel)

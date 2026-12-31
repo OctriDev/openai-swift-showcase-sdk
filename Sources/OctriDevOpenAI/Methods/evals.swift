@@ -9,7 +9,7 @@ import Foundation
 
 public enum EvalsMethods {}
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by`
     /// to control how evaluations are sorted.
     ///
@@ -22,7 +22,7 @@ extension EvalsMethods {
     ///     `desc` for descending order.
     ///   - orderBy: Evals can be ordered by creation time or last updated time. Use
     ///     `created_at` for creation time or `updated_at` for last updated time.
-    public static func listEvals(
+    static func listEvals(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -51,7 +51,7 @@ extension EvalsMethods {
     ///     `desc` for descending order.
     ///   - orderBy: Evals can be ordered by creation time or last updated time. Use
     ///     `created_at` for creation time or `updated_at` for last updated time.
-    public static func listEvalsPaginated(
+    static func listEvalsPaginated(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -71,13 +71,13 @@ extension EvalsMethods {
         ) { $0.items }
     }
 
-    public struct ListEvalsPage {
+    struct ListEvalsPage {
         public let data: EvalList
         public let items: [Eval]
         public let hasMore: Bool
     }
 
-    public static func listEvalsPages(
+    static func listEvalsPages(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -85,7 +85,7 @@ extension EvalsMethods {
         orderBy: ListEvalsOrderBy? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListEvalsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listEvals(
@@ -97,11 +97,17 @@ extension EvalsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListEvalsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

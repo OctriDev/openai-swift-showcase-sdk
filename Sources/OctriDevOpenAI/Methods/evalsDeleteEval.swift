@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Deletes an evaluation. Use this operation to remove an evaluation that you no longer need; deletion is
     /// unavailable while the evaluation has unfinished runs.
     ///
@@ -15,7 +15,7 @@ extension EvalsMethods {
     ///
     /// - Parameters:
     ///   - evalId: The ID of the evaluation to delete.
-    public static func deleteEval(
+    static func deleteEval(
         config: ClientConfig,
         evalId: String,
         requestOptions: RequestOptions? = nil

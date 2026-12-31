@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Creates permissions that let other projects in the organization access a fine-tuned model checkpoint. Supply the
     /// target project IDs in `project_ids`; this operation requires an admin API key.
     ///
@@ -18,7 +18,7 @@ extension FineTuningMethods {
     ///   - fineTunedModelCheckpoint: The ID of the fine-tuned model checkpoint to
     ///     create a permission for.
     ///   - projectIds: The project identifiers to grant access to.
-    public static func createFineTuningCheckpointPermission(
+    static func createFineTuningCheckpointPermission(
         config: ClientConfig,
         fineTunedModelCheckpoint: String,
         projectIds: [String],
@@ -31,7 +31,7 @@ extension FineTuningMethods {
             [
                 "/fine_tuning/checkpoints/",
                 sdkPathParameter("fine_tuned_model_checkpoint", fineTunedModelCheckpoint),
-                "/permissions"
+                "/permissions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -54,7 +54,7 @@ extension FineTuningMethods {
     ///     delete a permission for.
     ///   - permissionId: The ID of the fine-tuned model checkpoint permission to
     ///     delete.
-    public static func deleteFineTuningCheckpointPermission(
+    static func deleteFineTuningCheckpointPermission(
         config: ClientConfig,
         fineTunedModelCheckpoint: String,
         permissionId: String,
@@ -66,7 +66,7 @@ extension FineTuningMethods {
                 "/fine_tuning/checkpoints/",
                 sdkPathParameter("fine_tuned_model_checkpoint", fineTunedModelCheckpoint),
                 "/permissions/",
-                sdkPathParameter("permission_id", permissionId)
+                sdkPathParameter("permission_id", permissionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -83,6 +83,6 @@ struct CreateFineTuningCheckpointPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectIds, forKey: SdkCodingKey("project_ids"))
+        try keyedContainer.encode(projectIds, forKey: SdkCodingKey("project_ids"))
     }
 }

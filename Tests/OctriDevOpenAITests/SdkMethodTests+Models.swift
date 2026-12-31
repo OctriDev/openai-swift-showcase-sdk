@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteModel")
         let actual = try await client.models.delete(
-                    model: "ft:gpt-4o-mini:acemeco:suffix:abc123"
-                )
+            model: "ft:gpt-4o-mini:acemeco:suffix:abc123"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("deleteModel", "403")
         await example.expectError(403) {
-        try await client.models.delete(
-                    model: "ft:gpt-4o-mini:acemeco:suffix:abc123"
-                )
+            try await client.models.delete(
+                model: "ft:gpt-4o-mini:acemeco:suffix:abc123"
+            )
         }
     }
 
@@ -36,7 +36,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("listModels", "403")
         await example.expectError(403) {
-        try await client.models.list()
+            try await client.models.list()
         }
     }
 
@@ -44,8 +44,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveModel")
         let actual = try await client.models.retrieve(
-                    model: "gpt-6-astra"
-                )
+            model: "gpt-6-astra"
+        )
         try example.expect(actual)
     }
 
@@ -53,9 +53,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveModel", "403")
         await example.expectError(403) {
-        try await client.models.retrieve(
-                    model: "gpt-6-astra"
-                )
+            try await client.models.retrieve(
+                model: "gpt-6-astra"
+            )
         }
     }
 }

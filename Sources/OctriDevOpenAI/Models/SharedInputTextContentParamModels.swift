@@ -37,24 +37,24 @@ public struct InputTextContentParam: Codable {
         self.text = text
         self.promptCacheBreakpoint = promptCacheBreakpoint
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, InputTextContentParamType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, InputTextContentParamType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: nil, max: 10_485_760)
     }
 }
 
-extension InputTextContentParam {
-    public init(from decoder: Decoder) throws {
+public extension InputTextContentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, InputTextContentParamType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, InputTextContentParamType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: nil, max: 10_485_760)
     }
 }
 
-extension InputTextContentParam {
-    public func encode(to encoder: Encoder) throws {
+public extension InputTextContentParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(text, forKey: .text)
@@ -81,11 +81,11 @@ public struct InputAudioInputAudio: Codable {
     }
 }
 
-extension InputAudioInputAudio {
-    public init(from decoder: Decoder) throws {
+public extension InputAudioInputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.format = try container.sdkDecodeRequired(.format)
+        data = try container.sdkDecodeRequired(.data)
+        format = try container.sdkDecodeRequired(.format)
     }
 }
 

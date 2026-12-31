@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves immutable metadata for one durable session artifact. See session artifacts.
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session that owns the artifact.
     ///   - artifactId: The immutable session artifact ID.
-    public static func retrieveAgentSessionArtifact(
+    static func retrieveAgentSessionArtifact(
         config: ClientConfig,
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionArtifactResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("artifact_id", artifactId, min: 0, max: 1048576)
+        try validateLength("artifact_id", artifactId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<SessionArtifactResource> = try await sdkRequest(
             "GET",
@@ -29,7 +29,7 @@ extension AgentsMethods {
                 "/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/artifacts/",
-                sdkPathParameter("artifact_id", artifactId)
+                sdkPathParameter("artifact_id", artifactId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -42,7 +42,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,15 +54,15 @@ extension AgentsMethods {
     /// - Parameters:
     ///   - sessionId: The ID of the session that owns the artifact.
     ///   - artifactId: The immutable session artifact ID.
-    public static func deleteAgentSessionArtifact(
+    static func deleteAgentSessionArtifact(
         config: ClientConfig,
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSessionArtifactResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("artifact_id", artifactId, min: 0, max: 1048576)
+        try validateLength("artifact_id", artifactId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<DeletedSessionArtifactResource> = try await sdkRequest(
             "DELETE",
@@ -70,7 +70,7 @@ extension AgentsMethods {
                 "/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/artifacts/",
-                sdkPathParameter("artifact_id", artifactId)
+                sdkPathParameter("artifact_id", artifactId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -83,7 +83,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

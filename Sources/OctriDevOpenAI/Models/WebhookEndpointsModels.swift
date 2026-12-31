@@ -28,12 +28,12 @@ public struct DeletedWebhookEndpointResource: Codable, SdkResource {
     }
 }
 
-extension DeletedWebhookEndpointResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedWebhookEndpointResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -56,23 +56,23 @@ public struct PublicCreateEndpointBody: Codable {
         self.name = name
         self.url = url
         self.eventTypes = eventTypes
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("url", self.url, min: nil, max: 2048)
-            try sdkValidatePattern("url", self.url, #"^https://"#)
-            try validateItems("event_types", self.eventTypes, min: 1, max: nil)
+        try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("url", self.url, min: nil, max: 2048)
+        try sdkValidatePattern("url", self.url, #"^https://"#)
+        try validateItems("event_types", self.eventTypes, min: 1, max: nil)
     }
 }
 
-extension PublicCreateEndpointBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicCreateEndpointBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.eventTypes = try container.sdkDecodeRequired(.eventTypes)
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("url", self.url, min: nil, max: 2048)
-            try sdkValidatePattern("url", self.url, #"^https://"#)
-            try validateItems("event_types", self.eventTypes, min: 1, max: nil)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        eventTypes = try container.sdkDecodeRequired(.eventTypes)
+        try validateLength("name", name, min: 1, max: 256)
+        try validateLength("url", url, min: nil, max: 2048)
+        try sdkValidatePattern("url", url, #"^https://"#)
+        try validateItems("event_types", eventTypes, min: 1, max: nil)
     }
 }
 
@@ -129,17 +129,17 @@ public struct WebhookEndpointBody: Codable, SdkResource {
     }
 }
 
-extension WebhookEndpointBody {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEndpointBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.eventTypes = try container.sdkDecodeRequired(.eventTypes)
-        self.signingSecretHint = try container.sdkDecodeIfPresent(.signingSecretHint)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        eventTypes = try container.sdkDecodeRequired(.eventTypes)
+        signingSecretHint = try container.sdkDecodeIfPresent(.signingSecretHint)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -175,20 +175,20 @@ public struct PublicUpdateEndpointBody: Codable {
     }
 }
 
-extension PublicUpdateEndpointBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicUpdateEndpointBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.eventTypes = try container.sdkDecodeIfPresent(.eventTypes)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        eventTypes = try container.sdkDecodeIfPresent(.eventTypes)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.url {
+        if let value = url {
             try validateLength("url", value, min: nil, max: 2048)
             try sdkValidatePattern("url", value, #"^https://"#)
         }
-        if let value = self.eventTypes {
+        if let value = eventTypes {
             try validateItems("event_types", value, min: 1, max: nil)
         }
     }
@@ -231,14 +231,14 @@ public struct WebhookEndpointListResource: Codable, SdkResource {
     }
 }
 
-extension WebhookEndpointListResource {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEndpointListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 

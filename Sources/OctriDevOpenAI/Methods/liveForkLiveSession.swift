@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LiveMethods {
+public extension LiveMethods {
     /// Fork a stored Live session onto a new WebRTC connection.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension LiveMethods {
     ///   - session: Optional configuration overrides for the new Live session. Omit
     ///     this object or send an empty object to inherit the stored session's
     ///     settings.
-    public static func forkLiveSession(
+    static func forkLiveSession(
         config: ClientConfig,
         sessionId: String,
         transport: LiveWebRTCTransport,
@@ -38,7 +38,7 @@ extension LiveMethods {
                 "400": ErrorResponse.self,
                 "413": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension LiveMethods {
     ///   - sessionId: Opaque Live session identifier from the creation response or
     ///     incoming-call webhook. Preserve the returned value unchanged, including its
     ///     prefix.
-    public static func hangupLiveSession(
+    static func hangupLiveSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ struct ForkLiveSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.transport, forKey: SdkCodingKey("transport"))
-        try keyedContainer.encodeIfPresent(self.session, forKey: SdkCodingKey("session"))
+        try keyedContainer.encode(transport, forKey: SdkCodingKey("transport"))
+        try keyedContainer.encodeIfPresent(session, forKey: SdkCodingKey("session"))
     }
 }

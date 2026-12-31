@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
-    public struct CreateAgentSessionOptions: Codable {
+public extension AgentsMethods {
+    struct CreateAgentSessionOptions: Codable {
         public var environment: EnvironmentParam
         public var spendControl: SessionSpendControlParam?
         public var metadata: [String: String]?
@@ -61,7 +61,7 @@ extension AgentsMethods {
     ///     environments.
     ///   - stream: Whether to stream session events as server-sent events. Defaults
     ///     to `false`.
-    public static func createAgentSession(
+    static func createAgentSession(
         config: ClientConfig,
         options: CreateAgentSessionOptions,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,7 @@ extension AgentsMethods {
                 "409": ErrorResponse2.self,
                 "429": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -117,25 +117,25 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.environment, forKey: SdkCodingKey("environment"))
-            try keyedContainer.encodeIfPresent(self.spendControl, forKey: SdkCodingKey("spend_control"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.agent, forKey: SdkCodingKey("agent"))
-            try keyedContainer.encodeIfPresent(self.agentId, forKey: SdkCodingKey("agent_id"))
-            try keyedContainer.encodeIfPresent(self.vaultIds, forKey: SdkCodingKey("vault_ids"))
-            try keyedContainer.encodeIfPresent(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encode(environment, forKey: SdkCodingKey("environment"))
+            try keyedContainer.encodeIfPresent(spendControl, forKey: SdkCodingKey("spend_control"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(agent, forKey: SdkCodingKey("agent"))
+            try keyedContainer.encodeIfPresent(agentId, forKey: SdkCodingKey("agent_id"))
+            try keyedContainer.encodeIfPresent(vaultIds, forKey: SdkCodingKey("vault_ids"))
+            try keyedContainer.encodeIfPresent(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
         }
 
         init(options: CreateAgentSessionOptions) {
-            self.environment = options.environment
-            self.spendControl = options.spendControl
-            self.metadata = options.metadata
-            self.agent = options.agent
-            self.agentId = options.agentId
-            self.vaultIds = options.vaultIds
-            self.input = options.input
-            self.stream = options.stream
+            environment = options.environment
+            spendControl = options.spendControl
+            metadata = options.metadata
+            agent = options.agent
+            agentId = options.agentId
+            vaultIds = options.vaultIds
+            input = options.input
+            stream = options.stream
         }
     }
 }

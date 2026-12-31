@@ -13,8 +13,8 @@ public class VaultsNamespace {
         self.config = config
     }
 
-/// Lists vaults using ID-based pagination. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Lists vaults using ID-based pagination. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func list(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -23,7 +23,7 @@ public class VaultsNamespace {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultListResource {
-        return try await VaultsMethods.listVaults(
+        try await VaultsMethods.listVaults(
             config: config,
             limit: limit,
             order: order,
@@ -34,8 +34,8 @@ public class VaultsNamespace {
         )
     }
 
-/// Lists vaults using ID-based pagination. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Lists vaults using ID-based pagination. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func listPaginated(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -44,7 +44,7 @@ public class VaultsNamespace {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VaultResource, Swift.Error> {
-        return VaultsMethods.listVaultsPaginated(
+        VaultsMethods.listVaultsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -55,14 +55,14 @@ public class VaultsNamespace {
         )
     }
 
-/// Creates a vault for the current project. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Creates a vault for the current project. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func create(
         name: String? = nil,
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultResource {
-        return try await VaultsMethods.createVault(
+        try await VaultsMethods.createVault(
             config: config,
             name: name,
             metadata: metadata,
@@ -70,20 +70,21 @@ public class VaultsNamespace {
         )
     }
 
-/// Retrieves a vault by its ID. See [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Retrieves a vault by its ID. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func retrieve(vaultId: String, requestOptions: RequestOptions? = nil) async throws -> VaultResource {
-        return try await VaultsMethods.retrieveVault(config: config, vaultId: vaultId, requestOptions: requestOptions)
+        try await VaultsMethods.retrieveVault(config: config, vaultId: vaultId, requestOptions: requestOptions)
     }
 
-/// Updates the name or metadata of an active vault. Omitted fields remain unchanged. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Updates the name or metadata of an active vault. Omitted fields remain unchanged. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func update(
         vaultId: String,
         metadata: [String: String]? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultResource {
-        return try await VaultsMethods.updateVault(
+        try await VaultsMethods.updateVault(
             config: config,
             vaultId: vaultId,
             metadata: metadata,
@@ -92,14 +93,14 @@ public class VaultsNamespace {
         )
     }
 
-/// Deletes a vault and all its credentials. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Deletes a vault and all its credentials. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func delete(vaultId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedVaultResource {
-        return try await VaultsMethods.deleteVault(config: config, vaultId: vaultId, requestOptions: requestOptions)
+        try await VaultsMethods.deleteVault(config: config, vaultId: vaultId, requestOptions: requestOptions)
     }
 
-/// Lists a vault's credentials using ID-based pagination without returning secret values. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Lists a vault's credentials using ID-based pagination without returning secret values. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func listCredentials(
         vaultId: String,
         limit: Int? = nil,
@@ -109,7 +110,7 @@ public class VaultsNamespace {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialListResource {
-        return try await VaultsMethods.listVaultCredentials(
+        try await VaultsMethods.listVaultCredentials(
             config: config,
             vaultId: vaultId,
             limit: limit,
@@ -121,8 +122,8 @@ public class VaultsNamespace {
         )
     }
 
-/// Lists a vault's credentials using ID-based pagination without returning secret values. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    /// Lists a vault's credentials using ID-based pagination without returning secret values. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     public func listCredentialsPaginated(
         vaultId: String,
         limit: Int? = nil,
@@ -132,7 +133,7 @@ public class VaultsNamespace {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VaultCredentialResource, Swift.Error> {
-        return VaultsMethods.listVaultCredentialsPaginated(
+        VaultsMethods.listVaultCredentialsPaginated(
             config: config,
             vaultId: vaultId,
             limit: limit,
@@ -145,17 +146,17 @@ public class VaultsNamespace {
     }
 }
 
-extension VaultsNamespace {
-/// Creates a vault credential. Secret values are write-only and are never returned. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
-    public func createCredential(
+public extension VaultsNamespace {
+    /// Creates a vault credential. Secret values are write-only and are never returned. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    func createCredential(
         vaultId: String,
         name: String,
         auth: CreateVaultCredentialAuthParam,
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        return try await VaultsMethods.createVaultCredential(
+        try await VaultsMethods.createVaultCredential(
             config: config,
             vaultId: vaultId,
             name: name,
@@ -165,14 +166,14 @@ extension VaultsNamespace {
         )
     }
 
-/// Retrieves vault credential metadata without returning secret values. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
-    public func retrieveCredential(
+    /// Retrieves vault credential metadata without returning secret values. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    func retrieveCredential(
         vaultId: String,
         credentialId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        return try await VaultsMethods.retrieveVaultCredential(
+        try await VaultsMethods.retrieveVaultCredential(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -180,16 +181,16 @@ extension VaultsNamespace {
         )
     }
 
-/// Updates credential metadata or rotates its write-only secret. See
-/// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
-    public func rotateCredential(
+    /// Updates credential metadata or rotates its write-only secret. See
+    /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    func rotateCredential(
         vaultId: String,
         credentialId: String,
         auth: RotateVaultCredentialAuthParam? = nil,
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        return try await VaultsMethods.rotateVaultCredential(
+        try await VaultsMethods.rotateVaultCredential(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -199,13 +200,13 @@ extension VaultsNamespace {
         )
     }
 
-/// Deletes a vault credential. See [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
-    public func deleteCredential(
+    /// Deletes a vault credential. See [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
+    func deleteCredential(
         vaultId: String,
         credentialId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedVaultCredentialResource {
-        return try await VaultsMethods.deleteVaultCredential(
+        try await VaultsMethods.deleteVaultCredential(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,

@@ -57,18 +57,18 @@ public struct BetaResponsePromptCacheOptionsParam: Codable {
     }
 }
 
-extension BetaResponsePromptCacheOptionsParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsePromptCacheOptionsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.prewarm = try container.sdkDecodeIfPresent(.prewarm)
-        self.comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        prewarm = try container.sdkDecodeIfPresent(.prewarm)
+        comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
     }
 }
 
-extension BetaResponsePromptCacheOptionsParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaResponsePromptCacheOptionsParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(ttl, forKey: .ttl)
         try container.encodeIfPresent(mode, forKey: .mode)
@@ -88,18 +88,16 @@ public indirect enum BetaResponsePromptVariablesValue {
 }
 
 extension BetaResponsePromptVariablesValue: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -129,20 +127,28 @@ extension BetaResponsePromptVariablesValue: Codable {
 extension BetaResponsePromptVariablesValue {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContent(try BetaInputTextContent(from: decoder))
-        case "input_image": return .betaInputImageContent(try BetaInputImageContent(from: decoder))
-        case "input_file": return .betaInputFileContent(try BetaInputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContent(BetaInputTextContent(from: decoder))
+        case "input_image": try .betaInputImageContent(BetaInputImageContent(from: decoder))
+        case "input_file": try .betaInputFileContent(BetaInputFileContent(from: decoder))
+        default: nil
         }
     }
 }
 
 extension BetaResponsePromptVariablesValue {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(BetaInputTextContent.self) { return .betaInputTextContent(value) }
-        if let value = try? container.decode(BetaInputImageContent.self) { return .betaInputImageContent(value) }
-        if let value = try? container.decode(BetaInputFileContent.self) { return .betaInputFileContent(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(BetaInputTextContent.self) {
+            return .betaInputTextContent(value)
+        }
+        if let value = try? container.decode(BetaInputImageContent.self) {
+            return .betaInputImageContent(value)
+        }
+        if let value = try? container.decode(BetaInputFileContent.self) {
+            return .betaInputFileContent(value)
+        }
         return nil
     }
 }

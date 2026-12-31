@@ -22,10 +22,10 @@ public struct VideoReferenceInputParam: Codable {
     }
 }
 
-extension VideoReferenceInputParam {
-    public init(from decoder: Decoder) throws {
+public extension VideoReferenceInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -52,12 +52,12 @@ public struct VideoCharacterResource: Codable, SdkResource {
     }
 }
 
-extension VideoCharacterResource {
-    public init(from decoder: Decoder) throws {
+public extension VideoCharacterResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -102,15 +102,15 @@ public struct Error2: Codable {
     }
 }
 
-extension Error2 {
-    public init(from decoder: Decoder) throws {
+public extension Error2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeIfPresent(.type)
+        param = try container.sdkDecodeIfPresent(.param)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }
 
@@ -191,21 +191,21 @@ public struct VideoResource: Codable, SdkResource {
     }
 }
 
-extension VideoResource {
-    public init(from decoder: Decoder) throws {
+public extension VideoResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.progress = try container.sdkDecodeRequired(.progress)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-        self.remixedFromVideoId = try container.sdkDecodeIfPresent(.remixedFromVideoId)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        model = try container.sdkDecodeRequired(.model)
+        status = try container.sdkDecodeRequired(.status)
+        progress = try container.sdkDecodeRequired(.progress)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        size = try container.sdkDecodeRequired(.size)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        remixedFromVideoId = try container.sdkDecodeIfPresent(.remixedFromVideoId)
         self.error = try container.sdkDecodeIfPresent(.error)
     }
 }

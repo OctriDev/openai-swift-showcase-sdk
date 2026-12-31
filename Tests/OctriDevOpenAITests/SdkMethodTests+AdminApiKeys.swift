@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAdminApiKeys")
         let actual = try await client.adminApiKeys.create(
-                    name: "New Admin Key",
-                    expiresInSeconds: 2592000
-                )
+            name: "New Admin Key",
+            expiresInSeconds: 2_592_000
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAdminApiKeys", "400")
         await example.expectError(400) {
-        try await client.adminApiKeys.create(
-                    name: "New Admin Key",
-                    expiresInSeconds: 2592000
-                )
+            try await client.adminApiKeys.create(
+                name: "New Admin Key",
+                expiresInSeconds: 2_592_000
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAdminApiKeys")
         let actual = try await client.adminApiKeys.delete(
-                    keyId: "key-1"
-                )
+            keyId: "key-1"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("deleteAdminApiKeys", "403")
         await example.expectError(403) {
-        try await client.adminApiKeys.delete(
-                    keyId: "key-1"
-                )
+            try await client.adminApiKeys.delete(
+                keyId: "key-1"
+            )
         }
     }
 
@@ -50,10 +50,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAdminApiKeys")
         let actual = try await client.adminApiKeys.list(
-                    after: "after",
-                    order: example.argument("order"),
-                    limit: 20
-                )
+            after: "after",
+            order: example.argument("order"),
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -61,11 +61,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listAdminApiKeys", "400")
         await example.expectError(400) {
-        try await client.adminApiKeys.list(
-                    after: "after",
-                    order: example.argument("order"),
-                    limit: 20
-                )
+            try await client.adminApiKeys.list(
+                after: "after",
+                order: example.argument("order"),
+                limit: 20
+            )
         }
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveAdminApiKeys")
         let actual = try await client.adminApiKeys.retrieve(
-                    keyId: "key-1"
-                )
+            keyId: "key-1"
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveAdminApiKeys", "403")
         await example.expectError(403) {
-        try await client.adminApiKeys.retrieve(
-                    keyId: "key-1"
-                )
+            try await client.adminApiKeys.retrieve(
+                keyId: "key-1"
+            )
         }
     }
 }

@@ -13,8 +13,9 @@ public class EvalsNamespace {
         self.config = config
     }
 
-/// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by` to
-/// control how evaluations are sorted.
+    /// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by`
+    /// to
+    /// control how evaluations are sorted.
     ///
     /// List evaluations for a project.
     public func list(
@@ -24,7 +25,7 @@ public class EvalsNamespace {
         orderBy: ListEvalsOrderBy? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalList {
-        return try await EvalsMethods.listEvals(
+        try await EvalsMethods.listEvals(
             config: config,
             after: after,
             limit: limit,
@@ -34,8 +35,9 @@ public class EvalsNamespace {
         )
     }
 
-/// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by` to
-/// control how evaluations are sorted.
+    /// Lists evaluations for a project. Use `after` to continue from a previous result and set `order` and `order_by`
+    /// to
+    /// control how evaluations are sorted.
     ///
     /// List evaluations for a project.
     public func listPaginated(
@@ -45,7 +47,7 @@ public class EvalsNamespace {
         orderBy: ListEvalsOrderBy? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Eval, Swift.Error> {
-        return EvalsMethods.listEvalsPaginated(
+        EvalsMethods.listEvalsPaginated(
             config: config,
             after: after,
             limit: limit,
@@ -55,9 +57,11 @@ public class EvalsNamespace {
         )
     }
 
-/// Creates an evaluation with a data source configuration and testing criteria for assessing model performance. Supply
-/// `data_source_config` to define the evaluation data and `testing_criteria` to specify the graders; `name` and
-/// `metadata` are optional. Run the evaluation against models and model configurations by creating an evaluation run.
+    /// Creates an evaluation with a data source configuration and testing criteria for assessing model performance.
+    /// Supply
+    /// `data_source_config` to define the evaluation data and `testing_criteria` to specify the graders; `name` and
+    /// `metadata` are optional. Run the evaluation against models and model configurations by creating an evaluation
+    /// run.
     ///
     /// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of
     /// testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation.
@@ -71,7 +75,7 @@ public class EvalsNamespace {
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Eval {
-        return try await EvalsMethods.createEval(
+        try await EvalsMethods.createEval(
             config: config,
             dataSourceConfig: dataSourceConfig,
             testingCriteria: testingCriteria,
@@ -81,16 +85,16 @@ public class EvalsNamespace {
         )
     }
 
-/// Retrieves an evaluation by its identifier. Use this endpoint to inspect the evaluation's name, data source
-/// configuration, and testing criteria before creating a run or updating the evaluation.
+    /// Retrieves an evaluation by its identifier. Use this endpoint to inspect the evaluation's name, data source
+    /// configuration, and testing criteria before creating a run or updating the evaluation.
     ///
     /// Get an evaluation by ID.
     public func get(evalId: String, requestOptions: RequestOptions? = nil) async throws -> Eval {
-        return try await EvalsMethods.getEval(config: config, evalId: evalId, requestOptions: requestOptions)
+        try await EvalsMethods.getEval(config: config, evalId: evalId, requestOptions: requestOptions)
     }
 
-/// Updates an evaluation's name or metadata. Supply either or both fields to change the corresponding evaluation
-/// properties; the request does not replace the data source configuration or testing criteria.
+    /// Updates an evaluation's name or metadata. Supply either or both fields to change the corresponding evaluation
+    /// properties; the request does not replace the data source configuration or testing criteria.
     ///
     /// Update certain properties of an evaluation.
     public func update(
@@ -99,7 +103,7 @@ public class EvalsNamespace {
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Eval {
-        return try await EvalsMethods.updateEval(
+        try await EvalsMethods.updateEval(
             config: config,
             evalId: evalId,
             name: name,
@@ -108,16 +112,18 @@ public class EvalsNamespace {
         )
     }
 
-/// Deletes an evaluation. Use this operation to remove an evaluation that you no longer need; deletion is unavailable
-/// while the evaluation has unfinished runs.
+    /// Deletes an evaluation. Use this operation to remove an evaluation that you no longer need; deletion is
+    /// unavailable
+    /// while the evaluation has unfinished runs.
     ///
     /// Delete an evaluation.
     public func delete(evalId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteEvalResponse {
-        return try await EvalsMethods.deleteEval(config: config, evalId: evalId, requestOptions: requestOptions)
+        try await EvalsMethods.deleteEval(config: config, evalId: evalId, requestOptions: requestOptions)
     }
 
-/// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use `after`
-/// to continue from a run in a previous response, and use `status` to limit results to runs in a particular state.
+    /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
+    /// `after`
+    /// to continue from a run in a previous response, and use `status` to limit results to runs in a particular state.
     ///
     /// Get a list of runs for an evaluation.
     public func getRuns(
@@ -128,7 +134,7 @@ public class EvalsNamespace {
         status: GetEvalRunsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalRunList {
-        return try await EvalsMethods.getEvalRuns(
+        try await EvalsMethods.getEvalRuns(
             config: config,
             evalId: evalId,
             after: after,
@@ -139,8 +145,9 @@ public class EvalsNamespace {
         )
     }
 
-/// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use `after`
-/// to continue from a run in a previous response, and use `status` to limit results to runs in a particular state.
+    /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
+    /// `after`
+    /// to continue from a run in a previous response, and use `status` to limit results to runs in a particular state.
     ///
     /// Get a list of runs for an evaluation.
     public func getRunsPaginated(
@@ -151,7 +158,7 @@ public class EvalsNamespace {
         status: GetEvalRunsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<EvalRun, Swift.Error> {
-        return EvalsMethods.getEvalRunsPaginated(
+        EvalsMethods.getEvalRunsPaginated(
             config: config,
             evalId: evalId,
             after: after,
@@ -163,21 +170,21 @@ public class EvalsNamespace {
     }
 }
 
-extension EvalsNamespace {
-/// Creates and starts a run for an evaluation using a specified data source and model configuration. The run's data
-/// source is validated against the schema defined by the evaluation; provide `data_source` in one of the supported
-/// formats. Use the returned run identifier to monitor the evaluation run.
+public extension EvalsNamespace {
+    /// Creates and starts a run for an evaluation using a specified data source and model configuration. The run's data
+    /// source is validated against the schema defined by the evaluation; provide `data_source` in one of the supported
+    /// formats. Use the returned run identifier to monitor the evaluation run.
     ///
     /// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to
     /// test. The datasource will be validated against the schema specified in the config of the evaluation.
-    public func createRun(
+    func createRun(
         evalId: String,
         dataSource: CreateEvalRunRequestDataSource,
         name: String? = nil,
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalRun {
-        return try await EvalsMethods.createEvalRun(
+        try await EvalsMethods.createEvalRun(
             config: config,
             evalId: evalId,
             dataSource: dataSource,
@@ -187,12 +194,13 @@ extension EvalsNamespace {
         )
     }
 
-/// Retrieves a specific run for an evaluation. Use this endpoint to inspect the run's status, results, report URL, and
-/// usage details after creating or canceling a run.
+    /// Retrieves a specific run for an evaluation. Use this endpoint to inspect the run's status, results, report URL,
+    /// and
+    /// usage details after creating or canceling a run.
     ///
     /// Get an evaluation run by ID.
-    public func getRun(evalId: String, runId: String, requestOptions: RequestOptions? = nil) async throws -> EvalRun {
-        return try await EvalsMethods.getEvalRun(
+    func getRun(evalId: String, runId: String, requestOptions: RequestOptions? = nil) async throws -> EvalRun {
+        try await EvalsMethods.getEvalRun(
             config: config,
             evalId: evalId,
             runId: runId,
@@ -200,16 +208,17 @@ extension EvalsNamespace {
         )
     }
 
-/// Deletes a run from an evaluation. Use this endpoint to remove a finished run; a run cannot be deleted while it is
-/// still in progress.
+    /// Deletes a run from an evaluation. Use this endpoint to remove a finished run; a run cannot be deleted while it
+    /// is
+    /// still in progress.
     ///
     /// Delete an eval run.
-    public func deleteRun(
+    func deleteRun(
         evalId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteEvalRunResponse {
-        return try await EvalsMethods.deleteEvalRun(
+        try await EvalsMethods.deleteEvalRun(
             config: config,
             evalId: evalId,
             runId: runId,
@@ -217,16 +226,17 @@ extension EvalsNamespace {
         )
     }
 
-/// Cancels an ongoing evaluation run. Use this endpoint to stop a run that is still in progress; the response contains
-/// the canceled run object.
+    /// Cancels an ongoing evaluation run. Use this endpoint to stop a run that is still in progress; the response
+    /// contains
+    /// the canceled run object.
     ///
     /// Cancel an ongoing evaluation run.
-    public func cancelRun(
+    func cancelRun(
         evalId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalRun {
-        return try await EvalsMethods.cancelEvalRun(
+        try await EvalsMethods.cancelEvalRun(
             config: config,
             evalId: evalId,
             runId: runId,
@@ -234,12 +244,13 @@ extension EvalsNamespace {
         )
     }
 
-/// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and timestamp
-/// ordering. Use `after` to continue from a previous response and `status` to view only passing or failing output
-/// items.
+    /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
+    /// timestamp
+    /// ordering. Use `after` to continue from a previous response and `status` to view only passing or failing output
+    /// items.
     ///
     /// Get a list of output items for an evaluation run.
-    public func getRunOutputItems(
+    func getRunOutputItems(
         evalId: String,
         runId: String,
         after: String? = nil,
@@ -248,7 +259,7 @@ extension EvalsNamespace {
         order: GetEvalRunOutputItemsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalRunOutputItemList {
-        return try await EvalsMethods.getEvalRunOutputItems(
+        try await EvalsMethods.getEvalRunOutputItems(
             config: config,
             evalId: evalId,
             runId: runId,
@@ -260,12 +271,13 @@ extension EvalsNamespace {
         )
     }
 
-/// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and timestamp
-/// ordering. Use `after` to continue from a previous response and `status` to view only passing or failing output
-/// items.
+    /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
+    /// timestamp
+    /// ordering. Use `after` to continue from a previous response and `status` to view only passing or failing output
+    /// items.
     ///
     /// Get a list of output items for an evaluation run.
-    public func getRunOutputItemsPaginated(
+    func getRunOutputItemsPaginated(
         evalId: String,
         runId: String,
         after: String? = nil,
@@ -274,7 +286,7 @@ extension EvalsNamespace {
         order: GetEvalRunOutputItemsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<EvalRunOutputItem, Swift.Error> {
-        return EvalsMethods.getEvalRunOutputItemsPaginated(
+        EvalsMethods.getEvalRunOutputItemsPaginated(
             config: config,
             evalId: evalId,
             runId: runId,
@@ -286,17 +298,18 @@ extension EvalsNamespace {
         )
     }
 
-/// Retrieves a specific output item from an evaluation run. Use `eval_id`, `run_id`, and `output_item_id` to identify
-/// the evaluation, run, and item whose grader results and sample you need.
+    /// Retrieves a specific output item from an evaluation run. Use `eval_id`, `run_id`, and `output_item_id` to
+    /// identify
+    /// the evaluation, run, and item whose grader results and sample you need.
     ///
     /// Get an evaluation run output item by ID.
-    public func getRunOutputItem(
+    func getRunOutputItem(
         evalId: String,
         runId: String,
         outputItemId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvalRunOutputItem {
-        return try await EvalsMethods.getEvalRunOutputItem(
+        try await EvalsMethods.getEvalRunOutputItem(
             config: config,
             evalId: evalId,
             runId: runId,

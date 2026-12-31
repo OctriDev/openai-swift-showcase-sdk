@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectGroupRoleAssignmentsMethods {
+public extension ProjectGroupRoleAssignmentsMethods {
     /// Unassigns a project role from a group within a project.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ProjectGroupRoleAssignmentsMethods {
     ///   - groupId: The ID of the group whose project role assignment should be
     ///     removed.
     ///   - roleId: The ID of the project role to remove from the group.
-    public static func unassignProjectGroupRole(
+    static func unassignProjectGroupRole(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -30,7 +30,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 "/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

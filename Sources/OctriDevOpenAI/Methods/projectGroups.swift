@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectGroupsMethods {}
 
-extension ProjectGroupsMethods {
+public extension ProjectGroupsMethods {
     /// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous
     /// response, and set `limit` and `order` to control the page size and sort order.
     ///
@@ -21,7 +21,7 @@ extension ProjectGroupsMethods {
     ///   - after: Cursor for pagination. Provide the ID of the last group from the
     ///     previous response to fetch the next page.
     ///   - order: Sort order for the returned groups.
-    public static func listProjectGroups(
+    static func listProjectGroups(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -29,7 +29,7 @@ extension ProjectGroupsMethods {
         order: ListProjectGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectGroupListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
@@ -49,8 +49,9 @@ extension ProjectGroupsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension ProjectGroupsMethods {
     ///   - after: Cursor for pagination. Provide the ID of the last group from the
     ///     previous response to fetch the next page.
     ///   - order: Sort order for the returned groups.
-    public static func listProjectGroupsPaginated(
+    static func listProjectGroupsPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -85,13 +86,13 @@ extension ProjectGroupsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectGroupsPage {
+    struct ListProjectGroupsPage {
         public let data: ProjectGroupListResource
         public let items: [ProjectGroup]
         public let hasMore: Bool
     }
 
-    public static func listProjectGroupsPages(
+    static func listProjectGroupsPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -99,7 +100,7 @@ extension ProjectGroupsMethods {
         order: ListProjectGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectGroupsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectGroups(
@@ -111,11 +112,17 @@ extension ProjectGroupsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(ListProjectGroupsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

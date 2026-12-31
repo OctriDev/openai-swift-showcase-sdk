@@ -20,16 +20,16 @@ public struct DoneEvent: Codable {
     public init(event: DoneEventEvent, data: DoneEventData) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, DoneEventEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, DoneEventEvent.allCases.map(\.rawValue))
     }
 }
 
-extension DoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension DoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, DoneEventEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, DoneEventEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -62,16 +62,16 @@ public struct TruncationObject: Codable {
     }
 }
 
-extension TruncationObject {
-    public init(from decoder: Decoder) throws {
+public extension TruncationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.lastMessages = try container.sdkDecodeIfPresent(.lastMessages)
+        type = try container.sdkDecodeRequired(.type)
+        lastMessages = try container.sdkDecodeIfPresent(.lastMessages)
     }
 }
 
-extension TruncationObject {
-    public func encode(to encoder: Encoder) throws {
+public extension TruncationObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(lastMessages, forKey: .lastMessages)
@@ -109,16 +109,16 @@ public struct SubmitToolOutputsRunRequest: Codable {
     }
 }
 
-extension SubmitToolOutputsRunRequest {
-    public init(from decoder: Decoder) throws {
+public extension SubmitToolOutputsRunRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolOutputs = try container.sdkDecodeRequired(.toolOutputs)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
+        toolOutputs = try container.sdkDecodeRequired(.toolOutputs)
+        stream = try container.sdkDecodeIfPresent(.stream)
     }
 }
 
-extension SubmitToolOutputsRunRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension SubmitToolOutputsRunRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(toolOutputs, forKey: .toolOutputs)
         try container.encodeIfPresent(stream, forKey: .stream)
@@ -141,16 +141,16 @@ public struct ErrorEvent: Codable {
     public init(event: ErrorEventEvent, data: ApiError) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, ErrorEventEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, ErrorEventEvent.allCases.map(\.rawValue))
     }
 }
 
-extension ErrorEvent {
-    public init(from decoder: Decoder) throws {
+public extension ErrorEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, ErrorEventEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, ErrorEventEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -173,11 +173,11 @@ public struct SubmitToolOutputsRunRequestToolOutputsItem: Codable {
     }
 }
 
-extension SubmitToolOutputsRunRequestToolOutputsItem {
-    public init(from decoder: Decoder) throws {
+public extension SubmitToolOutputsRunRequestToolOutputsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 

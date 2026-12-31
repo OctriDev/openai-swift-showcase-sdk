@@ -12,52 +12,52 @@ extension BetaResponsesServerEvent {
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpCallWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpCallWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseMcpCallWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpCallWsFailed.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpCallWsFailed(value)
+            return .betaResponsesServerEventBetaResponseMcpCallWsFailed(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpCallInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpCallInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseMcpCallInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpListToolsWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpListToolsWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseMcpListToolsWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpListToolsWsFailed.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpListToolsWsFailed(value)
+            return .betaResponsesServerEventBetaResponseMcpListToolsWsFailed(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpListToolsInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpListToolsInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseMcpListToolsInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded.self
         ) {
-            return             .betaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded(value)
+            return .betaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWsQueued.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWsQueued(value)
+            return .betaResponsesServerEventBetaResponseWsQueued(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCustomToolCallInputWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCustomToolCallInputWsDelta(value)
+            return .betaResponsesServerEventBetaResponseCustomToolCallInputWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCustomToolCallInputWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCustomToolCallInputWsDone(value)
+            return .betaResponsesServerEventBetaResponseCustomToolCallInputWsDone(value)
         }
         return nil
     }
@@ -69,16 +69,25 @@ extension BetaResponsesServerEvent {
         switch self {
         case let .betaResponsesServerEventBetaResponseAudioWsDelta(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseAudioWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseAudioTranscriptWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseAudioTranscriptWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCompactionWsCompacting(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseAudioTranscriptWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseAudioTranscriptWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCompactionWsCompacting(value): try container
+            .encode(value); return true
         case let .betaResponsesServerEventBetaResponseWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseContentPartWsAdded(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseContentPartWsAdded(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -90,16 +99,26 @@ extension BetaResponsesServerEvent {
         switch self {
         case let .betaResponsesServerEventBetaResponseContentPartWsDone(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseWsCreated(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseFileSearchCallWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseFileSearchCallInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseFileSearchCallWsSearching(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseShellCallCommandWsAdded(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseShellCallCommandWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseShellCallCommandWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseShellCallOutputContentWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseShellCallOutputContentWsDone(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseFileSearchCallWsCompleted(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseFileSearchCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseFileSearchCallWsSearching(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseShellCallCommandWsAdded(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseShellCallCommandWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseShellCallCommandWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseShellCallOutputContentWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseShellCallOutputContentWsDone(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -114,12 +133,18 @@ extension BetaResponsesServerEvent {
         case let .betaResponsesServerEventBetaResponseWsIncomplete(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseOutputItemWsAdded(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseOutputItemWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningSummaryPartWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningTextWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseReasoningTextWsDone(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningSummaryPartWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDone(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningTextWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseReasoningTextWsDone(value): try container
+            .encode(value); return true
         case let .betaResponsesServerEventBetaResponseRefusalWsDelta(value): try container.encode(value); return true
         default: return false
         }
@@ -133,15 +158,24 @@ extension BetaResponsesServerEvent {
         case let .betaResponsesServerEventBetaResponseRefusalWsDone(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseTextWsDelta(value): try container.encode(value); return true
         case let .betaResponsesServerEventBetaResponseTextWsDone(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseWebSearchCallWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseWebSearchCallInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseWebSearchCallWsSearching(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseImageGenCallWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseImageGenCallWsGenerating(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseImageGenCallInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseImageGenCallPartialWsImage(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDone(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseWebSearchCallWsCompleted(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseWebSearchCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseWebSearchCallWsSearching(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseImageGenCallWsCompleted(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseImageGenCallWsGenerating(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseImageGenCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseImageGenCallPartialWsImage(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDone(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -151,16 +185,24 @@ extension BetaResponsesServerEvent {
     func encodeBranchesFromBetaResponsesServerEventBetaResponseMcpCallWsCompleted(to encoder: Encoder) throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .betaResponsesServerEventBetaResponseMcpCallWsCompleted(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpCallWsCompleted(value): try container
+            .encode(value); return true
         case let .betaResponsesServerEventBetaResponseMcpCallWsFailed(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpCallInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpListToolsWsCompleted(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpListToolsWsFailed(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseMcpListToolsInWsProgress(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpListToolsWsCompleted(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpListToolsWsFailed(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseMcpListToolsInWsProgress(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseOutputTextAnnotationWsAdded(value): try container
+            .encode(value); return true
         case let .betaResponsesServerEventBetaResponseWsQueued(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCustomToolCallInputWsDelta(value): try container.encode(value); return true
-        case let .betaResponsesServerEventBetaResponseCustomToolCallInputWsDone(value): try container.encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCustomToolCallInputWsDelta(value): try container
+            .encode(value); return true
+        case let .betaResponsesServerEventBetaResponseCustomToolCallInputWsDone(value): try container
+            .encode(value); return true
         case let .betaResponseWsError(value): try container.encode(value); return true
         case let .betaResponseSteerAcceptedEvent(value): try container.encode(value); return true
         default: return false
@@ -220,28 +262,28 @@ public struct BetaResponsesServerEventBetaResponseWebSearchCallWsSearching: Coda
         self.sequenceNumber = sequenceNumber
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponsesServerEventBetaResponseWebSearchCallWsSearching {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseWebSearchCallWsSearching {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -289,29 +331,29 @@ public struct BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta: Codab
         self.sequenceNumber = sequenceNumber
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPCallArgumentsDeltaEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseMCPCallArgumentsDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPCallArgumentsDeltaEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        delta = try container.sdkDecodeRequired(.delta)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseMCPCallArgumentsDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -364,22 +406,22 @@ public struct BetaResponsesServerEventBetaResponseRefusalWsDelta: Codable {
         self.sequenceNumber = sequenceNumber
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseRefusalDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseRefusalDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponsesServerEventBetaResponseRefusalWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseRefusalWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseRefusalDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseRefusalDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -432,29 +474,29 @@ public struct BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta:
         self.delta = delta
         self.agent = agent
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseShellCallOutputContentDeltaStreamingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseShellCallOutputContentDeltaStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.commandIndex = try container.sdkDecodeRequired(.commandIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseShellCallOutputContentDeltaStreamingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        commandIndex = try container.sdkDecodeRequired(.commandIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseShellCallOutputContentDeltaStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// Creates image variations based on an uploaded image using the legacy image variations contract. This operation
     /// is retired and no longer available; use the image edits endpoint with a GPT Image model and a prompt to create a
     /// variation. The legacy request schema requires a square PNG image smaller than 4 MB.
@@ -30,7 +30,7 @@ extension ImagesMethods {
     ///     OpenAI to monitor and detect abuse. Learn more.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createImageVariation(
+    static func createImageVariation(
         config: ClientConfig,
         image: SdkUploadFile,
         model: String? = nil,
@@ -40,25 +40,25 @@ extension ImagesMethods {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesResponse {
-        if let n = n {
+        if let n {
             try validateRange("n", Double(n), min: 1, max: 10)
         }
 
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("image", image))
-        if let model = model {
+        if let model {
             multipartParts.append(.scalar("model", model))
         }
-        if let n = n {
+        if let n {
             multipartParts.append(.scalar("n", n))
         }
-        if let responseFormat = responseFormat {
+        if let responseFormat {
             multipartParts.append(.scalar("response_format", responseFormat))
         }
-        if let size = size {
+        if let size {
             multipartParts.append(.scalar("size", size))
         }
-        if let user = user {
+        if let user {
             multipartParts.append(.scalar("user", user))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -77,7 +77,7 @@ extension ImagesMethods {
                 "403": ErrorResponse.self,
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

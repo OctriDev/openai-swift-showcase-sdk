@@ -22,15 +22,15 @@ public struct UpdateVectorStoreFileAttributesRequest: Codable {
     }
 }
 
-extension UpdateVectorStoreFileAttributesRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVectorStoreFileAttributesRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
-extension UpdateVectorStoreFileAttributesRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateVectorStoreFileAttributesRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(attributes, forKey: .attributes)
     }

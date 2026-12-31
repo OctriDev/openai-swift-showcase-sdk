@@ -13,77 +13,81 @@ public class UsageNamespace {
         self.config = config
     }
 
-/// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use project,
-/// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional pages.
+    /// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use
+    /// project,
+    /// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional
+    /// pages.
     ///
     /// Get costs details for the organization.
     public func costs(
         options: UsageMethods.UsageCostsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageCosts(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.usageCosts(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use project,
-/// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional pages.
+    /// Retrieves cost data for the organization over a specified time range. Set `start_time` and optionally use
+    /// project,
+    /// API key, line item, or grouping filters to narrow the results; use the returned cursor to fetch additional
+    /// pages.
     ///
     /// Get costs details for the organization.
     public func costsPaginated(
         options: UsageMethods.UsageCostsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageCostsPaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.usageCostsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get audio speeches usage details for the organization.
+    /// Get audio speeches usage details for the organization.
     public func audioSpeeches(
         options: UsageMethods.UsageAudioSpeechesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageAudioSpeeches(
+        try await UsageMethods.usageAudioSpeeches(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get audio speeches usage details for the organization.
+    /// Get audio speeches usage details for the organization.
     public func audioSpeechesPaginated(
         options: UsageMethods.UsageAudioSpeechesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageAudioSpeechesPaginated(
+        UsageMethods.usageAudioSpeechesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get audio transcriptions usage details for the organization.
+    /// Get audio transcriptions usage details for the organization.
     public func audioTranscriptions(
         options: UsageMethods.UsageAudioTranscriptionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageAudioTranscriptions(
+        try await UsageMethods.usageAudioTranscriptions(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get audio transcriptions usage details for the organization.
+    /// Get audio transcriptions usage details for the organization.
     public func audioTranscriptionsPaginated(
         options: UsageMethods.UsageAudioTranscriptionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageAudioTranscriptionsPaginated(
+        UsageMethods.usageAudioTranscriptionsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get code interpreter sessions usage details for the organization.
+    /// Get code interpreter sessions usage details for the organization.
     public func codeInterpreterSessions(
         startTime: Int,
         endTime: Int? = nil,
@@ -94,7 +98,7 @@ public class UsageNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageCodeInterpreterSessions(
+        try await UsageMethods.usageCodeInterpreterSessions(
             config: config,
             startTime: startTime,
             endTime: endTime,
@@ -107,7 +111,7 @@ public class UsageNamespace {
         )
     }
 
-/// Get code interpreter sessions usage details for the organization.
+    /// Get code interpreter sessions usage details for the organization.
     public func codeInterpreterSessionsPaginated(
         startTime: Int,
         endTime: Int? = nil,
@@ -118,7 +122,7 @@ public class UsageNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageCodeInterpreterSessionsPaginated(
+        UsageMethods.usageCodeInterpreterSessionsPaginated(
             config: config,
             startTime: startTime,
             endTime: endTime,
@@ -132,107 +136,109 @@ public class UsageNamespace {
     }
 }
 
-extension UsageNamespace {
-/// Get completions usage details for the organization.
-    public func completions(
+public extension UsageNamespace {
+    /// Get completions usage details for the organization.
+    func completions(
         options: UsageMethods.UsageCompletionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageCompletions(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.usageCompletions(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get completions usage details for the organization.
-    public func completionsPaginated(
+    /// Get completions usage details for the organization.
+    func completionsPaginated(
         options: UsageMethods.UsageCompletionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageCompletionsPaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.usageCompletionsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get embeddings usage details for the organization.
-    public func embeddings(
+    /// Get embeddings usage details for the organization.
+    func embeddings(
         options: UsageMethods.UsageEmbeddingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageEmbeddings(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.usageEmbeddings(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get embeddings usage details for the organization.
-    public func embeddingsPaginated(
+    /// Get embeddings usage details for the organization.
+    func embeddingsPaginated(
         options: UsageMethods.UsageEmbeddingsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageEmbeddingsPaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.usageEmbeddingsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get file search calls usage details for the organization.
-    public func fileSearchCalls(
+    /// Get file search calls usage details for the organization.
+    func fileSearchCalls(
         options: UsageMethods.UsageFileSearchCallsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageFileSearchCalls(
+        try await UsageMethods.usageFileSearchCalls(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get file search calls usage details for the organization.
-    public func fileSearchCallsPaginated(
+    /// Get file search calls usage details for the organization.
+    func fileSearchCallsPaginated(
         options: UsageMethods.UsageFileSearchCallsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageFileSearchCallsPaginated(
+        UsageMethods.usageFileSearchCallsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the range,
-/// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
-/// retrieve the next page of results.
+    /// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the
+    /// range,
+    /// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
+    /// retrieve the next page of results.
     ///
     /// Get images usage details for the organization.
-    public func images(
+    func images(
         options: UsageMethods.UsageImagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageImages(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.usageImages(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the range,
-/// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
-/// retrieve the next page of results.
+    /// Lists image usage for the organization in time buckets. Use `start_time` to set the inclusive start of the
+    /// range,
+    /// and filter by sources, image sizes, projects, users, API keys, or models as needed. Use the `next_page` value to
+    /// retrieve the next page of results.
     ///
     /// Get images usage details for the organization.
-    public func imagesPaginated(
+    func imagesPaginated(
         options: UsageMethods.UsageImagesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageImagesPaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.usageImagesPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 }
 
-extension UsageNamespace {
-/// Get moderations usage details for the organization.
-    public func moderations(
+public extension UsageNamespace {
+    /// Get moderations usage details for the organization.
+    func moderations(
         options: UsageMethods.UsageModerationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageModerations(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.usageModerations(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get moderations usage details for the organization.
-    public func moderationsPaginated(
+    /// Get moderations usage details for the organization.
+    func moderationsPaginated(
         options: UsageMethods.UsageModerationsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageModerationsPaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.usageModerationsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get vector stores usage details for the organization.
-    public func vectorStores(
+    /// Get vector stores usage details for the organization.
+    func vectorStores(
         startTime: Int,
         endTime: Int? = nil,
         bucketWidth: UsageVectorStoresBucketWidth? = nil,
@@ -242,7 +248,7 @@ extension UsageNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageVectorStores(
+        try await UsageMethods.usageVectorStores(
             config: config,
             startTime: startTime,
             endTime: endTime,
@@ -255,8 +261,8 @@ extension UsageNamespace {
         )
     }
 
-/// Get vector stores usage details for the organization.
-    public func vectorStoresPaginated(
+    /// Get vector stores usage details for the organization.
+    func vectorStoresPaginated(
         startTime: Int,
         endTime: Int? = nil,
         bucketWidth: UsageVectorStoresBucketWidth? = nil,
@@ -266,7 +272,7 @@ extension UsageNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageVectorStoresPaginated(
+        UsageMethods.usageVectorStoresPaginated(
             config: config,
             startTime: startTime,
             endTime: endTime,
@@ -279,43 +285,43 @@ extension UsageNamespace {
         )
     }
 
-/// Get web search calls usage details for the organization.
-    public func webSearchCalls(
+    /// Get web search calls usage details for the organization.
+    func webSearchCalls(
         options: UsageMethods.UsageWebSearchCallsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UsageResponse {
-        return try await UsageMethods.usageWebSearchCalls(
+        try await UsageMethods.usageWebSearchCalls(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get web search calls usage details for the organization.
-    public func webSearchCallsPaginated(
+    /// Get web search calls usage details for the organization.
+    func webSearchCallsPaginated(
         options: UsageMethods.UsageWebSearchCallsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageTimeBucket, Swift.Error> {
-        return UsageMethods.usageWebSearchCallsPaginated(
+        UsageMethods.usageWebSearchCallsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get Decisions API usage details for the organization.
-    public func decisions(
+    /// Get Decisions API usage details for the organization.
+    func decisions(
         options: UsageMethods.DecisionsUsageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicDecisionsUsageResponseResource {
-        return try await UsageMethods.decisionsUsage(config: config, options: options, requestOptions: requestOptions)
+        try await UsageMethods.decisionsUsage(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Get Decisions API usage details for the organization.
-    public func decisionsPaginated(
+    /// Get Decisions API usage details for the organization.
+    func decisionsPaginated(
         options: UsageMethods.DecisionsUsageOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DecisionsUsageBucket, Swift.Error> {
-        return UsageMethods.decisionsUsagePaginated(config: config, options: options, requestOptions: requestOptions)
+        UsageMethods.decisionsUsagePaginated(config: config, options: options, requestOptions: requestOptions)
     }
 }

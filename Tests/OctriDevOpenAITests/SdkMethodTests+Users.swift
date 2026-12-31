@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteUser")
         let actual = try await client.users.delete(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteUser", "400")
         await example.expectError(400) {
-        try await client.users.delete(
-                    userId: "user-1"
-                )
+            try await client.users.delete(
+                userId: "user-1"
+            )
         }
     }
 
@@ -29,10 +29,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsers")
         let actual = try await client.users.list(
-                    limit: 20,
-                    after: "after",
-                    emails: ["user@example.com"]
-                )
+            limit: 20,
+            after: "after",
+            emails: ["user@example.com"]
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listUsers", "400")
         await example.expectError(400) {
-        try await client.users.list(
-                    limit: 20,
-                    after: "after",
-                    emails: ["user@example.com"]
-                )
+            try await client.users.list(
+                limit: 20,
+                after: "after",
+                emails: ["user@example.com"]
+            )
         }
     }
 
@@ -52,12 +52,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyUser")
         let actual = try await client.users.modify(
-                    userId: "user-1",
-                    role: "role",
-                    roleId: "role-1",
-                    technicalLevel: "technical_level",
-                    developerPersona: "developer_persona"
-                )
+            userId: "user-1",
+            role: "role",
+            roleId: "role-1",
+            technicalLevel: "technical_level",
+            developerPersona: "developer_persona"
+        )
         try example.expect(actual)
     }
 
@@ -65,13 +65,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("modifyUser", "400")
         await example.expectError(400) {
-        try await client.users.modify(
-                    userId: "user-1",
-                    role: "role",
-                    roleId: "role-1",
-                    technicalLevel: "technical_level",
-                    developerPersona: "developer_persona"
-                )
+            try await client.users.modify(
+                userId: "user-1",
+                role: "role",
+                roleId: "role-1",
+                technicalLevel: "technical_level",
+                developerPersona: "developer_persona"
+            )
         }
     }
 
@@ -79,8 +79,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveUser")
         let actual = try await client.users.retrieve(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -88,9 +88,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveUser", "403")
         await example.expectError(403) {
-        try await client.users.retrieve(
-                    userId: "user-1"
-                )
+            try await client.users.retrieve(
+                userId: "user-1"
+            )
         }
     }
 }

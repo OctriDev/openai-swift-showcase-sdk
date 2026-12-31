@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists managed agent sessions using ID-based pagination and the requested sort order. See managing sessions.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension AgentsMethods {
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - agentId: Only return sessions whose root agent has this ID. Omit to return
     ///     sessions for all agents.
-    public static func listAgentSessions(
+    static func listAgentSessions(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -25,16 +25,16 @@ extension AgentsMethods {
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
-        if let agentId = agentId {
-            try validateLength("agent_id", agentId, min: 0, max: 1048576)
+        if let agentId {
+            try validateLength("agent_id", agentId, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<SessionListResource> = try await sdkRequest(
@@ -57,8 +57,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -71,7 +72,7 @@ extension AgentsMethods {
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - agentId: Only return sessions whose root agent has this ID. Omit to return
     ///     sessions for all agents.
-    public static func listAgentSessionsPaginated(
+    static func listAgentSessionsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -91,13 +92,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListAgentSessionsPage {
+    struct ListAgentSessionsPage {
         public let data: SessionListResource
         public let items: [SessionResource]
         public let hasMore: Bool
     }
 
-    public static func listAgentSessionsPages(
+    static func listAgentSessionsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -105,7 +106,7 @@ extension AgentsMethods {
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAgentSessionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAgentSessions(
@@ -117,11 +118,17 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListAgentSessionsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

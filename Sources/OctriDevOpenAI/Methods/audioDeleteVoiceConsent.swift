@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Deletes a voice consent recording. Use `consent_id` to identify the recording to remove.
     ///
     /// Deletes a voice consent recording.
     ///
     /// - Parameters:
     ///   - consentId: The ID of the consent recording to delete.
-    public static func deleteVoiceConsent(
+    static func deleteVoiceConsent(
         config: ClientConfig,
         consentId: String,
         requestOptions: RequestOptions? = nil

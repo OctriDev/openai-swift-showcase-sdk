@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
-/// Lists subagents in a session, including nested and closed subagents. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagents(
+public extension AgentsNamespace {
+    /// Lists subagents in a session, including nested and closed subagents. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagents(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAgentSessionSubagentsResponse {
-        return try await AgentsMethods.listAgentSessionSubagents(
+        try await AgentsMethods.listAgentSessionSubagents(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -27,16 +27,16 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists subagents in a session, including nested and closed subagents. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentsPaginated(
+    /// Lists subagents in a session, including nested and closed subagents. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentsPaginated(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SubagentResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionSubagentsPaginated(
+        AgentsMethods.listAgentSessionSubagentsPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -46,14 +46,14 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves a subagent belonging to this session. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func retrieveSessionSubagent(
+    /// Retrieves a subagent belonging to this session. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func retrieveSessionSubagent(
         sessionId: String,
         subagentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubagentResource {
-        return try await AgentsMethods.retrieveAgentSessionSubagent(
+        try await AgentsMethods.retrieveAgentSessionSubagent(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -61,9 +61,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists this subagent's own items across all of its turns. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentItems(
+    /// Lists this subagent's own items across all of its turns. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentItems(
         sessionId: String,
         subagentId: String,
         limit: Int? = nil,
@@ -71,7 +71,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionItemListResource {
-        return try await AgentsMethods.listAgentSessionSubagentItems(
+        try await AgentsMethods.listAgentSessionSubagentItems(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -82,9 +82,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists this subagent's own items across all of its turns. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentItemsPaginated(
+    /// Lists this subagent's own items across all of its turns. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentItemsPaginated(
         sessionId: String,
         subagentId: String,
         limit: Int? = nil,
@@ -92,7 +92,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTurnItemResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionSubagentItemsPaginated(
+        AgentsMethods.listAgentSessionSubagentItemsPaginated(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -103,9 +103,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists all turns of this subagent, including turns after a resume. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentTurns(
+    /// Lists all turns of this subagent, including turns after a resume. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentTurns(
         sessionId: String,
         subagentId: String,
         limit: Int? = nil,
@@ -113,7 +113,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionTurnListResource {
-        return try await AgentsMethods.listAgentSessionSubagentTurns(
+        try await AgentsMethods.listAgentSessionSubagentTurns(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -124,9 +124,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists all turns of this subagent, including turns after a resume. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentTurnsPaginated(
+    /// Lists all turns of this subagent, including turns after a resume. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentTurnsPaginated(
         sessionId: String,
         subagentId: String,
         limit: Int? = nil,
@@ -134,7 +134,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TurnResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionSubagentTurnsPaginated(
+        AgentsMethods.listAgentSessionSubagentTurnsPaginated(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -145,15 +145,15 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves a turn belonging to this subagent. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func retrieveSessionSubagentTurn(
+    /// Retrieves a turn belonging to this subagent. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func retrieveSessionSubagentTurn(
         sessionId: String,
         subagentId: String,
         turnId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TurnResource {
-        return try await AgentsMethods.retrieveAgentSessionSubagentTurn(
+        try await AgentsMethods.retrieveAgentSessionSubagentTurn(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -163,10 +163,10 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
-/// Lists items belonging to one turn of this subagent. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentTurnItems(
+public extension AgentsNamespace {
+    /// Lists items belonging to one turn of this subagent. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentTurnItems(
         sessionId: String,
         subagentId: String,
         turnId: String,
@@ -175,7 +175,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionItemListResource {
-        return try await AgentsMethods.listAgentSessionSubagentTurnItems(
+        try await AgentsMethods.listAgentSessionSubagentTurnItems(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -187,9 +187,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists items belonging to one turn of this subagent. See [subagent
-/// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
-    public func listSessionSubagentTurnItemsPaginated(
+    /// Lists items belonging to one turn of this subagent. See [subagent
+    /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+    func listSessionSubagentTurnItemsPaginated(
         sessionId: String,
         subagentId: String,
         turnId: String,
@@ -198,7 +198,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTurnItemResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionSubagentTurnItemsPaginated(
+        AgentsMethods.listAgentSessionSubagentTurnItemsPaginated(
             config: config,
             sessionId: sessionId,
             subagentId: subagentId,
@@ -210,15 +210,15 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists managed agent sessions using ID-based pagination and the requested sort order. See managing sessions.
-    public func listSessions(
+    /// Lists managed agent sessions using ID-based pagination and the requested sort order. See managing sessions.
+    func listSessions(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionListResource {
-        return try await AgentsMethods.listAgentSessions(
+        try await AgentsMethods.listAgentSessions(
             config: config,
             limit: limit,
             order: order,
@@ -228,15 +228,15 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists managed agent sessions using ID-based pagination and the requested sort order. See managing sessions.
-    public func listSessionsPaginated(
+    /// Lists managed agent sessions using ID-based pagination and the requested sort order. See managing sessions.
+    func listSessionsPaginated(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionsPaginated(
+        AgentsMethods.listAgentSessionsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -246,22 +246,22 @@ extension AgentsNamespace {
         )
     }
 
-/// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
-/// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
-    public func createSession(
+    /// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
+    /// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
+    func createSession(
         options: AgentsMethods.CreateAgentSessionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionResource {
-        return try await AgentsMethods.createAgentSession(
+        try await AgentsMethods.createAgentSession(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
-/// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
-    public func createSessionStream(
+    /// Creates a managed agent session, optionally submits initial input, and returns the session or streams its events
+    /// when stream is true. See [running sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions).
+    func createSessionStream(
         environment: EnvironmentParam,
         spendControl: SessionSpendControlParam? = nil,
         metadata: [String: String]? = nil,
@@ -271,7 +271,7 @@ extension AgentsNamespace {
         input: CreateSessionInputParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<SessionEvent, Swift.Error> {
-        return try await AgentsMethods.createAgentSessionStream(
+        try await AgentsMethods.createAgentSessionStream(
             config: config,
             environment: environment,
             spendControl: spendControl,
@@ -284,28 +284,28 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves the current state of a managed agent session. See managing sessions.
-    public func retrieveSession(
+    /// Retrieves the current state of a managed agent session. See managing sessions.
+    func retrieveSession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionResource {
-        return try await AgentsMethods.retrieveAgentSession(
+        try await AgentsMethods.retrieveAgentSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates session metadata, model, reasoning effort, or service tier. Model settings apply to subsequent turns.
-/// Omitted fields are unchanged. See managing sessions.
-    public func updateSession(
+    /// Updates session metadata, model, reasoning effort, or service tier. Model settings apply to subsequent turns.
+    /// Omitted fields are unchanged. See managing sessions.
+    func updateSession(
         sessionId: String,
         spendControl: SessionSpendControlParam? = nil,
         agent: UpdateSessionAgentParam? = nil,
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionResource {
-        return try await AgentsMethods.updateAgentSession(
+        try await AgentsMethods.updateAgentSession(
             config: config,
             sessionId: sessionId,
             spendControl: spendControl,
@@ -316,23 +316,24 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
-/// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has
-/// ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be
-/// cancelled first. Physical cleanup may continue asynchronously. See managing sessions.
-    public func deleteSession(
+public extension AgentsNamespace {
+    /// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution
+    /// has
+    /// ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be
+    /// cancelled first. Physical cleanup may continue asynchronously. See managing sessions.
+    func deleteSession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSessionResource {
-        return try await AgentsMethods.deleteAgentSession(
+        try await AgentsMethods.deleteAgentSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists immutable artifacts published by completed hosted session turns. See session artifacts.
-    public func listSessionArtifacts(
+    /// Lists immutable artifacts published by completed hosted session turns. See session artifacts.
+    func listSessionArtifacts(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -340,7 +341,7 @@ extension AgentsNamespace {
         environmentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionArtifactListResource {
-        return try await AgentsMethods.listAgentSessionArtifacts(
+        try await AgentsMethods.listAgentSessionArtifacts(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -351,8 +352,8 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists immutable artifacts published by completed hosted session turns. See session artifacts.
-    public func listSessionArtifactsPaginated(
+    /// Lists immutable artifacts published by completed hosted session turns. See session artifacts.
+    func listSessionArtifactsPaginated(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -360,7 +361,7 @@ extension AgentsNamespace {
         environmentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionArtifactResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionArtifactsPaginated(
+        AgentsMethods.listAgentSessionArtifactsPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -371,13 +372,13 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves immutable metadata for one durable session artifact. See session artifacts.
-    public func retrieveSessionArtifact(
+    /// Retrieves immutable metadata for one durable session artifact. See session artifacts.
+    func retrieveSessionArtifact(
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionArtifactResource {
-        return try await AgentsMethods.retrieveAgentSessionArtifact(
+        try await AgentsMethods.retrieveAgentSessionArtifact(
             config: config,
             sessionId: sessionId,
             artifactId: artifactId,
@@ -385,14 +386,15 @@ extension AgentsNamespace {
         )
     }
 
-/// Deletes an immutable session artifact without deleting its live environment file or original Files API object. See
-/// session artifacts.
-    public func deleteSessionArtifact(
+    /// Deletes an immutable session artifact without deleting its live environment file or original Files API object.
+    /// See
+    /// session artifacts.
+    func deleteSessionArtifact(
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSessionArtifactResource {
-        return try await AgentsMethods.deleteAgentSessionArtifact(
+        try await AgentsMethods.deleteAgentSessionArtifact(
             config: config,
             sessionId: sessionId,
             artifactId: artifactId,
@@ -400,13 +402,13 @@ extension AgentsNamespace {
         )
     }
 
-/// Downloads immutable session artifact bytes after the execution environment expires. See session artifacts.
-    public func retrieveSessionArtifactContent(
+    /// Downloads immutable session artifact bytes after the execution environment expires. See session artifacts.
+    func retrieveSessionArtifactContent(
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await AgentsMethods.retrieveAgentSessionArtifactContent(
+        try await AgentsMethods.retrieveAgentSessionArtifactContent(
             config: config,
             sessionId: sessionId,
             artifactId: artifactId,
@@ -414,30 +416,32 @@ extension AgentsNamespace {
         )
     }
 
-/// Streams live events for an agent session. See session events.
-    public func listSessionEvents(
+    /// Streams live events for an agent session. See session events.
+    func listSessionEvents(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<SessionEvent, Swift.Error> {
-        return try await AgentsMethods.listAgentSessionEvents(
+        try await AgentsMethods.listAgentSessionEvents(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
-/// Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and abandoning
-/// unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved. HTTP 202 confirms
-/// acceptance, not durable completion. See session events.
+    /// Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
+    /// Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and
+    /// abandoning
+    /// unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved. HTTP 202
+    /// confirms
+    /// acceptance, not durable completion. See session events.
     @discardableResult
-    public func createSessionEvents(
+    func createSessionEvents(
         sessionId: String,
         events: [SessionInputParam],
         idempotencyKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AgentsMethods.createAgentSessionEvents(
+        try await AgentsMethods.createAgentSessionEvents(
             config: config,
             sessionId: sessionId,
             events: events,
@@ -447,17 +451,18 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
-/// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has its
-/// own item history. See inspecting agent output.
-    public func listSessionItems(
+public extension AgentsNamespace {
+    /// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
+    /// its
+    /// own item history. See inspecting agent output.
+    func listSessionItems(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionItemListResource {
-        return try await AgentsMethods.listAgentSessionItems(
+        try await AgentsMethods.listAgentSessionItems(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -467,16 +472,17 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has its
-/// own item history. See inspecting agent output.
-    public func listSessionItemsPaginated(
+    /// Lists items produced by the session's root agent, including its interactions with subagents. Each subagent has
+    /// its
+    /// own item history. See inspecting agent output.
+    func listSessionItemsPaginated(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTurnItemResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionItemsPaginated(
+        AgentsMethods.listAgentSessionItemsPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -486,17 +492,19 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped.
-/// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are
-/// limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
-    public func listSessionTraces(
+    /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
+    /// skipped.
+    /// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response
+    /// are
+    /// limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+    func listSessionTraces(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionTraceListResource {
-        return try await AgentsMethods.listAgentSessionTraces(
+        try await AgentsMethods.listAgentSessionTraces(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -506,17 +514,19 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped.
-/// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are
-/// limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
-    public func listSessionTracesPaginated(
+    /// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are
+    /// skipped.
+    /// Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response
+    /// are
+    /// limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+    func listSessionTracesPaginated(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTurnTraceResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionTracesPaginated(
+        AgentsMethods.listAgentSessionTracesPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,

@@ -17,7 +17,6 @@ public indirect enum BetaPromptCacheDiagnostics {
 }
 
 extension BetaPromptCacheDiagnostics: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,20 +46,20 @@ extension BetaPromptCacheDiagnostics: Codable {
 extension BetaPromptCacheDiagnostics {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cache_miss": return .betaPromptCacheMissDiagnosticsBody(
-            try BetaPromptCacheMissDiagnosticsBody(from: decoder)
-        )
-        case "cache_hit": return .betaPromptCacheHitDiagnosticsBody(
-            try BetaPromptCacheHitDiagnosticsBody(from: decoder)
-        )
+        case "cache_miss": try .betaPromptCacheMissDiagnosticsBody(
+                BetaPromptCacheMissDiagnosticsBody(from: decoder)
+            )
+        case "cache_hit": try .betaPromptCacheHitDiagnosticsBody(
+                BetaPromptCacheHitDiagnosticsBody(from: decoder)
+            )
         case "comparison_response_not_found":
-        return .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
-            try BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(from: decoder)
-        )
-        case "unavailable": return .betaPromptCacheUnavailableDiagnosticsBody(
-            try BetaPromptCacheUnavailableDiagnosticsBody(from: decoder)
-        )
-        default: return nil
+            try .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(
+                BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody(from: decoder)
+            )
+        case "unavailable": try .betaPromptCacheUnavailableDiagnosticsBody(
+                BetaPromptCacheUnavailableDiagnosticsBody(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -80,10 +79,10 @@ public struct BetaPromptCacheBreakpointParam: Codable {
     }
 }
 
-extension BetaPromptCacheBreakpointParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheBreakpointParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -98,15 +97,15 @@ public struct BetaPromptCacheHitDiagnosticsBody: Codable {
 
     public init(type: BetaPromptCacheHitDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaPromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaPromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaPromptCacheHitDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheHitDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaPromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaPromptCacheHitDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -121,23 +120,23 @@ public struct BetaPromptCacheUnavailableDiagnosticsBody: Codable {
 
     public init(type: BetaPromptCacheUnavailableDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaPromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaPromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaPromptCacheUnavailableDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheUnavailableDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaPromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaPromptCacheUnavailableDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -178,17 +177,17 @@ public struct BetaPrompt: Codable {
     }
 }
 
-extension BetaPrompt {
-    public init(from decoder: Decoder) throws {
+public extension BetaPrompt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.variables = try container.sdkDecodeIfPresent(.variables)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        variables = try container.sdkDecodeIfPresent(.variables)
     }
 }
 
-extension BetaPrompt {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaPrompt {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(version, forKey: .version)
@@ -219,12 +218,12 @@ public struct BetaPromptCacheOptions: Codable {
     }
 }
 
-extension BetaPromptCacheOptions {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeRequired(.ttl)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
+        ttl = try container.sdkDecodeRequired(.ttl)
+        mode = try container.sdkDecodeRequired(.mode)
+        comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
     }
 }
 
@@ -255,11 +254,11 @@ public struct BetaPromptCacheOptionsParam: Codable {
     }
 }
 
-extension BetaPromptCacheOptionsParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheOptionsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }
 
@@ -278,10 +277,10 @@ public struct BetaPromptCacheBreakpointConfig: Codable {
     }
 }
 
-extension BetaPromptCacheBreakpointConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheBreakpointConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -313,18 +312,18 @@ public struct BetaPromptCacheMissDiagnosticsBody: Codable {
         self.reason = reason
         self.cacheMissedTokens = cacheMissedTokens
         self.comparisonReusableTokens = comparisonReusableTokens
-            try sdkValidateRawEnum("type", self.type, BetaPromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaPromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaPromptCacheMissDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheMissDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.cacheMissedTokens = try container.sdkDecodeRequired(.cacheMissedTokens)
-        self.comparisonReusableTokens = try container.sdkDecodeIfPresent(.comparisonReusableTokens)
-            try sdkValidateRawEnum("type", self.type, BetaPromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeRequired(.reason)
+        cacheMissedTokens = try container.sdkDecodeRequired(.cacheMissedTokens)
+        comparisonReusableTokens = try container.sdkDecodeIfPresent(.comparisonReusableTokens)
+        try sdkValidateRawEnum("type", type, BetaPromptCacheMissDiagnosticsBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -339,23 +338,23 @@ public struct BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody: Codable 
 
     public init(type: BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodyType.allCases.map(\.rawValue)
+        )
     }
 }
 

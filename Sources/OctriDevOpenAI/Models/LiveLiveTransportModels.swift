@@ -24,21 +24,21 @@ public struct LiveTransportDTMFReceived: Codable {
         self.type = type
         self.eventId = eventId
         self.event = event
-            try sdkValidateRawEnum("type", self.type, LiveTransportDTMFReceivedType.allCases.map(\.rawValue))
-            try validateLength("event", self.event, min: 1, max: 1)
-            try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
+        try sdkValidateRawEnum("type", self.type, LiveTransportDTMFReceivedType.allCases.map(\.rawValue))
+        try validateLength("event", self.event, min: 1, max: 1)
+        try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
     }
 }
 
-extension LiveTransportDTMFReceived {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportDTMFReceived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.event = try container.sdkDecodeRequired(.event)
-            try sdkValidateRawEnum("type", self.type, LiveTransportDTMFReceivedType.allCases.map(\.rawValue))
-            try validateLength("event", self.event, min: 1, max: 1)
-            try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        event = try container.sdkDecodeRequired(.event)
+        try sdkValidateRawEnum("type", type, LiveTransportDTMFReceivedType.allCases.map(\.rawValue))
+        try validateLength("event", event, min: 1, max: 1)
+        try sdkValidatePattern("event", event, #"^[0-9A-D*#]$"#)
     }
 }
 
@@ -61,17 +61,17 @@ public struct LiveTransportAnswered: Codable {
         self.eventId = eventId
         self.sessionId = sessionId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveTransportAnsweredType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveTransportAnsweredType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveTransportAnswered {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportAnswered {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveTransportAnsweredType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveTransportAnsweredType.allCases.map(\.rawValue))
     }
 }
 
@@ -103,18 +103,18 @@ public struct LiveTransportFailed: Codable {
         self.sessionId = sessionId
         self.type = type
         self.error = error
-            try sdkValidateRawEnum("type", self.type, LiveTransportFailedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveTransportFailedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveTransportFailed {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        type = try container.sdkDecodeRequired(.type)
         self.error = try container.sdkDecodeRequired(.error)
-            try sdkValidateRawEnum("type", self.type, LiveTransportFailedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, LiveTransportFailedType.allCases.map(\.rawValue))
     }
 }
 
@@ -144,13 +144,13 @@ public struct LiveTransportCallError: Codable {
     }
 }
 
-extension LiveTransportCallError {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportCallError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
     }
 }
 
@@ -178,22 +178,22 @@ public struct LiveTransportDTMFSend: Codable {
         self.eventId = eventId
         self.event = event
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveTransportDTMFSendType.allCases.map(\.rawValue))
-            try validateLength("event", self.event, min: 1, max: 1)
-            try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
+        try sdkValidateRawEnum("type", self.type, LiveTransportDTMFSendType.allCases.map(\.rawValue))
+        try validateLength("event", self.event, min: 1, max: 1)
+        try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
     }
 }
 
-extension LiveTransportDTMFSend {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportDTMFSend {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveTransportDTMFSendType.allCases.map(\.rawValue))
-            try validateLength("event", self.event, min: 1, max: 1)
-            try sdkValidatePattern("event", self.event, #"^[0-9A-D*#]$"#)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        event = try container.sdkDecodeRequired(.event)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveTransportDTMFSendType.allCases.map(\.rawValue))
+        try validateLength("event", event, min: 1, max: 1)
+        try sdkValidatePattern("event", event, #"^[0-9A-D*#]$"#)
     }
 }
 
@@ -216,17 +216,17 @@ public struct LiveTransportRinging: Codable {
         self.eventId = eventId
         self.sessionId = sessionId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveTransportRingingType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveTransportRingingType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveTransportRinging {
-    public init(from decoder: Decoder) throws {
+public extension LiveTransportRinging {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveTransportRingingType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveTransportRingingType.allCases.map(\.rawValue))
     }
 }
 

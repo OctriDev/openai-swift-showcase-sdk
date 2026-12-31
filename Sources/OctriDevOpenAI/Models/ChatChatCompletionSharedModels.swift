@@ -55,16 +55,16 @@ public struct ChatCompletionResponseMessage: Codable {
     }
 }
 
-extension ChatCompletionResponseMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.functionCall = try container.sdkDecodeIfPresent(.functionCall)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
+        content = try container.sdkDecodeIfPresent(.content)
+        role = try container.sdkDecodeRequired(.role)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        functionCall = try container.sdkDecodeIfPresent(.functionCall)
+        audio = try container.sdkDecodeIfPresent(.audio)
     }
 }
 
@@ -96,13 +96,13 @@ public struct ChatCompletionResponseMessageAudio: Codable {
     }
 }
 
-extension ChatCompletionResponseMessageAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseMessageAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.transcript = try container.sdkDecodeRequired(.transcript)
+        id = try container.sdkDecodeRequired(.id)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        data = try container.sdkDecodeRequired(.data)
+        transcript = try container.sdkDecodeRequired(.transcript)
     }
 }
 
@@ -127,11 +127,11 @@ public struct ChatCompletionResponseMessageAnnotationsItem: Codable {
     }
 }
 
-extension ChatCompletionResponseMessageAnnotationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseMessageAnnotationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.urlCitation = try container.sdkDecodeRequired(.urlCitation)
+        type = try container.sdkDecodeRequired(.type)
+        urlCitation = try container.sdkDecodeRequired(.urlCitation)
     }
 }
 
@@ -158,18 +158,18 @@ public struct ChatCompletionResponseMessageAnnotationsItemUrlCitation: Codable {
         self.startIndex = startIndex
         self.url = url
         self.title = title
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ChatCompletionResponseMessageAnnotationsItemUrlCitation {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseMessageAnnotationsItemUrlCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-            try sdkValidateUri("url", self.url)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -208,13 +208,13 @@ public struct ChatCompletionTokenLogprob: Codable {
     }
 }
 
-extension ChatCompletionTokenLogprob {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTokenLogprob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
-        self.topLogprobs = try container.sdkDecodeRequired(.topLogprobs)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
+        topLogprobs = try container.sdkDecodeRequired(.topLogprobs)
     }
 }
 
@@ -243,12 +243,12 @@ public struct ChatCompletionTokenLogprobTopLogprobsItem: Codable {
     }
 }
 
-extension ChatCompletionTokenLogprobTopLogprobsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTokenLogprobTopLogprobsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
     }
 }
 
@@ -273,11 +273,11 @@ public struct ChatCompletionResponseMessageFunctionCall: Codable {
     }
 }
 
-extension ChatCompletionResponseMessageFunctionCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseMessageFunctionCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 

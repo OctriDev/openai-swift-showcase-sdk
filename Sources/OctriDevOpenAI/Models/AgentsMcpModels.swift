@@ -13,7 +13,6 @@ public indirect enum McpTransportConfigParam {
 }
 
 extension McpTransportConfigParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension McpTransportConfigParam: Codable {
 extension McpTransportConfigParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "http": return .mcpTransportConfigParamHttp(try McpTransportConfigParamHttp(from: decoder))
-        case "stdio": return .mcpTransportConfigParamStdio(try McpTransportConfigParamStdio(from: decoder))
-        default: return nil
+        case "http": try .mcpTransportConfigParamHttp(McpTransportConfigParamHttp(from: decoder))
+        case "stdio": try .mcpTransportConfigParamStdio(McpTransportConfigParamStdio(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum McpTransportResource {
 }
 
 extension McpTransportResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,9 +82,9 @@ extension McpTransportResource: Codable {
 extension McpTransportResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "http": return .mcpTransportResourceHttp(try McpTransportResourceHttp(from: decoder))
-        case "stdio": return .mcpTransportResourceStdio(try McpTransportResourceStdio(from: decoder))
-        default: return nil
+        case "http": try .mcpTransportResourceHttp(McpTransportResourceHttp(from: decoder))
+        case "stdio": try .mcpTransportResourceStdio(McpTransportResourceStdio(from: decoder))
+        default: nil
         }
     }
 }
@@ -144,31 +142,31 @@ public struct McpCallItemResource: Codable {
         self.status = status
         self.output = output
         self.error = error
-            try sdkValidateRawEnum("type", self.type, McpCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, McpCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("server_label", self.serverLabel, min: 0, max: nil)
+        try validateLength("name", self.name, min: 0, max: nil)
     }
 }
 
-extension McpCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension McpCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        status = try container.sdkDecodeRequired(.status)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum("type", self.type, McpCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        try sdkValidateRawEnum("type", type, McpCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("server_label", serverLabel, min: 0, max: nil)
+        try validateLength("name", name, min: 0, max: nil)
     }
 }
 
@@ -187,18 +185,18 @@ public struct McpTransportResourceHttp: Codable {
     public init(type: McpTransportResourceHttpType, serverUrl: String) throws {
         self.type = type
         self.serverUrl = serverUrl
-            try sdkValidateRawEnum("type", self.type, McpTransportResourceHttpType.allCases.map(\.rawValue))
-            try validateLength("server_url", self.serverUrl, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, McpTransportResourceHttpType.allCases.map(\.rawValue))
+        try validateLength("server_url", self.serverUrl, min: 0, max: nil)
     }
 }
 
-extension McpTransportResourceHttp {
-    public init(from decoder: Decoder) throws {
+public extension McpTransportResourceHttp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverUrl = try container.sdkDecodeRequired(.serverUrl)
-            try sdkValidateRawEnum("type", self.type, McpTransportResourceHttpType.allCases.map(\.rawValue))
-            try validateLength("server_url", self.serverUrl, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        serverUrl = try container.sdkDecodeRequired(.serverUrl)
+        try sdkValidateRawEnum("type", type, McpTransportResourceHttpType.allCases.map(\.rawValue))
+        try validateLength("server_url", serverUrl, min: 0, max: nil)
     }
 }
 
@@ -235,27 +233,27 @@ public struct McpTransportResourceStdio: Codable {
         self.args = args
         self.cwd = cwd
         self.envVars = envVars
-            try sdkValidateRawEnum("type", self.type, McpTransportResourceStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: nil)
-            try validateItems("args", self.args, min: 0, max: 2000)
-            try validateLength("cwd", self.cwd, min: 0, max: nil)
-            try validateItems("env_vars", self.envVars, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, McpTransportResourceStdioType.allCases.map(\.rawValue))
+        try validateLength("command", self.command, min: 0, max: nil)
+        try validateItems("args", self.args, min: 0, max: 2000)
+        try validateLength("cwd", self.cwd, min: 0, max: nil)
+        try validateItems("env_vars", self.envVars, min: 0, max: 2000)
     }
 }
 
-extension McpTransportResourceStdio {
-    public init(from decoder: Decoder) throws {
+public extension McpTransportResourceStdio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.cwd = try container.sdkDecodeRequired(.cwd)
-        self.envVars = try container.sdkDecodeRequired(.envVars)
-            try sdkValidateRawEnum("type", self.type, McpTransportResourceStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: nil)
-            try validateItems("args", self.args, min: 0, max: 2000)
-            try validateLength("cwd", self.cwd, min: 0, max: nil)
-            try validateItems("env_vars", self.envVars, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        command = try container.sdkDecodeRequired(.command)
+        args = try container.sdkDecodeRequired(.args)
+        cwd = try container.sdkDecodeRequired(.cwd)
+        envVars = try container.sdkDecodeRequired(.envVars)
+        try sdkValidateRawEnum("type", type, McpTransportResourceStdioType.allCases.map(\.rawValue))
+        try validateLength("command", command, min: 0, max: nil)
+        try validateItems("args", args, min: 0, max: 2000)
+        try validateLength("cwd", cwd, min: 0, max: nil)
+        try validateItems("env_vars", envVars, min: 0, max: 2000)
     }
 }
 
@@ -308,9 +306,9 @@ public struct McpTransportConfigParamStdio: Codable {
         self.env = env
         self.envVars = envVars
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, McpTransportConfigParamStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: 1048576)
-            try validateLength("cwd", self.cwd, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, McpTransportConfigParamStdioType.allCases.map(\.rawValue))
+        try validateLength("command", self.command, min: 0, max: 1_048_576)
+        try validateLength("cwd", self.cwd, min: 0, max: 1_048_576)
         if let value = self.args {
             try validateItems("args", value, min: 0, max: 16384)
         }
@@ -320,29 +318,29 @@ public struct McpTransportConfigParamStdio: Codable {
     }
 }
 
-extension McpTransportConfigParamStdio {
-    public init(from decoder: Decoder) throws {
+public extension McpTransportConfigParamStdio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.cwd = try container.sdkDecodeRequired(.cwd)
-        self.args = try container.sdkDecodeIfPresent(.args)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.envVars = try container.sdkDecodeIfPresent(.envVars)
-            try sdkValidateRawEnum("type", self.type, McpTransportConfigParamStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: 1048576)
-            try validateLength("cwd", self.cwd, min: 0, max: 1048576)
-        if let value = self.args {
+        type = try container.sdkDecodeRequired(.type)
+        command = try container.sdkDecodeRequired(.command)
+        cwd = try container.sdkDecodeRequired(.cwd)
+        args = try container.sdkDecodeIfPresent(.args)
+        env = try container.sdkDecodeIfPresent(.env)
+        envVars = try container.sdkDecodeIfPresent(.envVars)
+        try sdkValidateRawEnum("type", type, McpTransportConfigParamStdioType.allCases.map(\.rawValue))
+        try validateLength("command", command, min: 0, max: 1_048_576)
+        try validateLength("cwd", cwd, min: 0, max: 1_048_576)
+        if let value = args {
             try validateItems("args", value, min: 0, max: 16384)
         }
-        if let value = self.envVars {
+        if let value = envVars {
             try validateItems("env_vars", value, min: 0, max: 16384)
         }
     }
 }
 
-extension McpTransportConfigParamStdio {
-    public func encode(to encoder: Encoder) throws {
+public extension McpTransportConfigParamStdio {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(command, forKey: .command)
@@ -392,31 +390,31 @@ public struct McpTransportConfigParamHttp: Codable {
         self.authorization = authorization
         self.headers = headers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, McpTransportConfigParamHttpType.allCases.map(\.rawValue))
-            try validateLength("server_url", self.serverUrl, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, McpTransportConfigParamHttpType.allCases.map(\.rawValue))
+        try validateLength("server_url", self.serverUrl, min: 0, max: 1_048_576)
         if let value = self.authorization {
-            try validateLength("authorization", value, min: 0, max: 1048576)
+            try validateLength("authorization", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension McpTransportConfigParamHttp {
-    public init(from decoder: Decoder) throws {
+public extension McpTransportConfigParamHttp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverUrl = try container.sdkDecodeRequired(.serverUrl)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-            try sdkValidateRawEnum("type", self.type, McpTransportConfigParamHttpType.allCases.map(\.rawValue))
-            try validateLength("server_url", self.serverUrl, min: 0, max: 1048576)
-        if let value = self.authorization {
-            try validateLength("authorization", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        serverUrl = try container.sdkDecodeRequired(.serverUrl)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        try sdkValidateRawEnum("type", type, McpTransportConfigParamHttpType.allCases.map(\.rawValue))
+        try validateLength("server_url", serverUrl, min: 0, max: 1_048_576)
+        if let value = authorization {
+            try validateLength("authorization", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension McpTransportConfigParamHttp {
-    public func encode(to encoder: Encoder) throws {
+public extension McpTransportConfigParamHttp {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverUrl, forKey: .serverUrl)

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Writes a file to a connected agent execution environment, using either inline base64 data or a file uploaded
     /// through the Files API. Choose the `inline` or `file_id` body variant and provide the absolute destination
     /// `path`; writing to an existing regular file at that path replaces it. Upload the file between turns and wait for
@@ -19,19 +19,19 @@ extension AgentsMethods {
     ///
     /// - Parameters:
     ///   - environmentId: The ID of the environment.
-    public static func createAgentEnvironmentFile(
+    static func createAgentEnvironmentFile(
         config: ClientConfig,
         environmentId: String,
         body: HostedEnvironmentFileParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentFileResource {
-        try validateLength("environment_id", environmentId, min: 0, max: 1048576)
+        try validateLength("environment_id", environmentId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<EnvironmentFileResource> = try await sdkRequest(
             "POST",
             ["/agents/environments/", sdkPathParameter("environment_id", environmentId), "/files"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "createAgentEnvironmentFile",
             options: requestOptions,
@@ -43,7 +43,7 @@ extension AgentsMethods {
                 "409": ErrorResponse2.self,
                 "429": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

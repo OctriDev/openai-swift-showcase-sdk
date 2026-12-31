@@ -14,7 +14,6 @@ public indirect enum RunObjectToolsItem {
 }
 
 extension RunObjectToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension RunObjectToolsItem: Codable {
 extension RunObjectToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearch(try AssistantToolsFileSearch(from: decoder))
-        case "function": return .assistantToolsFunction(try AssistantToolsFunction(from: decoder))
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearch(AssistantToolsFileSearch(from: decoder))
+        case "function": try .assistantToolsFunction(AssistantToolsFunction(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum RunStepDeltaObjectDeltaStepDetails {
 }
 
 extension RunStepDeltaObjectDeltaStepDetails: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,13 +86,13 @@ extension RunStepDeltaObjectDeltaStepDetails {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "message_creation":
-        return .runStepDeltaStepDetailsMessageCreationObject(
-            try RunStepDeltaStepDetailsMessageCreationObject(from: decoder)
-        )
-        case "tool_calls": return .runStepDeltaStepDetailsToolCallsObject(
-            try RunStepDeltaStepDetailsToolCallsObject(from: decoder)
-        )
-        default: return nil
+            try .runStepDeltaStepDetailsMessageCreationObject(
+                RunStepDeltaStepDetailsMessageCreationObject(from: decoder)
+            )
+        case "tool_calls": try .runStepDeltaStepDetailsToolCallsObject(
+                RunStepDeltaStepDetailsToolCallsObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -107,7 +105,6 @@ public indirect enum RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOu
 }
 
 extension RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -136,14 +133,14 @@ extension RunStepDeltaStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "logs":
-        return .runStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
-            try RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(from: decoder)
-        )
+            try .runStepDeltaStepDetailsToolCallsCodeOutputLogsObject(
+                RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject(from: decoder)
+            )
         case "image":
-        return .runStepDeltaStepDetailsToolCallsCodeOutputImageObject(
-            try RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(from: decoder)
-        )
-        default: return nil
+            try .runStepDeltaStepDetailsToolCallsCodeOutputImageObject(
+                RunStepDeltaStepDetailsToolCallsCodeOutputImageObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -157,7 +154,6 @@ public indirect enum RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
 }
 
 extension RunStepDeltaStepDetailsToolCallsObjectToolCallsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -187,18 +183,18 @@ extension RunStepDeltaStepDetailsToolCallsObjectToolCallsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "code_interpreter":
-        return .runStepDeltaStepDetailsToolCallsCodeObject(
-            try RunStepDeltaStepDetailsToolCallsCodeObject(from: decoder)
-        )
+            try .runStepDeltaStepDetailsToolCallsCodeObject(
+                RunStepDeltaStepDetailsToolCallsCodeObject(from: decoder)
+            )
         case "file_search":
-        return .runStepDeltaStepDetailsToolCallsFileSearchObject(
-            try RunStepDeltaStepDetailsToolCallsFileSearchObject(from: decoder)
-        )
+            try .runStepDeltaStepDetailsToolCallsFileSearchObject(
+                RunStepDeltaStepDetailsToolCallsFileSearchObject(from: decoder)
+            )
         case "function":
-        return .runStepDeltaStepDetailsToolCallsFunctionObject(
-            try RunStepDeltaStepDetailsToolCallsFunctionObject(from: decoder)
-        )
-        default: return nil
+            try .runStepDeltaStepDetailsToolCallsFunctionObject(
+                RunStepDeltaStepDetailsToolCallsFunctionObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -211,7 +207,6 @@ public indirect enum RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem
 }
 
 extension RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -239,13 +234,13 @@ extension RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem: Codable {
 extension RunStepDetailsToolCallsCodeObjectCodeInterpreterOutputsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "logs": return .runStepDetailsToolCallsCodeOutputLogsObject(
-            try RunStepDetailsToolCallsCodeOutputLogsObject(from: decoder)
-        )
-        case "image": return .runStepDetailsToolCallsCodeOutputImageObject(
-            try RunStepDetailsToolCallsCodeOutputImageObject(from: decoder)
-        )
-        default: return nil
+        case "logs": try .runStepDetailsToolCallsCodeOutputLogsObject(
+                RunStepDetailsToolCallsCodeOutputLogsObject(from: decoder)
+            )
+        case "image": try .runStepDetailsToolCallsCodeOutputImageObject(
+                RunStepDetailsToolCallsCodeOutputImageObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -259,7 +254,6 @@ public indirect enum RunStepDetailsToolCallsObjectToolCallsItem {
 }
 
 extension RunStepDetailsToolCallsObjectToolCallsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -288,16 +282,16 @@ extension RunStepDetailsToolCallsObjectToolCallsItem: Codable {
 extension RunStepDetailsToolCallsObjectToolCallsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .runStepDetailsToolCallsCodeObject(
-            try RunStepDetailsToolCallsCodeObject(from: decoder)
-        )
-        case "file_search": return .runStepDetailsToolCallsFileSearchObject(
-            try RunStepDetailsToolCallsFileSearchObject(from: decoder)
-        )
-        case "function": return .runStepDetailsToolCallsFunctionObject(
-            try RunStepDetailsToolCallsFunctionObject(from: decoder)
-        )
-        default: return nil
+        case "code_interpreter": try .runStepDetailsToolCallsCodeObject(
+                RunStepDetailsToolCallsCodeObject(from: decoder)
+            )
+        case "file_search": try .runStepDetailsToolCallsFileSearchObject(
+                RunStepDetailsToolCallsFileSearchObject(from: decoder)
+            )
+        case "function": try .runStepDetailsToolCallsFunctionObject(
+                RunStepDetailsToolCallsFunctionObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -310,7 +304,6 @@ public indirect enum RunStepObjectStepDetails {
 }
 
 extension RunStepObjectStepDetails: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -338,11 +331,11 @@ extension RunStepObjectStepDetails: Codable {
 extension RunStepObjectStepDetails {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message_creation": return .runStepDetailsMessageCreationObject(
-            try RunStepDetailsMessageCreationObject(from: decoder)
-        )
-        case "tool_calls": return .runStepDetailsToolCallsObject(try RunStepDetailsToolCallsObject(from: decoder))
-        default: return nil
+        case "message_creation": try .runStepDetailsMessageCreationObject(
+                RunStepDetailsMessageCreationObject(from: decoder)
+            )
+        case "tool_calls": try .runStepDetailsToolCallsObject(RunStepDetailsToolCallsObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -358,14 +351,11 @@ public indirect enum RunStepStreamEvent {
 }
 
 extension RunStepStreamEvent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -391,31 +381,31 @@ extension RunStepStreamEvent: Codable {
 extension RunStepStreamEvent {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(RunStepStreamEventThreadRunStepCreated.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepCreated(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepInProgress.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepInProgress(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepDelta.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepDelta(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepCompleted.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepCompleted(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepFailed.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepFailed(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepCancelled.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepCancelled(value)
         }
         if let value = try? container.decode(RunStepStreamEventThreadRunStepExpired.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStepStreamEventThreadRunStepExpired(value)
         }
         return nil
@@ -427,37 +417,37 @@ extension RunStepStreamEvent {
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepCreated.self
         ) {
-            return             .runStepStreamEventThreadRunStepCreated(value)
+            return .runStepStreamEventThreadRunStepCreated(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepInProgress.self
         ) {
-            return             .runStepStreamEventThreadRunStepInProgress(value)
+            return .runStepStreamEventThreadRunStepInProgress(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepDelta.self
         ) {
-            return             .runStepStreamEventThreadRunStepDelta(value)
+            return .runStepStreamEventThreadRunStepDelta(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepCompleted.self
         ) {
-            return             .runStepStreamEventThreadRunStepCompleted(value)
+            return .runStepStreamEventThreadRunStepCompleted(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepFailed.self
         ) {
-            return             .runStepStreamEventThreadRunStepFailed(value)
+            return .runStepStreamEventThreadRunStepFailed(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepCancelled.self
         ) {
-            return             .runStepStreamEventThreadRunStepCancelled(value)
+            return .runStepStreamEventThreadRunStepCancelled(value)
         }
         if let value = try? container.decode(
             RunStepStreamEventThreadRunStepExpired.self
         ) {
-            return             .runStepStreamEventThreadRunStepExpired(value)
+            return .runStepStreamEventThreadRunStepExpired(value)
         }
         return nil
     }

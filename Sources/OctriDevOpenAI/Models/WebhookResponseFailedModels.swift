@@ -41,14 +41,14 @@ public struct WebhookResponseFailed: Codable {
     }
 }
 
-extension WebhookResponseFailed {
-    public init(from decoder: Decoder) throws {
+public extension WebhookResponseFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        data = try container.sdkDecodeRequired(.data)
+        type = try container.sdkDecodeRequired(.type)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -66,10 +66,10 @@ public struct WebhookResponseFailedData: Codable {
     }
 }
 
-extension WebhookResponseFailedData {
-    public init(from decoder: Decoder) throws {
+public extension WebhookResponseFailedData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

@@ -13,7 +13,6 @@ public indirect enum ProvenanceResourceResultsItem {
 }
 
 extension ProvenanceResourceResultsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension ProvenanceResourceResultsItem: Codable {
 extension ProvenanceResourceResultsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "c2pa": return .c2PaProvenanceResult(try C2PAProvenanceResult(from: decoder))
-        case "synthid": return .synthIdProvenanceResult(try SynthIDProvenanceResult(from: decoder))
-        default: return nil
+        case "c2pa": try .c2PaProvenanceResult(C2PAProvenanceResult(from: decoder))
+        case "synthid": try .synthIdProvenanceResult(SynthIDProvenanceResult(from: decoder))
+        default: nil
         }
     }
 }
@@ -62,10 +61,10 @@ public struct CreateContentProvenanceBody: Codable {
     }
 }
 
-extension CreateContentProvenanceBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateContentProvenanceBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
+        file = try container.sdkDecodeRequired(.file)
     }
 }
 
@@ -93,12 +92,12 @@ public struct ProvenanceResource: Codable, SdkResource {
     }
 }
 
-extension ProvenanceResource {
-    public init(from decoder: Decoder) throws {
+public extension ProvenanceResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.results = try container.sdkDecodeRequired(.results)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        results = try container.sdkDecodeRequired(.results)
     }
 }
 
@@ -144,20 +143,20 @@ public struct C2PAProvenanceResult: Codable {
         self.issuer = issuer
         self.model = model
         self.generatedAt = generatedAt
-            try sdkValidateRawEnum("type", self.type, C2PAProvenanceResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, C2PAProvenanceResultType.allCases.map(\.rawValue))
     }
 }
 
-extension C2PAProvenanceResult {
-    public init(from decoder: Decoder) throws {
+public extension C2PAProvenanceResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outcome = try container.sdkDecodeRequired(.outcome)
-        self.validationState = try container.sdkDecodeRequired(.validationState)
-        self.issuer = try container.sdkDecodeIfPresent(.issuer)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
-            try sdkValidateRawEnum("type", self.type, C2PAProvenanceResultType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outcome = try container.sdkDecodeRequired(.outcome)
+        validationState = try container.sdkDecodeRequired(.validationState)
+        issuer = try container.sdkDecodeIfPresent(.issuer)
+        model = try container.sdkDecodeIfPresent(.model)
+        generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
+        try sdkValidateRawEnum("type", type, C2PAProvenanceResultType.allCases.map(\.rawValue))
     }
 }
 
@@ -193,18 +192,18 @@ public struct SynthIDProvenanceResult: Codable {
         self.outcome = outcome
         self.model = model
         self.generatedAt = generatedAt
-            try sdkValidateRawEnum("type", self.type, SynthIDProvenanceResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SynthIDProvenanceResultType.allCases.map(\.rawValue))
     }
 }
 
-extension SynthIDProvenanceResult {
-    public init(from decoder: Decoder) throws {
+public extension SynthIDProvenanceResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outcome = try container.sdkDecodeRequired(.outcome)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
-            try sdkValidateRawEnum("type", self.type, SynthIDProvenanceResultType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outcome = try container.sdkDecodeRequired(.outcome)
+        model = try container.sdkDecodeIfPresent(.model)
+        generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
+        try sdkValidateRawEnum("type", type, SynthIDProvenanceResultType.allCases.map(\.rawValue))
     }
 }
 

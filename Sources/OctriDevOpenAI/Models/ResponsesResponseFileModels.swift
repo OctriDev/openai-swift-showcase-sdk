@@ -33,18 +33,18 @@ public struct ResponseFileSearchCallCompletedEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFileSearchCallCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFileSearchCallCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -76,26 +76,26 @@ public struct ResponseFileSearchCallInProgressEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseFileSearchCallInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFileSearchCallInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -127,18 +127,18 @@ public struct ResponseFileSearchCallSearchingEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFileSearchCallSearchingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFileSearchCallSearchingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue))
     }
 }
 

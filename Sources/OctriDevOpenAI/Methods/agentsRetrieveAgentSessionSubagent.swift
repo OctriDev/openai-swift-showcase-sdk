@@ -7,22 +7,22 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves a subagent belonging to this session. See [subagent
     /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session.
     ///   - subagentId: The ID of the subagent in this session.
-    public static func retrieveAgentSessionSubagent(
+    static func retrieveAgentSessionSubagent(
         config: ClientConfig,
         sessionId: String,
         subagentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubagentResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("subagent_id", subagentId, min: 0, max: 1048576)
+        try validateLength("subagent_id", subagentId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<SubagentResource> = try await sdkRequest(
             "GET",
@@ -30,7 +30,7 @@ extension AgentsMethods {
                 "/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/subagents/",
-                sdkPathParameter("subagent_id", subagentId)
+                sdkPathParameter("subagent_id", subagentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -43,7 +43,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

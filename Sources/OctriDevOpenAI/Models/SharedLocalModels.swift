@@ -42,23 +42,23 @@ public struct LocalShellToolCallOutput: Codable {
         self.output = output
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LocalShellToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LocalShellToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension LocalShellToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension LocalShellToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, LocalShellToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        output = try container.sdkDecodeRequired(.output)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, LocalShellToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension LocalShellToolCallOutput {
-    public func encode(to encoder: Encoder) throws {
+public extension LocalShellToolCallOutput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -90,12 +90,12 @@ public struct LocalSkillParam: Codable {
     }
 }
 
-extension LocalSkillParam {
-    public init(from decoder: Decoder) throws {
+public extension LocalSkillParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.path = try container.sdkDecodeRequired(.path)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 
@@ -151,20 +151,20 @@ public struct LocalShellExecAction: Codable {
     }
 }
 
-extension LocalShellExecAction {
-    public init(from decoder: Decoder) throws {
+public extension LocalShellExecAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.env = try container.sdkDecodeRequired(.env)
-        self.timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
-        self.workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        type = try container.sdkDecodeRequired(.type)
+        command = try container.sdkDecodeRequired(.command)
+        env = try container.sdkDecodeRequired(.env)
+        timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
+        workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
-extension LocalShellExecAction {
-    public func encode(to encoder: Encoder) throws {
+public extension LocalShellExecAction {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(command, forKey: .command)
@@ -191,20 +191,20 @@ public struct LocalEnvironmentParam: Codable {
     public init(type: LocalEnvironmentParamType, skills: [LocalSkillParam]? = nil) throws {
         self.type = type
         self.skills = skills
-            try sdkValidateRawEnum("type", self.type, LocalEnvironmentParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LocalEnvironmentParamType.allCases.map(\.rawValue))
         if let value = self.skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension LocalEnvironmentParam {
-    public init(from decoder: Decoder) throws {
+public extension LocalEnvironmentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum("type", self.type, LocalEnvironmentParamType.allCases.map(\.rawValue))
-        if let value = self.skills {
+        type = try container.sdkDecodeRequired(.type)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum("type", type, LocalEnvironmentParamType.allCases.map(\.rawValue))
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
@@ -243,19 +243,19 @@ public struct LocalShellToolCall: Codable {
         self.callId = callId
         self.action = action
         self.status = status
-            try sdkValidateRawEnum("type", self.type, LocalShellToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LocalShellToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension LocalShellToolCall {
-    public init(from decoder: Decoder) throws {
+public extension LocalShellToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.status = try container.sdkDecodeRequired(.status)
-            try sdkValidateRawEnum("type", self.type, LocalShellToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        status = try container.sdkDecodeRequired(.status)
+        try sdkValidateRawEnum("type", type, LocalShellToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -270,15 +270,15 @@ public struct LocalShellToolParam: Codable {
 
     public init(type: LocalShellToolParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LocalShellToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LocalShellToolParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LocalShellToolParam {
-    public init(from decoder: Decoder) throws {
+public extension LocalShellToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LocalShellToolParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LocalShellToolParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -293,15 +293,15 @@ public struct LocalEnvironmentResource: Codable {
 
     public init(type: LocalEnvironmentResourceType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LocalEnvironmentResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LocalEnvironmentResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension LocalEnvironmentResource {
-    public init(from decoder: Decoder) throws {
+public extension LocalEnvironmentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LocalEnvironmentResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LocalEnvironmentResourceType.allCases.map(\.rawValue))
     }
 }
 

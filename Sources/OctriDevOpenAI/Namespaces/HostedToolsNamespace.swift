@@ -13,24 +13,25 @@ public class HostedToolsNamespace {
         self.config = config
     }
 
-/// Retrieves the hosted tool permission settings for a project. Use `project_id` to identify the project whose
-/// permissions you want to inspect. The response includes an enabled state for each hosted tool.
+    /// Retrieves the hosted tool permission settings for a project. Use `project_id` to identify the project whose
+    /// permissions you want to inspect. The response includes an enabled state for each hosted tool.
     ///
     /// Returns hosted tool permissions for a project.
     public func retrievePermissions(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectHostedToolPermissions {
-        return try await HostedToolsMethods.retrieveProjectHostedToolPermissions(
+        try await HostedToolsMethods.retrieveProjectHostedToolPermissions(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the hosted tool permissions for a project. Supply settings for the tools you want to change using
-/// `file_search`, `web_search`, `image_generation`, `mcp`, or `code_interpreter`. The response returns the project's
-/// resulting permission states.
+    /// Updates the hosted tool permissions for a project. Supply settings for the tools you want to change using
+    /// `file_search`, `web_search`, `image_generation`, `mcp`, or `code_interpreter`. The response returns the
+    /// project's
+    /// resulting permission states.
     ///
     /// Updates hosted tool permissions for a project.
     public func updatePermissions(
@@ -42,7 +43,7 @@ public class HostedToolsNamespace {
         codeInterpreter: HostedToolPermissionUpdate? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectHostedToolPermissions {
-        return try await HostedToolsMethods.updateProjectHostedToolPermissions(
+        try await HostedToolsMethods.updateProjectHostedToolPermissions(
             config: config,
             projectId: projectId,
             fileSearch: fileSearch,

@@ -15,18 +15,16 @@ public indirect enum AssistantsApiResponseFormatOption {
 }
 
 extension AssistantsApiResponseFormatOption: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -56,20 +54,28 @@ extension AssistantsApiResponseFormatOption: Codable {
 extension AssistantsApiResponseFormatOption {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseFormatText(try ResponseFormatText(from: decoder))
-        case "json_object": return .responseFormatJsonObject(try ResponseFormatJsonObject(from: decoder))
-        case "json_schema": return .responseFormatJsonSchema(try ResponseFormatJsonSchema(from: decoder))
-        default: return nil
+        case "text": try .responseFormatText(ResponseFormatText(from: decoder))
+        case "json_object": try .responseFormatJsonObject(ResponseFormatJsonObject(from: decoder))
+        case "json_schema": try .responseFormatJsonSchema(ResponseFormatJsonSchema(from: decoder))
+        default: nil
         }
     }
 }
 
 extension AssistantsApiResponseFormatOption {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(ResponseFormatText.self) { return .responseFormatText(value) }
-        if let value = try? container.decode(ResponseFormatJsonObject.self) { return .responseFormatJsonObject(value) }
-        if let value = try? container.decode(ResponseFormatJsonSchema.self) { return .responseFormatJsonSchema(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(ResponseFormatText.self) {
+            return .responseFormatText(value)
+        }
+        if let value = try? container.decode(ResponseFormatJsonObject.self) {
+            return .responseFormatJsonObject(value)
+        }
+        if let value = try? container.decode(ResponseFormatJsonSchema.self) {
+            return .responseFormatJsonSchema(value)
+        }
         return nil
     }
 }
@@ -84,7 +90,6 @@ public indirect enum AssistantsApiToolChoiceOption {
 }
 
 extension AssistantsApiToolChoiceOption: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -125,10 +130,10 @@ public struct AssistantsNamedToolChoiceFunction: Codable {
     }
 }
 
-extension AssistantsNamedToolChoiceFunction {
-    public init(from decoder: Decoder) throws {
+public extension AssistantsNamedToolChoiceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -150,11 +155,11 @@ public struct AssistantsNamedToolChoice: Codable {
     }
 }
 
-extension AssistantsNamedToolChoice {
-    public init(from decoder: Decoder) throws {
+public extension AssistantsNamedToolChoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeIfPresent(.function)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeIfPresent(.function)
     }
 }
 

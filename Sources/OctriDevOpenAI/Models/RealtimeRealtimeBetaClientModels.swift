@@ -35,12 +35,12 @@ public struct RealtimeBetaClientEventSessionUpdate: Codable {
     }
 }
 
-extension RealtimeBetaClientEventSessionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventSessionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -64,11 +64,11 @@ public struct RealtimeBetaClientEventOutputAudioBufferClear: Codable {
     }
 }
 
-extension RealtimeBetaClientEventOutputAudioBufferClear {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventOutputAudioBufferClear {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -96,12 +96,12 @@ public struct RealtimeBetaClientEventResponseCancel: Codable {
     }
 }
 
-extension RealtimeBetaClientEventResponseCancel {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventResponseCancel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.responseId = try container.sdkDecodeIfPresent(.responseId)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        responseId = try container.sdkDecodeIfPresent(.responseId)
     }
 }
 
@@ -131,12 +131,12 @@ public struct RealtimeBetaClientEventTranscriptionSessionUpdate: Codable {
     }
 }
 
-extension RealtimeBetaClientEventTranscriptionSessionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventTranscriptionSessionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -167,12 +167,12 @@ public struct RealtimeBetaClientEventInputAudioBufferAppend: Codable {
     }
 }
 
-extension RealtimeBetaClientEventInputAudioBufferAppend {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventInputAudioBufferAppend {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -216,14 +216,14 @@ public struct RealtimeBetaClientEventConversationItemCreate: Codable {
     }
 }
 
-extension RealtimeBetaClientEventConversationItemCreate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventConversationItemCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.previousItemId = try container.sdkDecodeIfPresent(.previousItemId)
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        previousItemId = try container.sdkDecodeIfPresent(.previousItemId)
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -254,12 +254,12 @@ public struct RealtimeBetaClientEventConversationItemRetrieve: Codable {
     }
 }
 
-extension RealtimeBetaClientEventConversationItemRetrieve {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventConversationItemRetrieve {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -282,11 +282,11 @@ public struct RealtimeBetaClientEventInputAudioBufferClear: Codable {
     }
 }
 
-extension RealtimeBetaClientEventInputAudioBufferClear {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventInputAudioBufferClear {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -331,14 +331,14 @@ public struct RealtimeBetaClientEventConversationItemTruncate: Codable {
     }
 }
 
-extension RealtimeBetaClientEventConversationItemTruncate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventConversationItemTruncate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -364,11 +364,11 @@ public struct RealtimeBetaClientEventInputAudioBufferCommit: Codable {
     }
 }
 
-extension RealtimeBetaClientEventInputAudioBufferCommit {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventInputAudioBufferCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -402,12 +402,12 @@ public struct RealtimeBetaClientEventResponseCreate: Codable {
     }
 }
 
-extension RealtimeBetaClientEventResponseCreate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventResponseCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.response = try container.sdkDecodeIfPresent(.response)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        response = try container.sdkDecodeIfPresent(.response)
     }
 }
 
@@ -435,12 +435,12 @@ public struct RealtimeBetaClientEventConversationItemDelete: Codable {
     }
 }
 
-extension RealtimeBetaClientEventConversationItemDelete {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaClientEventConversationItemDelete {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 

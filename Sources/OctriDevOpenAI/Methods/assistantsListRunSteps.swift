@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order`
     /// to control their order by creation time.
     ///
@@ -33,7 +33,7 @@ extension AssistantsMethods {
     ///     `step_details.tool_calls[*].file_search.results[*].content` to fetch the
     ///     file search result content. See the file search tool documentation for more
     ///     information.
-    public static func listRunSteps(
+    static func listRunSteps(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -51,7 +51,7 @@ extension AssistantsMethods {
                 sdkPathParameter("thread_id", threadId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/steps"
+                "/steps",
             ].joined(),
             config: config,
             query: [
@@ -64,7 +64,8 @@ extension AssistantsMethods {
             decoder: .json,
             operationId: "listRunSteps",
             options: requestOptions,
-            errors: ["429": ErrorResponse.self])
+            errors: ["429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -93,7 +94,7 @@ extension AssistantsMethods {
     ///     `step_details.tool_calls[*].file_search.results[*].content` to fetch the
     ///     file search result content. See the file search tool documentation for more
     ///     information.
-    public static func listRunStepsPaginated(
+    static func listRunStepsPaginated(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -119,13 +120,13 @@ extension AssistantsMethods {
         ) { $0.items }
     }
 
-    public struct ListRunStepsPage {
+    struct ListRunStepsPage {
         public let data: ListRunStepsResponse
         public let items: [RunStepObject]
         public let hasMore: Bool
     }
 
-    public static func listRunStepsPages(
+    static func listRunStepsPages(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -136,7 +137,7 @@ extension AssistantsMethods {
         include: [ListRunStepsInclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRunStepsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listRunSteps(
@@ -151,11 +152,17 @@ extension AssistantsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListRunStepsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

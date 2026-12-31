@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LiveMethods {
+public extension LiveMethods {
     /// Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension LiveMethods {
     ///     prefix.
     ///   - targetUri: Nonblank URI for the SIP Refer-To header, such as
     ///     tel:+14155550123 or sip:agent@example.com.
-    public static func referLiveSession(
+    static func referLiveSession(
         config: ClientConfig,
         sessionId: String,
         targetUri: TargetUri,
@@ -48,7 +48,7 @@ extension LiveMethods {
     ///     prefix.
     ///   - statusCode: SIP rejection status sent to the caller. This field is
     ///     required.
-    public static func rejectLiveSession(
+    static func rejectLiveSession(
         config: ClientConfig,
         sessionId: String,
         statusCode: Int,
@@ -77,7 +77,7 @@ struct ReferLiveSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.targetUri, forKey: SdkCodingKey("target_uri"))
+        try keyedContainer.encode(targetUri, forKey: SdkCodingKey("target_uri"))
     }
 }
 
@@ -86,6 +86,6 @@ struct RejectLiveSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.statusCode, forKey: SdkCodingKey("status_code"))
+        try keyedContainer.encode(statusCode, forKey: SdkCodingKey("status_code"))
     }
 }

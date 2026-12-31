@@ -11,7 +11,6 @@ public indirect enum TokenCountsBodyInput {
 }
 
 extension TokenCountsBodyInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -57,11 +56,11 @@ public struct TokenCountsResource: Codable, SdkResource {
     }
 }
 
-extension TokenCountsResource {
-    public init(from decoder: Decoder) throws {
+public extension TokenCountsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        object = try container.sdkDecodeRequired(.object)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
     }
 }
 
@@ -159,26 +158,26 @@ public struct TokenCountsBody: Codable {
     }
 }
 
-extension TokenCountsBody {
-    public init(from decoder: Decoder) throws {
+public extension TokenCountsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.personality = try container.sdkDecodeIfPresent(.personality)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        model = try container.sdkDecodeIfPresent(.model)
+        input = try container.sdkDecodeIfPresent(.input)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        text = try container.sdkDecodeIfPresent(.text)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        personality = try container.sdkDecodeIfPresent(.personality)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
     }
 }
 
-extension TokenCountsBody {
-    public func encode(to encoder: Encoder) throws {
+public extension TokenCountsBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(input, forKey: .input)

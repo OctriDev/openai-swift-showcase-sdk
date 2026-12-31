@@ -37,14 +37,14 @@ public struct VoiceConsentResource: Codable, SdkResource {
     }
 }
 
-extension VoiceConsentResource {
-    public init(from decoder: Decoder) throws {
+public extension VoiceConsentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.language = try container.sdkDecodeRequired(.language)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        language = try container.sdkDecodeRequired(.language)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -110,19 +110,19 @@ public struct TranscriptionSegment: Codable {
     }
 }
 
-extension TranscriptionSegment {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptionSegment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.seek = try container.sdkDecodeRequired(.seek)
-        self.start = try container.sdkDecodeRequired(.start)
-        self.end = try container.sdkDecodeRequired(.end)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.tokens = try container.sdkDecodeRequired(.tokens)
-        self.temperature = try container.sdkDecodeRequired(.temperature)
-        self.avgLogprob = try container.sdkDecodeRequired(.avgLogprob)
-        self.compressionRatio = try container.sdkDecodeRequired(.compressionRatio)
-        self.noSpeechProb = try container.sdkDecodeRequired(.noSpeechProb)
+        id = try container.sdkDecodeRequired(.id)
+        seek = try container.sdkDecodeRequired(.seek)
+        start = try container.sdkDecodeRequired(.start)
+        end = try container.sdkDecodeRequired(.end)
+        text = try container.sdkDecodeRequired(.text)
+        tokens = try container.sdkDecodeRequired(.tokens)
+        temperature = try container.sdkDecodeRequired(.temperature)
+        avgLogprob = try container.sdkDecodeRequired(.avgLogprob)
+        compressionRatio = try container.sdkDecodeRequired(.compressionRatio)
+        noSpeechProb = try container.sdkDecodeRequired(.noSpeechProb)
     }
 }
 

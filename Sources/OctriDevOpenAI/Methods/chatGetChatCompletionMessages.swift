@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChatMethods {
+public extension ChatMethods {
     /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
     /// parameter set to `true` will be returned.
     ///
@@ -18,7 +18,7 @@ extension ChatMethods {
     ///   - limit: Number of messages to retrieve.
     ///   - order: Sort order for messages by timestamp. Use `asc` for ascending order
     ///     or `desc` for descending order. Defaults to `asc`.
-    public static func getChatCompletionMessages(
+    static func getChatCompletionMessages(
         config: ClientConfig,
         completionId: String,
         after: String? = nil,
@@ -42,8 +42,9 @@ extension ChatMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
-            ])
+                "500": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension ChatMethods {
     ///   - limit: Number of messages to retrieve.
     ///   - order: Sort order for messages by timestamp. Use `asc` for ascending order
     ///     or `desc` for descending order. Defaults to `asc`.
-    public static func getChatCompletionMessagesPaginated(
+    static func getChatCompletionMessagesPaginated(
         config: ClientConfig,
         completionId: String,
         after: String? = nil,
@@ -77,13 +78,13 @@ extension ChatMethods {
         ) { $0.items }
     }
 
-    public struct GetChatCompletionMessagesPage {
+    struct GetChatCompletionMessagesPage {
         public let data: ChatCompletionMessageList
         public let items: [ChatCompletionMessageListDataItem]
         public let hasMore: Bool
     }
 
-    public static func getChatCompletionMessagesPages(
+    static func getChatCompletionMessagesPages(
         config: ClientConfig,
         completionId: String,
         after: String? = nil,
@@ -91,7 +92,7 @@ extension ChatMethods {
         order: GetChatCompletionMessagesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetChatCompletionMessagesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await getChatCompletionMessages(
@@ -103,13 +104,19 @@ extension ChatMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     GetChatCompletionMessagesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

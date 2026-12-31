@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDecision")
         let actual = try await client.decisions.create(
-                    model: "model",
-                    input: example.argument("input"),
-                    questions: example.argument("questions"),
-                    safetyIdentifier: "safety_identifier",
-                    promptCacheKey: "prompt_cache_key",
-                    promptCacheOptions: example.argument("promptCacheOptions")
-                )
+            model: "model",
+            input: example.argument("input"),
+            questions: example.argument("questions"),
+            safetyIdentifier: "safety_identifier",
+            promptCacheKey: "prompt_cache_key",
+            promptCacheOptions: example.argument("promptCacheOptions")
+        )
         try example.expect(actual)
     }
 }

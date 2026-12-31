@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// Activates certificates at the organization level. Provide the certificate IDs in `certificate_ids`; the
     /// operation activates them atomically and idempotently. You can activate up to 10 certificates in a single
     /// request.
@@ -18,7 +18,7 @@ extension CertificatesMethods {
     /// - Parameters:
     ///   - certificateIds: Required array value serialized in the `certificate_ids`
     ///     wire field.
-    public static func activateCertificatesForOrganization(
+    static func activateCertificatesForOrganization(
         config: ClientConfig,
         certificateIds: [String],
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension CertificatesMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension CertificatesMethods {
     ///   - projectId: The ID of the project.
     ///   - certificateIds: Required array value serialized in the `certificate_ids`
     ///     wire field.
-    public static func activateCertificatesForProject(
+    static func activateCertificatesForProject(
         config: ClientConfig,
         projectId: String,
         certificateIds: [String],
@@ -79,7 +79,7 @@ extension CertificatesMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -91,7 +91,7 @@ struct ActivateCertificatesForOrganizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.certificateIds, forKey: SdkCodingKey("certificate_ids"))
+        try keyedContainer.encode(certificateIds, forKey: SdkCodingKey("certificate_ids"))
     }
 }
 
@@ -100,6 +100,6 @@ struct ActivateCertificatesForProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.certificateIds, forKey: SdkCodingKey("certificate_ids"))
+        try keyedContainer.encode(certificateIds, forKey: SdkCodingKey("certificate_ids"))
     }
 }

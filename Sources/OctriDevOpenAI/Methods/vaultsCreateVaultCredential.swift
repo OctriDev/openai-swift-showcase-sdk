@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Creates a vault credential. Secret values are write-only and are never returned. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -18,7 +18,7 @@ extension VaultsMethods {
     ///   - auth: The authentication method and write-only secret values to store.
     ///   - metadata: Up to 16 string key-value pairs, with keys up to 64 and values
     ///     up to 512 characters. Defaults to an empty map.
-    public static func createVaultCredential(
+    static func createVaultCredential(
         config: ClientConfig,
         vaultId: String,
         name: String,
@@ -26,9 +26,9 @@ extension VaultsMethods {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        try validateLength("name", name, min: 1, max: 1048576)
+        try validateLength("name", name, min: 1, max: 1_048_576)
 
         let requestBody = CreateVaultCredentialRequestBody(name: name, auth: auth, metadata: metadata)
 
@@ -47,7 +47,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,15 +59,15 @@ extension VaultsMethods {
     /// - Parameters:
     ///   - vaultId: The ID of the vault.
     ///   - credentialId: The ID of the vault credential.
-    public static func retrieveVaultCredential(
+    static func retrieveVaultCredential(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        try validateLength("credential_id", credentialId, min: 0, max: 1048576)
+        try validateLength("credential_id", credentialId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<VaultCredentialResource> = try await sdkRequest(
             "GET",
@@ -75,7 +75,7 @@ extension VaultsMethods {
                 "/vaults/",
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
-                sdkPathParameter("credential_id", credentialId)
+                sdkPathParameter("credential_id", credentialId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -88,7 +88,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,8 +102,8 @@ struct CreateVaultCredentialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.auth, forKey: SdkCodingKey("auth"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(auth, forKey: SdkCodingKey("auth"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createInvites")
         let actual = try await client.invites.create(
-                    email: "user@example.com",
-                    role: example.argument("role"),
-                    projects: example.argument("projects")
-                )
+            email: "user@example.com",
+            role: example.argument("role"),
+            projects: example.argument("projects")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createInvites", "400")
         await example.expectError(400) {
-        try await client.invites.create(
-                    email: "user@example.com",
-                    role: example.argument("role"),
-                    projects: example.argument("projects")
-                )
+            try await client.invites.create(
+                email: "user@example.com",
+                role: example.argument("role"),
+                projects: example.argument("projects")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteInvite")
         let actual = try await client.invites.delete(
-                    inviteId: "invite-1"
-                )
+            inviteId: "invite-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteInvite", "400")
         await example.expectError(400) {
-        try await client.invites.delete(
-                    inviteId: "invite-1"
-                )
+            try await client.invites.delete(
+                inviteId: "invite-1"
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listInvites")
         let actual = try await client.invites.list(
-                    limit: 20,
-                    after: "after"
-                )
+            limit: 20,
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listInvites", "400")
         await example.expectError(400) {
-        try await client.invites.list(
-                    limit: 20,
-                    after: "after"
-                )
+            try await client.invites.list(
+                limit: 20,
+                after: "after"
+            )
         }
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveInvite")
         let actual = try await client.invites.retrieve(
-                    inviteId: "invite-1"
-                )
+            inviteId: "invite-1"
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveInvite", "400")
         await example.expectError(400) {
-        try await client.invites.retrieve(
-                    inviteId: "invite-1"
-                )
+            try await client.invites.retrieve(
+                inviteId: "invite-1"
+            )
         }
     }
 }

@@ -7,19 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsNamespace {
-/// Creates a thread that can contain messages and resources for assistant tools. Provide `messages` to seed the thread,
-/// or `tool_resources` to make files or vector stores available to tools. You can also attach structured `metadata` to
-/// the thread.
+public extension AssistantsNamespace {
+    /// Creates a thread that can contain messages and resources for assistant tools. Provide `messages` to seed the
+    /// thread,
+    /// or `tool_resources` to make files or vector stores available to tools. You can also attach structured `metadata`
+    /// to
+    /// the thread.
     ///
     /// Create a thread.
-    public func createThread(
+    func createThread(
         messages: [CreateMessageRequest]? = nil,
         toolResources: CreateThreadRequestToolResources? = nil,
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadObject {
-        return try await AssistantsMethods.createThread(
+        try await AssistantsMethods.createThread(
             config: config,
             messages: messages,
             toolResources: toolResources,
@@ -28,58 +30,58 @@ extension AssistantsNamespace {
         )
     }
 
-/// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
-/// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
-/// remain queued or in progress, so check its status to track completion.
+    /// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
+    /// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
+    /// remain queued or in progress, so check its status to track completion.
     ///
     /// Create a thread and run it in one request.
-    public func createThreadAndRun(
+    func createThreadAndRun(
         options: AssistantsMethods.CreateThreadAndRunOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.createThreadAndRun(
+        try await AssistantsMethods.createThreadAndRun(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
-/// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
-/// remain queued or in progress, so check its status to track completion.
+    /// Creates a thread and starts an assistant run in one request. Supply `assistant_id` and optionally configure the
+    /// thread, model, tools, sampling, and token limits; `stream` returns run events as server-sent events. The run can
+    /// remain queued or in progress, so check its status to track completion.
     ///
     /// Create a thread and run it in one request.
-    public func createThreadAndRunStream(
+    func createThreadAndRunStream(
         options: AssistantsMethods.CreateThreadAndRunStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<AssistantStreamEvent, Swift.Error> {
-        return try await AssistantsMethods.createThreadAndRunStream(
+        try await AssistantsMethods.createThreadAndRunStream(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a thread and its associated details. Use the thread's identifier to fetch its creation timestamp, tool
-/// resources, and metadata.
+    /// Retrieves a thread and its associated details. Use the thread's identifier to fetch its creation timestamp, tool
+    /// resources, and metadata.
     ///
     /// Retrieves a thread.
-    public func getThread(threadId: String, requestOptions: RequestOptions? = nil) async throws -> ThreadObject {
-        return try await AssistantsMethods.getThread(config: config, threadId: threadId, requestOptions: requestOptions)
+    func getThread(threadId: String, requestOptions: RequestOptions? = nil) async throws -> ThreadObject {
+        try await AssistantsMethods.getThread(config: config, threadId: threadId, requestOptions: requestOptions)
     }
 
-/// Updates the configurable details of a thread. Supply `metadata` to attach structured key-value pairs, or
-/// `tool_resources` to provide resources for the assistant's tools. The thread identifier selects which thread to
-/// update.
+    /// Updates the configurable details of a thread. Supply `metadata` to attach structured key-value pairs, or
+    /// `tool_resources` to provide resources for the assistant's tools. The thread identifier selects which thread to
+    /// update.
     ///
     /// Modifies a thread.
-    public func modifyThread(
+    func modifyThread(
         threadId: String,
         toolResources: ModifyThreadRequestToolResources? = nil,
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadObject {
-        return try await AssistantsMethods.modifyThread(
+        try await AssistantsMethods.modifyThread(
             config: config,
             threadId: threadId,
             toolResources: toolResources,
@@ -88,25 +90,27 @@ extension AssistantsNamespace {
         )
     }
 
-/// Deletes a thread. Use the thread's identifier to select the thread to remove; the response confirms the deletion.
+    /// Deletes a thread. Use the thread's identifier to select the thread to remove; the response confirms the
+    /// deletion.
     ///
     /// Delete a thread.
-    public func deleteThread(
+    func deleteThread(
         threadId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteThreadResponse {
-        return try await AssistantsMethods.deleteThread(
+        try await AssistantsMethods.deleteThread(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order` to
-/// control their creation-time order. Use `after` or `before` cursors to navigate the results.
+    /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order`
+    /// to
+    /// control their creation-time order. Use `after` or `before` cursors to navigate the results.
     ///
     /// Returns a list of messages for a given thread.
-    public func listMessages(
+    func listMessages(
         threadId: String,
         limit: Int? = nil,
         order: ListMessagesOrder? = nil,
@@ -115,7 +119,7 @@ extension AssistantsNamespace {
         runId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMessagesResponse {
-        return try await AssistantsMethods.listMessages(
+        try await AssistantsMethods.listMessages(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -127,11 +131,12 @@ extension AssistantsNamespace {
         )
     }
 
-/// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order` to
-/// control their creation-time order. Use `after` or `before` cursors to navigate the results.
+    /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order`
+    /// to
+    /// control their creation-time order. Use `after` or `before` cursors to navigate the results.
     ///
     /// Returns a list of messages for a given thread.
-    public func listMessagesPaginated(
+    func listMessagesPaginated(
         threadId: String,
         limit: Int? = nil,
         order: ListMessagesOrder? = nil,
@@ -140,7 +145,7 @@ extension AssistantsNamespace {
         runId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MessageObject, Swift.Error> {
-        return AssistantsMethods.listMessagesPaginated(
+        AssistantsMethods.listMessagesPaginated(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -153,12 +158,13 @@ extension AssistantsNamespace {
     }
 }
 
-extension AssistantsNamespace {
-/// Creates a message in a thread. Provide the message `role` and `content`, and optionally include file attachments or
-/// metadata. Use this operation to add a user or assistant message to an existing conversation thread.
+public extension AssistantsNamespace {
+    /// Creates a message in a thread. Provide the message `role` and `content`, and optionally include file attachments
+    /// or
+    /// metadata. Use this operation to add a user or assistant message to an existing conversation thread.
     ///
     /// Create a message.
-    public func createMessage(
+    func createMessage(
         threadId: String,
         role: CreateMessageRequestRole,
         content: CreateMessageRequestContent,
@@ -166,7 +172,7 @@ extension AssistantsNamespace {
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageObject {
-        return try await AssistantsMethods.createMessage(
+        try await AssistantsMethods.createMessage(
             config: config,
             threadId: threadId,
             role: role,
@@ -177,16 +183,16 @@ extension AssistantsNamespace {
         )
     }
 
-/// Retrieves a message from a thread. Provide both identifiers to select the thread and the message whose role,
-/// content, status, and associated details you need.
+    /// Retrieves a message from a thread. Provide both identifiers to select the thread and the message whose role,
+    /// content, status, and associated details you need.
     ///
     /// Retrieve a message.
-    public func getMessage(
+    func getMessage(
         threadId: String,
         messageId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageObject {
-        return try await AssistantsMethods.getMessage(
+        try await AssistantsMethods.getMessage(
             config: config,
             threadId: threadId,
             messageId: messageId,
@@ -194,18 +200,19 @@ extension AssistantsNamespace {
         )
     }
 
-/// Updates the metadata attached to a message in a thread. Provide the thread and message identifiers to select the
-/// message, then supply metadata key-value pairs to change. Use this operation when you need to update message metadata
-/// without changing its content.
+    /// Updates the metadata attached to a message in a thread. Provide the thread and message identifiers to select the
+    /// message, then supply metadata key-value pairs to change. Use this operation when you need to update message
+    /// metadata
+    /// without changing its content.
     ///
     /// Modifies a message.
-    public func modifyMessage(
+    func modifyMessage(
         threadId: String,
         messageId: String,
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageObject {
-        return try await AssistantsMethods.modifyMessage(
+        try await AssistantsMethods.modifyMessage(
             config: config,
             threadId: threadId,
             messageId: messageId,
@@ -214,16 +221,16 @@ extension AssistantsNamespace {
         )
     }
 
-/// Deletes a message from a thread. Provide both identifiers to select the thread and the message to remove; the
-/// response confirms the deletion.
+    /// Deletes a message from a thread. Provide both identifiers to select the thread and the message to remove; the
+    /// response confirms the deletion.
     ///
     /// Deletes a message.
-    public func deleteMessage(
+    func deleteMessage(
         threadId: String,
         messageId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteMessageResponse {
-        return try await AssistantsMethods.deleteMessage(
+        try await AssistantsMethods.deleteMessage(
             config: config,
             threadId: threadId,
             messageId: messageId,
@@ -231,12 +238,12 @@ extension AssistantsNamespace {
         )
     }
 
-/// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
-/// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
-/// state.
+    /// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
+    /// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
+    /// state.
     ///
     /// Returns a list of runs belonging to a thread.
-    public func listRuns(
+    func listRuns(
         threadId: String,
         limit: Int? = nil,
         order: ListRunsOrder? = nil,
@@ -244,7 +251,7 @@ extension AssistantsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRunsResponse {
-        return try await AssistantsMethods.listRuns(
+        try await AssistantsMethods.listRuns(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -255,12 +262,12 @@ extension AssistantsNamespace {
         )
     }
 
-/// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
-/// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
-/// state.
+    /// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
+    /// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
+    /// state.
     ///
     /// Returns a list of runs belonging to a thread.
-    public func listRunsPaginated(
+    func listRunsPaginated(
         threadId: String,
         limit: Int? = nil,
         order: ListRunsOrder? = nil,
@@ -268,7 +275,7 @@ extension AssistantsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RunObject, Swift.Error> {
-        return AssistantsMethods.listRunsPaginated(
+        AssistantsMethods.listRunsPaginated(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -279,28 +286,28 @@ extension AssistantsNamespace {
         )
     }
 
-/// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
-/// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
-/// submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+    /// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
+    /// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
+    /// submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
     ///
     /// Create a run.
-    public func createRun(
+    func createRun(
         options: AssistantsMethods.CreateRunOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.createRun(config: config, options: options, requestOptions: requestOptions)
+        try await AssistantsMethods.createRun(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
-/// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
-/// submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+    /// Creates a run on a thread using the specified assistant. Supply `assistant_id` and optionally override the
+    /// assistant’s model, instructions, tools, or generation settings for this run. If the run requires tool outputs,
+    /// submit them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
     ///
     /// Create a run.
-    public func createRunStream(
+    func createRunStream(
         options: AssistantsMethods.CreateRunStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<AssistantStreamEvent, Swift.Error> {
-        return try await AssistantsMethods.createRunStream(
+        try await AssistantsMethods.createRunStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -308,17 +315,17 @@ extension AssistantsNamespace {
     }
 }
 
-extension AssistantsNamespace {
-/// Retrieves a run associated with a thread. Use the thread and run IDs to inspect the run’s current status,
-/// timestamps, and any required action or error.
+public extension AssistantsNamespace {
+    /// Retrieves a run associated with a thread. Use the thread and run IDs to inspect the run’s current status,
+    /// timestamps, and any required action or error.
     ///
     /// Retrieves a run.
-    public func getRun(
+    func getRun(
         threadId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.getRun(
+        try await AssistantsMethods.getRun(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -326,17 +333,17 @@ extension AssistantsNamespace {
         )
     }
 
-/// Updates the metadata attached to a run. Send the key-value pairs you want associated with the run; the metadata
-/// object supports up to 16 pairs, with string values and keys of up to 64 characters.
+    /// Updates the metadata attached to a run. Send the key-value pairs you want associated with the run; the metadata
+    /// object supports up to 16 pairs, with string values and keys of up to 64 characters.
     ///
     /// Modifies a run.
-    public func modifyRun(
+    func modifyRun(
         threadId: String,
         runId: String,
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.modifyRun(
+        try await AssistantsMethods.modifyRun(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -345,16 +352,17 @@ extension AssistantsNamespace {
         )
     }
 
-/// Cancels a run that is in progress on a thread. Use this operation when you need to stop the run before it completes;
-/// the returned run object reports its current status.
+    /// Cancels a run that is in progress on a thread. Use this operation when you need to stop the run before it
+    /// completes;
+    /// the returned run object reports its current status.
     ///
     /// Cancels a run that is `in_progress`.
-    public func cancelRun(
+    func cancelRun(
         threadId: String,
         runId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.cancelRun(
+        try await AssistantsMethods.cancelRun(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -362,11 +370,12 @@ extension AssistantsNamespace {
         )
     }
 
-/// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order` to
-/// control their order by creation time.
+    /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order`
+    /// to
+    /// control their order by creation time.
     ///
     /// Returns a list of run steps belonging to a run.
-    public func listRunSteps(
+    func listRunSteps(
         threadId: String,
         runId: String,
         limit: Int? = nil,
@@ -376,7 +385,7 @@ extension AssistantsNamespace {
         include: [ListRunStepsInclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRunStepsResponse {
-        return try await AssistantsMethods.listRunSteps(
+        try await AssistantsMethods.listRunSteps(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -389,11 +398,12 @@ extension AssistantsNamespace {
         )
     }
 
-/// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order` to
-/// control their order by creation time.
+    /// Lists the steps belonging to a run on a thread. Use cursor parameters to page through the steps, and set `order`
+    /// to
+    /// control their order by creation time.
     ///
     /// Returns a list of run steps belonging to a run.
-    public func listRunStepsPaginated(
+    func listRunStepsPaginated(
         threadId: String,
         runId: String,
         limit: Int? = nil,
@@ -403,7 +413,7 @@ extension AssistantsNamespace {
         include: [ListRunStepsInclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RunStepObject, Swift.Error> {
-        return AssistantsMethods.listRunStepsPaginated(
+        AssistantsMethods.listRunStepsPaginated(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -416,18 +426,18 @@ extension AssistantsNamespace {
         )
     }
 
-/// Retrieves a specific step from a run on a thread. Use `include[]` to request file search result content when the
-/// step contains file search tool calls.
+    /// Retrieves a specific step from a run on a thread. Use `include[]` to request file search result content when the
+    /// step contains file search tool calls.
     ///
     /// Retrieves a run step.
-    public func getRunStep(
+    func getRunStep(
         threadId: String,
         runId: String,
         stepId: String,
         include: [GetRunStepInclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunStepObject {
-        return try await AssistantsMethods.getRunStep(
+        try await AssistantsMethods.getRunStep(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -437,20 +447,21 @@ extension AssistantsNamespace {
         )
     }
 
-/// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool calls in
-/// one request so the run can continue. Set `stream` to receive run events as server-sent events.
+    /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool
+    /// calls in
+    /// one request so the run can continue. Set `stream` to receive run events as server-sent events.
     ///
     /// When a run has the `status: "requires_action"` and `required_action.type` is `submit_tool_outputs`, this
     /// endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be
     /// submitted in a single request.
-    public func submitToolOutputsToRun(
+    func submitToolOutputsToRun(
         threadId: String,
         runId: String,
         toolOutputs: [SubmitToolOutputsRunRequestToolOutputsItem],
         stream: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunObject {
-        return try await AssistantsMethods.submitAssistantsToolOutputsToRun(
+        try await AssistantsMethods.submitAssistantsToolOutputsToRun(
             config: config,
             threadId: threadId,
             runId: runId,
@@ -460,19 +471,20 @@ extension AssistantsNamespace {
         )
     }
 
-/// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool calls in
-/// one request so the run can continue. Set `stream` to receive run events as server-sent events.
+    /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool
+    /// calls in
+    /// one request so the run can continue. Set `stream` to receive run events as server-sent events.
     ///
     /// When a run has the `status: "requires_action"` and `required_action.type` is `submit_tool_outputs`, this
     /// endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be
     /// submitted in a single request.
-    public func submitToolOutputsToRunStream(
+    func submitToolOutputsToRunStream(
         threadId: String,
         runId: String,
         toolOutputs: [SubmitToolOutputsRunRequestToolOutputsItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<AssistantStreamEvent, Swift.Error> {
-        return try await AssistantsMethods.submitAssistantsToolOutputsToRunStream(
+        try await AssistantsMethods.submitAssistantsToolOutputsToRunStream(
             config: config,
             threadId: threadId,
             runId: runId,

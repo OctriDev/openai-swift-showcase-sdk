@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Updates the name or metadata of an active vault. Omitted fields remain unchanged. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -19,17 +19,17 @@ extension VaultsMethods {
     ///   - name: A replacement name. Omit to leave unchanged, or pass null to clear
     ///     it. The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes
     ///     after trimming.
-    public static func updateVault(
+    static func updateVault(
         config: ClientConfig,
         vaultId: String,
         metadata: [String: String]? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        if let name = name {
-            try validateLength("name", name, min: 1, max: 1048576)
+        if let name {
+            try validateLength("name", name, min: 1, max: 1_048_576)
         }
 
         let requestBody = UpdateVaultRequestBody(metadata: metadata, name: name)
@@ -49,7 +49,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -65,8 +65,8 @@ extension VaultsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
         }
     }
 
@@ -75,12 +75,12 @@ extension VaultsMethods {
     ///
     /// - Parameters:
     ///   - vaultId: The ID of the vault.
-    public static func deleteVault(
+    static func deleteVault(
         config: ClientConfig,
         vaultId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedVaultResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<DeletedVaultResource> = try await sdkRequest(
             "DELETE",
@@ -96,7 +96,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

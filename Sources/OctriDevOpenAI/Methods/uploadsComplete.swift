@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UploadsMethods {
+public extension UploadsMethods {
     /// Completes an upload by assembling its parts into a file that can be used on the platform. Supply the ordered
     /// part IDs and optionally an MD5 checksum; the total uploaded bytes must match the byte count specified when
     /// creating the upload. No more parts can be added after completion.
@@ -25,7 +25,7 @@ extension UploadsMethods {
     ///   - partIds: The ordered list of Part IDs.
     ///   - md5: The optional md5 checksum for the file contents to verify if the
     ///     bytes uploaded matches what you expect.
-    public static func completeUpload(
+    static func completeUpload(
         config: ClientConfig,
         uploadId: String,
         partIds: [String],
@@ -47,7 +47,7 @@ extension UploadsMethods {
                 "404": ErrorResponse.self,
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -60,7 +60,7 @@ struct CompleteUploadRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.partIds, forKey: SdkCodingKey("part_ids"))
-        try keyedContainer.encodeIfPresent(self.md5, forKey: SdkCodingKey("md5"))
+        try keyedContainer.encode(partIds, forKey: SdkCodingKey("part_ids"))
+        try keyedContainer.encodeIfPresent(md5, forKey: SdkCodingKey("md5"))
     }
 }

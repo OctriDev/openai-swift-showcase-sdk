@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// End an active Realtime API call, whether it was initiated over SIP or WebRTC.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension RealtimeMethods {
     ///     in the `realtime.call.incoming` webhook. For WebRTC sessions, reuse the call
     ///     ID returned in the `Location` header when creating the call with `POST
     ///     /v1/realtime/calls`.
-    public static func hangupRealtimeCall(
+    static func hangupRealtimeCall(
         config: ClientConfig,
         callId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension RealtimeMethods {
     ///     `realtime.call.incoming` webhook.
     ///   - targetUri: URI that should appear in the SIP Refer-To header. Supports
     ///     values like `tel:+14155550123` or `sip:agent@example.com`.
-    public static func referRealtimeCall(
+    static func referRealtimeCall(
         config: ClientConfig,
         callId: String,
         targetUri: String,
@@ -66,6 +66,6 @@ struct ReferRealtimeCallRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.targetUri, forKey: SdkCodingKey("target_uri"))
+        try keyedContainer.encode(targetUri, forKey: SdkCodingKey("target_uri"))
     }
 }

@@ -11,14 +11,11 @@ public indirect enum VoiceIdsOrCustomVoice {
 }
 
 extension VoiceIdsOrCustomVoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,7 +47,9 @@ extension VoiceIdsOrCustomVoice {
 
 extension VoiceIdsOrCustomVoice {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VoiceIdsShared.self) { return .voiceIdsShared(value) }
+        if let value = try? container.decode(VoiceIdsShared.self) {
+            return .voiceIdsShared(value)
+        }
         if let value = try? container.decode(VoiceIdsOrCustomVoiceObject.self) {
             return .voiceIdsOrCustomVoiceObject(value)
         }
@@ -75,9 +74,9 @@ public struct VoiceIdsOrCustomVoiceObject: Codable {
     }
 }
 
-extension VoiceIdsOrCustomVoiceObject {
-    public init(from decoder: Decoder) throws {
+public extension VoiceIdsOrCustomVoiceObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

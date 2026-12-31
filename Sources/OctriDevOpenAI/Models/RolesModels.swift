@@ -28,12 +28,12 @@ public struct RoleDeletedResource: Codable, SdkResource {
     }
 }
 
-extension RoleDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension RoleDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -64,13 +64,13 @@ public struct PublicRoleListResource: Codable, SdkResource {
     }
 }
 
-extension PublicRoleListResource {
-    public init(from decoder: Decoder) throws {
+public extension PublicRoleListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -111,17 +111,17 @@ public struct PublicUpdateOrganizationRoleBody: Codable {
     }
 }
 
-extension PublicUpdateOrganizationRoleBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicUpdateOrganizationRoleBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        description = try container.sdkDecodeIfPresent(.description)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
     }
 }
 
-extension PublicUpdateOrganizationRoleBody {
-    public func encode(to encoder: Encoder) throws {
+public extension PublicUpdateOrganizationRoleBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(permissions, forKey: .permissions)
         try container.encodeIfPresent(description, forKey: .description)
@@ -160,17 +160,17 @@ public struct PublicCreateOrganizationRoleBody: Codable {
     }
 }
 
-extension PublicCreateOrganizationRoleBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicCreateOrganizationRoleBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roleName = try container.sdkDecodeRequired(.roleName)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        roleName = try container.sdkDecodeRequired(.roleName)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
-extension PublicCreateOrganizationRoleBody {
-    public func encode(to encoder: Encoder) throws {
+public extension PublicCreateOrganizationRoleBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(roleName, forKey: .roleName)
         try container.encode(permissions, forKey: .permissions)

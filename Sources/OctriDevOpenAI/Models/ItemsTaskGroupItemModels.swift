@@ -43,20 +43,20 @@ public struct TaskGroupItem: Codable {
         self.threadId = threadId
         self.type = type
         self.tasks = tasks
-            try sdkValidateRawEnum("type", self.type, TaskGroupItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TaskGroupItemType.allCases.map(\.rawValue))
     }
 }
 
-extension TaskGroupItem {
-    public init(from decoder: Decoder) throws {
+public extension TaskGroupItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tasks = try container.sdkDecodeRequired(.tasks)
-            try sdkValidateRawEnum("type", self.type, TaskGroupItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        tasks = try container.sdkDecodeRequired(.tasks)
+        try sdkValidateRawEnum("type", type, TaskGroupItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -97,14 +97,14 @@ public struct ThreadItemListResource: Codable, SdkResource {
     }
 }
 
-extension ThreadItemListResource {
-    public init(from decoder: Decoder) throws {
+public extension ThreadItemListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -130,12 +130,12 @@ public struct TaskGroupTask: Codable {
     }
 }
 
-extension TaskGroupTask {
-    public init(from decoder: Decoder) throws {
+public extension TaskGroupTask {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.heading = try container.sdkDecodeIfPresent(.heading)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
+        type = try container.sdkDecodeRequired(.type)
+        heading = try container.sdkDecodeIfPresent(.heading)
+        summary = try container.sdkDecodeIfPresent(.summary)
     }
 }
 
@@ -154,16 +154,16 @@ public struct FileAnnotation: Codable {
     public init(type: FileAnnotationType, source: FileAnnotationSource) throws {
         self.type = type
         self.source = source
-            try sdkValidateRawEnum("type", self.type, FileAnnotationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileAnnotationType.allCases.map(\.rawValue))
     }
 }
 
-extension FileAnnotation {
-    public init(from decoder: Decoder) throws {
+public extension FileAnnotation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, FileAnnotationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, FileAnnotationType.allCases.map(\.rawValue))
     }
 }
 
@@ -181,10 +181,10 @@ public struct ToolChoice: Codable {
     }
 }
 
-extension ToolChoice {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -210,12 +210,12 @@ public struct ResponseOutputText: Codable {
     }
 }
 
-extension ResponseOutputText {
-    public init(from decoder: Decoder) throws {
+public extension ResponseOutputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        annotations = try container.sdkDecodeRequired(.annotations)
     }
 }
 
@@ -277,24 +277,24 @@ public struct ClientToolCallItem: Codable {
         self.name = name
         self.arguments = arguments
         self.output = output
-            try sdkValidateRawEnum("type", self.type, ClientToolCallItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ClientToolCallItemType.allCases.map(\.rawValue))
     }
 }
 
-extension ClientToolCallItem {
-    public init(from decoder: Decoder) throws {
+public extension ClientToolCallItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.output = try container.sdkDecodeIfPresent(.output)
-            try sdkValidateRawEnum("type", self.type, ClientToolCallItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        output = try container.sdkDecodeIfPresent(.output)
+        try sdkValidateRawEnum("type", type, ClientToolCallItemType.allCases.map(\.rawValue))
     }
 }
 

@@ -23,11 +23,11 @@ public struct CreateChatCompletionResponseChoicesItemLogprobs: Codable {
     }
 }
 
-extension CreateChatCompletionResponseChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionResponseChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -98,19 +98,19 @@ public struct CreateChatCompletionResponse: Codable, SdkResource {
     }
 }
 
-extension CreateChatCompletionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
     }
 }
 
@@ -148,13 +148,13 @@ public struct CreateChatCompletionResponseChoicesItem: Codable {
     }
 }
 
-extension CreateChatCompletionResponseChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionResponseChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.finishReason = try container.sdkDecodeRequired(.finishReason)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        finishReason = try container.sdkDecodeRequired(.finishReason)
+        index = try container.sdkDecodeRequired(.index)
+        message = try container.sdkDecodeRequired(.message)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
     }
 }
 

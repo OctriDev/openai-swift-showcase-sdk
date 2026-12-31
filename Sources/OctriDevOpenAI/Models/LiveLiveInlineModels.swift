@@ -33,18 +33,18 @@ public struct LiveInlineSkillParam: Codable {
         self.name = name
         self.description = description
         self.source = source
-            try sdkValidateRawEnum("type", self.type, LiveInlineSkillParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInlineSkillParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInlineSkillParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveInlineSkillParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, LiveInlineSkillParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, LiveInlineSkillParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -71,17 +71,17 @@ public struct LiveInlineSkillSourceParam: Codable {
         self.type = type
         self.mediaType = mediaType
         self.data = data
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        try validateLength("data", self.data, min: 1, max: 70_254_592)
     }
 }
 
-extension LiveInlineSkillSourceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveInlineSkillSourceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.data = try container.sdkDecodeRequired(.data)
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        type = try container.sdkDecodeRequired(.type)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        data = try container.sdkDecodeRequired(.data)
+        try validateLength("data", data, min: 1, max: 70_254_592)
     }
 }
 

@@ -15,7 +15,6 @@ public indirect enum CreateExternalStorageBodyProvider {
 }
 
 extension CreateExternalStorageBodyProvider: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,11 +44,11 @@ extension CreateExternalStorageBodyProvider: Codable {
 extension CreateExternalStorageBodyProvider {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "aws": return .awsExternalStorageProviderParams(try AwsExternalStorageProviderParams(from: decoder))
-        case "azure": return .azureExternalStorageProviderParams(try AzureExternalStorageProviderParams(from: decoder))
-        case "gcp": return .gcpExternalStorageProviderParams(try GcpExternalStorageProviderParams(from: decoder))
-        case "oci": return .ociExternalStorageProviderParams(try OciExternalStorageProviderParams(from: decoder))
-        default: return nil
+        case "aws": try .awsExternalStorageProviderParams(AwsExternalStorageProviderParams(from: decoder))
+        case "azure": try .azureExternalStorageProviderParams(AzureExternalStorageProviderParams(from: decoder))
+        case "gcp": try .gcpExternalStorageProviderParams(GcpExternalStorageProviderParams(from: decoder))
+        case "oci": try .ociExternalStorageProviderParams(OciExternalStorageProviderParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -87,19 +86,19 @@ public struct GcpExternalStorageProviderParams: Codable {
         self.workloadIdentityProjectNumber = workloadIdentityProjectNumber
         self.workloadIdentityPoolId = workloadIdentityPoolId
         self.workloadIdentityProviderId = workloadIdentityProviderId
-            try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension GcpExternalStorageProviderParams {
-    public init(from decoder: Decoder) throws {
+public extension GcpExternalStorageProviderParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.workloadIdentityProjectNumber = try container.sdkDecodeRequired(.workloadIdentityProjectNumber)
-        self.workloadIdentityPoolId = try container.sdkDecodeRequired(.workloadIdentityPoolId)
-        self.workloadIdentityProviderId = try container.sdkDecodeRequired(.workloadIdentityProviderId)
-            try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        workloadIdentityProjectNumber = try container.sdkDecodeRequired(.workloadIdentityProjectNumber)
+        workloadIdentityPoolId = try container.sdkDecodeRequired(.workloadIdentityPoolId)
+        workloadIdentityProviderId = try container.sdkDecodeRequired(.workloadIdentityProviderId)
+        try sdkValidateRawEnum("type", type, GcpExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
@@ -140,14 +139,14 @@ public struct ExternalStorageListResource: Codable, SdkResource {
     }
 }
 
-extension ExternalStorageListResource {
-    public init(from decoder: Decoder) throws {
+public extension ExternalStorageListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -179,18 +178,18 @@ public struct OciExternalStorageProviderParams: Codable {
         self.tenancyOcid = tenancyOcid
         self.region = region
         self.bucket = bucket
-            try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension OciExternalStorageProviderParams {
-    public init(from decoder: Decoder) throws {
+public extension OciExternalStorageProviderParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tenancyOcid = try container.sdkDecodeRequired(.tenancyOcid)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-            try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        tenancyOcid = try container.sdkDecodeRequired(.tenancyOcid)
+        region = try container.sdkDecodeRequired(.region)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        try sdkValidateRawEnum("type", type, OciExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
@@ -213,11 +212,11 @@ public struct CreateExternalStorageBody: Codable {
     }
 }
 
-extension CreateExternalStorageBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateExternalStorageBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.provider = try container.sdkDecodeRequired(.provider)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        provider = try container.sdkDecodeRequired(.provider)
     }
 }
 
@@ -258,21 +257,21 @@ public struct AzureExternalStorageProviderParams: Codable {
         self.subscriptionId = subscriptionId
         self.resourceGroup = resourceGroup
         self.accountName = accountName
-        self.container = containerValue
-            try sdkValidateRawEnum("type", self.type, AzureExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        container = containerValue
+        try sdkValidateRawEnum("type", self.type, AzureExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension AzureExternalStorageProviderParams {
-    public init(from decoder: Decoder) throws {
+public extension AzureExternalStorageProviderParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tenantId = try container.sdkDecodeRequired(.tenantId)
-        self.subscriptionId = try container.sdkDecodeRequired(.subscriptionId)
-        self.resourceGroup = try container.sdkDecodeRequired(.resourceGroup)
-        self.accountName = try container.sdkDecodeRequired(.accountName)
+        type = try container.sdkDecodeRequired(.type)
+        tenantId = try container.sdkDecodeRequired(.tenantId)
+        subscriptionId = try container.sdkDecodeRequired(.subscriptionId)
+        resourceGroup = try container.sdkDecodeRequired(.resourceGroup)
+        accountName = try container.sdkDecodeRequired(.accountName)
         self.container = try container.sdkDecodeRequired(.container)
-            try sdkValidateRawEnum("type", self.type, AzureExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, AzureExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
@@ -299,12 +298,12 @@ public struct ExternalStorageDeletedResource: Codable, SdkResource {
     }
 }
 
-extension ExternalStorageDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension ExternalStorageDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -327,17 +326,17 @@ public struct AwsExternalStorageProviderParams: Codable {
         self.type = type
         self.bucket = bucket
         self.roleArn = roleArn
-            try sdkValidateRawEnum("type", self.type, AwsExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AwsExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension AwsExternalStorageProviderParams {
-    public init(from decoder: Decoder) throws {
+public extension AwsExternalStorageProviderParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-            try sdkValidateRawEnum("type", self.type, AwsExternalStorageProviderParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        try sdkValidateRawEnum("type", type, AwsExternalStorageProviderParamsType.allCases.map(\.rawValue))
     }
 }
 

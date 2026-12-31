@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
-    public struct UpdateAgentOptions: Codable {
+public extension AgentsMethods {
+    struct UpdateAgentOptions: Codable {
         public var agentId: String
         public var model: String?
         public var reasoning: ReasoningParam?
@@ -66,19 +66,19 @@ extension AgentsMethods {
     ///   - tools: Replaces the tool list. Omit to leave it unchanged, or pass null to
     ///     clear it. The replacement must fit within 3 MiB (3,145,728 bytes) of compact
     ///     UTF-8 JSON.
-    public static func updateAgent(
+    static func updateAgent(
         config: ClientConfig,
         options: UpdateAgentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentResource {
-        try validateLength("agent_id", options.agentId, min: 0, max: 1048576)
+        try validateLength("agent_id", options.agentId, min: 0, max: 1_048_576)
 
         if let model = options.model {
-            try validateLength("model", model, min: 0, max: 1048576)
+            try validateLength("model", model, min: 0, max: 1_048_576)
         }
 
         if let instructions = options.instructions {
-            try validateLength("instructions", instructions, min: 0, max: 1048576)
+            try validateLength("instructions", instructions, min: 0, max: 1_048_576)
         }
 
         if let name = options.name {
@@ -106,7 +106,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -136,27 +136,27 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.reasoning, forKey: SdkCodingKey("reasoning"))
-            try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-            try keyedContainer.encodeIfPresent(self.serviceTier, forKey: SdkCodingKey("service_tier"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.multiAgent, forKey: SdkCodingKey("multi_agent"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(reasoning, forKey: SdkCodingKey("reasoning"))
+            try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+            try keyedContainer.encodeIfPresent(serviceTier, forKey: SdkCodingKey("service_tier"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(multiAgent, forKey: SdkCodingKey("multi_agent"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
         }
 
         init(options: UpdateAgentOptions) {
-            self.model = options.model
-            self.reasoning = options.reasoning
-            self.text = options.text
-            self.serviceTier = options.serviceTier
-            self.instructions = options.instructions
-            self.multiAgent = options.multiAgent
-            self.metadata = options.metadata
-            self.name = options.name
-            self.tools = options.tools
+            model = options.model
+            reasoning = options.reasoning
+            text = options.text
+            serviceTier = options.serviceTier
+            instructions = options.instructions
+            multiAgent = options.multiAgent
+            metadata = options.metadata
+            name = options.name
+            tools = options.tools
         }
     }
 }

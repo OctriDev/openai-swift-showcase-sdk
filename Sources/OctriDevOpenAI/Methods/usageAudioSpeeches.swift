@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageMethods {
-    public struct UsageAudioSpeechesOptions: Codable {
+public extension UsageMethods {
+    struct UsageAudioSpeechesOptions: Codable {
         public var startTime: Int
         public var endTime: Int?
         public var bucketWidth: UsageAudioSpeechesBucketWidth?
@@ -64,7 +64,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageAudioSpeeches(
+    static func usageAudioSpeeches(
         config: ClientConfig,
         options: UsageAudioSpeechesOptions,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,8 @@ extension UsageMethods {
             decoder: .json,
             operationId: "usageAudioSpeeches",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -111,7 +112,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageAudioSpeechesPaginated(
+    static func usageAudioSpeechesPaginated(
         config: ClientConfig,
         options: UsageAudioSpeechesOptions,
         requestOptions: RequestOptions? = nil
@@ -119,13 +120,13 @@ extension UsageMethods {
         sdkItems(usageAudioSpeechesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct UsageAudioSpeechesPage {
+    struct UsageAudioSpeechesPage {
         public let data: UsageResponse
         public let items: [UsageTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func usageAudioSpeechesPages(
+    static func usageAudioSpeechesPages(
         config: ClientConfig,
         options: UsageAudioSpeechesOptions,
         requestOptions: RequestOptions? = nil
@@ -142,11 +143,17 @@ extension UsageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(UsageAudioSpeechesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

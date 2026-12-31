@@ -11,7 +11,6 @@ public indirect enum CreateSessionInputParam {
 }
 
 extension CreateSessionInputParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -111,28 +110,28 @@ public struct CreateAgentSessionParams: Codable {
     }
 }
 
-extension CreateAgentSessionParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateAgentSessionParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.spendControl = try container.sdkDecodeIfPresent(.spendControl)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.agentId = try container.sdkDecodeIfPresent(.agentId)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        if let value = self.agentId {
+        environment = try container.sdkDecodeRequired(.environment)
+        spendControl = try container.sdkDecodeIfPresent(.spendControl)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        agentId = try container.sdkDecodeIfPresent(.agentId)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        input = try container.sdkDecodeIfPresent(.input)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        if let value = agentId {
             try validateLength("agent_id", value, min: 0, max: 64)
         }
-        if let value = self.vaultIds {
+        if let value = vaultIds {
             try validateItems("vault_ids", value, min: 0, max: 16384)
         }
     }
 }
 
-extension CreateAgentSessionParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateAgentSessionParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(environment, forKey: .environment)
         try container.encodeIfPresent(spendControl, forKey: .spendControl)

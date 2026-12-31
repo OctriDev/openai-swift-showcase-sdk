@@ -51,16 +51,16 @@ public struct RealtimeBetaServerEventResponseTextDelta: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseTextDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseTextDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        delta = try container.sdkDecodeRequired(.delta)
     }
 }
 
@@ -110,16 +110,16 @@ public struct RealtimeBetaServerEventResponseContentPartAdded: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseContentPartAdded {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseContentPartAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.part = try container.sdkDecodeRequired(.part)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        part = try container.sdkDecodeRequired(.part)
     }
 }
 
@@ -152,12 +152,12 @@ public struct RealtimeBetaServerEventTranscriptionSessionUpdated: Codable {
     }
 }
 
-extension RealtimeBetaServerEventTranscriptionSessionUpdated {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventTranscriptionSessionUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -202,15 +202,15 @@ public struct RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelt
     }
 }
 
-extension RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventConversationItemInputAudioTranscriptionDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.contentIndex = try container.sdkDecodeIfPresent(.contentIndex)
-        self.delta = try container.sdkDecodeIfPresent(.delta)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        contentIndex = try container.sdkDecodeIfPresent(.contentIndex)
+        delta = try container.sdkDecodeIfPresent(.delta)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
     }
 }
 
@@ -247,13 +247,13 @@ public struct RealtimeBetaServerEventInputAudioBufferSpeechStopped: Codable {
     }
 }
 
-extension RealtimeBetaServerEventInputAudioBufferSpeechStopped {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventInputAudioBufferSpeechStopped {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
+        itemId = try container.sdkDecodeRequired(.itemId)
     }
 }
 
@@ -303,16 +303,16 @@ public struct RealtimeBetaServerEventResponseMCPCallArgumentsDelta: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseMCPCallArgumentsDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseMCPCallArgumentsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
     }
 }
 
@@ -340,12 +340,12 @@ public struct RealtimeBetaServerEventResponseDone: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
     }
 }
 
@@ -391,15 +391,15 @@ public struct RealtimeBetaServerEventResponseAudioDone: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseAudioDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseAudioDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
     }
 }
 
@@ -434,13 +434,13 @@ public struct RealtimeBetaServerEventResponseMCPCallCompleted: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseMCPCallCompleted {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseMCPCallCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
     }
 }
 
@@ -496,17 +496,17 @@ public struct RealtimeBetaServerEventResponseFunctionCallArgumentsDone: Codable 
     }
 }
 
-extension RealtimeBetaServerEventResponseFunctionCallArgumentsDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseFunctionCallArgumentsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }
 
@@ -533,12 +533,12 @@ public struct RealtimeBetaServerEventConversationItemDeleted: Codable {
     }
 }
 
-extension RealtimeBetaServerEventConversationItemDeleted {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventConversationItemDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
     }
 }
 
@@ -583,14 +583,14 @@ public struct RealtimeBetaServerEventResponseMCPCallArgumentsDone: Codable {
     }
 }
 
-extension RealtimeBetaServerEventResponseMCPCallArgumentsDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeBetaServerEventResponseMCPCallArgumentsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }

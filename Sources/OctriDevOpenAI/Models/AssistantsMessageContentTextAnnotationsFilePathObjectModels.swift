@@ -38,63 +38,63 @@ public struct MessageContentTextAnnotationsFilePathObject: Codable {
         self.filePath = filePath
         self.startIndex = startIndex
         self.endIndex = endIndex
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                MessageContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            MessageContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "start_index",
+            Double(self.startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(self.endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension MessageContentTextAnnotationsFilePathObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentTextAnnotationsFilePathObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.filePath = try container.sdkDecodeRequired(.filePath)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                MessageContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        filePath = try container.sdkDecodeRequired(.filePath)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            MessageContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "start_index",
+            Double(startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -121,17 +121,17 @@ public struct MessageDeltaContentTextObject: Codable {
         self.index = index
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentTextObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageDeltaContentTextObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageDeltaContentTextObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentTextObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentTextObjectType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        try sdkValidateRawEnum("type", type, MessageDeltaContentTextObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -173,11 +173,11 @@ public struct MessageDeltaContentTextAnnotationsFilePathObject: Codable {
         self.filePath = filePath
         self.startIndex = startIndex
         self.endIndex = endIndex
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                MessageDeltaContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            MessageDeltaContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
+        )
         if let value = self.startIndex {
             try validateRange(
                 "start_index",
@@ -203,21 +203,21 @@ public struct MessageDeltaContentTextAnnotationsFilePathObject: Codable {
     }
 }
 
-extension MessageDeltaContentTextAnnotationsFilePathObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentTextAnnotationsFilePathObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.filePath = try container.sdkDecodeIfPresent(.filePath)
-        self.startIndex = try container.sdkDecodeIfPresent(.startIndex)
-        self.endIndex = try container.sdkDecodeIfPresent(.endIndex)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                MessageDeltaContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
-            )
-        if let value = self.startIndex {
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        filePath = try container.sdkDecodeIfPresent(.filePath)
+        startIndex = try container.sdkDecodeIfPresent(.startIndex)
+        endIndex = try container.sdkDecodeIfPresent(.endIndex)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            MessageDeltaContentTextAnnotationsFilePathObjectType.allCases.map(\.rawValue)
+        )
+        if let value = startIndex {
             try validateRange(
                 "start_index",
                 Double(value),
@@ -228,7 +228,7 @@ extension MessageDeltaContentTextAnnotationsFilePathObject {
                 multipleOf: nil
             )
         }
-        if let value = self.endIndex {
+        if let value = endIndex {
             try validateRange(
                 "end_index",
                 Double(value),
@@ -265,17 +265,17 @@ public struct MessageDeltaContentImageFileObject: Codable {
         self.index = index
         self.type = type
         self.imageFile = imageFile
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageFileObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageFileObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageDeltaContentImageFileObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentImageFileObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageFile = try container.sdkDecodeIfPresent(.imageFile)
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageFileObjectType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        imageFile = try container.sdkDecodeIfPresent(.imageFile)
+        try sdkValidateRawEnum("type", type, MessageDeltaContentImageFileObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -293,24 +293,24 @@ public struct MessageStreamEventThreadMessageIncomplete: Codable {
     public init(event: MessageStreamEventThreadMessageIncompleteEvent, data: MessageObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageIncompleteEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            MessageStreamEventThreadMessageIncompleteEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension MessageStreamEventThreadMessageIncomplete {
-    public init(from decoder: Decoder) throws {
+public extension MessageStreamEventThreadMessageIncomplete {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageIncompleteEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            MessageStreamEventThreadMessageIncompleteEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -328,24 +328,24 @@ public struct MessageStreamEventThreadMessageCreated: Codable {
     public init(event: MessageStreamEventThreadMessageCreatedEvent, data: MessageObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageCreatedEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            MessageStreamEventThreadMessageCreatedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension MessageStreamEventThreadMessageCreated {
-    public init(from decoder: Decoder) throws {
+public extension MessageStreamEventThreadMessageCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageCreatedEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            MessageStreamEventThreadMessageCreatedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -367,11 +367,11 @@ public struct MessageContentTextObjectText: Codable {
     }
 }
 
-extension MessageContentTextObjectText {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentTextObjectText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
+        value = try container.sdkDecodeRequired(.value)
+        annotations = try container.sdkDecodeRequired(.annotations)
     }
 }
 
@@ -390,16 +390,16 @@ public struct MessageContentImageFileObject: Codable {
     public init(type: MessageContentImageFileObjectType, imageFile: MessageContentImageFileObjectImageFile) throws {
         self.type = type
         self.imageFile = imageFile
-            try sdkValidateRawEnum("type", self.type, MessageContentImageFileObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageContentImageFileObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageContentImageFileObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentImageFileObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageFile = try container.sdkDecodeRequired(.imageFile)
-            try sdkValidateRawEnum("type", self.type, MessageContentImageFileObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        imageFile = try container.sdkDecodeRequired(.imageFile)
+        try sdkValidateRawEnum("type", type, MessageContentImageFileObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -417,24 +417,24 @@ public struct MessageStreamEventThreadMessageDelta: Codable {
     public init(event: MessageStreamEventThreadMessageDeltaEvent, data: MessageDeltaObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageDeltaEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            MessageStreamEventThreadMessageDeltaEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension MessageStreamEventThreadMessageDelta {
-    public init(from decoder: Decoder) throws {
+public extension MessageStreamEventThreadMessageDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageDeltaEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            MessageStreamEventThreadMessageDeltaEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -453,16 +453,16 @@ public struct MessageContentRefusalObject: Codable {
     public init(type: MessageContentRefusalObjectType, refusal: String) throws {
         self.type = type
         self.refusal = refusal
-            try sdkValidateRawEnum("type", self.type, MessageContentRefusalObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageContentRefusalObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageContentRefusalObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentRefusalObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.refusal = try container.sdkDecodeRequired(.refusal)
-            try sdkValidateRawEnum("type", self.type, MessageContentRefusalObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        refusal = try container.sdkDecodeRequired(.refusal)
+        try sdkValidateRawEnum("type", type, MessageContentRefusalObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -482,16 +482,16 @@ public struct MessageContentImageUrlObjectImageUrl: Codable {
     public init(url: String, detail: MessageContentImageUrlObjectImageUrlDetail? = nil) throws {
         self.url = url
         self.detail = detail
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension MessageContentImageUrlObjectImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentImageUrlObjectImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -518,17 +518,17 @@ public struct MessageDeltaContentImageUrlObject: Codable {
         self.index = index
         self.type = type
         self.imageUrl = imageUrl
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageUrlObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageUrlObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageDeltaContentImageUrlObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentImageUrlObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentImageUrlObjectType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        try sdkValidateRawEnum("type", type, MessageDeltaContentImageUrlObjectType.allCases.map(\.rawValue))
     }
 }
 

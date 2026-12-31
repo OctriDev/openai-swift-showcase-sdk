@@ -13,7 +13,6 @@ public indirect enum CodeInterpreterToolCallOutputsItem {
 }
 
 extension CodeInterpreterToolCallOutputsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension CodeInterpreterToolCallOutputsItem: Codable {
 extension CodeInterpreterToolCallOutputsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "logs": return .codeInterpreterOutputLogs(try CodeInterpreterOutputLogs(from: decoder))
-        case "image": return .codeInterpreterOutputImage(try CodeInterpreterOutputImage(from: decoder))
-        default: return nil
+        case "logs": try .codeInterpreterOutputLogs(CodeInterpreterOutputLogs(from: decoder))
+        case "image": try .codeInterpreterOutputImage(CodeInterpreterOutputImage(from: decoder))
+        default: nil
         }
     }
 }
@@ -54,7 +53,6 @@ public indirect enum CodeInterpreterToolContainer {
 }
 
 extension CodeInterpreterToolContainer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -96,16 +94,16 @@ public struct CodeInterpreterOutputLogs: Codable {
     public init(type: CodeInterpreterOutputLogsType, logs: String) throws {
         self.type = type
         self.logs = logs
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputLogsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputLogsType.allCases.map(\.rawValue))
     }
 }
 
-extension CodeInterpreterOutputLogs {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterOutputLogs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.logs = try container.sdkDecodeRequired(.logs)
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputLogsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        logs = try container.sdkDecodeRequired(.logs)
+        try sdkValidateRawEnum("type", type, CodeInterpreterOutputLogsType.allCases.map(\.rawValue))
     }
 }
 
@@ -149,25 +147,25 @@ public struct CodeInterpreterToolCall: Codable {
         self.containerId = containerId
         self.code = code
         self.outputs = outputs
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeInterpreterToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension CodeInterpreterToolCall {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.outputs = try container.sdkDecodeIfPresent(.outputs)
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        code = try container.sdkDecodeIfPresent(.code)
+        outputs = try container.sdkDecodeIfPresent(.outputs)
+        try sdkValidateRawEnum("type", type, CodeInterpreterToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension CodeInterpreterToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeInterpreterToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -208,31 +206,31 @@ public struct CodeInterpreterTool: Codable {
         clear: Set<ClearableField> = []
     ) throws {
         self.type = type
-        self.container = containerValue
+        container = containerValue
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeInterpreterToolType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension CodeInterpreterTool {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         self.container = try container.sdkDecodeRequired(.container)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterToolType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try sdkValidateRawEnum("type", type, CodeInterpreterToolType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension CodeInterpreterTool {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeInterpreterTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(self.container, forKey: .container)
@@ -256,18 +254,18 @@ public struct CodeInterpreterOutputImage: Codable {
     public init(type: CodeInterpreterOutputImageType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputImageType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputImageType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CodeInterpreterOutputImage {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterOutputImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, CodeInterpreterOutputImageType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, CodeInterpreterOutputImageType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", url)
     }
 }
 

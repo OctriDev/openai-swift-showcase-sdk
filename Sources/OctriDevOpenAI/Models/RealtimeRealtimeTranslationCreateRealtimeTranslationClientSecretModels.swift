@@ -24,11 +24,11 @@ public struct RealtimeTranslationSessionCreateRequest: Codable {
     }
 }
 
-extension RealtimeTranslationSessionCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
+        model = try container.sdkDecodeRequired(.model)
+        audio = try container.sdkDecodeIfPresent(.audio)
     }
 }
 
@@ -54,11 +54,11 @@ public struct RealtimeTranslationSessionAudioInput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
     }
 }
 
@@ -77,10 +77,10 @@ public struct RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction: C
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -99,10 +99,10 @@ public struct RealtimeTranslationSessionCreateRequestAudioInputTranscription: Co
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudioInputTranscription {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudioInputTranscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
+        model = try container.sdkDecodeRequired(.model)
     }
 }
 
@@ -138,16 +138,16 @@ public struct RealtimeTranslationSessionCreateRequestAudioInput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudioInput {
-    public func encode(to encoder: Encoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudioInput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(transcription, forKey: .transcription)
         try container.encodeIfPresent(noiseReduction, forKey: .noiseReduction)
@@ -170,10 +170,10 @@ public struct RealtimeTranslationSessionAudioInputNoiseReduction: Codable {
     }
 }
 
-extension RealtimeTranslationSessionAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -213,12 +213,12 @@ public struct RealtimeTranslationClientSecretCreateRequestExpiresAfter: Codable 
     }
 }
 
-extension RealtimeTranslationClientSecretCreateRequestExpiresAfter {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientSecretCreateRequestExpiresAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeIfPresent(.anchor)
-        self.seconds = try container.sdkDecodeIfPresent(.seconds)
-        if let value = self.seconds {
+        anchor = try container.sdkDecodeIfPresent(.anchor)
+        seconds = try container.sdkDecodeIfPresent(.seconds)
+        if let value = seconds {
             try validateRange(
                 "seconds",
                 Double(value),
@@ -246,10 +246,10 @@ public struct RealtimeTranslationSessionAudioOutput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.language = try container.sdkDecodeIfPresent(.language)
+        language = try container.sdkDecodeIfPresent(.language)
     }
 }
 
@@ -291,14 +291,14 @@ public struct RealtimeTranslationSession: Codable {
     }
 }
 
-extension RealtimeTranslationSession {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.audio = try container.sdkDecodeRequired(.audio)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        model = try container.sdkDecodeRequired(.model)
+        audio = try container.sdkDecodeRequired(.audio)
     }
 }
 
@@ -316,10 +316,10 @@ public struct RealtimeTranslationSessionCreateRequestAudioOutput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.language = try container.sdkDecodeIfPresent(.language)
+        language = try container.sdkDecodeIfPresent(.language)
     }
 }
 
@@ -347,11 +347,11 @@ public struct RealtimeTranslationClientSecretCreateRequest: Codable {
     }
 }
 
-extension RealtimeTranslationClientSecretCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientSecretCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        session = try container.sdkDecodeRequired(.session)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
     }
 }
 
@@ -370,10 +370,10 @@ public struct RealtimeTranslationSessionAudioInputTranscription: Codable {
     }
 }
 
-extension RealtimeTranslationSessionAudioInputTranscription {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionAudioInputTranscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
+        model = try container.sdkDecodeRequired(.model)
     }
 }
 
@@ -398,11 +398,11 @@ public struct RealtimeTranslationSessionAudio: Codable {
     }
 }
 
-extension RealtimeTranslationSessionAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -430,12 +430,12 @@ public struct RealtimeTranslationClientSecretCreateResponse: Codable, SdkResourc
     }
 }
 
-extension RealtimeTranslationClientSecretCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientSecretCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.session = try container.sdkDecodeRequired(.session)
+        value = try container.sdkDecodeRequired(.value)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -460,11 +460,11 @@ public struct RealtimeTranslationSessionCreateRequestAudio: Codable {
     }
 }
 
-extension RealtimeTranslationSessionCreateRequestAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionCreateRequestAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 

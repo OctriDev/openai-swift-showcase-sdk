@@ -25,11 +25,11 @@ public struct LiveCreateResponse: Codable, SdkResource {
     }
 }
 
-extension LiveCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension LiveCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeRequired(.session)
+        transport = try container.sdkDecodeRequired(.transport)
     }
 }
 
@@ -47,10 +47,10 @@ public struct LiveCreateResponseSession: Codable {
     }
 }
 
-extension LiveCreateResponseSession {
-    public init(from decoder: Decoder) throws {
+public extension LiveCreateResponseSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -74,10 +74,10 @@ public struct LiveCreateRequest: Codable {
     }
 }
 
-extension LiveCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeRequired(.session)
+        transport = try container.sdkDecodeRequired(.transport)
     }
 }

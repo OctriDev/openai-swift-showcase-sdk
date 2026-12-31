@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createModeration")
         let actual = try await client.moderations.create(
-                    input: example.argument("input"),
-                    model: "omni-moderation-2024-09-26"
-                )
+            input: example.argument("input"),
+            model: "omni-moderation-2024-09-26"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createModeration", "400")
         await example.expectError(400) {
-        try await client.moderations.create(
-                    input: example.argument("input"),
-                    model: "omni-moderation-2024-09-26"
-                )
+            try await client.moderations.create(
+                input: example.argument("input"),
+                model: "omni-moderation-2024-09-26"
+            )
         }
     }
 }

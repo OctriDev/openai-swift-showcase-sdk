@@ -14,7 +14,6 @@ public indirect enum AssistantObjectToolsItem {
 }
 
 extension AssistantObjectToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension AssistantObjectToolsItem: Codable {
 extension AssistantObjectToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearch(try AssistantToolsFileSearch(from: decoder))
-        case "function": return .assistantToolsFunction(try AssistantToolsFunction(from: decoder))
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearch(AssistantToolsFileSearch(from: decoder))
+        case "function": try .assistantToolsFunction(AssistantToolsFunction(from: decoder))
+        default: nil
         }
     }
 }
@@ -63,18 +62,16 @@ public indirect enum AssistantStreamEvent {
 }
 
 extension AssistantStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "event"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -106,21 +103,33 @@ extension AssistantStreamEvent: Codable {
 extension AssistantStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "error": return .errorEvent(try ErrorEvent(from: decoder))
-        case "done": return .doneEvent(try DoneEvent(from: decoder))
-        default: return nil
+        case "error": try .errorEvent(ErrorEvent(from: decoder))
+        case "done": try .doneEvent(DoneEvent(from: decoder))
+        default: nil
         }
     }
 }
 
 extension AssistantStreamEvent {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ThreadStreamEvent.self) { return .threadStreamEvent(value) }
-        if let value = try? container.decode(RunStreamEvent.self) { return .runStreamEvent(value) }
-        if let value = try? container.decode(RunStepStreamEvent.self) { return .runStepStreamEvent(value) }
-        if let value = try? container.decode(MessageStreamEvent.self) { return .messageStreamEvent(value) }
-        if let value = try? container.decode(ErrorEvent.self) { return .errorEvent(value) }
-        if let value = try? container.decode(DoneEvent.self) { return .doneEvent(value) }
+        if let value = try? container.decode(ThreadStreamEvent.self) {
+            return .threadStreamEvent(value)
+        }
+        if let value = try? container.decode(RunStreamEvent.self) {
+            return .runStreamEvent(value)
+        }
+        if let value = try? container.decode(RunStepStreamEvent.self) {
+            return .runStepStreamEvent(value)
+        }
+        if let value = try? container.decode(MessageStreamEvent.self) {
+            return .messageStreamEvent(value)
+        }
+        if let value = try? container.decode(ErrorEvent.self) {
+            return .errorEvent(value)
+        }
+        if let value = try? container.decode(DoneEvent.self) {
+            return .doneEvent(value)
+        }
         return nil
     }
 }
@@ -140,16 +149,16 @@ public struct AssistantToolsFileSearch: Codable {
     public init(type: AssistantToolsFileSearchType, fileSearch: AssistantToolsFileSearchFileSearch? = nil) throws {
         self.type = type
         self.fileSearch = fileSearch
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchType.allCases.map(\.rawValue))
     }
 }
 
-extension AssistantToolsFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension AssistantToolsFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        try sdkValidateRawEnum("type", type, AssistantToolsFileSearchType.allCases.map(\.rawValue))
     }
 }
 
@@ -185,12 +194,12 @@ public struct AssistantToolsFileSearchFileSearch: Codable {
     }
 }
 
-extension AssistantToolsFileSearchFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension AssistantToolsFileSearchFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
-        self.rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
-        if let value = self.maxNumResults {
+        maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
+        rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
+        if let value = maxNumResults {
             try validateRange(
                 "max_num_results",
                 Double(value),
@@ -222,11 +231,11 @@ public struct AssistantObjectToolResourcesFileSearch: Codable {
     }
 }
 
-extension AssistantObjectToolResourcesFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension AssistantObjectToolResourcesFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
-        if let value = self.vectorStoreIds {
+        vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
+        if let value = vectorStoreIds {
             try validateItems("vector_store_ids", value, min: nil, max: 1)
         }
     }
@@ -250,11 +259,11 @@ public struct AssistantObjectToolResourcesCodeInterpreter: Codable {
     }
 }
 
-extension AssistantObjectToolResourcesCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension AssistantObjectToolResourcesCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 20)
         }
     }
@@ -271,15 +280,15 @@ public struct AssistantToolsFileSearchTypeOnly: Codable {
 
     public init(type: AssistantToolsFileSearchTypeOnlyType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchTypeOnlyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchTypeOnlyType.allCases.map(\.rawValue))
     }
 }
 
-extension AssistantToolsFileSearchTypeOnly {
-    public init(from decoder: Decoder) throws {
+public extension AssistantToolsFileSearchTypeOnly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFileSearchTypeOnlyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, AssistantToolsFileSearchTypeOnlyType.allCases.map(\.rawValue))
     }
 }
 
@@ -298,16 +307,16 @@ public struct AssistantToolsFunction: Codable {
     public init(type: AssistantToolsFunctionType, function: FunctionObject) throws {
         self.type = type
         self.function = function
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFunctionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AssistantToolsFunctionType.allCases.map(\.rawValue))
     }
 }
 
-extension AssistantToolsFunction {
-    public init(from decoder: Decoder) throws {
+public extension AssistantToolsFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
-            try sdkValidateRawEnum("type", self.type, AssistantToolsFunctionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
+        try sdkValidateRawEnum("type", type, AssistantToolsFunctionType.allCases.map(\.rawValue))
     }
 }
 
@@ -322,15 +331,15 @@ public struct AssistantToolsCode: Codable {
 
     public init(type: AssistantToolsCodeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, AssistantToolsCodeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AssistantToolsCodeType.allCases.map(\.rawValue))
     }
 }
 
-extension AssistantToolsCode {
-    public init(from decoder: Decoder) throws {
+public extension AssistantToolsCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, AssistantToolsCodeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, AssistantToolsCodeType.allCases.map(\.rawValue))
     }
 }
 
@@ -357,11 +366,11 @@ public struct AssistantObjectToolResources: Codable {
     }
 }
 
-extension AssistantObjectToolResources {
-    public init(from decoder: Decoder) throws {
+public extension AssistantObjectToolResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
     }
 }
 
@@ -446,27 +455,27 @@ public struct AssistantObject: Codable, SdkResource {
         self.temperature = temperature
         self.topP = topP
         self.responseFormat = responseFormat
-            try validateItems("tools", self.tools, min: nil, max: 128)
+        try validateItems("tools", self.tools, min: nil, max: 128)
     }
 }
 
-extension AssistantObject {
-    public init(from decoder: Decoder) throws {
+public extension AssistantObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.toolResources = try container.sdkDecodeIfPresent(.toolResources)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-            try validateItems("tools", self.tools, min: nil, max: 128)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        model = try container.sdkDecodeRequired(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tools = try container.sdkDecodeRequired(.tools)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        toolResources = try container.sdkDecodeIfPresent(.toolResources)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        try validateItems("tools", tools, min: nil, max: 128)
     }
 }
 

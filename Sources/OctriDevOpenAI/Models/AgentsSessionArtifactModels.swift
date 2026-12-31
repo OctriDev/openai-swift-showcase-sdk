@@ -40,7 +40,7 @@ public struct SessionArtifactListResource: Codable, SdkResource {
         self.firstId = firstId
         self.lastId = lastId
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
@@ -50,19 +50,19 @@ public struct SessionArtifactListResource: Codable, SdkResource {
     }
 }
 
-extension SessionArtifactListResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionArtifactListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try validateLength("last_id", value, min: 0, max: nil)
         }
     }
@@ -117,48 +117,48 @@ public struct SessionArtifactResource: Codable, SdkResource {
         self.path = path
         self.sizeBytes = sizeBytes
         self.createdAt = createdAt
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        try validateLength("environment_id", self.environmentId, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("path", self.path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension SessionArtifactResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionArtifactResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        path = try container.sdkDecodeRequired(.path)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        try validateLength("environment_id", environmentId, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("path", path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

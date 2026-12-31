@@ -36,14 +36,14 @@ public struct Model: Codable, SdkResource {
     }
 }
 
-extension Model {
-    public init(from decoder: Decoder) throws {
+public extension Model {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.ownedBy = try container.sdkDecodeRequired(.ownedBy)
-        self.shutdownDate = try container.sdkDecodeIfPresent(.shutdownDate)
+        id = try container.sdkDecodeRequired(.id)
+        created = try container.sdkDecodeRequired(.created)
+        object = try container.sdkDecodeRequired(.object)
+        ownedBy = try container.sdkDecodeRequired(.ownedBy)
+        shutdownDate = try container.sdkDecodeIfPresent(.shutdownDate)
     }
 }
 
@@ -70,12 +70,12 @@ public struct DeleteModelResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteModelResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteModelResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -98,11 +98,11 @@ public struct ListModelsResponse: Codable, SdkResource {
     }
 }
 
-extension ListModelsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListModelsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

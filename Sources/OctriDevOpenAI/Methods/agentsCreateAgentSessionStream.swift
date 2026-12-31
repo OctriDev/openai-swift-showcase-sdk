@@ -49,7 +49,6 @@ extension AgentsMethods {
             input: input
         )
 
-
         let upstream = try await sdkStream(
             "POST",
             "/agents/sessions",
@@ -68,7 +67,7 @@ extension AgentsMethods {
                 "409": ErrorResponse2.self,
                 "429": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -94,13 +93,13 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.environment, forKey: SdkCodingKey("environment"))
-            try keyedContainer.encodeIfPresent(self.spendControl, forKey: SdkCodingKey("spend_control"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.agent, forKey: SdkCodingKey("agent"))
-            try keyedContainer.encodeIfPresent(self.agentId, forKey: SdkCodingKey("agent_id"))
-            try keyedContainer.encodeIfPresent(self.vaultIds, forKey: SdkCodingKey("vault_ids"))
-            try keyedContainer.encodeIfPresent(self.input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encode(environment, forKey: SdkCodingKey("environment"))
+            try keyedContainer.encodeIfPresent(spendControl, forKey: SdkCodingKey("spend_control"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(agent, forKey: SdkCodingKey("agent"))
+            try keyedContainer.encodeIfPresent(agentId, forKey: SdkCodingKey("agent_id"))
+            try keyedContainer.encodeIfPresent(vaultIds, forKey: SdkCodingKey("vault_ids"))
+            try keyedContainer.encodeIfPresent(input, forKey: SdkCodingKey("input"))
         }
     }
 }

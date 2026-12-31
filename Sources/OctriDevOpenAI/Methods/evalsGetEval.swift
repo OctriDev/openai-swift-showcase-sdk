@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Retrieves an evaluation by its identifier. Use this endpoint to inspect the evaluation's name, data source
     /// configuration, and testing criteria before creating a run or updating the evaluation.
     ///
@@ -15,7 +15,7 @@ extension EvalsMethods {
     ///
     /// - Parameters:
     ///   - evalId: The ID of the evaluation to retrieve.
-    public static func getEval(
+    static func getEval(
         config: ClientConfig,
         evalId: String,
         requestOptions: RequestOptions? = nil
@@ -45,7 +45,7 @@ extension EvalsMethods {
     ///     structured format, and querying for objects via API or the dashboard. Keys
     ///     are strings with a maximum length of 64 characters. Values are strings with
     ///     a maximum length of 512 characters.
-    public static func updateEval(
+    static func updateEval(
         config: ClientConfig,
         evalId: String,
         name: String? = nil,
@@ -77,8 +77,8 @@ extension EvalsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

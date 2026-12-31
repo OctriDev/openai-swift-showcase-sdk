@@ -9,19 +9,19 @@ import Foundation
 
 public enum WebhookEndpointsMethods {}
 
-extension WebhookEndpointsMethods {
+public extension WebhookEndpointsMethods {
     /// Returns webhook endpoints for the authenticated project in newest-first order.
     ///
     /// - Parameters:
     ///   - limit: Maximum number of webhook endpoints to return. Defaults to 20.
     ///   - after: ID of the last webhook endpoint from the previous page.
-    public static func listWebhookEndpoints(
+    static func listWebhookEndpoints(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -36,7 +36,8 @@ extension WebhookEndpointsMethods {
             decoder: .json,
             operationId: "ListWebhookEndpoints",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension WebhookEndpointsMethods {
     /// - Parameters:
     ///   - limit: Maximum number of webhook endpoints to return. Defaults to 20.
     ///   - after: ID of the last webhook endpoint from the previous page.
-    public static func listWebhookEndpointsPaginated(
+    static func listWebhookEndpointsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -56,19 +57,19 @@ extension WebhookEndpointsMethods {
         ) { $0.items }
     }
 
-    public struct ListWebhookEndpointsPage {
+    struct ListWebhookEndpointsPage {
         public let data: WebhookEndpointListResource
         public let items: [WebhookEndpointBody]
         public let hasMore: Bool
     }
 
-    public static func listWebhookEndpointsPages(
+    static func listWebhookEndpointsPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListWebhookEndpointsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listWebhookEndpoints(
@@ -78,11 +79,17 @@ extension WebhookEndpointsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListWebhookEndpointsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

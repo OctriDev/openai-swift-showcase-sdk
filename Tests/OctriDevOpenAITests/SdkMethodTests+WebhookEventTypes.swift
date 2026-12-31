@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListWebhookEventTypes", "401")
         await example.expectError(401) {
-        try await client.webhookEventTypes.list()
+            try await client.webhookEventTypes.list()
         }
     }
 }

@@ -11,7 +11,6 @@ public indirect enum FineTuneReinforcementHyperparametersBatchSize {
 }
 
 extension FineTuneReinforcementHyperparametersBatchSize: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -77,13 +76,13 @@ public struct FineTuningCheckpointPermission: Codable {
     }
 }
 
-extension FineTuningCheckpointPermission {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningCheckpointPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -93,7 +92,6 @@ public indirect enum FineTuneReinforcementHyperparametersComputeMultiplier {
 }
 
 extension FineTuneReinforcementHyperparametersComputeMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -135,7 +133,6 @@ public indirect enum FineTuneReinforcementHyperparametersNEpochs {
 }
 
 extension FineTuneReinforcementHyperparametersNEpochs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -181,7 +178,6 @@ public indirect enum FineTuneDPOHyperparametersNEpochs {
 }
 
 extension FineTuneDPOHyperparametersNEpochs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -241,11 +237,11 @@ public struct FineTuningIntegration: Codable {
     }
 }
 
-extension FineTuningIntegration {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.wandb = try container.sdkDecodeRequired(.wandb)
+        type = try container.sdkDecodeRequired(.type)
+        wandb = try container.sdkDecodeRequired(.wandb)
     }
 }
 
@@ -255,7 +251,6 @@ public indirect enum FineTuneDPOHyperparametersLearningRateMultiplier {
 }
 
 extension FineTuneDPOHyperparametersLearningRateMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -297,7 +292,6 @@ public indirect enum FineTuningJobHyperparametersBatchSize {
 }
 
 extension FineTuningJobHyperparametersBatchSize: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -343,7 +337,6 @@ public indirect enum FineTuningJobHyperparametersLearningRateMultiplier {
 }
 
 extension FineTuningJobHyperparametersLearningRateMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -385,7 +378,6 @@ public indirect enum FineTuneDPOHyperparametersBatchSize {
 }
 
 extension FineTuneDPOHyperparametersBatchSize: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -458,13 +450,13 @@ public struct FineTuneDPOHyperparameters: Codable {
     }
 }
 
-extension FineTuneDPOHyperparameters {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneDPOHyperparameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.beta = try container.sdkDecodeIfPresent(.beta)
-        self.batchSize = try container.sdkDecodeIfPresent(.batchSize)
-        self.learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
-        self.nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
+        beta = try container.sdkDecodeIfPresent(.beta)
+        batchSize = try container.sdkDecodeIfPresent(.batchSize)
+        learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
+        nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
     }
 }
 
@@ -474,7 +466,6 @@ public indirect enum FineTuneReinforcementHyperparametersEvalInterval {
 }
 
 extension FineTuneReinforcementHyperparametersEvalInterval: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -528,10 +519,10 @@ public struct FineTuneSupervisedMethod: Codable {
     }
 }
 
-extension FineTuneSupervisedMethod {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneSupervisedMethod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
+        hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
     }
 }
 
@@ -541,7 +532,6 @@ public indirect enum FineTuneSupervisedHyperparametersLearningRateMultiplier {
 }
 
 extension FineTuneSupervisedHyperparametersLearningRateMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -11,7 +11,6 @@ public indirect enum CreateTranscriptionRequestChunkingStrategy {
 }
 
 extension CreateTranscriptionRequestChunkingStrategy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -45,14 +44,11 @@ public indirect enum CreateTranscriptionResponse {
 }
 
 extension CreateTranscriptionResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -77,11 +73,11 @@ extension CreateTranscriptionResponse {
             return .createTranscriptionResponseJson(value)
         }
         if let value = try? container.decode(CreateTranscriptionResponseDiarizedJson.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createTranscriptionResponseDiarizedJson(value)
         }
         if let value = try? container.decode(CreateTranscriptionResponseVerboseJson.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createTranscriptionResponseVerboseJson(value)
         }
         return nil
@@ -96,12 +92,12 @@ extension CreateTranscriptionResponse {
         if let value = try? container.decode(
             CreateTranscriptionResponseDiarizedJson.self
         ) {
-            return             .createTranscriptionResponseDiarizedJson(value)
+            return .createTranscriptionResponseDiarizedJson(value)
         }
         if let value = try? container.decode(
             CreateTranscriptionResponseVerboseJson.self
         ) {
-            return             .createTranscriptionResponseVerboseJson(value)
+            return .createTranscriptionResponseVerboseJson(value)
         }
         return nil
     }
@@ -115,7 +111,6 @@ public indirect enum CreateTranscriptionResponseDiarizedJsonUsage {
 }
 
 extension CreateTranscriptionResponseDiarizedJsonUsage: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -143,9 +138,9 @@ extension CreateTranscriptionResponseDiarizedJsonUsage: Codable {
 extension CreateTranscriptionResponseDiarizedJsonUsage {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "tokens": return .transcriptTextUsageTokens(try TranscriptTextUsageTokens(from: decoder))
-        case "duration": return .transcriptTextUsageDuration(try TranscriptTextUsageDuration(from: decoder))
-        default: return nil
+        case "tokens": try .transcriptTextUsageTokens(TranscriptTextUsageTokens(from: decoder))
+        case "duration": try .transcriptTextUsageDuration(TranscriptTextUsageDuration(from: decoder))
+        default: nil
         }
     }
 }
@@ -158,7 +153,6 @@ public indirect enum CreateTranscriptionResponseJsonUsage {
 }
 
 extension CreateTranscriptionResponseJsonUsage: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -186,9 +180,9 @@ extension CreateTranscriptionResponseJsonUsage: Codable {
 extension CreateTranscriptionResponseJsonUsage {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "tokens": return .transcriptTextUsageTokens(try TranscriptTextUsageTokens(from: decoder))
-        case "duration": return .transcriptTextUsageDuration(try TranscriptTextUsageDuration(from: decoder))
-        default: return nil
+        case "tokens": try .transcriptTextUsageTokens(TranscriptTextUsageTokens(from: decoder))
+        case "duration": try .transcriptTextUsageDuration(TranscriptTextUsageDuration(from: decoder))
+        default: nil
         }
     }
 }
@@ -202,7 +196,6 @@ public indirect enum CreateTranscriptionResponseStreamEvent {
 }
 
 extension CreateTranscriptionResponseStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -231,12 +224,12 @@ extension CreateTranscriptionResponseStreamEvent: Codable {
 extension CreateTranscriptionResponseStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "transcript.text.segment": return .transcriptTextSegmentEvent(
-            try TranscriptTextSegmentEvent(from: decoder)
-        )
-        case "transcript.text.delta": return .transcriptTextDeltaEvent(try TranscriptTextDeltaEvent(from: decoder))
-        case "transcript.text.done": return .transcriptTextDoneEvent(try TranscriptTextDoneEvent(from: decoder))
-        default: return nil
+        case "transcript.text.segment": try .transcriptTextSegmentEvent(
+                TranscriptTextSegmentEvent(from: decoder)
+            )
+        case "transcript.text.delta": try .transcriptTextDeltaEvent(TranscriptTextDeltaEvent(from: decoder))
+        case "transcript.text.done": try .transcriptTextDoneEvent(TranscriptTextDoneEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -272,18 +265,18 @@ public struct TranscriptTextDeltaEvent: Codable {
         self.delta = delta
         self.logprobs = logprobs
         self.segmentId = segmentId
-            try sdkValidateRawEnum("type", self.type, TranscriptTextDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TranscriptTextDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension TranscriptTextDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.segmentId = try container.sdkDecodeIfPresent(.segmentId)
-            try sdkValidateRawEnum("type", self.type, TranscriptTextDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        delta = try container.sdkDecodeRequired(.delta)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        segmentId = try container.sdkDecodeIfPresent(.segmentId)
+        try sdkValidateRawEnum("type", type, TranscriptTextDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -301,10 +294,10 @@ public struct TranscriptionLanguage: Codable {
     }
 }
 
-extension TranscriptionLanguage {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptionLanguage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -330,12 +323,12 @@ public struct TranscriptTextDeltaEventLogprobsItem: Codable {
     }
 }
 
-extension TranscriptTextDeltaEventLogprobsItem {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextDeltaEventLogprobsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.logprob = try container.sdkDecodeIfPresent(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
+        token = try container.sdkDecodeIfPresent(.token)
+        logprob = try container.sdkDecodeIfPresent(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
     }
 }
 
@@ -378,20 +371,20 @@ public struct TranscriptTextSegmentEvent: Codable {
         self.end = end
         self.text = text
         self.speaker = speaker
-            try sdkValidateRawEnum("type", self.type, TranscriptTextSegmentEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TranscriptTextSegmentEventType.allCases.map(\.rawValue))
     }
 }
 
-extension TranscriptTextSegmentEvent {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextSegmentEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.start = try container.sdkDecodeRequired(.start)
-        self.end = try container.sdkDecodeRequired(.end)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.speaker = try container.sdkDecodeRequired(.speaker)
-            try sdkValidateRawEnum("type", self.type, TranscriptTextSegmentEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        start = try container.sdkDecodeRequired(.start)
+        end = try container.sdkDecodeRequired(.end)
+        text = try container.sdkDecodeRequired(.text)
+        speaker = try container.sdkDecodeRequired(.speaker)
+        try sdkValidateRawEnum("type", type, TranscriptTextSegmentEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -417,12 +410,12 @@ public struct TranscriptTextDoneEventLogprobsItem: Codable {
     }
 }
 
-extension TranscriptTextDoneEventLogprobsItem {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextDoneEventLogprobsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.logprob = try container.sdkDecodeIfPresent(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
+        token = try container.sdkDecodeIfPresent(.token)
+        logprob = try container.sdkDecodeIfPresent(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
     }
 }
 
@@ -448,12 +441,12 @@ public struct CreateTranscriptionResponseJsonLogprobsItem: Codable {
     }
 }
 
-extension CreateTranscriptionResponseJsonLogprobsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranscriptionResponseJsonLogprobsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.logprob = try container.sdkDecodeIfPresent(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
+        token = try container.sdkDecodeIfPresent(.token)
+        logprob = try container.sdkDecodeIfPresent(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
     }
 }
 
@@ -479,12 +472,12 @@ public struct TranscriptionWord: Codable {
     }
 }
 
-extension TranscriptionWord {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptionWord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.word = try container.sdkDecodeRequired(.word)
-        self.start = try container.sdkDecodeRequired(.start)
-        self.end = try container.sdkDecodeRequired(.end)
+        word = try container.sdkDecodeRequired(.word)
+        start = try container.sdkDecodeRequired(.start)
+        end = try container.sdkDecodeRequired(.end)
     }
 }
 
@@ -506,11 +499,11 @@ public struct TranscriptTextUsageTokensInputTokenDetails: Codable {
     }
 }
 
-extension TranscriptTextUsageTokensInputTokenDetails {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextUsageTokensInputTokenDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
     }
 }
 
@@ -555,15 +548,15 @@ public struct CreateTranscriptionResponseVerboseJson: Codable {
     }
 }
 
-extension CreateTranscriptionResponseVerboseJson {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranscriptionResponseVerboseJson {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.language = try container.sdkDecodeRequired(.language)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.words = try container.sdkDecodeIfPresent(.words)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        language = try container.sdkDecodeRequired(.language)
+        duration = try container.sdkDecodeRequired(.duration)
+        text = try container.sdkDecodeRequired(.text)
+        words = try container.sdkDecodeIfPresent(.words)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 
@@ -600,12 +593,12 @@ public struct VadConfig: Codable {
     }
 }
 
-extension VadConfig {
-    public init(from decoder: Decoder) throws {
+public extension VadConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
-        self.silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
+        type = try container.sdkDecodeRequired(.type)
+        prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
+        silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
     }
 }

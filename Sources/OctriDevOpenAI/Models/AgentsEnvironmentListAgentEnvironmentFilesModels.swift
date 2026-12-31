@@ -34,22 +34,22 @@ public struct EnvironmentFileListResource: Codable, SdkResource {
         self.data = data
         self.next = next
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.next {
             try validateLength("next", value, min: 0, max: nil)
         }
     }
 }
 
-extension EnvironmentFileListResource {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentFileListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.next {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        next = try container.sdkDecodeIfPresent(.next)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = next {
             try validateLength("next", value, min: 0, max: nil)
         }
     }

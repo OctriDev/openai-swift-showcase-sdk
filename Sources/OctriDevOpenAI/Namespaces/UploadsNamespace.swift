@@ -13,9 +13,9 @@ public class UploadsNamespace {
         self.config = config
     }
 
-/// Creates an upload that accepts file parts before they are assembled into a usable file. Provide the filename,
-/// purpose, byte count, and MIME type; uploads can contain up to 8 GB and expire after one hour. Add parts to the
-/// upload, then complete it to create the file.
+    /// Creates an upload that accepts file parts before they are assembled into a usable file. Provide the filename,
+    /// purpose, byte count, and MIME type; uploads can contain up to 8 GB and expire after one hour. Add parts to the
+    /// upload, then complete it to create the file.
     ///
     /// Creates an intermediate [Upload](https://developers.openai.com/api/reference/resources/uploads) object that you
     /// can add Parts to. Currently, an Upload can accept at most 8 GB in total and expires after an hour after you
@@ -33,7 +33,7 @@ public class UploadsNamespace {
         expiresAfter: FileExpirationAfter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Upload {
-        return try await UploadsMethods.createUpload(
+        try await UploadsMethods.createUpload(
             config: config,
             filename: filename,
             purpose: purpose,
@@ -44,18 +44,20 @@ public class UploadsNamespace {
         )
     }
 
-/// Cancels a pending upload so that no more parts can be added. Use this operation when you no longer intend to
-/// complete the upload; the returned upload object has status `cancelled`.
+    /// Cancels a pending upload so that no more parts can be added. Use this operation when you no longer intend to
+    /// complete the upload; the returned upload object has status `cancelled`.
     ///
     /// Cancels the Upload. No Parts may be added after an Upload is cancelled. Returns the Upload object with status
     /// `cancelled`.
     public func cancel(uploadId: String, requestOptions: RequestOptions? = nil) async throws -> Upload {
-        return try await UploadsMethods.cancelUpload(config: config, uploadId: uploadId, requestOptions: requestOptions)
+        try await UploadsMethods.cancelUpload(config: config, uploadId: uploadId, requestOptions: requestOptions)
     }
 
-/// Completes an upload by assembling its parts into a file that can be used on the platform. Supply the ordered part
-/// IDs and optionally an MD5 checksum; the total uploaded bytes must match the byte count specified when creating the
-/// upload. No more parts can be added after completion.
+    /// Completes an upload by assembling its parts into a file that can be used on the platform. Supply the ordered
+    /// part
+    /// IDs and optionally an MD5 checksum; the total uploaded bytes must match the byte count specified when creating
+    /// the
+    /// upload. No more parts can be added after completion.
     ///
     /// Completes the [Upload](https://developers.openai.com/api/reference/resources/uploads). Within the returned
     /// Upload object, there is a nested [File](https://developers.openai.com/api/reference/resources/files) object that
@@ -70,7 +72,7 @@ public class UploadsNamespace {
         md5: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Upload {
-        return try await UploadsMethods.completeUpload(
+        try await UploadsMethods.completeUpload(
             config: config,
             uploadId: uploadId,
             partIds: partIds,
@@ -79,9 +81,11 @@ public class UploadsNamespace {
         )
     }
 
-/// Adds a chunk of file bytes as a part of an existing upload. Send the chunk in the `data` field; each part can be at
-/// most 64 MB, and the upload can contain up to 8 GB in total. You can add parts in parallel and specify their order
-/// when you complete the upload.
+    /// Adds a chunk of file bytes as a part of an existing upload. Send the chunk in the `data` field; each part can be
+    /// at
+    /// most 64 MB, and the upload can contain up to 8 GB in total. You can add parts in parallel and specify their
+    /// order
+    /// when you complete the upload.
     ///
     /// Adds a Part to an [Upload](https://developers.openai.com/api/reference/resources/uploads) object. A Part
     /// represents a chunk of bytes from the file you are trying to upload. Each Part can be at most 64 MB, and you can
@@ -92,7 +96,7 @@ public class UploadsNamespace {
         data: SdkUploadFile,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadPart {
-        return try await UploadsMethods.addUploadPart(
+        try await UploadsMethods.addUploadPart(
             config: config,
             uploadId: uploadId,
             data: data,

@@ -13,9 +13,11 @@ public class CompletionsNamespace {
         self.config = config
     }
 
-/// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and `prompt`;
-/// use `stream` to receive partial results as server-sent events instead of a single response. The response contains
-/// generated text choices and usage statistics.
+    /// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and
+    /// `prompt`;
+    /// use `stream` to receive partial results as server-sent events instead of a single response. The response
+    /// contains
+    /// generated text choices and usage statistics.
     ///
     /// Creates a completion for the provided prompt and parameters. Returns a completion object, or a sequence of
     /// completion objects if the request is streamed.
@@ -23,16 +25,18 @@ public class CompletionsNamespace {
         options: CompletionsMethods.CreateCompletionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCompletionResponse {
-        return try await CompletionsMethods.createCompletion(
+        try await CompletionsMethods.createCompletion(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and `prompt`;
-/// use `stream` to receive partial results as server-sent events instead of a single response. The response contains
-/// generated text choices and usage statistics.
+    /// Creates a completion from a prompt using the specified model and generation parameters. Supply `model` and
+    /// `prompt`;
+    /// use `stream` to receive partial results as server-sent events instead of a single response. The response
+    /// contains
+    /// generated text choices and usage statistics.
     ///
     /// Creates a completion for the provided prompt and parameters. Returns a completion object, or a sequence of
     /// completion objects if the request is streamed.
@@ -40,7 +44,7 @@ public class CompletionsNamespace {
         options: CompletionsMethods.CreateCompletionStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateCompletionResponse, Swift.Error> {
-        return try await CompletionsMethods.createCompletionStream(
+        try await CompletionsMethods.createCompletionStream(
             config: config,
             options: options,
             requestOptions: requestOptions

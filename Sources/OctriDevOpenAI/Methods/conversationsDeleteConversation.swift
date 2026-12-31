@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Delete a conversation. Items in the conversation will not be deleted.
     ///
     /// - Parameters:
     ///   - conversationId: The ID of the conversation to delete.
-    public static func deleteConversation(
+    static func deleteConversation(
         config: ClientConfig,
         conversationId: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension ConversationsMethods {
     ///     structured format, and querying for objects via API or the dashboard. Keys
     ///     are strings with a maximum length of 64 characters. Values are strings with
     ///     a maximum length of 512 characters.
-    public static func updateConversation(
+    static func updateConversation(
         config: ClientConfig,
         conversationId: String,
         metadata: Metadata?,
@@ -61,7 +61,7 @@ extension ConversationsMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -73,6 +73,6 @@ struct UpdateConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

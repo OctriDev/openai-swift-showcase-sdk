@@ -42,14 +42,14 @@ public struct ProjectServiceAccount: Codable, SdkResource {
     }
 }
 
-extension ProjectServiceAccount {
-    public init(from decoder: Decoder) throws {
+public extension ProjectServiceAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        role = try container.sdkDecodeRequired(.role)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -110,18 +110,18 @@ public struct ProjectApiKey: Codable, SdkResource {
     }
 }
 
-extension ProjectApiKey {
-    public init(from decoder: Decoder) throws {
+public extension ProjectApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.redactedValue = try container.sdkDecodeRequired(.redactedValue)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ownerProjectAccess = try container.sdkDecodeRequired(.ownerProjectAccess)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        object = try container.sdkDecodeRequired(.object)
+        redactedValue = try container.sdkDecodeRequired(.redactedValue)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        id = try container.sdkDecodeRequired(.id)
+        ownerProjectAccess = try container.sdkDecodeRequired(.ownerProjectAccess)
+        owner = try container.sdkDecodeRequired(.owner)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -151,13 +151,13 @@ public struct ProjectApiKeyOwnerServiceAccount: Codable {
     }
 }
 
-extension ProjectApiKeyOwnerServiceAccount {
-    public init(from decoder: Decoder) throws {
+public extension ProjectApiKeyOwnerServiceAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.role = try container.sdkDecodeRequired(.role)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -213,17 +213,17 @@ public struct Project: Codable, SdkResource {
     }
 }
 
-extension Project {
-    public init(from decoder: Decoder) throws {
+public extension Project {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
-        self.residency = try container.sdkDecodeIfPresent(.residency)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        residency = try container.sdkDecodeIfPresent(.residency)
     }
 }
 
@@ -284,18 +284,18 @@ public struct ProjectRateLimit: Codable, SdkResource {
     }
 }
 
-extension ProjectRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension ProjectRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
-        self.maxTokensPer1Minute = try container.sdkDecodeRequired(.maxTokensPer1Minute)
-        self.maxImagesPer1Minute = try container.sdkDecodeIfPresent(.maxImagesPer1Minute)
-        self.maxAudioMegabytesPer1Minute = try container.sdkDecodeIfPresent(.maxAudioMegabytesPer1Minute)
-        self.maxRequestsPer1Day = try container.sdkDecodeIfPresent(.maxRequestsPer1Day)
-        self.batch1DayMaxInputTokens = try container.sdkDecodeIfPresent(.batch1DayMaxInputTokens)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        model = try container.sdkDecodeRequired(.model)
+        maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
+        maxTokensPer1Minute = try container.sdkDecodeRequired(.maxTokensPer1Minute)
+        maxImagesPer1Minute = try container.sdkDecodeIfPresent(.maxImagesPer1Minute)
+        maxAudioMegabytesPer1Minute = try container.sdkDecodeIfPresent(.maxAudioMegabytesPer1Minute)
+        maxRequestsPer1Day = try container.sdkDecodeIfPresent(.maxRequestsPer1Day)
+        batch1DayMaxInputTokens = try container.sdkDecodeIfPresent(.batch1DayMaxInputTokens)
     }
 }
 
@@ -341,15 +341,15 @@ public struct ProjectUser: Codable, SdkResource {
     }
 }
 
-extension ProjectUser {
-    public init(from decoder: Decoder) throws {
+public extension ProjectUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.addedAt = try container.sdkDecodeRequired(.addedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
+        addedAt = try container.sdkDecodeRequired(.addedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -383,14 +383,14 @@ public struct ProjectApiKeyOwnerUser: Codable {
     }
 }
 
-extension ProjectApiKeyOwnerUser {
-    public init(from decoder: Decoder) throws {
+public extension ProjectApiKeyOwnerUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.role = try container.sdkDecodeRequired(.role)
+        id = try container.sdkDecodeRequired(.id)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -420,12 +420,12 @@ public struct ProjectApiKeyOwner: Codable {
     }
 }
 
-extension ProjectApiKeyOwner {
-    public init(from decoder: Decoder) throws {
+public extension ProjectApiKeyOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
+        type = try container.sdkDecodeIfPresent(.type)
+        user = try container.sdkDecodeIfPresent(.user)
+        serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
     }
 }
 
@@ -452,12 +452,12 @@ public struct ProjectModelPermissions: Codable, SdkResource {
     }
 }
 
-extension ProjectModelPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ProjectModelPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.modelIds = try container.sdkDecodeRequired(.modelIds)
+        object = try container.sdkDecodeRequired(.object)
+        mode = try container.sdkDecodeRequired(.mode)
+        modelIds = try container.sdkDecodeRequired(.modelIds)
     }
 }
 

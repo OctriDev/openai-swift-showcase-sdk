@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Retrieves a single item from a conversation. Use `conversation_id` and `item_id` to identify the conversation
     /// and the item you want to inspect.
     ///
@@ -18,7 +18,7 @@ extension ConversationsMethods {
     ///   - itemId: The ID of the item to retrieve.
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for listing Conversation items above for more information.
-    public static func getConversationItem(
+    static func getConversationItem(
         config: ClientConfig,
         conversationId: String,
         itemId: String,
@@ -31,7 +31,7 @@ extension ConversationsMethods {
                 "/conversations/",
                 sdkPathParameter("conversation_id", conversationId),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             query: [
@@ -40,7 +40,8 @@ extension ConversationsMethods {
             decoder: .json,
             operationId: "getConversationItem",
             options: requestOptions,
-            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension ConversationsMethods {
     /// - Parameters:
     ///   - conversationId: The ID of the conversation that contains the item.
     ///   - itemId: The ID of the item to delete.
-    public static func deleteConversationItem(
+    static func deleteConversationItem(
         config: ClientConfig,
         conversationId: String,
         itemId: String,
@@ -63,7 +64,7 @@ extension ConversationsMethods {
                 "/conversations/",
                 sdkPathParameter("conversation_id", conversationId),
                 "/items/",
-                sdkPathParameter("item_id", itemId)
+                sdkPathParameter("item_id", itemId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -73,7 +74,7 @@ extension ConversationsMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

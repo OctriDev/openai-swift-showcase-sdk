@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelVectorStoreFileBatch")
         let actual = try await client.vectorStores.cancelFileBatch(
-                    vectorStoreId: "vector_store-1",
-                    batchId: "batch-1"
-                )
+            vectorStoreId: "vector_store-1",
+            batchId: "batch-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelVectorStoreFileBatch", "400")
         await example.expectError(400) {
-        try await client.vectorStores.cancelFileBatch(
-                    vectorStoreId: "vector_store-1",
-                    batchId: "batch-1"
-                )
+            try await client.vectorStores.cancelFileBatch(
+                vectorStoreId: "vector_store-1",
+                batchId: "batch-1"
+            )
         }
     }
 
@@ -31,13 +31,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVectorStore")
         let actual = try await client.vectorStores.create(
-                    fileIds: ["file_ids"],
-                    name: "Example Name",
-                    description: "example text",
-                    expiresAfter: example.argument("expiresAfter"),
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    metadata: example.argument("metadata")
-                )
+            fileIds: ["file_ids"],
+            name: "Example Name",
+            description: "example text",
+            expiresAfter: example.argument("expiresAfter"),
+            chunkingStrategy: example.argument("chunkingStrategy"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -45,14 +45,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVectorStore", "400")
         await example.expectError(400) {
-        try await client.vectorStores.create(
-                    fileIds: ["file_ids"],
-                    name: "Example Name",
-                    description: "example text",
-                    expiresAfter: example.argument("expiresAfter"),
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.vectorStores.create(
+                fileIds: ["file_ids"],
+                name: "Example Name",
+                description: "example text",
+                expiresAfter: example.argument("expiresAfter"),
+                chunkingStrategy: example.argument("chunkingStrategy"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -60,11 +60,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVectorStoreFile")
         let actual = try await client.vectorStores.createFile(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-1",
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    attributes: example.argument("attributes")
-                )
+            vectorStoreId: "vs_abc123",
+            fileId: "file-1",
+            chunkingStrategy: example.argument("chunkingStrategy"),
+            attributes: example.argument("attributes")
+        )
         try example.expect(actual)
     }
 
@@ -72,12 +72,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVectorStoreFile", "400")
         await example.expectError(400) {
-        try await client.vectorStores.createFile(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-1",
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    attributes: example.argument("attributes")
-                )
+            try await client.vectorStores.createFile(
+                vectorStoreId: "vs_abc123",
+                fileId: "file-1",
+                chunkingStrategy: example.argument("chunkingStrategy"),
+                attributes: example.argument("attributes")
+            )
         }
     }
 
@@ -85,12 +85,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVectorStoreFileBatch")
         let actual = try await client.vectorStores.createFileBatch(
-                    vectorStoreId: "vs_abc123",
-                    fileIds: ["file_ids"],
-                    files: example.argument("files"),
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    attributes: example.argument("attributes")
-                )
+            vectorStoreId: "vs_abc123",
+            fileIds: ["file_ids"],
+            files: example.argument("files"),
+            chunkingStrategy: example.argument("chunkingStrategy"),
+            attributes: example.argument("attributes")
+        )
         try example.expect(actual)
     }
 
@@ -98,13 +98,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVectorStoreFileBatch", "400")
         await example.expectError(400) {
-        try await client.vectorStores.createFileBatch(
-                    vectorStoreId: "vs_abc123",
-                    fileIds: ["file_ids"],
-                    files: example.argument("files"),
-                    chunkingStrategy: example.argument("chunkingStrategy"),
-                    attributes: example.argument("attributes")
-                )
+            try await client.vectorStores.createFileBatch(
+                vectorStoreId: "vs_abc123",
+                fileIds: ["file_ids"],
+                files: example.argument("files"),
+                chunkingStrategy: example.argument("chunkingStrategy"),
+                attributes: example.argument("attributes")
+            )
         }
     }
 
@@ -112,8 +112,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteVectorStore")
         let actual = try await client.vectorStores.delete(
-                    vectorStoreId: "vector_store-1"
-                )
+            vectorStoreId: "vector_store-1"
+        )
         try example.expect(actual)
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteVectorStore", "404")
         await example.expectError(404) {
-        try await client.vectorStores.delete(
-                    vectorStoreId: "vector_store-1"
-                )
+            try await client.vectorStores.delete(
+                vectorStoreId: "vector_store-1"
+            )
         }
     }
 
@@ -131,9 +131,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteVectorStoreFile")
         let actual = try await client.vectorStores.deleteFile(
-                    vectorStoreId: "vector_store-1",
-                    fileId: "file-1"
-                )
+            vectorStoreId: "vector_store-1",
+            fileId: "file-1"
+        )
         try example.expect(actual)
     }
 
@@ -141,10 +141,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteVectorStoreFile", "400")
         await example.expectError(400) {
-        try await client.vectorStores.deleteFile(
-                    vectorStoreId: "vector_store-1",
-                    fileId: "file-1"
-                )
+            try await client.vectorStores.deleteFile(
+                vectorStoreId: "vector_store-1",
+                fileId: "file-1"
+            )
         }
     }
 
@@ -152,8 +152,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVectorStore")
         let actual = try await client.vectorStores.get(
-                    vectorStoreId: "vector_store-1"
-                )
+            vectorStoreId: "vector_store-1"
+        )
         try example.expect(actual)
     }
 
@@ -161,9 +161,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getVectorStore", "404")
         await example.expectError(404) {
-        try await client.vectorStores.get(
-                    vectorStoreId: "vector_store-1"
-                )
+            try await client.vectorStores.get(
+                vectorStoreId: "vector_store-1"
+            )
         }
     }
 
@@ -171,9 +171,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVectorStoreFile")
         let actual = try await client.vectorStores.getFile(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123"
-                )
+            vectorStoreId: "vs_abc123",
+            fileId: "file-abc123"
+        )
         try example.expect(actual)
     }
 
@@ -181,10 +181,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getVectorStoreFile", "404")
         await example.expectError(404) {
-        try await client.vectorStores.getFile(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123"
-                )
+            try await client.vectorStores.getFile(
+                vectorStoreId: "vs_abc123",
+                fileId: "file-abc123"
+            )
         }
     }
 
@@ -192,9 +192,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVectorStoreFileBatch")
         let actual = try await client.vectorStores.getFileBatch(
-                    vectorStoreId: "vs_abc123",
-                    batchId: "vsfb_abc123"
-                )
+            vectorStoreId: "vs_abc123",
+            batchId: "vsfb_abc123"
+        )
         try example.expect(actual)
     }
 
@@ -202,10 +202,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getVectorStoreFileBatch", "400")
         await example.expectError(400) {
-        try await client.vectorStores.getFileBatch(
-                    vectorStoreId: "vs_abc123",
-                    batchId: "vsfb_abc123"
-                )
+            try await client.vectorStores.getFileBatch(
+                vectorStoreId: "vs_abc123",
+                batchId: "vsfb_abc123"
+            )
         }
     }
 
@@ -213,14 +213,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFilesInVectorStoreBatch")
         let actual = try await client.vectorStores.listFilesInBatch(
-                    vectorStoreId: "vector_store-1",
-                    batchId: "batch-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    filter: example.argument("filter")
-                )
+            vectorStoreId: "vector_store-1",
+            batchId: "batch-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before",
+            filter: example.argument("filter")
+        )
         try example.expect(actual)
     }
 
@@ -228,15 +228,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFilesInVectorStoreBatch", "400")
         await example.expectError(400) {
-        try await client.vectorStores.listFilesInBatch(
-                    vectorStoreId: "vector_store-1",
-                    batchId: "batch-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    filter: example.argument("filter")
-                )
+            try await client.vectorStores.listFilesInBatch(
+                vectorStoreId: "vector_store-1",
+                batchId: "batch-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                before: "before",
+                filter: example.argument("filter")
+            )
         }
     }
 
@@ -244,13 +244,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVectorStoreFiles")
         let actual = try await client.vectorStores.listFiles(
-                    vectorStoreId: "vector_store-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    filter: example.argument("filter")
-                )
+            vectorStoreId: "vector_store-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before",
+            filter: example.argument("filter")
+        )
         try example.expect(actual)
     }
 
@@ -258,14 +258,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listVectorStoreFiles", "400")
         await example.expectError(400) {
-        try await client.vectorStores.listFiles(
-                    vectorStoreId: "vector_store-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    filter: example.argument("filter")
-                )
+            try await client.vectorStores.listFiles(
+                vectorStoreId: "vector_store-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                before: "before",
+                filter: example.argument("filter")
+            )
         }
     }
 
@@ -273,11 +273,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVectorStores")
         let actual = try await client.vectorStores.list(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -285,11 +285,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyVectorStore")
         let actual = try await client.vectorStores.modify(
-                    vectorStoreId: "vector_store-1",
-                    name: "Example Name",
-                    expiresAfter: example.argument("expiresAfter"),
-                    metadata: example.argument("metadata")
-                )
+            vectorStoreId: "vector_store-1",
+            name: "Example Name",
+            expiresAfter: example.argument("expiresAfter"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -297,12 +297,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("modifyVectorStore", "400")
         await example.expectError(400) {
-        try await client.vectorStores.modify(
-                    vectorStoreId: "vector_store-1",
-                    name: "Example Name",
-                    expiresAfter: example.argument("expiresAfter"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.vectorStores.modify(
+                vectorStoreId: "vector_store-1",
+                name: "Example Name",
+                expiresAfter: example.argument("expiresAfter"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -310,9 +310,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveVectorStoreFileContent")
         let actual = try await client.vectorStores.retrieveFileContent(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123"
-                )
+            vectorStoreId: "vs_abc123",
+            fileId: "file-abc123"
+        )
         try example.expect(actual)
     }
 
@@ -320,10 +320,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveVectorStoreFileContent", "400")
         await example.expectError(400) {
-        try await client.vectorStores.retrieveFileContent(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123"
-                )
+            try await client.vectorStores.retrieveFileContent(
+                vectorStoreId: "vs_abc123",
+                fileId: "file-abc123"
+            )
         }
     }
 
@@ -331,13 +331,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchVectorStore")
         let actual = try await client.vectorStores.search(
-                    vectorStoreId: "vs_abc123",
-                    query: example.argument("query"),
-                    rewriteQuery: false,
-                    maxNumResults: 10,
-                    filters: example.argument("filters"),
-                    rankingOptions: example.argument("rankingOptions")
-                )
+            vectorStoreId: "vs_abc123",
+            query: example.argument("query"),
+            rewriteQuery: false,
+            maxNumResults: 10,
+            filters: example.argument("filters"),
+            rankingOptions: example.argument("rankingOptions")
+        )
         try example.expect(actual)
     }
 
@@ -345,14 +345,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("searchVectorStore", "400")
         await example.expectError(400) {
-        try await client.vectorStores.search(
-                    vectorStoreId: "vs_abc123",
-                    query: example.argument("query"),
-                    rewriteQuery: false,
-                    maxNumResults: 10,
-                    filters: example.argument("filters"),
-                    rankingOptions: example.argument("rankingOptions")
-                )
+            try await client.vectorStores.search(
+                vectorStoreId: "vs_abc123",
+                query: example.argument("query"),
+                rewriteQuery: false,
+                maxNumResults: 10,
+                filters: example.argument("filters"),
+                rankingOptions: example.argument("rankingOptions")
+            )
         }
     }
 
@@ -360,10 +360,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateVectorStoreFileAttributes")
         let actual = try await client.vectorStores.updateFileAttributes(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123",
-                    attributes: example.argument("attributes")
-                )
+            vectorStoreId: "vs_abc123",
+            fileId: "file-abc123",
+            attributes: example.argument("attributes")
+        )
         try example.expect(actual)
     }
 
@@ -371,11 +371,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateVectorStoreFileAttributes", "400")
         await example.expectError(400) {
-        try await client.vectorStores.updateFileAttributes(
-                    vectorStoreId: "vs_abc123",
-                    fileId: "file-abc123",
-                    attributes: example.argument("attributes")
-                )
+            try await client.vectorStores.updateFileAttributes(
+                vectorStoreId: "vs_abc123",
+                fileId: "file-abc123",
+                attributes: example.argument("attributes")
+            )
         }
     }
 }

@@ -24,21 +24,21 @@ public struct HostedPluginResourceInline: Codable {
         self.type = type
         self.name = name
         self.description = description
-            try sdkValidateRawEnum("type", self.type, HostedPluginResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, HostedPluginResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 0, max: nil)
+        try validateLength("description", self.description, min: 0, max: nil)
     }
 }
 
-extension HostedPluginResourceInline {
-    public init(from decoder: Decoder) throws {
+public extension HostedPluginResourceInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-            try sdkValidateRawEnum("type", self.type, HostedPluginResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        try sdkValidateRawEnum("type", type, HostedPluginResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 0, max: nil)
+        try validateLength("description", description, min: 0, max: nil)
     }
 }
 
@@ -61,37 +61,37 @@ public struct HostedTemplateFileResourceInline: Codable {
         self.type = type
         self.path = path
         self.sizeBytes = sizeBytes
-            try sdkValidateRawEnum("type", self.type, HostedTemplateFileResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, HostedTemplateFileResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("path", self.path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension HostedTemplateFileResourceInline {
-    public init(from decoder: Decoder) throws {
+public extension HostedTemplateFileResourceInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-            try sdkValidateRawEnum("type", self.type, HostedTemplateFileResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        try sdkValidateRawEnum("type", type, HostedTemplateFileResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("path", path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -114,21 +114,21 @@ public struct HostedEnvironmentFileParamFileId: Codable {
         self.type = type
         self.fileId = fileId
         self.path = path
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileParamFileIdType.allCases.map(\.rawValue))
-            try validateLength("file_id", self.fileId, min: 1, max: 256)
-            try validateLength("path", self.path, min: 1, max: 4096)
+        try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileParamFileIdType.allCases.map(\.rawValue))
+        try validateLength("file_id", self.fileId, min: 1, max: 256)
+        try validateLength("path", self.path, min: 1, max: 4096)
     }
 }
 
-extension HostedEnvironmentFileParamFileId {
-    public init(from decoder: Decoder) throws {
+public extension HostedEnvironmentFileParamFileId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.path = try container.sdkDecodeRequired(.path)
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileParamFileIdType.allCases.map(\.rawValue))
-            try validateLength("file_id", self.fileId, min: 1, max: 256)
-            try validateLength("path", self.path, min: 1, max: 4096)
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        path = try container.sdkDecodeRequired(.path)
+        try sdkValidateRawEnum("type", type, HostedEnvironmentFileParamFileIdType.allCases.map(\.rawValue))
+        try validateLength("file_id", fileId, min: 1, max: 256)
+        try validateLength("path", path, min: 1, max: 4096)
     }
 }
 
@@ -160,22 +160,22 @@ public struct HostedSkillParamInline: Codable {
         self.name = name
         self.description = description
         self.source = source
-            try sdkValidateRawEnum("type", self.type, HostedSkillParamInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: 64)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, HostedSkillParamInlineType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: 64)
+        try validateLength("description", self.description, min: 0, max: 1_048_576)
     }
 }
 
-extension HostedSkillParamInline {
-    public init(from decoder: Decoder) throws {
+public extension HostedSkillParamInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, HostedSkillParamInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: 64)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, HostedSkillParamInlineType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 1, max: 64)
+        try validateLength("description", description, min: 0, max: 1_048_576)
     }
 }
 
@@ -207,22 +207,22 @@ public struct HostedPluginParamInline: Codable {
         self.name = name
         self.description = description
         self.source = source
-            try sdkValidateRawEnum("type", self.type, HostedPluginParamInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: 64)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, HostedPluginParamInlineType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: 64)
+        try validateLength("description", self.description, min: 0, max: 1_048_576)
     }
 }
 
-extension HostedPluginParamInline {
-    public init(from decoder: Decoder) throws {
+public extension HostedPluginParamInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, HostedPluginParamInlineType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: 64)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, HostedPluginParamInlineType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 1, max: 64)
+        try validateLength("description", description, min: 0, max: 1_048_576)
     }
 }
 
@@ -249,40 +249,40 @@ public struct HostedEnvironmentFileResourceInline: Codable {
         self.id = id
         self.path = path
         self.sizeBytes = sizeBytes
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("path", self.path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension HostedEnvironmentFileResourceInline {
-    public init(from decoder: Decoder) throws {
+public extension HostedEnvironmentFileResourceInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceInlineType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        path = try container.sdkDecodeRequired(.path)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        try sdkValidateRawEnum("type", type, HostedEnvironmentFileResourceInlineType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("path", path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -319,43 +319,43 @@ public struct HostedEnvironmentFileResourceFileId: Codable {
         self.fileId = fileId
         self.path = path
         self.sizeBytes = sizeBytes
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceFileIdType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("file_id", self.fileId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceFileIdType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("file_id", self.fileId, min: 0, max: nil)
+        try validateLength("path", self.path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension HostedEnvironmentFileResourceFileId {
-    public init(from decoder: Decoder) throws {
+public extension HostedEnvironmentFileResourceFileId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-            try sdkValidateRawEnum("type", self.type, HostedEnvironmentFileResourceFileIdType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("file_id", self.fileId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        path = try container.sdkDecodeRequired(.path)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        try sdkValidateRawEnum("type", type, HostedEnvironmentFileResourceFileIdType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("file_id", fileId, min: 0, max: nil)
+        try validateLength("path", path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -391,30 +391,30 @@ public struct HostedSkillParamSkillReference: Codable {
         self.skillId = skillId
         self.version = version
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, HostedSkillParamSkillReferenceType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, HostedSkillParamSkillReferenceType.allCases.map(\.rawValue))
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
         if let value = self.version {
-            try validateLength("version", value, min: 0, max: 1048576)
+            try validateLength("version", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension HostedSkillParamSkillReference {
-    public init(from decoder: Decoder) throws {
+public extension HostedSkillParamSkillReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.version = try container.sdkDecodeIfPresent(.version)
-            try sdkValidateRawEnum("type", self.type, HostedSkillParamSkillReferenceType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-        if let value = self.version {
-            try validateLength("version", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        version = try container.sdkDecodeIfPresent(.version)
+        try sdkValidateRawEnum("type", type, HostedSkillParamSkillReferenceType.allCases.map(\.rawValue))
+        try validateLength("skill_id", skillId, min: 1, max: 64)
+        if let value = version {
+            try validateLength("version", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension HostedSkillParamSkillReference {
-    public func encode(to encoder: Encoder) throws {
+public extension HostedSkillParamSkillReference {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(skillId, forKey: .skillId)

@@ -17,17 +17,17 @@ public struct LiveCallReferRequest: Codable {
 
     public init(targetUri: TargetUri) throws {
         self.targetUri = targetUri
-            try validateLength("target_uri", sdkWireString(self.targetUri), min: 1, max: nil)
-            try sdkValidatePattern("target_uri", sdkWireString(self.targetUri), #"\S"#)
+        try validateLength("target_uri", sdkWireString(self.targetUri), min: 1, max: nil)
+        try sdkValidatePattern("target_uri", sdkWireString(self.targetUri), #"\S"#)
     }
 }
 
-extension LiveCallReferRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveCallReferRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetUri = try container.sdkDecodeRequired(.targetUri)
-            try validateLength("target_uri", sdkWireString(self.targetUri), min: 1, max: nil)
-            try sdkValidatePattern("target_uri", sdkWireString(self.targetUri), #"\S"#)
+        targetUri = try container.sdkDecodeRequired(.targetUri)
+        try validateLength("target_uri", sdkWireString(targetUri), min: 1, max: nil)
+        try sdkValidatePattern("target_uri", sdkWireString(targetUri), #"\S"#)
     }
 }
 
@@ -45,10 +45,10 @@ public struct LiveCallAcceptRequest: Codable {
     }
 }
 
-extension LiveCallAcceptRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveCallAcceptRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -117,7 +117,7 @@ public struct LiveCallAcceptSession: Codable {
         self.store = store
         self.input = input
         self.clear = clear
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
+        try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
         if let value = self.triggers {
             try validateItems("triggers", value, min: nil, max: 2)
         }
@@ -127,29 +127,29 @@ public struct LiveCallAcceptSession: Codable {
     }
 }
 
-extension LiveCallAcceptSession {
-    public init(from decoder: Decoder) throws {
+public extension LiveCallAcceptSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.delegation = try container.sdkDecodeIfPresent(.delegation)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.input = try container.sdkDecodeIfPresent(.input)
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
-        if let value = self.triggers {
+        model = try container.sdkDecodeRequired(.model)
+        type = try container.sdkDecodeRequired(.type)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        delegation = try container.sdkDecodeIfPresent(.delegation)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        store = try container.sdkDecodeIfPresent(.store)
+        input = try container.sdkDecodeIfPresent(.input)
+        try validateLength("model", sdkWireString(model), min: 1, max: nil)
+        if let value = triggers {
             try validateItems("triggers", value, min: nil, max: 2)
         }
-        if let value = self.input {
+        if let value = input {
             try validateItems("input", value, min: nil, max: 128)
         }
     }
 }
 
-extension LiveCallAcceptSession {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveCallAcceptSession {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(type, forKey: .type)
@@ -175,31 +175,31 @@ public struct LiveCallRejectRequest: Codable {
 
     public init(statusCode: Int) throws {
         self.statusCode = statusCode
-            try validateRange(
-                "status_code",
-                Double(self.statusCode),
-                min: 300,
-                max: 699,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "status_code",
+            Double(self.statusCode),
+            min: 300,
+            max: 699,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension LiveCallRejectRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveCallRejectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.statusCode = try container.sdkDecodeRequired(.statusCode)
-            try validateRange(
-                "status_code",
-                Double(self.statusCode),
-                min: 300,
-                max: 699,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        statusCode = try container.sdkDecodeRequired(.statusCode)
+        try validateRange(
+            "status_code",
+            Double(statusCode),
+            min: 300,
+            max: 699,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

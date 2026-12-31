@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Creates a container with the specified name and optional configuration. Use `file_ids` to copy files into the
     /// container and configure expiration, memory, network access, or skills as needed. The memory limit defaults to
     /// `1g` when omitted.
@@ -22,7 +22,7 @@ extension ContainersMethods {
     ///   - skills: An optional list of skills referenced by id or inline data.
     ///   - memoryLimit: Optional memory limit for the container. Defaults to "1g".
     ///   - networkPolicy: Network access policy for the container.
-    public static func createContainer(
+    static func createContainer(
         config: ClientConfig,
         name: String,
         fileIds: [String]? = nil,
@@ -58,7 +58,7 @@ extension ContainersMethods {
     /// configuration, including its expiration, memory limit, and network policy.
     ///
     /// Retrieve Container
-    public static func retrieveContainer(
+    static func retrieveContainer(
         config: ClientConfig,
         containerId: String,
         requestOptions: RequestOptions? = nil
@@ -86,11 +86,11 @@ struct CreateContainerRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.fileIds, forKey: SdkCodingKey("file_ids"))
-        try keyedContainer.encodeIfPresent(self.expiresAfter, forKey: SdkCodingKey("expires_after"))
-        try keyedContainer.encodeIfPresent(self.skills, forKey: SdkCodingKey("skills"))
-        try keyedContainer.encodeIfPresent(self.memoryLimit, forKey: SdkCodingKey("memory_limit"))
-        try keyedContainer.encodeIfPresent(self.networkPolicy, forKey: SdkCodingKey("network_policy"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(fileIds, forKey: SdkCodingKey("file_ids"))
+        try keyedContainer.encodeIfPresent(expiresAfter, forKey: SdkCodingKey("expires_after"))
+        try keyedContainer.encodeIfPresent(skills, forKey: SdkCodingKey("skills"))
+        try keyedContainer.encodeIfPresent(memoryLimit, forKey: SdkCodingKey("memory_limit"))
+        try keyedContainer.encodeIfPresent(networkPolicy, forKey: SdkCodingKey("network_policy"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Lists files attached to a vector store, with pagination and an optional status filter. Use `after` or `before`
     /// to navigate the list, and `filter` to select files by processing status.
     ///
@@ -29,7 +29,7 @@ extension VectorStoresMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - filter: Filter by file status. One of `in_progress`, `completed`,
     ///     `failed`, `cancelled`.
-    public static func listVectorStoreFiles(
+    static func listVectorStoreFiles(
         config: ClientConfig,
         vectorStoreId: String,
         limit: Int? = nil,
@@ -53,7 +53,8 @@ extension VectorStoresMethods {
             decoder: .json,
             operationId: "listVectorStoreFiles",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -78,7 +79,7 @@ extension VectorStoresMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - filter: Filter by file status. One of `in_progress`, `completed`,
     ///     `failed`, `cancelled`.
-    public static func listVectorStoreFilesPaginated(
+    static func listVectorStoreFilesPaginated(
         config: ClientConfig,
         vectorStoreId: String,
         limit: Int? = nil,
@@ -102,13 +103,13 @@ extension VectorStoresMethods {
         ) { $0.items }
     }
 
-    public struct ListVectorStoreFilesPage {
+    struct ListVectorStoreFilesPage {
         public let data: ListVectorStoreFilesResponse
         public let items: [VectorStoreFileObject]
         public let hasMore: Bool
     }
 
-    public static func listVectorStoreFilesPages(
+    static func listVectorStoreFilesPages(
         config: ClientConfig,
         vectorStoreId: String,
         limit: Int? = nil,
@@ -118,7 +119,7 @@ extension VectorStoresMethods {
         filter: ListVectorStoreFilesFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVectorStoreFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVectorStoreFiles(
@@ -132,11 +133,17 @@ extension VectorStoresMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListVectorStoreFilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

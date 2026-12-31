@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectGroupRoleAssignmentsMethods {
+public extension ProjectGroupRoleAssignmentsMethods {
     /// Assigns a project role to a group within a project.
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - groupId: The ID of the group that should receive the project role.
     ///   - roleId: Identifier of the role to assign.
-    public static func assignProjectGroupRole(
+    static func assignProjectGroupRole(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -30,7 +30,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/groups/",
                 sdkPathParameter("group_id", groupId),
-                "/roles"
+                "/roles",
             ].joined(),
             config: config,
             body: requestBody,
@@ -41,7 +41,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension ProjectGroupRoleAssignmentsMethods {
     ///   - projectId: The ID of the project to inspect.
     ///   - groupId: The ID of the group to inspect.
     ///   - roleId: The ID of the project role to retrieve for the group.
-    public static func retrieveProjectGroupRole(
+    static func retrieveProjectGroupRole(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -71,7 +71,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 "/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -81,7 +81,7 @@ extension ProjectGroupRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,6 +93,6 @@ struct AssignProjectGroupRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
     }
 }

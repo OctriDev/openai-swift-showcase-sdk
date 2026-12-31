@@ -43,20 +43,20 @@ public struct ResponseRefusalDeltaEvent: Codable {
         self.contentIndex = contentIndex
         self.delta = delta
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseRefusalDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseRefusalDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseRefusalDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseRefusalDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseRefusalDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseRefusalDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -98,20 +98,20 @@ public struct ResponseRefusalDoneEvent: Codable {
         self.contentIndex = contentIndex
         self.refusal = refusal
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseRefusalDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseRefusalDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseRefusalDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseRefusalDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.refusal = try container.sdkDecodeRequired(.refusal)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseRefusalDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        refusal = try container.sdkDecodeRequired(.refusal)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseRefusalDoneEventType.allCases.map(\.rawValue))
     }
 }
 

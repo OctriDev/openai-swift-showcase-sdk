@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Adds items to a conversation. Supply up to 20 items in `items`; a compaction trigger, if included, must be the
     /// final item in the request.
     ///
@@ -19,7 +19,7 @@ extension ConversationsMethods {
     ///     a time.
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for listing Conversation items above for more information.
-    public static func createConversationItems(
+    static func createConversationItems(
         config: ClientConfig,
         conversationId: String,
         items: [InputItem],
@@ -45,8 +45,9 @@ extension ConversationsMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
-            ])
+                "500": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -56,6 +57,6 @@ struct CreateConversationItemsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.items, forKey: SdkCodingKey("items"))
+        try keyedContainer.encode(items, forKey: SdkCodingKey("items"))
     }
 }

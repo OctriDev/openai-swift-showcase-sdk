@@ -41,19 +41,19 @@ public struct LiveResponseEvent: Codable {
         self.event = event
         self.clientEventId = clientEventId
         self.delegationId = delegationId
-            try sdkValidateRawEnum("type", self.type, LiveResponseEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveResponseEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveResponseEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveResponseEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-        self.delegationId = try container.sdkDecodeIfPresent(.delegationId)
-            try sdkValidateRawEnum("type", self.type, LiveResponseEventType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        event = try container.sdkDecodeRequired(.event)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        delegationId = try container.sdkDecodeIfPresent(.delegationId)
+        try sdkValidateRawEnum("type", type, LiveResponseEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -78,17 +78,17 @@ public struct LiveResponseItemCreateParam: Codable {
         self.type = type
         self.item = item
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveResponseItemCreateParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveResponseItemCreateParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveResponseItemCreateParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveResponseItemCreateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveResponseItemCreateParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveResponseItemCreateParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -108,16 +108,16 @@ public struct LiveResponseCreateParam: Codable {
     public init(type: LiveResponseCreateParamType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveResponseCreateParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveResponseCreateParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveResponseCreateParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveResponseCreateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveResponseCreateParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveResponseCreateParamType.allCases.map(\.rawValue))
     }
 }
 

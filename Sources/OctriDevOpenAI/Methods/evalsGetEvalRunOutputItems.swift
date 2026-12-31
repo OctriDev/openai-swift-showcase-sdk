@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Lists output items for a specific evaluation run, with optional cursor pagination, status filtering, and
     /// timestamp ordering. Use `after` to continue from a previous response and `status` to view only passing or
     /// failing output items.
@@ -24,7 +24,7 @@ extension EvalsMethods {
     ///     output items or `pass` to filter by passed output items.
     ///   - order: Sort order for output items by timestamp. Use `asc` for ascending
     ///     order or `desc` for descending order. Defaults to `asc`.
-    public static func getEvalRunOutputItems(
+    static func getEvalRunOutputItems(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -41,7 +41,7 @@ extension EvalsMethods {
                 sdkPathParameter("eval_id", evalId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/output_items"
+                "/output_items",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension EvalsMethods {
             decoder: .json,
             operationId: "getEvalRunOutputItems",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -73,7 +74,7 @@ extension EvalsMethods {
     ///     output items or `pass` to filter by passed output items.
     ///   - order: Sort order for output items by timestamp. Use `asc` for ascending
     ///     order or `desc` for descending order. Defaults to `asc`.
-    public static func getEvalRunOutputItemsPaginated(
+    static func getEvalRunOutputItemsPaginated(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -97,13 +98,13 @@ extension EvalsMethods {
         ) { $0.items }
     }
 
-    public struct GetEvalRunOutputItemsPage {
+    struct GetEvalRunOutputItemsPage {
         public let data: EvalRunOutputItemList
         public let items: [EvalRunOutputItem]
         public let hasMore: Bool
     }
 
-    public static func getEvalRunOutputItemsPages(
+    static func getEvalRunOutputItemsPages(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -113,7 +114,7 @@ extension EvalsMethods {
         order: GetEvalRunOutputItemsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetEvalRunOutputItemsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await getEvalRunOutputItems(
@@ -127,13 +128,19 @@ extension EvalsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(
                     GetEvalRunOutputItemsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

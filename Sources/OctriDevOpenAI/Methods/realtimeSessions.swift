@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
-    public struct CreateRealtimeSessionOptions: Codable {
+public extension RealtimeMethods {
+    struct CreateRealtimeSessionOptions: Codable {
         public var clientSecret: RealtimeSessionCreateRequestClientSecret
         public var modalities: [RealtimeSessionCreateRequestModalitiesItem]?
         public var instructions: String?
@@ -135,7 +135,7 @@ extension RealtimeMethods {
     ///     server will never truncate but would instead return an error if the
     ///     conversation exceeds the model's input token limit.
     ///   - prompt: Reference to a prompt template and its variables. Learn more.
-    public static func createRealtimeSession(
+    static func createRealtimeSession(
         config: ClientConfig,
         options: CreateRealtimeSessionOptions,
         requestOptions: RequestOptions? = nil
@@ -182,47 +182,47 @@ extension RealtimeMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-            try keyedContainer.encodeIfPresent(self.modalities, forKey: SdkCodingKey("modalities"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.voice, forKey: SdkCodingKey("voice"))
-            try keyedContainer.encodeIfPresent(self.inputAudioFormat, forKey: SdkCodingKey("input_audio_format"))
-            try keyedContainer.encodeIfPresent(self.outputAudioFormat, forKey: SdkCodingKey("output_audio_format"))
+            try keyedContainer.encode(clientSecret, forKey: SdkCodingKey("client_secret"))
+            try keyedContainer.encodeIfPresent(modalities, forKey: SdkCodingKey("modalities"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(voice, forKey: SdkCodingKey("voice"))
+            try keyedContainer.encodeIfPresent(inputAudioFormat, forKey: SdkCodingKey("input_audio_format"))
+            try keyedContainer.encodeIfPresent(outputAudioFormat, forKey: SdkCodingKey("output_audio_format"))
             try keyedContainer.encodeIfPresent(
-                self.inputAudioTranscription,
+                inputAudioTranscription,
                 forKey: SdkCodingKey("input_audio_transcription")
             )
-            try keyedContainer.encodeIfPresent(self.speed, forKey: SdkCodingKey("speed"))
-            try keyedContainer.encodeIfPresent(self.tracing, forKey: SdkCodingKey("tracing"))
-            try keyedContainer.encodeIfPresent(self.turnDetection, forKey: SdkCodingKey("turn_detection"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(speed, forKey: SdkCodingKey("speed"))
+            try keyedContainer.encodeIfPresent(tracing, forKey: SdkCodingKey("tracing"))
+            try keyedContainer.encodeIfPresent(turnDetection, forKey: SdkCodingKey("turn_detection"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
             try keyedContainer.encodeIfPresent(
-                self.maxResponseOutputTokens,
+                maxResponseOutputTokens,
                 forKey: SdkCodingKey("max_response_output_tokens")
             )
-            try keyedContainer.encodeIfPresent(self.truncation, forKey: SdkCodingKey("truncation"))
-            try keyedContainer.encodeIfPresent(self.prompt, forKey: SdkCodingKey("prompt"))
+            try keyedContainer.encodeIfPresent(truncation, forKey: SdkCodingKey("truncation"))
+            try keyedContainer.encodeIfPresent(prompt, forKey: SdkCodingKey("prompt"))
         }
 
         init(options: CreateRealtimeSessionOptions) {
-            self.clientSecret = options.clientSecret
-            self.modalities = options.modalities
-            self.instructions = options.instructions
-            self.voice = options.voice
-            self.inputAudioFormat = options.inputAudioFormat
-            self.outputAudioFormat = options.outputAudioFormat
-            self.inputAudioTranscription = options.inputAudioTranscription
-            self.speed = options.speed
-            self.tracing = options.tracing
-            self.turnDetection = options.turnDetection
-            self.tools = options.tools
-            self.toolChoice = options.toolChoice
-            self.temperature = options.temperature
-            self.maxResponseOutputTokens = options.maxResponseOutputTokens
-            self.truncation = options.truncation
-            self.prompt = options.prompt
+            clientSecret = options.clientSecret
+            modalities = options.modalities
+            instructions = options.instructions
+            voice = options.voice
+            inputAudioFormat = options.inputAudioFormat
+            outputAudioFormat = options.outputAudioFormat
+            inputAudioTranscription = options.inputAudioTranscription
+            speed = options.speed
+            tracing = options.tracing
+            turnDetection = options.turnDetection
+            tools = options.tools
+            toolChoice = options.toolChoice
+            temperature = options.temperature
+            maxResponseOutputTokens = options.maxResponseOutputTokens
+            truncation = options.truncation
+            prompt = options.prompt
         }
     }
 }

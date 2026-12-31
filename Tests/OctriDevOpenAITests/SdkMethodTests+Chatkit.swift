@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelChatkitSession")
         let actual = try await client.chatkit.cancelSession(
-                    sessionId: "cksess_123"
-                )
+            sessionId: "cksess_123"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelChatkitSession", "400")
         await example.expectError(400) {
-        try await client.chatkit.cancelSession(
-                    sessionId: "cksess_123"
-                )
+            try await client.chatkit.cancelSession(
+                sessionId: "cksess_123"
+            )
         }
     }
 
@@ -29,12 +29,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createChatkitSession")
         let actual = try await client.chatkit.createSession(
-                    workflow: example.argument("workflow"),
-                    user: "x",
-                    expiresAfter: example.argument("expiresAfter"),
-                    rateLimits: example.argument("rateLimits"),
-                    chatkitConfiguration: example.argument("chatkitConfiguration")
-                )
+            workflow: example.argument("workflow"),
+            user: "x",
+            expiresAfter: example.argument("expiresAfter"),
+            rateLimits: example.argument("rateLimits"),
+            chatkitConfiguration: example.argument("chatkitConfiguration")
+        )
         try example.expect(actual)
     }
 
@@ -42,13 +42,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createChatkitSession", "400")
         await example.expectError(400) {
-        try await client.chatkit.createSession(
-                    workflow: example.argument("workflow"),
-                    user: "x",
-                    expiresAfter: example.argument("expiresAfter"),
-                    rateLimits: example.argument("rateLimits"),
-                    chatkitConfiguration: example.argument("chatkitConfiguration")
-                )
+            try await client.chatkit.createSession(
+                workflow: example.argument("workflow"),
+                user: "x",
+                expiresAfter: example.argument("expiresAfter"),
+                rateLimits: example.argument("rateLimits"),
+                chatkitConfiguration: example.argument("chatkitConfiguration")
+            )
         }
     }
 
@@ -56,8 +56,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteChatkitThread")
         let actual = try await client.chatkit.deleteThread(
-                    threadId: "cthr_123"
-                )
+            threadId: "cthr_123"
+        )
         try example.expect(actual)
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteChatkitThread", "400")
         await example.expectError(400) {
-        try await client.chatkit.deleteThread(
-                    threadId: "cthr_123"
-                )
+            try await client.chatkit.deleteThread(
+                threadId: "cthr_123"
+            )
         }
     }
 
@@ -75,12 +75,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listChatkitThreadItems")
         let actual = try await client.chatkit.listThreadItems(
-                    threadId: "cthr_123",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            threadId: "cthr_123",
+            limit: 0,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -88,13 +88,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listChatkitThreadItems", "400")
         await example.expectError(400) {
-        try await client.chatkit.listThreadItems(
-                    threadId: "cthr_123",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            try await client.chatkit.listThreadItems(
+                threadId: "cthr_123",
+                limit: 0,
+                order: example.argument("order"),
+                after: "after",
+                before: "before"
+            )
         }
     }
 
@@ -102,12 +102,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listChatkitThreads")
         let actual = try await client.chatkit.listThreads(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    user: "x"
-                )
+            limit: 0,
+            order: example.argument("order"),
+            after: "after",
+            before: "before",
+            user: "x"
+        )
         try example.expect(actual)
     }
 
@@ -115,13 +115,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listChatkitThreads", "400")
         await example.expectError(400) {
-        try await client.chatkit.listThreads(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    user: "x"
-                )
+            try await client.chatkit.listThreads(
+                limit: 0,
+                order: example.argument("order"),
+                after: "after",
+                before: "before",
+                user: "x"
+            )
         }
     }
 
@@ -129,8 +129,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveChatkitThread")
         let actual = try await client.chatkit.retrieveThread(
-                    threadId: "cthr_123"
-                )
+            threadId: "cthr_123"
+        )
         try example.expect(actual)
     }
 
@@ -138,9 +138,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveChatkitThread", "400")
         await example.expectError(400) {
-        try await client.chatkit.retrieveThread(
-                    threadId: "cthr_123"
-                )
+            try await client.chatkit.retrieveThread(
+                threadId: "cthr_123"
+            )
         }
     }
 }

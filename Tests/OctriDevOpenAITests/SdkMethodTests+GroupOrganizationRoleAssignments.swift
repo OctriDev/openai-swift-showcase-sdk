@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("assignGroupRole")
         let actual = try await client.groupOrganizationRoleAssignments.assignGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("assignGroupRole", "400")
         await example.expectError(400) {
-        try await client.groupOrganizationRoleAssignments.assignGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.groupOrganizationRoleAssignments.assignGroupRole(
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listGroupRoleAssignments")
         let actual = try await client.groupOrganizationRoleAssignments.listGroupRoleAssignments(
-                    groupId: "group-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            groupId: "group-1",
+            limit: 0,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listGroupRoleAssignments", "400")
         await example.expectError(400) {
-        try await client.groupOrganizationRoleAssignments.listGroupRoleAssignments(
-                    groupId: "group-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.groupOrganizationRoleAssignments.listGroupRoleAssignments(
+                groupId: "group-1",
+                limit: 0,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveGroupRole")
         let actual = try await client.groupOrganizationRoleAssignments.retrieveGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveGroupRole", "400")
         await example.expectError(400) {
-        try await client.groupOrganizationRoleAssignments.retrieveGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.groupOrganizationRoleAssignments.retrieveGroupRole(
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -77,9 +77,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("unassignGroupRole")
         let actual = try await client.groupOrganizationRoleAssignments.unassignGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -87,10 +87,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("unassignGroupRole", "400")
         await example.expectError(400) {
-        try await client.groupOrganizationRoleAssignments.unassignGroupRole(
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.groupOrganizationRoleAssignments.unassignGroupRole(
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 }

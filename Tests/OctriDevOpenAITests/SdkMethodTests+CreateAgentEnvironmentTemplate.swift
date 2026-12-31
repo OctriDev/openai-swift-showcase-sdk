@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgentEnvironmentTemplate")
         let actual = try await client.agents.createEnvironmentTemplate(
-                    options: AgentsMethods.CreateAgentEnvironmentTemplateOptions(
-                        packages: example.argument("packages"),
-                        setupCommands: example.argument("setupCommands"),
-                        network: example.argument("network"),
-                        desktop: example.argument("desktop"),
-                        env: example.argument("env"),
-                        capabilityDirectories: ["capability_directories"],
-                        skills: example.argument("skills"),
-                        plugins: example.argument("plugins"),
-                        files: example.argument("files"),
-                        name: "Example Name"
-                    )
-                )
+            options: AgentsMethods.CreateAgentEnvironmentTemplateOptions(
+                packages: example.argument("packages"),
+                setupCommands: example.argument("setupCommands"),
+                network: example.argument("network"),
+                desktop: example.argument("desktop"),
+                env: example.argument("env"),
+                capabilityDirectories: ["capability_directories"],
+                skills: example.argument("skills"),
+                plugins: example.argument("plugins"),
+                files: example.argument("files"),
+                name: "Example Name"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAgentEnvironmentTemplate", "400")
         await example.expectError(400) {
-        try await client.agents.createEnvironmentTemplate(
-                    options: AgentsMethods.CreateAgentEnvironmentTemplateOptions(
-                        packages: example.argument("packages"),
-                        setupCommands: example.argument("setupCommands"),
-                        network: example.argument("network"),
-                        desktop: example.argument("desktop"),
-                        env: example.argument("env"),
-                        capabilityDirectories: ["capability_directories"],
-                        skills: example.argument("skills"),
-                        plugins: example.argument("plugins"),
-                        files: example.argument("files"),
-                        name: "Example Name"
-                    )
+            try await client.agents.createEnvironmentTemplate(
+                options: AgentsMethods.CreateAgentEnvironmentTemplateOptions(
+                    packages: example.argument("packages"),
+                    setupCommands: example.argument("setupCommands"),
+                    network: example.argument("network"),
+                    desktop: example.argument("desktop"),
+                    env: example.argument("env"),
+                    capabilityDirectories: ["capability_directories"],
+                    skills: example.argument("skills"),
+                    plugins: example.argument("plugins"),
+                    files: example.argument("files"),
+                    name: "Example Name"
                 )
+            )
         }
     }
 }

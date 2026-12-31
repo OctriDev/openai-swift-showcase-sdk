@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Archives a project in the organization. Archived projects cannot be used or updated.
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project.
-    public static func archiveProject(
+    static func archiveProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -28,7 +28,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

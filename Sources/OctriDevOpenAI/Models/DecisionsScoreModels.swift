@@ -24,17 +24,17 @@ public struct ScoreProbabilityResource: Codable {
         self.value = value
         self.label = label
         self.probability = probability
-            try validateLength("label", self.label, min: 0, max: nil)
+        try validateLength("label", self.label, min: 0, max: nil)
     }
 }
 
-extension ScoreProbabilityResource {
-    public init(from decoder: Decoder) throws {
+public extension ScoreProbabilityResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.probability = try container.sdkDecodeRequired(.probability)
-            try validateLength("label", self.label, min: 0, max: nil)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeRequired(.label)
+        probability = try container.sdkDecodeRequired(.probability)
+        try validateLength("label", label, min: 0, max: nil)
     }
 }
 
@@ -53,21 +53,21 @@ public struct ScoreLevelParam: Codable {
     public init(label: String, description: String? = nil) throws {
         self.label = label
         self.description = description
-            try validateLength("label", self.label, min: 0, max: 1048576)
+        try validateLength("label", self.label, min: 0, max: 1_048_576)
         if let value = self.description {
-            try validateLength("description", value, min: 0, max: 1048576)
+            try validateLength("description", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension ScoreLevelParam {
-    public init(from decoder: Decoder) throws {
+public extension ScoreLevelParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try validateLength("label", self.label, min: 0, max: 1048576)
-        if let value = self.description {
-            try validateLength("description", value, min: 0, max: 1048576)
+        label = try container.sdkDecodeRequired(.label)
+        description = try container.sdkDecodeIfPresent(.description)
+        try validateLength("label", label, min: 0, max: 1_048_576)
+        if let value = description {
+            try validateLength("description", value, min: 0, max: 1_048_576)
         }
     }
 }

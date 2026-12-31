@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAgent")
         let actual = try await client.agents.delete(
-                    agentId: "agent-1"
-                )
+            agentId: "agent-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteAgent", "400")
         await example.expectError(400) {
-        try await client.agents.delete(
-                    agentId: "agent-1"
-                )
+            try await client.agents.delete(
+                agentId: "agent-1"
+            )
         }
     }
 }

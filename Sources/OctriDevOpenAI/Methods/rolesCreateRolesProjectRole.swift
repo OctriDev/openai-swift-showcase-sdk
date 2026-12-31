@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Creates a custom role for a project with a unique name and a set of permissions. Supply `role_name` and
     /// `permissions`; you can also provide a description for the role.
     ///
@@ -18,7 +18,7 @@ extension RolesMethods {
     ///   - roleName: Unique name for the role.
     ///   - permissions: Permissions to grant to the role.
     ///   - description: Optional description of the role.
-    public static func createRolesProjectRole(
+    static func createRolesProjectRole(
         config: ClientConfig,
         projectId: String,
         roleName: String,
@@ -44,7 +44,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,9 +61,9 @@ extension RolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.roleName, forKey: SdkCodingKey("role_name"))
-            try keyedContainer.encode(self.permissions, forKey: SdkCodingKey("permissions"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encode(roleName, forKey: SdkCodingKey("role_name"))
+            try keyedContainer.encode(permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
         }
     }
 
@@ -75,7 +75,7 @@ extension RolesMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - roleId: The ID of the role to retrieve.
-    public static func retrieveRolesProjectRole(
+    static func retrieveRolesProjectRole(
         config: ClientConfig,
         projectId: String,
         roleId: String,
@@ -87,7 +87,7 @@ extension RolesMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,

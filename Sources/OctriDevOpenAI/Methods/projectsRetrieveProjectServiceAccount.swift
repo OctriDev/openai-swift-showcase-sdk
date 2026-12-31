@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves a service account in a project. Use the project and service account identifiers to inspect the
     /// account's name, role, and creation timestamp.
     ///
@@ -16,7 +16,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - serviceAccountId: The ID of the service account.
-    public static func retrieveProjectServiceAccount(
+    static func retrieveProjectServiceAccount(
         config: ClientConfig,
         projectId: String,
         serviceAccountId: String,
@@ -28,7 +28,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/service_accounts/",
-                sdkPathParameter("service_account_id", serviceAccountId)
+                sdkPathParameter("service_account_id", serviceAccountId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension ProjectsMethods {
     ///   - serviceAccountId: The ID of the service account.
     ///   - name: The updated service account name.
     ///   - role: The updated service account role.
-    public static func updateProjectServiceAccount(
+    static func updateProjectServiceAccount(
         config: ClientConfig,
         projectId: String,
         serviceAccountId: String,
@@ -70,7 +70,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/service_accounts/",
-                sdkPathParameter("service_account_id", serviceAccountId)
+                sdkPathParameter("service_account_id", serviceAccountId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +81,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -94,7 +94,7 @@ struct UpdateProjectServiceAccountRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
     }
 }

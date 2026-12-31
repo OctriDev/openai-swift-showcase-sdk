@@ -9,9 +9,9 @@ extension SdkMethodTests {
     func testRetrieveAgentSessionArtifactContent() async throws {
         let client = try mockClient()
         let actual = try await client.agents.retrieveSessionArtifactContent(
-                    sessionId: "session-1",
-                    artifactId: "artifact-1"
-                )
+            sessionId: "session-1",
+            artifactId: "artifact-1"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -19,10 +19,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveAgentSessionArtifactContent", "400")
         await example.expectError(400) {
-        try await client.agents.retrieveSessionArtifactContent(
-                    sessionId: "session-1",
-                    artifactId: "artifact-1"
-                )
+            try await client.agents.retrieveSessionArtifactContent(
+                sessionId: "session-1",
+                artifactId: "artifact-1"
+            )
         }
     }
 }

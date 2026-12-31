@@ -9,7 +9,7 @@ import Foundation
 
 public enum FilesMethods {}
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
     /// results, and use `after` with the last file ID from a page to retrieve the next page.
     ///
@@ -25,7 +25,7 @@ extension FilesMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listFiles(
+    static func listFiles(
         config: ClientConfig,
         purpose: String? = nil,
         limit: Int? = nil,
@@ -46,7 +46,8 @@ extension FilesMethods {
             decoder: .json,
             operationId: "listFiles",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension FilesMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listFilesPaginated(
+    static func listFilesPaginated(
         config: ClientConfig,
         purpose: String? = nil,
         limit: Int? = nil,
@@ -85,13 +86,13 @@ extension FilesMethods {
         ) { $0.items }
     }
 
-    public struct ListFilesPage {
+    struct ListFilesPage {
         public let data: ListFilesResponse
         public let items: [OpenAIFile]
         public let hasMore: Bool
     }
 
-    public static func listFilesPages(
+    static func listFilesPages(
         config: ClientConfig,
         purpose: String? = nil,
         limit: Int? = nil,
@@ -99,7 +100,7 @@ extension FilesMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listFiles(
@@ -111,11 +112,17 @@ extension FilesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListFilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

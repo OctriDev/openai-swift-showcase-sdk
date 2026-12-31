@@ -14,7 +14,6 @@ public indirect enum BetaWebSearchToolCallAction {
 }
 
 extension BetaWebSearchToolCallAction: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaWebSearchToolCallAction: Codable {
 extension BetaWebSearchToolCallAction {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "search": return .betaWebSearchActionSearch(try BetaWebSearchActionSearch(from: decoder))
-        case "open_page": return .betaWebSearchActionOpenPage(try BetaWebSearchActionOpenPage(from: decoder))
-        case "find_in_page": return .betaWebSearchActionFind(try BetaWebSearchActionFind(from: decoder))
-        default: return nil
+        case "search": try .betaWebSearchActionSearch(BetaWebSearchActionSearch(from: decoder))
+        case "open_page": try .betaWebSearchActionOpenPage(BetaWebSearchActionOpenPage(from: decoder))
+        case "find_in_page": try .betaWebSearchActionFind(BetaWebSearchActionFind(from: decoder))
+        default: nil
         }
     }
 }
@@ -98,24 +97,24 @@ public struct BetaWebSearchTool: Codable {
         self.userLocation = userLocation
         self.searchContextSize = searchContextSize
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.externalWebAccess = try container.sdkDecodeIfPresent(.externalWebAccess)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-        self.searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        externalWebAccess = try container.sdkDecodeIfPresent(.externalWebAccess)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
+        try sdkValidateRawEnum("type", type, BetaWebSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(externalWebAccess, forKey: .externalWebAccess)
@@ -158,22 +157,22 @@ public struct BetaWebSearchActionFind: Codable {
         self.pattern = pattern
         self.url = url
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionFindType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchActionFindType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchActionFind {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchActionFind {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionFindType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateRawEnum("type", type, BetaWebSearchActionFindType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchActionFind {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchActionFind {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(pattern, forKey: .pattern)
@@ -205,15 +204,15 @@ public struct BetaWebSearchToolFilters: Codable {
     }
 }
 
-extension BetaWebSearchToolFilters {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchToolFilters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
     }
 }
 
-extension BetaWebSearchToolFilters {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchToolFilters {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedDomains, forKey: .allowedDomains)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -243,21 +242,21 @@ public struct BetaWebSearchActionOpenPage: Codable {
         self.type = type
         self.url = url
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionOpenPageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchActionOpenPageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchActionOpenPage {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchActionOpenPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionOpenPageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateRawEnum("type", type, BetaWebSearchActionOpenPageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchActionOpenPage {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchActionOpenPage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(url, forKey: .url)
@@ -308,24 +307,24 @@ public struct BetaWebSearchToolCall: Codable {
         self.agent = agent
         self.action = action
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.action = try container.sdkDecodeIfPresent(.action)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        action = try container.sdkDecodeIfPresent(.action)
+        try sdkValidateRawEnum("type", type, BetaWebSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -374,23 +373,23 @@ public struct BetaWebSearchPreviewTool: Codable {
         self.searchContextSize = searchContextSize
         self.searchContentTypes = searchContentTypes
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchPreviewToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchPreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchPreviewTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchPreviewTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-        self.searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
-        self.searchContentTypes = try container.sdkDecodeIfPresent(.searchContentTypes)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchPreviewToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
+        searchContentTypes = try container.sdkDecodeIfPresent(.searchContentTypes)
+        try sdkValidateRawEnum("type", type, BetaWebSearchPreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchPreviewTool {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchPreviewTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(userLocation, forKey: .userLocation)
@@ -448,19 +447,19 @@ public struct BetaWebSearchApproximateLocation: Codable {
     }
 }
 
-extension BetaWebSearchApproximateLocation {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchApproximateLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
+        type = try container.sdkDecodeIfPresent(.type)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
     }
 }
 
-extension BetaWebSearchApproximateLocation {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchApproximateLocation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(country, forKey: .country)
@@ -499,18 +498,18 @@ public struct BetaWebSearchActionSearch: Codable {
         self.query = query
         self.queries = queries
         self.sources = sources
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchActionSearchType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchActionSearch {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchActionSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.queries = try container.sdkDecodeIfPresent(.queries)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchActionSearchType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        query = try container.sdkDecodeIfPresent(.query)
+        queries = try container.sdkDecodeIfPresent(.queries)
+        sources = try container.sdkDecodeIfPresent(.sources)
+        try sdkValidateRawEnum("type", type, BetaWebSearchActionSearchType.allCases.map(\.rawValue))
     }
 }
 
@@ -529,16 +528,16 @@ public struct BetaWebSearchActionSearchSourcesItem: Codable {
     public init(type: BetaWebSearchActionSearchSourcesItemType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension BetaWebSearchActionSearchSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchActionSearchSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 

@@ -9,12 +9,12 @@ import Foundation
 
 public enum SpendLimitsMethods {}
 
-extension SpendLimitsMethods {
+public extension SpendLimitsMethods {
     /// Retrieves the hard spend limit configured for the organization. Use this operation to check the limit amount,
     /// currency, evaluation interval, and enforcement state.
     ///
     /// Get the organization's hard spend limit.
-    public static func retrieveSpendLimitsOrganization(
+    static func retrieveSpendLimitsOrganization(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendLimitResource {
@@ -38,7 +38,7 @@ extension SpendLimitsMethods {
     ///     supported.
     ///   - interval: The time interval for evaluating spend against the threshold.
     ///     Currently, only `month` is supported.
-    public static func updateSpendLimitsOrganization(
+    static func updateSpendLimitsOrganization(
         config: ClientConfig,
         thresholdAmount: Int,
         currency: UpdateOrganizationSpendLimitBodyCurrency,
@@ -70,7 +70,7 @@ extension SpendLimitsMethods {
     /// longer enforce its configured spending threshold. The response confirms whether the limit was deleted.
     ///
     /// Delete the organization's hard spend limit.
-    public static func deleteSpendLimitsOrganization(
+    static func deleteSpendLimitsOrganization(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendLimitDeletedResource {
@@ -94,8 +94,8 @@ struct UpdateSpendLimitsOrganizationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
-        try keyedContainer.encode(self.currency, forKey: SdkCodingKey("currency"))
-        try keyedContainer.encode(self.interval, forKey: SdkCodingKey("interval"))
+        try keyedContainer.encode(thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
+        try keyedContainer.encode(currency, forKey: SdkCodingKey("currency"))
+        try keyedContainer.encode(interval, forKey: SdkCodingKey("interval"))
     }
 }

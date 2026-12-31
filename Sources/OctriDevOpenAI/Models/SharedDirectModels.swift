@@ -16,15 +16,15 @@ public struct DirectToolCallCaller: Codable {
 
     public init(type: DirectToolCallCallerType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DirectToolCallCallerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DirectToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension DirectToolCallCaller {
-    public init(from decoder: Decoder) throws {
+public extension DirectToolCallCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DirectToolCallCallerType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DirectToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -39,15 +39,15 @@ public struct DirectToolCallCallerParam: Codable {
 
     public init(type: DirectToolCallCallerParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DirectToolCallCallerParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DirectToolCallCallerParamType.allCases.map(\.rawValue))
     }
 }
 
-extension DirectToolCallCallerParam {
-    public init(from decoder: Decoder) throws {
+public extension DirectToolCallCallerParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DirectToolCallCallerParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DirectToolCallCallerParamType.allCases.map(\.rawValue))
     }
 }
 

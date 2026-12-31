@@ -13,8 +13,8 @@ public class FilesNamespace {
         self.config = config
     }
 
-/// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
-/// results, and use `after` with the last file ID from a page to retrieve the next page.
+    /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
+    /// results, and use `after` with the last file ID from a page to retrieve the next page.
     ///
     /// Returns a list of files.
     public func list(
@@ -24,7 +24,7 @@ public class FilesNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFilesResponse {
-        return try await FilesMethods.listFiles(
+        try await FilesMethods.listFiles(
             config: config,
             purpose: purpose,
             limit: limit,
@@ -34,8 +34,8 @@ public class FilesNamespace {
         )
     }
 
-/// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
-/// results, and use `after` with the last file ID from a page to retrieve the next page.
+    /// Lists uploaded files, with optional filtering, sorting, and cursor-based pagination. Use `purpose` to filter the
+    /// results, and use `after` with the last file ID from a page to retrieve the next page.
     ///
     /// Returns a list of files.
     public func listPaginated(
@@ -45,7 +45,7 @@ public class FilesNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OpenAIFile, Swift.Error> {
-        return FilesMethods.listFilesPaginated(
+        FilesMethods.listFilesPaginated(
             config: config,
             purpose: purpose,
             limit: limit,
@@ -55,9 +55,11 @@ public class FilesNamespace {
         )
     }
 
-/// Uploads a file for use across supported API endpoints. Send the file and its `purpose` as multipart form data, and
-/// use `expires_after` when you want to set an expiration policy. File uploads are limited to 512 MB per file and 2.5
-/// TB of storage per project.
+    /// Uploads a file for use across supported API endpoints. Send the file and its `purpose` as multipart form data,
+    /// and
+    /// use `expires_after` when you want to set an expiration policy. File uploads are limited to 512 MB per file and
+    /// 2.5
+    /// TB of storage per project.
     ///
     /// Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each project
     /// can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to this endpoint
@@ -76,7 +78,7 @@ public class FilesNamespace {
         expiresAfter: FileExpirationAfter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OpenAIFile {
-        return try await FilesMethods.createFile(
+        try await FilesMethods.createFile(
             config: config,
             file: file,
             purpose: purpose,
@@ -85,26 +87,27 @@ public class FilesNamespace {
         )
     }
 
-/// Deletes a file and removes it from all vector stores. Use `file_id` to identify the file to remove.
+    /// Deletes a file and removes it from all vector stores. Use `file_id` to identify the file to remove.
     ///
     /// Delete a file and remove it from all vector stores.
     public func delete(fileId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteFileResponse {
-        return try await FilesMethods.deleteFile(config: config, fileId: fileId, requestOptions: requestOptions)
+        try await FilesMethods.deleteFile(config: config, fileId: fileId, requestOptions: requestOptions)
     }
 
-/// Retrieves metadata for a specific uploaded file. Use `file_id` to identify the file whose purpose, size, status, and
-/// timestamps you need.
+    /// Retrieves metadata for a specific uploaded file. Use `file_id` to identify the file whose purpose, size, status,
+    /// and
+    /// timestamps you need.
     ///
     /// Returns information about a specific file.
     public func retrieve(fileId: String, requestOptions: RequestOptions? = nil) async throws -> OpenAIFile {
-        return try await FilesMethods.retrieveFile(config: config, fileId: fileId, requestOptions: requestOptions)
+        try await FilesMethods.retrieveFile(config: config, fileId: fileId, requestOptions: requestOptions)
     }
 
-/// Retrieves the contents of a specific uploaded file. Use `file_id` to identify the file, and note that some file
-/// purposes or account permissions do not allow downloads.
+    /// Retrieves the contents of a specific uploaded file. Use `file_id` to identify the file, and note that some file
+    /// purposes or account permissions do not allow downloads.
     ///
     /// Returns a response containing the contents of the specified file.
     public func download(fileId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
-        return try await FilesMethods.downloadFile(config: config, fileId: fileId, requestOptions: requestOptions)
+        try await FilesMethods.downloadFile(config: config, fileId: fileId, requestOptions: requestOptions)
     }
 }

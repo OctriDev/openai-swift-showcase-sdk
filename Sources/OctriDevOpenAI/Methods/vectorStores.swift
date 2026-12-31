@@ -9,7 +9,7 @@ import Foundation
 
 public enum VectorStoresMethods {}
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use
     /// the cursor parameters to move forward or backward through the results, and set `order` to control sorting by
     /// creation time.
@@ -29,7 +29,7 @@ extension VectorStoresMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listVectorStores(
+    static func listVectorStores(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListVectorStoresOrder? = nil,
@@ -50,7 +50,8 @@ extension VectorStoresMethods {
             decoder: .json,
             operationId: "listVectorStores",
             options: requestOptions,
-            errors: ["429": ErrorResponse.self, "503": ErrorResponse.self])
+            errors: ["429": ErrorResponse.self, "503": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -73,7 +74,7 @@ extension VectorStoresMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listVectorStoresPaginated(
+    static func listVectorStoresPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListVectorStoresOrder? = nil,
@@ -93,13 +94,13 @@ extension VectorStoresMethods {
         ) { $0.items }
     }
 
-    public struct ListVectorStoresPage {
+    struct ListVectorStoresPage {
         public let data: ListVectorStoresResponse
         public let items: [VectorStoreObject]
         public let hasMore: Bool
     }
 
-    public static func listVectorStoresPages(
+    static func listVectorStoresPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListVectorStoresOrder? = nil,
@@ -107,7 +108,7 @@ extension VectorStoresMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVectorStoresPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVectorStores(
@@ -119,11 +120,17 @@ extension VectorStoresMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListVectorStoresPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

@@ -13,8 +13,9 @@ public class CertificatesNamespace {
         self.config = config
     }
 
-/// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order` to
-/// sort by creation time. The response includes pagination metadata and whether more certificates are available.
+    /// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order`
+    /// to
+    /// sort by creation time. The response includes pagination metadata and whether more certificates are available.
     ///
     /// List uploaded certificates for this organization.
     public func listForOrganization(
@@ -23,7 +24,7 @@ public class CertificatesNamespace {
         order: ListCertificatesForOrganizationOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCertificatesResponse {
-        return try await CertificatesMethods.listCertificatesForOrganization(
+        try await CertificatesMethods.listCertificatesForOrganization(
             config: config,
             limit: limit,
             after: after,
@@ -32,8 +33,9 @@ public class CertificatesNamespace {
         )
     }
 
-/// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order` to
-/// sort by creation time. The response includes pagination metadata and whether more certificates are available.
+    /// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order`
+    /// to
+    /// sort by creation time. The response includes pagination metadata and whether more certificates are available.
     ///
     /// List uploaded certificates for this organization.
     public func listForOrganizationPaginated(
@@ -42,7 +44,7 @@ public class CertificatesNamespace {
         order: ListCertificatesForOrganizationOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationCertificate, Swift.Error> {
-        return CertificatesMethods.listCertificatesForOrganizationPaginated(
+        CertificatesMethods.listCertificatesForOrganizationPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -51,14 +53,15 @@ public class CertificatesNamespace {
         )
     }
 
-/// Upload a certificate to the organization. This does **not** automatically activate the certificate. Organizations
-/// can upload up to 50 certificates.
+    /// Upload a certificate to the organization. This does **not** automatically activate the certificate.
+    /// Organizations
+    /// can upload up to 50 certificates.
     public func upload(
         certificate: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Certificate {
-        return try await CertificatesMethods.uploadCertificate(
+        try await CertificatesMethods.uploadCertificate(
             config: config,
             certificate: certificate,
             name: name,
@@ -66,8 +69,9 @@ public class CertificatesNamespace {
         )
     }
 
-/// Activates certificates at the organization level. Provide the certificate IDs in `certificate_ids`; the operation
-/// activates them atomically and idempotently. You can activate up to 10 certificates in a single request.
+    /// Activates certificates at the organization level. Provide the certificate IDs in `certificate_ids`; the
+    /// operation
+    /// activates them atomically and idempotently. You can activate up to 10 certificates in a single request.
     ///
     /// Activate certificates at the organization level. You can atomically and idempotently activate up to 10
     /// certificates at a time.
@@ -75,15 +79,15 @@ public class CertificatesNamespace {
         certificateIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationCertificateActivationResponse {
-        return try await CertificatesMethods.activateCertificatesForOrganization(
+        try await CertificatesMethods.activateCertificatesForOrganization(
             config: config,
             certificateIds: certificateIds,
             requestOptions: requestOptions
         )
     }
 
-/// Deactivates organization-level certificates in a single request. Supply between 1 and 10 certificate IDs; the
-/// operation is atomic and idempotent.
+    /// Deactivates organization-level certificates in a single request. Supply between 1 and 10 certificate IDs; the
+    /// operation is atomic and idempotent.
     ///
     /// Deactivate certificates at the organization level. You can atomically and idempotently deactivate up to 10
     /// certificates at a time.
@@ -91,21 +95,22 @@ public class CertificatesNamespace {
         certificateIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationCertificateDeactivationResponse {
-        return try await CertificatesMethods.deactivateCertificatesForOrganization(
+        try await CertificatesMethods.deactivateCertificatesForOrganization(
             config: config,
             certificateIds: certificateIds,
             requestOptions: requestOptions
         )
     }
 
-/// Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether it is
-/// active or not.
+    /// Get a certificate that has been uploaded to the organization. You can get a certificate regardless of whether it
+    /// is
+    /// active or not.
     public func get(
         certificateId: String,
         include: [GetCertificateInclude]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Certificate {
-        return try await CertificatesMethods.getCertificate(
+        try await CertificatesMethods.getCertificate(
             config: config,
             certificateId: certificateId,
             include: include,
@@ -113,13 +118,13 @@ public class CertificatesNamespace {
         )
     }
 
-/// Modify a certificate. Note that only the name can be modified.
+    /// Modify a certificate. Note that only the name can be modified.
     public func modify(
         certificateId: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Certificate {
-        return try await CertificatesMethods.modifyCertificate(
+        try await CertificatesMethods.modifyCertificate(
             config: config,
             certificateId: certificateId,
             name: name,
@@ -127,12 +132,13 @@ public class CertificatesNamespace {
         )
     }
 
-/// Delete a certificate from the organization. The certificate must be inactive for the organization and all projects.
+    /// Delete a certificate from the organization. The certificate must be inactive for the organization and all
+    /// projects.
     public func delete(
         certificateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteCertificateResponse {
-        return try await CertificatesMethods.deleteCertificate(
+        try await CertificatesMethods.deleteCertificate(
             config: config,
             certificateId: certificateId,
             requestOptions: requestOptions
@@ -140,19 +146,20 @@ public class CertificatesNamespace {
     }
 }
 
-extension CertificatesNamespace {
-/// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous response,
-/// and set `limit` and `order` to control the page size and sort direction.
+public extension CertificatesNamespace {
+    /// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous
+    /// response,
+    /// and set `limit` and `order` to control the page size and sort direction.
     ///
     /// List certificates for this project.
-    public func listForProject(
+    func listForProject(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         order: ListCertificatesForProjectOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectCertificatesResponse {
-        return try await CertificatesMethods.listCertificatesForProject(
+        try await CertificatesMethods.listCertificatesForProject(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -162,18 +169,19 @@ extension CertificatesNamespace {
         )
     }
 
-/// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous response,
-/// and set `limit` and `order` to control the page size and sort direction.
+    /// Lists certificates configured for a project. Use `after` to continue from a certificate ID in a previous
+    /// response,
+    /// and set `limit` and `order` to control the page size and sort direction.
     ///
     /// List certificates for this project.
-    public func listForProjectPaginated(
+    func listForProjectPaginated(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         order: ListCertificatesForProjectOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationProjectCertificate, Swift.Error> {
-        return CertificatesMethods.listCertificatesForProjectPaginated(
+        CertificatesMethods.listCertificatesForProjectPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -183,17 +191,17 @@ extension CertificatesNamespace {
         )
     }
 
-/// Activates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
-/// idempotent. The response contains the certificates with their updated activation state.
+    /// Activates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
+    /// idempotent. The response contains the certificates with their updated activation state.
     ///
     /// Activate certificates at the project level. You can atomically and idempotently activate up to 10 certificates
     /// at a time.
-    public func activateForProject(
+    func activateForProject(
         projectId: String,
         certificateIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationProjectCertificateActivationResponse {
-        return try await CertificatesMethods.activateCertificatesForProject(
+        try await CertificatesMethods.activateCertificatesForProject(
             config: config,
             projectId: projectId,
             certificateIds: certificateIds,
@@ -201,17 +209,17 @@ extension CertificatesNamespace {
         )
     }
 
-/// Deactivates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
-/// idempotent. The response contains the certificates with their updated activation state.
+    /// Deactivates certificates for a project. Supply between 1 and 10 certificate IDs; the operation is atomic and
+    /// idempotent. The response contains the certificates with their updated activation state.
     ///
     /// Deactivate certificates at the project level. You can atomically and idempotently deactivate up to 10
     /// certificates at a time.
-    public func deactivateForProject(
+    func deactivateForProject(
         projectId: String,
         certificateIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationProjectCertificateDeactivationResponse {
-        return try await CertificatesMethods.deactivateCertificatesForProject(
+        try await CertificatesMethods.deactivateCertificatesForProject(
             config: config,
             projectId: projectId,
             certificateIds: certificateIds,

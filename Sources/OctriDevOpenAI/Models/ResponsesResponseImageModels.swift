@@ -33,18 +33,18 @@ public struct ResponseImageGenCallInProgressEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallInProgressEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseImageGenCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseImageGenCallInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseImageGenCallInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallInProgressEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseImageGenCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -76,18 +76,18 @@ public struct ResponseImageGenCallCompletedEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.itemId = itemId
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseImageGenCallCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseImageGenCallCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        try sdkValidateRawEnum("type", type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -119,18 +119,18 @@ public struct ResponseImageGenCallGeneratingEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseImageGenCallGeneratingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseImageGenCallGeneratingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -192,32 +192,32 @@ public struct ResponseImageGenCallPartialImageEvent: Codable {
         self.quality = quality
         self.background = background
         self.outputFormat = outputFormat
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseImageGenCallPartialImageEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseImageGenCallPartialImageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
-        self.partialImageB64 = try container.sdkDecodeRequired(.partialImageB64)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
+        partialImageB64 = try container.sdkDecodeRequired(.partialImageB64)
+        size = try container.sdkDecodeIfPresent(.size)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAgentSessions")
         let actual = try await client.agents.listSessions(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    agentId: "agent-1"
-                )
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            agentId: "agent-1"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listAgentSessions", "400")
         await example.expectError(400) {
-        try await client.agents.listSessions(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    agentId: "agent-1"
-                )
+            try await client.agents.listSessions(
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                agentId: "agent-1"
+            )
         }
     }
 }

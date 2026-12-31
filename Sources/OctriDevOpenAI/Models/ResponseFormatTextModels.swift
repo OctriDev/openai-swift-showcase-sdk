@@ -19,10 +19,10 @@ public struct ResponseFormatTextPython: Codable {
     }
 }
 
-extension ResponseFormatTextPython {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatTextPython {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -44,11 +44,11 @@ public struct ResponseFormatTextGrammar: Codable {
     }
 }
 
-extension ResponseFormatTextGrammar {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatTextGrammar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.grammar = try container.sdkDecodeRequired(.grammar)
+        type = try container.sdkDecodeRequired(.type)
+        grammar = try container.sdkDecodeRequired(.grammar)
     }
 }
 

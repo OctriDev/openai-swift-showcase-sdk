@@ -24,11 +24,11 @@ public struct OrganizationCertificateDeactivationResponse: Codable, SdkResource 
     }
 }
 
-extension OrganizationCertificateDeactivationResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationCertificateDeactivationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

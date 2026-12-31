@@ -38,19 +38,19 @@ public struct BetaResponseOutputItemDoneEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.item = item
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseOutputItemDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseOutputItemDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        item = try container.sdkDecodeRequired(.item)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaResponseOutputItemDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -89,19 +89,19 @@ public struct BetaResponseOutputItemAddedEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.item = item
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemAddedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemAddedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseOutputItemAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseOutputItemAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaResponseOutputItemAddedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        item = try container.sdkDecodeRequired(.item)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaResponseOutputItemAddedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -153,30 +153,30 @@ public struct BetaResponseOutputTextAnnotationAddedEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.annotation = annotation
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseOutputTextAnnotationAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseOutputTextAnnotationAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.annotation = try container.sdkDecodeIfPresent(.annotation)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        annotation = try container.sdkDecodeIfPresent(.annotation)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

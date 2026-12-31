@@ -14,7 +14,6 @@ public indirect enum QuestionParam {
 }
 
 extension QuestionParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension QuestionParam: Codable {
 extension QuestionParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "predicate": return .questionParamPredicate(try QuestionParamPredicate(from: decoder))
-        case "choice": return .questionParamChoice(try QuestionParamChoice(from: decoder))
-        case "score": return .questionParamScore(try QuestionParamScore(from: decoder))
-        default: return nil
+        case "predicate": try .questionParamPredicate(QuestionParamPredicate(from: decoder))
+        case "choice": try .questionParamChoice(QuestionParamChoice(from: decoder))
+        case "score": try .questionParamScore(QuestionParamScore(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,24 +69,24 @@ public struct QuestionParamPredicate: Codable {
         self.type = type
         self.instructions = instructions
         self.name = name
-            try sdkValidateRawEnum("type", self.type, QuestionParamPredicateType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, QuestionParamPredicateType.allCases.map(\.rawValue))
+        try validateLength("instructions", self.instructions, min: 0, max: 1_048_576)
         if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension QuestionParamPredicate {
-    public init(from decoder: Decoder) throws {
+public extension QuestionParamPredicate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, QuestionParamPredicateType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
-        if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, QuestionParamPredicateType.allCases.map(\.rawValue))
+        try validateLength("instructions", instructions, min: 0, max: 1_048_576)
+        if let value = name {
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }
@@ -120,27 +119,27 @@ public struct QuestionParamScore: Codable {
         self.instructions = instructions
         self.levels = levels
         self.name = name
-            try sdkValidateRawEnum("type", self.type, QuestionParamScoreType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
-            try validateItems("levels", self.levels, min: 2, max: 10)
+        try sdkValidateRawEnum("type", self.type, QuestionParamScoreType.allCases.map(\.rawValue))
+        try validateLength("instructions", self.instructions, min: 0, max: 1_048_576)
+        try validateItems("levels", self.levels, min: 2, max: 10)
         if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension QuestionParamScore {
-    public init(from decoder: Decoder) throws {
+public extension QuestionParamScore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.levels = try container.sdkDecodeRequired(.levels)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, QuestionParamScoreType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
-            try validateItems("levels", self.levels, min: 2, max: 10)
-        if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        levels = try container.sdkDecodeRequired(.levels)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, QuestionParamScoreType.allCases.map(\.rawValue))
+        try validateLength("instructions", instructions, min: 0, max: 1_048_576)
+        try validateItems("levels", levels, min: 2, max: 10)
+        if let value = name {
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }
@@ -173,27 +172,27 @@ public struct QuestionParamChoice: Codable {
         self.instructions = instructions
         self.choices = choices
         self.name = name
-            try sdkValidateRawEnum("type", self.type, QuestionParamChoiceType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
-            try validateItems("choices", self.choices, min: 2, max: 255)
+        try sdkValidateRawEnum("type", self.type, QuestionParamChoiceType.allCases.map(\.rawValue))
+        try validateLength("instructions", self.instructions, min: 0, max: 1_048_576)
+        try validateItems("choices", self.choices, min: 2, max: 255)
         if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension QuestionParamChoice {
-    public init(from decoder: Decoder) throws {
+public extension QuestionParamChoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, QuestionParamChoiceType.allCases.map(\.rawValue))
-            try validateLength("instructions", self.instructions, min: 0, max: 1048576)
-            try validateItems("choices", self.choices, min: 2, max: 255)
-        if let value = self.name {
-            try validateLength("name", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        choices = try container.sdkDecodeRequired(.choices)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, QuestionParamChoiceType.allCases.map(\.rawValue))
+        try validateLength("instructions", instructions, min: 0, max: 1_048_576)
+        try validateItems("choices", choices, min: 2, max: 255)
+        if let value = name {
+            try validateLength("name", value, min: 0, max: 1_048_576)
         }
     }
 }

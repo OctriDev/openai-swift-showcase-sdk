@@ -13,8 +13,9 @@ public class ContainersNamespace {
         self.config = config
     }
 
-/// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue from
-/// a container ID returned in a previous page. Results are ordered by creation time, descending by default.
+    /// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue
+    /// from
+    /// a container ID returned in a previous page. Results are ordered by creation time, descending by default.
     ///
     /// List Containers
     public func list(
@@ -24,7 +25,7 @@ public class ContainersNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContainerListResource {
-        return try await ContainersMethods.listContainers(
+        try await ContainersMethods.listContainers(
             config: config,
             limit: limit,
             order: order,
@@ -34,8 +35,9 @@ public class ContainersNamespace {
         )
     }
 
-/// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue from
-/// a container ID returned in a previous page. Results are ordered by creation time, descending by default.
+    /// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue
+    /// from
+    /// a container ID returned in a previous page. Results are ordered by creation time, descending by default.
     ///
     /// List Containers
     public func listPaginated(
@@ -45,7 +47,7 @@ public class ContainersNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ContainerResource, Swift.Error> {
-        return ContainersMethods.listContainersPaginated(
+        ContainersMethods.listContainersPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -55,9 +57,10 @@ public class ContainersNamespace {
         )
     }
 
-/// Creates a container with the specified name and optional configuration. Use `file_ids` to copy files into the
-/// container and configure expiration, memory, network access, or skills as needed. The memory limit defaults to `1g`
-/// when omitted.
+    /// Creates a container with the specified name and optional configuration. Use `file_ids` to copy files into the
+    /// container and configure expiration, memory, network access, or skills as needed. The memory limit defaults to
+    /// `1g`
+    /// when omitted.
     ///
     /// Create Container
     public func create(
@@ -69,7 +72,7 @@ public class ContainersNamespace {
         networkPolicy: CreateContainerBodyNetworkPolicy? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContainerResource {
-        return try await ContainersMethods.createContainer(
+        try await ContainersMethods.createContainer(
             config: config,
             name: name,
             fileIds: fileIds,
@@ -81,36 +84,37 @@ public class ContainersNamespace {
         )
     }
 
-/// Retrieves a container by its unique identifier. Use this operation to inspect the container's status and
-/// configuration, including its expiration, memory limit, and network policy.
+    /// Retrieves a container by its unique identifier. Use this operation to inspect the container's status and
+    /// configuration, including its expiration, memory limit, and network policy.
     ///
     /// Retrieve Container
     public func retrieve(containerId: String, requestOptions: RequestOptions? = nil) async throws -> ContainerResource {
-        return try await ContainersMethods.retrieveContainer(
+        try await ContainersMethods.retrieveContainer(
             config: config,
             containerId: containerId,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
-/// response confirms whether the container was deleted.
+    /// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
+    /// response confirms whether the container was deleted.
     ///
     /// Delete Container
     public func delete(
         containerId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteContainerResponse {
-        return try await ContainersMethods.deleteContainer(
+        try await ContainersMethods.deleteContainer(
             config: config,
             containerId: containerId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose the
-/// request format based on whether you are uploading file content or referencing a file, and use `container_id` to
-/// identify the destination container.
+    /// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose
+    /// the
+    /// request format based on whether you are uploading file content or referencing a file, and use `container_id` to
+    /// identify the destination container.
     ///
     /// Create a Container File You can send either a multipart/form-data request with the raw file content, or a JSON
     /// request with a file ID.
@@ -121,7 +125,7 @@ public class ContainersNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContainerFileResource {
-        return try await ContainersMethods.createContainerFile(
+        try await ContainersMethods.createContainerFile(
             config: config,
             containerId: containerId,
             fileId: fileId,
@@ -131,8 +135,8 @@ public class ContainersNamespace {
         )
     }
 
-/// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
-/// `limit` and `order` to control the result page. The container must exist and must not have expired.
+    /// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
+    /// `limit` and `order` to control the result page. The container must exist and must not have expired.
     ///
     /// List Container files
     public func listFiles(
@@ -142,7 +146,7 @@ public class ContainersNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContainerFileListResource {
-        return try await ContainersMethods.listContainerFiles(
+        try await ContainersMethods.listContainerFiles(
             config: config,
             containerId: containerId,
             limit: limit,
@@ -152,8 +156,8 @@ public class ContainersNamespace {
         )
     }
 
-/// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
-/// `limit` and `order` to control the result page. The container must exist and must not have expired.
+    /// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
+    /// `limit` and `order` to control the result page. The container must exist and must not have expired.
     ///
     /// List Container files
     public func listFilesPaginated(
@@ -163,7 +167,7 @@ public class ContainersNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ContainerFileResource, Swift.Error> {
-        return ContainersMethods.listContainerFilesPaginated(
+        ContainersMethods.listContainerFilesPaginated(
             config: config,
             containerId: containerId,
             limit: limit,
@@ -174,17 +178,18 @@ public class ContainersNamespace {
     }
 }
 
-extension ContainersNamespace {
-/// Retrieves a file's metadata from a container. Use `container_id` and `file_id` to identify the container and file
-/// whose details you need.
+public extension ContainersNamespace {
+    /// Retrieves a file's metadata from a container. Use `container_id` and `file_id` to identify the container and
+    /// file
+    /// whose details you need.
     ///
     /// Retrieve Container File
-    public func retrieveFile(
+    func retrieveFile(
         containerId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContainerFileResource {
-        return try await ContainersMethods.retrieveContainerFile(
+        try await ContainersMethods.retrieveContainerFile(
             config: config,
             containerId: containerId,
             fileId: fileId,
@@ -192,15 +197,15 @@ extension ContainersNamespace {
         )
     }
 
-/// Deletes a file from a container. Use `container_id` and `file_id` to identify the file to remove.
+    /// Deletes a file from a container. Use `container_id` and `file_id` to identify the file to remove.
     ///
     /// Delete Container File
-    public func deleteFile(
+    func deleteFile(
         containerId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteContainerFileResponse {
-        return try await ContainersMethods.deleteContainerFile(
+        try await ContainersMethods.deleteContainerFile(
             config: config,
             containerId: containerId,
             fileId: fileId,
@@ -208,16 +213,16 @@ extension ContainersNamespace {
         )
     }
 
-/// Retrieves the raw content of a file in a container. Use `container_id` and `file_id` to identify the file whose
-/// content you want to download.
+    /// Retrieves the raw content of a file in a container. Use `container_id` and `file_id` to identify the file whose
+    /// content you want to download.
     ///
     /// Retrieve Container File Content
-    public func retrieveFileContent(
+    func retrieveFileContent(
         containerId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await ContainersMethods.retrieveContainerFileContent(
+        try await ContainersMethods.retrieveContainerFileContent(
             config: config,
             containerId: containerId,
             fileId: fileId,

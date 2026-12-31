@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Lists files associated with a container. Use `after` to continue from a file ID returned in a previous page, and
     /// `limit` and `order` to control the result page. The container must exist and must not have expired.
     ///
@@ -22,7 +22,7 @@ extension ContainersMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listContainerFiles(
+    static func listContainerFiles(
         config: ClientConfig,
         containerId: String,
         limit: Int? = nil,
@@ -42,7 +42,8 @@ extension ContainersMethods {
             decoder: .json,
             operationId: "ListContainerFiles",
             options: requestOptions,
-            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension ContainersMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listContainerFilesPaginated(
+    static func listContainerFilesPaginated(
         config: ClientConfig,
         containerId: String,
         limit: Int? = nil,
@@ -80,13 +81,13 @@ extension ContainersMethods {
         ) { $0.items }
     }
 
-    public struct ListContainerFilesPage {
+    struct ListContainerFilesPage {
         public let data: ContainerFileListResource
         public let items: [ContainerFileResource]
         public let hasMore: Bool
     }
 
-    public static func listContainerFilesPages(
+    static func listContainerFilesPages(
         config: ClientConfig,
         containerId: String,
         limit: Int? = nil,
@@ -94,7 +95,7 @@ extension ContainersMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListContainerFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listContainerFiles(
@@ -106,11 +107,17 @@ extension ContainersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListContainerFilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LiveMethods {
+public extension LiveMethods {
     /// Downloads the stored audio recording for a Live session. Use the `session_id` returned when the session started
     /// with storage enabled. The recording is a stereo WAV file, with input audio in the left channel and output audio
     /// in the right channel.
@@ -17,7 +17,7 @@ extension LiveMethods {
     /// - Parameters:
     ///   - sessionId: The ID of the stored Live session to download. Use the session
     ///     ID returned when the session started with storage enabled.
-    public static func downloadLiveRecording(
+    static func downloadLiveRecording(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension LiveMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.data

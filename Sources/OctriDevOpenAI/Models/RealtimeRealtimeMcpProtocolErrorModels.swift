@@ -24,17 +24,17 @@ public struct RealtimeMCPProtocolError: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPProtocolErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPProtocolErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPProtocolError {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPProtocolError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPProtocolErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, RealtimeMCPProtocolErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -66,18 +66,18 @@ public struct RealtimeMCPListTools: Codable {
         self.serverLabel = serverLabel
         self.tools = tools
         self.id = id
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPListToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPListToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPListTools {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPListTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPListToolsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        tools = try container.sdkDecodeRequired(.tools)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, RealtimeMCPListToolsType.allCases.map(\.rawValue))
     }
 }
 

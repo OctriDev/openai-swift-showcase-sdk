@@ -43,17 +43,17 @@ public struct ProjectUpdateRequest: Codable {
     }
 }
 
-extension ProjectUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
-        self.geography = try container.sdkDecodeIfPresent(.geography)
+        name = try container.sdkDecodeIfPresent(.name)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        geography = try container.sdkDecodeIfPresent(.geography)
     }
 }
 
-extension ProjectUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(externalKeyId, forKey: .externalKeyId)

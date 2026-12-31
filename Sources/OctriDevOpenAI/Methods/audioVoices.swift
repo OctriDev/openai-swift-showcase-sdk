@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
     /// `name`, `audio_sample`, and `consent` as multipart form data; `type` defaults to `audio_sample` when omitted.
     /// Custom voices are limited to eligible customers.
@@ -17,7 +17,7 @@ extension AudioMethods {
     /// `consent` recording ID as multipart form data. The optional `type` defaults to `audio_sample`. Returns the saved
     /// voice's metadata. See the custom voices guide for requirements and best practices. Custom voices are limited to
     /// eligible customers.
-    public static func createVoice(
+    static func createVoice(
         config: ClientConfig,
         body: CreateVoiceRequest,
         requestOptions: RequestOptions? = nil

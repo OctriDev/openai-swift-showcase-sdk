@@ -13,8 +13,9 @@ public class ConversationsNamespace {
         self.config = config
     }
 
-/// Adds items to a conversation. Supply up to 20 items in `items`; a compaction trigger, if included, must be the final
-/// item in the request.
+    /// Adds items to a conversation. Supply up to 20 items in `items`; a compaction trigger, if included, must be the
+    /// final
+    /// item in the request.
     ///
     /// Create items in a conversation with the given ID.
     public func createItems(
@@ -23,7 +24,7 @@ public class ConversationsNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationItemList {
-        return try await ConversationsMethods.createConversationItems(
+        try await ConversationsMethods.createConversationItems(
             config: config,
             conversationId: conversationId,
             items: items,
@@ -32,8 +33,8 @@ public class ConversationsNamespace {
         )
     }
 
-/// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
-/// results, and `order` to choose the direction of the results.
+    /// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
+    /// results, and `order` to choose the direction of the results.
     ///
     /// List all items for a conversation with the given ID.
     public func listItems(
@@ -44,7 +45,7 @@ public class ConversationsNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationItemList {
-        return try await ConversationsMethods.listConversationItems(
+        try await ConversationsMethods.listConversationItems(
             config: config,
             conversationId: conversationId,
             limit: limit,
@@ -55,8 +56,8 @@ public class ConversationsNamespace {
         )
     }
 
-/// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
-/// results, and `order` to choose the direction of the results.
+    /// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
+    /// results, and `order` to choose the direction of the results.
     ///
     /// List all items for a conversation with the given ID.
     public func listItemsPaginated(
@@ -67,7 +68,7 @@ public class ConversationsNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ConversationItem, Swift.Error> {
-        return ConversationsMethods.listConversationItemsPaginated(
+        ConversationsMethods.listConversationItemsPaginated(
             config: config,
             conversationId: conversationId,
             limit: limit,
@@ -78,8 +79,9 @@ public class ConversationsNamespace {
         )
     }
 
-/// Retrieves a single item from a conversation. Use `conversation_id` and `item_id` to identify the conversation and
-/// the item you want to inspect.
+    /// Retrieves a single item from a conversation. Use `conversation_id` and `item_id` to identify the conversation
+    /// and
+    /// the item you want to inspect.
     ///
     /// Get a single item from a conversation with the given IDs.
     public func getItem(
@@ -88,7 +90,7 @@ public class ConversationsNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationItem {
-        return try await ConversationsMethods.getConversationItem(
+        try await ConversationsMethods.getConversationItem(
             config: config,
             conversationId: conversationId,
             itemId: itemId,
@@ -97,7 +99,7 @@ public class ConversationsNamespace {
         )
     }
 
-/// Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the item to remove.
+    /// Deletes an item from a conversation. Use `conversation_id` and `item_id` to identify the item to remove.
     ///
     /// Delete an item from a conversation with the given IDs.
     public func deleteItem(
@@ -105,7 +107,7 @@ public class ConversationsNamespace {
         itemId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationResource {
-        return try await ConversationsMethods.deleteConversationItem(
+        try await ConversationsMethods.deleteConversationItem(
             config: config,
             conversationId: conversationId,
             itemId: itemId,
@@ -113,8 +115,8 @@ public class ConversationsNamespace {
         )
     }
 
-/// Creates a conversation that can include metadata and initial context items. Use `items` to seed the conversation
-/// with up to 20 items; metadata can store additional key-value information.
+    /// Creates a conversation that can include metadata and initial context items. Use `items` to seed the conversation
+    /// with up to 20 items; metadata can store additional key-value information.
     ///
     /// Create a conversation.
     public func create(
@@ -122,7 +124,7 @@ public class ConversationsNamespace {
         items: [InputItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationResource {
-        return try await ConversationsMethods.createConversation(
+        try await ConversationsMethods.createConversation(
             config: config,
             metadata: metadata,
             items: items,
@@ -130,27 +132,28 @@ public class ConversationsNamespace {
         )
     }
 
-/// Retrieves a conversation by its identifier. Use `conversation_id` to get the conversation's metadata and creation
-/// time.
+    /// Retrieves a conversation by its identifier. Use `conversation_id` to get the conversation's metadata and
+    /// creation
+    /// time.
     ///
     /// Get a conversation
     public func get(
         conversationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationResource {
-        return try await ConversationsMethods.getConversation(
+        try await ConversationsMethods.getConversation(
             config: config,
             conversationId: conversationId,
             requestOptions: requestOptions
         )
     }
 
-/// Delete a conversation. Items in the conversation will not be deleted.
+    /// Delete a conversation. Items in the conversation will not be deleted.
     public func delete(
         conversationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedConversationResource {
-        return try await ConversationsMethods.deleteConversation(
+        try await ConversationsMethods.deleteConversation(
             config: config,
             conversationId: conversationId,
             requestOptions: requestOptions
@@ -158,17 +161,17 @@ public class ConversationsNamespace {
     }
 }
 
-extension ConversationsNamespace {
-/// Updates the metadata associated with a conversation. Supply the complete `metadata` value to replace the
-/// conversation's existing metadata, or use `null` to clear it.
+public extension ConversationsNamespace {
+    /// Updates the metadata associated with a conversation. Supply the complete `metadata` value to replace the
+    /// conversation's existing metadata, or use `null` to clear it.
     ///
     /// Update a conversation
-    public func update(
+    func update(
         conversationId: String,
         metadata: Metadata?,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationResource {
-        return try await ConversationsMethods.updateConversation(
+        try await ConversationsMethods.updateConversation(
             config: config,
             conversationId: conversationId,
             metadata: metadata,

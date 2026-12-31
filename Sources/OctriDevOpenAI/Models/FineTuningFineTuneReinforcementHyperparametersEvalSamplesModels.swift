@@ -11,7 +11,6 @@ public indirect enum FineTuneReinforcementHyperparametersEvalSamples {
 }
 
 extension FineTuneReinforcementHyperparametersEvalSamples: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -63,10 +62,10 @@ public struct FineTuningJobMethod: Codable {
     }
 }
 
-extension FineTuningJobMethod {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobMethod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -76,7 +75,6 @@ public indirect enum FineTuningJobHyperparametersNEpochs {
 }
 
 extension FineTuningJobHyperparametersNEpochs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -147,13 +145,13 @@ public struct FineTuningIntegrationWandb: Codable {
     }
 }
 
-extension FineTuningIntegrationWandb {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningIntegrationWandb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.entity = try container.sdkDecodeIfPresent(.entity)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        project = try container.sdkDecodeRequired(.project)
+        name = try container.sdkDecodeIfPresent(.name)
+        entity = try container.sdkDecodeIfPresent(.entity)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -163,7 +161,6 @@ public indirect enum FineTuneSupervisedHyperparametersBatchSize {
 }
 
 extension FineTuneSupervisedHyperparametersBatchSize: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -217,10 +214,10 @@ public struct FineTuneDPOMethod: Codable {
     }
 }
 
-extension FineTuneDPOMethod {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneDPOMethod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
+        hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
     }
 }
 
@@ -245,11 +242,11 @@ public struct FineTuneReinforcementMethod: Codable {
     }
 }
 
-extension FineTuneReinforcementMethod {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneReinforcementMethod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grader = try container.sdkDecodeRequired(.grader)
-        self.hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
+        grader = try container.sdkDecodeRequired(.grader)
+        hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
     }
 }
 
@@ -258,7 +255,6 @@ public indirect enum FineTuningJobIntegrationsItem {
 }
 
 extension FineTuningJobIntegrationsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(FineTuningIntegration.self) {
@@ -287,7 +283,6 @@ public indirect enum GraderMultiGradersValue {
 }
 
 extension GraderMultiGradersValue: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -318,12 +313,12 @@ extension GraderMultiGradersValue: Codable {
 extension GraderMultiGradersValue {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string_check": return .graderStringCheck(try GraderStringCheck(from: decoder))
-        case "text_similarity": return .graderTextSimilarity(try GraderTextSimilarity(from: decoder))
-        case "python": return .graderPython(try GraderPython(from: decoder))
-        case "score_model": return .graderScoreModel(try GraderScoreModel(from: decoder))
-        case "label_model": return .graderLabelModel(try GraderLabelModel(from: decoder))
-        default: return nil
+        case "string_check": try .graderStringCheck(GraderStringCheck(from: decoder))
+        case "text_similarity": try .graderTextSimilarity(GraderTextSimilarity(from: decoder))
+        case "python": try .graderPython(GraderPython(from: decoder))
+        case "score_model": try .graderScoreModel(GraderScoreModel(from: decoder))
+        case "label_model": try .graderLabelModel(GraderLabelModel(from: decoder))
+        default: nil
         }
     }
 }
@@ -334,7 +329,6 @@ public indirect enum FineTuningJobError {
 }
 
 extension FineTuningJobError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(FineTuningJobErrorObject.self) {
@@ -363,7 +357,6 @@ public indirect enum FineTuneSupervisedHyperparametersNEpochs {
 }
 
 extension FineTuneSupervisedHyperparametersNEpochs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

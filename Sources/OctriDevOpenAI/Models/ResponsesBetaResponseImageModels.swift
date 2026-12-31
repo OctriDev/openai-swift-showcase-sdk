@@ -68,33 +68,33 @@ public struct BetaResponseImageGenCallPartialImageEvent: Codable {
         self.quality = quality
         self.background = background
         self.outputFormat = outputFormat
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseImageGenCallPartialImageEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseImageGenCallPartialImageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
-        self.partialImageB64 = try container.sdkDecodeRequired(.partialImageB64)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
+        partialImageB64 = try container.sdkDecodeRequired(.partialImageB64)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        size = try container.sdkDecodeIfPresent(.size)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseImageGenCallPartialImageEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -131,27 +131,27 @@ public struct BetaResponseImageGenCallInProgressEvent: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseImageGenCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseImageGenCallInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseImageGenCallInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseImageGenCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -188,27 +188,27 @@ public struct BetaResponseImageGenCallGeneratingEvent: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseImageGenCallGeneratingEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseImageGenCallGeneratingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -245,27 +245,27 @@ public struct BetaResponseImageGenCallCompletedEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.itemId = itemId
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallCompletedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseImageGenCallCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseImageGenCallCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseImageGenCallCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseImageGenCallCompletedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseImageGenCallCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -20,18 +20,18 @@ public struct BetaProgramToolCallCallerParam: Codable {
     public init(type: BetaProgramToolCallCallerParamType, callerId: String) throws {
         self.type = type
         self.callerId = callerId
-            try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerParamType.allCases.map(\.rawValue))
-            try validateLength("caller_id", self.callerId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerParamType.allCases.map(\.rawValue))
+        try validateLength("caller_id", self.callerId, min: 1, max: 64)
     }
 }
 
-extension BetaProgramToolCallCallerParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgramToolCallCallerParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callerId = try container.sdkDecodeRequired(.callerId)
-            try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerParamType.allCases.map(\.rawValue))
-            try validateLength("caller_id", self.callerId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        callerId = try container.sdkDecodeRequired(.callerId)
+        try sdkValidateRawEnum("type", type, BetaProgramToolCallCallerParamType.allCases.map(\.rawValue))
+        try validateLength("caller_id", callerId, min: 1, max: 64)
     }
 }
 
@@ -83,31 +83,31 @@ public struct BetaProgramItemParam: Codable {
         self.fingerprint = fingerprint
         self.agent = agent
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaProgramItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("code", self.code, min: nil, max: 10485760)
-            try validateLength("fingerprint", self.fingerprint, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, BetaProgramItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try validateLength("code", self.code, min: nil, max: 10_485_760)
+        try validateLength("fingerprint", self.fingerprint, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaProgramItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgramItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.fingerprint = try container.sdkDecodeRequired(.fingerprint)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaProgramItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("code", self.code, min: nil, max: 10485760)
-            try validateLength("fingerprint", self.fingerprint, min: nil, max: 10485760)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        code = try container.sdkDecodeRequired(.code)
+        fingerprint = try container.sdkDecodeRequired(.fingerprint)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaProgramItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try validateLength("code", code, min: nil, max: 10_485_760)
+        try validateLength("fingerprint", fingerprint, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaProgramItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaProgramItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -167,29 +167,29 @@ public struct BetaProgramOutputItemParam: Codable {
         self.status = status
         self.agent = agent
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaProgramOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("result", self.result, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, BetaProgramOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try validateLength("result", self.result, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaProgramOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgramOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaProgramOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("result", self.result, min: nil, max: 10485760)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        result = try container.sdkDecodeRequired(.result)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaProgramOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try validateLength("result", result, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaProgramOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaProgramOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -216,16 +216,16 @@ public struct BetaProgramToolCallCaller: Codable {
     public init(type: BetaProgramToolCallCallerType, callerId: String) throws {
         self.type = type
         self.callerId = callerId
-            try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaProgramToolCallCaller {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgramToolCallCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callerId = try container.sdkDecodeRequired(.callerId)
-            try sdkValidateRawEnum("type", self.type, BetaProgramToolCallCallerType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callerId = try container.sdkDecodeRequired(.callerId)
+        try sdkValidateRawEnum("type", type, BetaProgramToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -267,20 +267,20 @@ public struct BetaProgramOutput: Codable {
         self.result = result
         self.status = status
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaProgramOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaProgramOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaProgramOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgramOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaProgramOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        result = try container.sdkDecodeRequired(.result)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaProgramOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -322,20 +322,20 @@ public struct BetaProgram: Codable {
         self.code = code
         self.fingerprint = fingerprint
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaProgramType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaProgramType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaProgram {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgram {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.fingerprint = try container.sdkDecodeRequired(.fingerprint)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaProgramType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        code = try container.sdkDecodeRequired(.code)
+        fingerprint = try container.sdkDecodeRequired(.fingerprint)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaProgramType.allCases.map(\.rawValue))
     }
 }
 

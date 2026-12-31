@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves the model permission policy for a project. Use `project_id` to identify the project whose model access
     /// policy you want to inspect. The response includes the policy mode and the model IDs it applies to.
     ///
@@ -15,7 +15,7 @@ extension ProjectsMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project.
-    public static func retrieveProjectModelPermissions(
+    static func retrieveProjectModelPermissions(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension ProjectsMethods {
     ///   - projectId: The ID of the project.
     ///   - mode: The model permissions mode to apply.
     ///   - modelIds: The model IDs included in this permissions policy.
-    public static func updateProjectModelPermissions(
+    static func updateProjectModelPermissions(
         config: ClientConfig,
         projectId: String,
         mode: ProjectModelPermissionsUpdateRequestMode,
@@ -67,7 +67,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,7 +80,7 @@ struct UpdateProjectModelPermissionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.mode, forKey: SdkCodingKey("mode"))
-        try keyedContainer.encode(self.modelIds, forKey: SdkCodingKey("model_ids"))
+        try keyedContainer.encode(mode, forKey: SdkCodingKey("mode"))
+        try keyedContainer.encode(modelIds, forKey: SdkCodingKey("model_ids"))
     }
 }

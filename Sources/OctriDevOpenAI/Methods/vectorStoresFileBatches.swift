@@ -47,11 +47,11 @@ extension VectorStoresMethods {
         attributes: VectorStoreFileAttributes? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileBatchObject {
-        if let fileIds = fileIds {
+        if let fileIds {
             try validateItems("file_ids", fileIds, min: 1, max: 2000)
         }
 
-        if let files = files {
+        if let files {
             try validateItems("files", files, min: 1, max: 2000)
         }
 
@@ -75,7 +75,7 @@ extension VectorStoresMethods {
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,10 +93,10 @@ extension VectorStoresMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.fileIds, forKey: SdkCodingKey("file_ids"))
-            try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
-            try keyedContainer.encodeIfPresent(self.chunkingStrategy, forKey: SdkCodingKey("chunking_strategy"))
-            try keyedContainer.encodeIfPresent(self.attributes, forKey: SdkCodingKey("attributes"))
+            try keyedContainer.encodeIfPresent(fileIds, forKey: SdkCodingKey("file_ids"))
+            try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
+            try keyedContainer.encodeIfPresent(chunkingStrategy, forKey: SdkCodingKey("chunking_strategy"))
+            try keyedContainer.encodeIfPresent(attributes, forKey: SdkCodingKey("attributes"))
         }
     }
 }

@@ -16,7 +16,6 @@ public indirect enum SessionRequiredActionResource {
 }
 
 extension SessionRequiredActionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -46,16 +45,16 @@ extension SessionRequiredActionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "computer_use_approval_request":
-        return .sessionRequiredActionResourceComputerUseApprovalRequest(
-            try SessionRequiredActionResourceComputerUseApprovalRequest(from: decoder)
-        )
+            try .sessionRequiredActionResourceComputerUseApprovalRequest(
+                SessionRequiredActionResourceComputerUseApprovalRequest(from: decoder)
+            )
         case "function_call":
-        return .sessionRequiredActionResourceFunctionCall(try SessionRequiredActionResourceFunctionCall(from: decoder))
+            try .sessionRequiredActionResourceFunctionCall(SessionRequiredActionResourceFunctionCall(from: decoder))
         case "environment_connection":
-        return .sessionRequiredActionResourceEnvironmentConnection(
-            try SessionRequiredActionResourceEnvironmentConnection(from: decoder)
-        )
-        default: return nil
+            try .sessionRequiredActionResourceEnvironmentConnection(
+                SessionRequiredActionResourceEnvironmentConnection(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -75,26 +74,26 @@ public struct SessionRequiredActionResourceEnvironmentConnection: Codable {
     public init(type: SessionRequiredActionResourceEnvironmentConnectionType, environmentId: String) throws {
         self.type = type
         self.environmentId = environmentId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceEnvironmentConnectionType.allCases.map(\.rawValue)
-            )
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionRequiredActionResourceEnvironmentConnectionType.allCases.map(\.rawValue)
+        )
+        try validateLength("environment_id", self.environmentId, min: 0, max: nil)
     }
 }
 
-extension SessionRequiredActionResourceEnvironmentConnection {
-    public init(from decoder: Decoder) throws {
+public extension SessionRequiredActionResourceEnvironmentConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceEnvironmentConnectionType.allCases.map(\.rawValue)
-            )
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionRequiredActionResourceEnvironmentConnectionType.allCases.map(\.rawValue)
+        )
+        try validateLength("environment_id", environmentId, min: 0, max: nil)
     }
 }
 
@@ -126,30 +125,30 @@ public struct SessionRequiredActionResourceComputerUseApprovalRequest: Codable {
         self.turnId = turnId
         self.requestId = requestId
         self.request = request
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceComputerUseApprovalRequestType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionRequiredActionResourceComputerUseApprovalRequestType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("request_id", self.requestId, min: 0, max: nil)
     }
 }
 
-extension SessionRequiredActionResourceComputerUseApprovalRequest {
-    public init(from decoder: Decoder) throws {
+public extension SessionRequiredActionResourceComputerUseApprovalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.request = try container.sdkDecodeRequired(.request)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceComputerUseApprovalRequestType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        request = try container.sdkDecodeRequired(.request)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionRequiredActionResourceComputerUseApprovalRequestType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("request_id", requestId, min: 0, max: nil)
     }
 }
 
@@ -186,33 +185,33 @@ public struct SessionRequiredActionResourceFunctionCall: Codable {
         self.callId = callId
         self.name = name
         self.arguments = arguments
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceFunctionCallType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("call_id", self.callId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionRequiredActionResourceFunctionCallType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("call_id", self.callId, min: 0, max: nil)
+        try validateLength("name", self.name, min: 0, max: nil)
     }
 }
 
-extension SessionRequiredActionResourceFunctionCall {
-    public init(from decoder: Decoder) throws {
+public extension SessionRequiredActionResourceFunctionCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionRequiredActionResourceFunctionCallType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("call_id", self.callId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionRequiredActionResourceFunctionCallType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("call_id", callId, min: 0, max: nil)
+        try validateLength("name", name, min: 0, max: nil)
     }
 }
 

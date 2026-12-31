@@ -41,14 +41,14 @@ public struct WebhookSafetyOrgAlertCreated: Codable {
     }
 }
 
-extension WebhookSafetyOrgAlertCreated {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSafetyOrgAlertCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.data = try container.sdkDecodeRequired(.data)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeRequired(.type)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -63,15 +63,15 @@ public struct WebhookSafetyOrgAlertCreatedData: Codable {
 
     public init(id: String) throws {
         self.id = id
-            try sdkValidatePattern("id", self.id, #"^alert_[0-9a-f]{32}$"#)
+        try sdkValidatePattern("id", self.id, #"^alert_[0-9a-f]{32}$"#)
     }
 }
 
-extension WebhookSafetyOrgAlertCreatedData {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSafetyOrgAlertCreatedData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidatePattern("id", self.id, #"^alert_[0-9a-f]{32}$"#)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidatePattern("id", id, #"^alert_[0-9a-f]{32}$"#)
     }
 }
 

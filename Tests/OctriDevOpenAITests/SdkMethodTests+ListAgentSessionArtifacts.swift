@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAgentSessionArtifacts")
         let actual = try await client.agents.listSessionArtifacts(
-                    sessionId: "session-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    environmentId: "environment-1"
-                )
+            sessionId: "session-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            environmentId: "environment-1"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listAgentSessionArtifacts", "400")
         await example.expectError(400) {
-        try await client.agents.listSessionArtifacts(
-                    sessionId: "session-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    environmentId: "environment-1"
-                )
+            try await client.agents.listSessionArtifacts(
+                sessionId: "session-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                environmentId: "environment-1"
+            )
         }
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addProjectGroup")
         let actual = try await client.projectGroups.add(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    role: "role"
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            role: "role"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("addProjectGroup", "400")
         await example.expectError(400) {
-        try await client.projectGroups.add(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    role: "role"
-                )
+            try await client.projectGroups.add(
+                projectId: "project-1",
+                groupId: "group-1",
+                role: "role"
+            )
         }
     }
 
@@ -33,11 +33,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectGroups")
         let actual = try await client.projectGroups.list(
-                    projectId: "project-1",
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            projectId: "project-1",
+            limit: 20,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -45,12 +45,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listProjectGroups", "400")
         await example.expectError(400) {
-        try await client.projectGroups.list(
-                    projectId: "project-1",
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.projectGroups.list(
+                projectId: "project-1",
+                limit: 20,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -58,9 +58,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeProjectGroup")
         let actual = try await client.projectGroups.remove(
-                    projectId: "project-1",
-                    groupId: "group-1"
-                )
+            projectId: "project-1",
+            groupId: "group-1"
+        )
         try example.expect(actual)
     }
 
@@ -68,10 +68,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("removeProjectGroup", "400")
         await example.expectError(400) {
-        try await client.projectGroups.remove(
-                    projectId: "project-1",
-                    groupId: "group-1"
-                )
+            try await client.projectGroups.remove(
+                projectId: "project-1",
+                groupId: "group-1"
+            )
         }
     }
 
@@ -79,10 +79,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveProjectGroup")
         let actual = try await client.projectGroups.retrieve(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    groupType: example.argument("groupType")
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            groupType: example.argument("groupType")
+        )
         try example.expect(actual)
     }
 
@@ -90,11 +90,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveProjectGroup", "400")
         await example.expectError(400) {
-        try await client.projectGroups.retrieve(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    groupType: example.argument("groupType")
-                )
+            try await client.projectGroups.retrieve(
+                projectId: "project-1",
+                groupId: "group-1",
+                groupType: example.argument("groupType")
+            )
         }
     }
 }

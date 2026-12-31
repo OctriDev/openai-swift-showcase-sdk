@@ -52,15 +52,15 @@ public struct AdminApiKeyOwner: Codable {
     }
 }
 
-extension AdminApiKeyOwner {
-    public init(from decoder: Decoder) throws {
+public extension AdminApiKeyOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        type = try container.sdkDecodeIfPresent(.type)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -104,14 +104,14 @@ public struct ApiKeyList: Codable, SdkResource {
     }
 }
 
-extension ApiKeyList {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeyList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -177,18 +177,18 @@ public struct AdminApiKeyCreateResponse: Codable, SdkResource {
     }
 }
 
-extension AdminApiKeyCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension AdminApiKeyCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.redactedValue = try container.sdkDecodeRequired(.redactedValue)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        redactedValue = try container.sdkDecodeRequired(.redactedValue)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        owner = try container.sdkDecodeRequired(.owner)
+        value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
     }
 }
 
@@ -248,17 +248,17 @@ public struct AdminApiKey: Codable, SdkResource {
     }
 }
 
-extension AdminApiKey {
-    public init(from decoder: Decoder) throws {
+public extension AdminApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.redactedValue = try container.sdkDecodeRequired(.redactedValue)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        redactedValue = try container.sdkDecodeRequired(.redactedValue)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        owner = try container.sdkDecodeRequired(.owner)
+        name = try container.sdkDecodeIfPresent(.name)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
     }
 }
 

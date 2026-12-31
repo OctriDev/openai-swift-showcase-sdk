@@ -28,12 +28,12 @@ public struct ListPaginatedFineTuningJobsResponse: Codable, SdkResource {
     }
 }
 
-extension ListPaginatedFineTuningJobsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListPaginatedFineTuningJobsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 

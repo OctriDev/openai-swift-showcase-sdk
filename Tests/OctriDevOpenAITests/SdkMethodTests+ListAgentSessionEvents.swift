@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAgentSessionEvents")
         var events = try await client.agents.listSessionEvents(
-                    sessionId: "session-1"
-                ).makeAsyncIterator()
+            sessionId: "session-1"
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

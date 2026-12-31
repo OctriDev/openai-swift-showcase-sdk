@@ -56,19 +56,19 @@ public struct Reasoning: Codable {
     }
 }
 
-extension Reasoning {
-    public init(from decoder: Decoder) throws {
+public extension Reasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.context = try container.sdkDecodeIfPresent(.context)
-        self.generateSummary = try container.sdkDecodeIfPresent(.generateSummary)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        context = try container.sdkDecodeIfPresent(.context)
+        generateSummary = try container.sdkDecodeIfPresent(.generateSummary)
     }
 }
 
-extension Reasoning {
-    public func encode(to encoder: Encoder) throws {
+public extension Reasoning {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(mode, forKey: .mode)
         try container.encodeIfPresent(effort, forKey: .effort)

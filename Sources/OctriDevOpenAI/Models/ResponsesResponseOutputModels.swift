@@ -28,18 +28,18 @@ public struct ResponseOutputItemDoneEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.item = item
-            try sdkValidateRawEnum("type", self.type, ResponseOutputItemDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseOutputItemDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseOutputItemDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseOutputItemDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.item = try container.sdkDecodeRequired(.item)
-            try sdkValidateRawEnum("type", self.type, ResponseOutputItemDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        item = try container.sdkDecodeRequired(.item)
+        try sdkValidateRawEnum("type", type, ResponseOutputItemDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -73,18 +73,18 @@ public struct ResponseOutputItemAddedEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.item = item
-            try sdkValidateRawEnum("type", self.type, ResponseOutputItemAddedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseOutputItemAddedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseOutputItemAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseOutputItemAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.item = try container.sdkDecodeRequired(.item)
-            try sdkValidateRawEnum("type", self.type, ResponseOutputItemAddedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        item = try container.sdkDecodeRequired(.item)
+        try sdkValidateRawEnum("type", type, ResponseOutputItemAddedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -131,29 +131,29 @@ public struct ResponseOutputTextAnnotationAddedEvent: Codable {
         self.annotationIndex = annotationIndex
         self.sequenceNumber = sequenceNumber
         self.annotation = annotation
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseOutputTextAnnotationAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseOutputTextAnnotationAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.annotation = try container.sdkDecodeIfPresent(.annotation)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        annotation = try container.sdkDecodeIfPresent(.annotation)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

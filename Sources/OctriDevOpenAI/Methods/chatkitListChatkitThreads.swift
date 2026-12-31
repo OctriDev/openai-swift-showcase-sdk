@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChatkitMethods {
+public extension ChatkitMethods {
     /// List ChatKit threads with optional pagination and user filters.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ChatkitMethods {
     ///     for the newest results.
     ///   - user: Filter threads that belong to this user identifier. Defaults to null
     ///     to return all users.
-    public static func listChatkitThreads(
+    static func listChatkitThreads(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -28,11 +28,11 @@ extension ChatkitMethods {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
-        if let user = user {
+        if let user {
             try validateLength("user", user, min: 1, max: 512)
         }
 
@@ -50,7 +50,8 @@ extension ChatkitMethods {
             decoder: .json,
             operationId: "listChatkitThreads",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension ChatkitMethods {
     ///     for the newest results.
     ///   - user: Filter threads that belong to this user identifier. Defaults to null
     ///     to return all users.
-    public static func listChatkitThreadsPaginated(
+    static func listChatkitThreadsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -87,13 +88,13 @@ extension ChatkitMethods {
         ) { $0.items }
     }
 
-    public struct ListChatkitThreadsPage {
+    struct ListChatkitThreadsPage {
         public let data: ThreadListResource
         public let items: [ThreadResource]
         public let hasMore: Bool
     }
 
-    public static func listChatkitThreadsPages(
+    static func listChatkitThreadsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -102,7 +103,7 @@ extension ChatkitMethods {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListChatkitThreadsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listChatkitThreads(
@@ -115,11 +116,17 @@ extension ChatkitMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListChatkitThreadsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

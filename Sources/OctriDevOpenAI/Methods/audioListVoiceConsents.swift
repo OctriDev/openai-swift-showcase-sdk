@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue
     /// from a previous page and `limit` to control the number of records returned. The response includes pagination
     /// cursors and indicates whether more records are available.
@@ -21,7 +21,7 @@ extension AudioMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - limit: A limit on the number of objects to be returned. Limit can range
     ///     between 1 and 100, and the default is 20.
-    public static func listVoiceConsents(
+    static func listVoiceConsents(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -38,7 +38,8 @@ extension AudioMethods {
             decoder: .json,
             operationId: "listVoiceConsents",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension AudioMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - limit: A limit on the number of objects to be returned. Limit can range
     ///     between 1 and 100, and the default is 20.
-    public static func listVoiceConsentsPaginated(
+    static func listVoiceConsentsPaginated(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -66,19 +67,19 @@ extension AudioMethods {
         ) { $0.items }
     }
 
-    public struct ListVoiceConsentsPage {
+    struct ListVoiceConsentsPage {
         public let data: VoiceConsentListResource
         public let items: [VoiceConsentResource]
         public let hasMore: Bool
     }
 
-    public static func listVoiceConsentsPages(
+    static func listVoiceConsentsPages(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVoiceConsentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVoiceConsents(
@@ -88,11 +89,17 @@ extension AudioMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListVoiceConsentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

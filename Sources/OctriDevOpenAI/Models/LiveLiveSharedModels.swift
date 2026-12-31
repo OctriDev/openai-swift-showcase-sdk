@@ -14,7 +14,6 @@ public indirect enum LiveAudioFormat {
 }
 
 extension LiveAudioFormat: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension LiveAudioFormat: Codable {
 extension LiveAudioFormat {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "audio/pcm": return .liveSessionAudioFormatPcmParam(try LiveSessionAudioFormatPCMParam(from: decoder))
-        case "audio/pcmu": return .liveSessionAudioFormatPcmuParam(try LiveSessionAudioFormatPCMUParam(from: decoder))
-        case "audio/pcma": return .liveSessionAudioFormatPcmaParam(try LiveSessionAudioFormatPCMAParam(from: decoder))
-        default: return nil
+        case "audio/pcm": try .liveSessionAudioFormatPcmParam(LiveSessionAudioFormatPCMParam(from: decoder))
+        case "audio/pcmu": try .liveSessionAudioFormatPcmuParam(LiveSessionAudioFormatPCMUParam(from: decoder))
+        case "audio/pcma": try .liveSessionAudioFormatPcmaParam(LiveSessionAudioFormatPCMAParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum LiveDataChannelConfigParamAllowedClientEvents {
 }
 
 extension LiveDataChannelConfigParamAllowedClientEvents: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -120,24 +118,24 @@ public struct LiveSkillReferenceParam: Codable {
         self.skillId = skillId
         self.version = version
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveSkillReferenceParamType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, LiveSkillReferenceParamType.allCases.map(\.rawValue))
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
     }
 }
 
-extension LiveSkillReferenceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSkillReferenceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.version = try container.sdkDecodeIfPresent(.version)
-            try sdkValidateRawEnum("type", self.type, LiveSkillReferenceParamType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        version = try container.sdkDecodeIfPresent(.version)
+        try sdkValidateRawEnum("type", type, LiveSkillReferenceParamType.allCases.map(\.rawValue))
+        try validateLength("skill_id", skillId, min: 1, max: 64)
     }
 }
 
-extension LiveSkillReferenceParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveSkillReferenceParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(skillId, forKey: .skillId)
@@ -157,15 +155,15 @@ public struct LiveCodeInterpreterToolInputParam: Codable {
 
     public init(type: LiveCodeInterpreterToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveCodeInterpreterToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveCodeInterpreterToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveCodeInterpreterToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveCodeInterpreterToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveCodeInterpreterToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveCodeInterpreterToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -203,19 +201,19 @@ public struct LiveInfoEvent: Codable {
         self.code = code
         self.message = message
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveInfoEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInfoEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInfoEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveInfoEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveInfoEventType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveInfoEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -230,23 +228,21 @@ public struct LiveNamespaceToolInputParam: Codable {
 
     public init(type: LiveNamespaceToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveNamespaceToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveNamespaceToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveNamespaceToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveNamespaceToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveNamespaceToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveNamespaceToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
 /// Typed representation of the `LiveConnectParams` API schema.
 public struct LiveConnectParams: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public indirect enum LiveDataChannelConfigParamAllowedServerEvents {
@@ -255,7 +251,6 @@ public indirect enum LiveDataChannelConfigParamAllowedServerEvents {
 }
 
 extension LiveDataChannelConfigParamAllowedServerEvents: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -307,11 +302,11 @@ public struct LiveDataChannelConfigParam: Codable {
     }
 }
 
-extension LiveDataChannelConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDataChannelConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedClientEvents = try container.sdkDecodeIfPresent(.allowedClientEvents)
-        self.allowedServerEvents = try container.sdkDecodeIfPresent(.allowedServerEvents)
+        allowedClientEvents = try container.sdkDecodeIfPresent(.allowedClientEvents)
+        allowedServerEvents = try container.sdkDecodeIfPresent(.allowedServerEvents)
     }
 }
 
@@ -326,15 +321,15 @@ public struct LiveApplyPatchToolInputParam: Codable {
 
     public init(type: LiveApplyPatchToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveApplyPatchToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveApplyPatchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveApplyPatchToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveApplyPatchToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveApplyPatchToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveApplyPatchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -349,15 +344,15 @@ public struct LiveImageGenerationToolInputParam: Codable {
 
     public init(type: LiveImageGenerationToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveImageGenerationToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveImageGenerationToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveImageGenerationToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveImageGenerationToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveImageGenerationToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveImageGenerationToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -385,18 +380,18 @@ public struct LiveErrorEvent: Codable {
         self.type = type
         self.error = error
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveErrorEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveErrorEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveErrorEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveErrorEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
         self.error = try container.sdkDecodeRequired(.error)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveErrorEventType.allCases.map(\.rawValue))
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveErrorEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -416,10 +411,10 @@ public struct LiveContextWindowUsage: Codable {
     }
 }
 
-extension LiveContextWindowUsage {
-    public init(from decoder: Decoder) throws {
+public extension LiveContextWindowUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.usageRatio = try container.sdkDecodeRequired(.usageRatio)
+        usageRatio = try container.sdkDecodeRequired(.usageRatio)
     }
 }
 
@@ -434,15 +429,15 @@ public struct LiveProgrammaticToolInputParam: Codable {
 
     public init(type: LiveProgrammaticToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveProgrammaticToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveProgrammaticToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveProgrammaticToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveProgrammaticToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveProgrammaticToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveProgrammaticToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -457,15 +452,15 @@ public struct LiveComputerToolInputParam: Codable {
 
     public init(type: LiveComputerToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveComputerToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveComputerToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveComputerToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveComputerToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveComputerToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveComputerToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -500,14 +495,14 @@ public struct LiveLiveError: Codable {
     }
 }
 
-extension LiveLiveError {
-    public init(from decoder: Decoder) throws {
+public extension LiveLiveError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
     }
 }
 
@@ -522,15 +517,15 @@ public struct LiveFileSearchToolInputParam: Codable {
 
     public init(type: LiveFileSearchToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveFileSearchToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveFileSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveFileSearchToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveFileSearchToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveFileSearchToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveFileSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 

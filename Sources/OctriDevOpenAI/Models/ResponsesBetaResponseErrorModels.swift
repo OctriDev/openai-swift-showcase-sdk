@@ -43,20 +43,20 @@ public struct BetaResponseErrorEvent: Codable {
         self.param = param
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaResponseErrorEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseErrorEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseErrorEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseErrorEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaResponseErrorEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaResponseErrorEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -96,14 +96,14 @@ public struct BetaResponseError: Codable {
     }
 }
 
-extension BetaResponseError {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeIfPresent(.type)
+        param = try container.sdkDecodeIfPresent(.param)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }
 

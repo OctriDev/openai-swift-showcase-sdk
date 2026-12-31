@@ -48,24 +48,24 @@ public struct MCPApprovalResponse: Codable {
         self.id = id
         self.reason = reason
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, MCPApprovalResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPApprovalResponse {
-    public init(from decoder: Decoder) throws {
+public extension MCPApprovalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
-        self.approve = try container.sdkDecodeRequired(.approve)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, MCPApprovalResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
+        approve = try container.sdkDecodeRequired(.approve)
+        id = try container.sdkDecodeIfPresent(.id)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, MCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPApprovalResponse {
-    public func encode(to encoder: Encoder) throws {
+public extension MCPApprovalResponse {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(approvalRequestId, forKey: .approvalRequestId)
@@ -103,19 +103,19 @@ public struct MCPApprovalRequest: Codable {
         self.serverLabel = serverLabel
         self.name = name
         self.arguments = arguments
-            try sdkValidateRawEnum("type", self.type, MCPApprovalRequestType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPApprovalRequest {
-    public init(from decoder: Decoder) throws {
+public extension MCPApprovalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-            try sdkValidateRawEnum("type", self.type, MCPApprovalRequestType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        try sdkValidateRawEnum("type", type, MCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 
@@ -152,19 +152,19 @@ public struct MCPApprovalResponseResource: Codable {
         self.approvalRequestId = approvalRequestId
         self.approve = approve
         self.reason = reason
-            try sdkValidateRawEnum("type", self.type, MCPApprovalResponseResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPApprovalResponseResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPApprovalResponseResource {
-    public init(from decoder: Decoder) throws {
+public extension MCPApprovalResponseResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
-        self.approve = try container.sdkDecodeRequired(.approve)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, MCPApprovalResponseResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
+        approve = try container.sdkDecodeRequired(.approve)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, MCPApprovalResponseResourceType.allCases.map(\.rawValue))
     }
 }
 

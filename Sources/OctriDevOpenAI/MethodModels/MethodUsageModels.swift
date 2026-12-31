@@ -12,7 +12,6 @@ public indirect enum DecisionsUsageParameterModel {
 }
 
 extension DecisionsUsageParameterModel: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([DecisionsUsageGroupBy].self) {
@@ -35,7 +34,6 @@ public indirect enum DecisionsUsageParameterData {
 }
 
 extension DecisionsUsageParameterData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -62,7 +60,6 @@ public indirect enum DecisionsUsageParameterEntry {
 }
 
 extension DecisionsUsageParameterEntry: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -89,7 +86,6 @@ public indirect enum DecisionsUsageParameterValue {
 }
 
 extension DecisionsUsageParameterValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -116,7 +112,6 @@ public indirect enum DecisionsUsageParameter {
 }
 
 extension DecisionsUsageParameter: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(DecisionsUsageBucketWidth.self) {
@@ -139,7 +134,6 @@ public indirect enum DecisionsUsageParameterType {
 }
 
 extension DecisionsUsageParameterType: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {

@@ -40,7 +40,7 @@ extension RolesMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,7 +51,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,9 +70,9 @@ extension RolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.roleName, forKey: SdkCodingKey("role_name"))
+            try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(roleName, forKey: SdkCodingKey("role_name"))
         }
     }
 }

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addUploadPart")
         let actual = try await client.uploads.addPart(
-                    uploadId: "upload_abc123",
-                    data: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
-                )
+            uploadId: "upload_abc123",
+            data: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("addUploadPart", "400")
         await example.expectError(400) {
-        try await client.uploads.addPart(
-                    uploadId: "upload_abc123",
-                    data: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
-                )
+            try await client.uploads.addPart(
+                uploadId: "upload_abc123",
+                data: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelUpload")
         let actual = try await client.uploads.cancel(
-                    uploadId: "upload_abc123"
-                )
+            uploadId: "upload_abc123"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelUpload", "400")
         await example.expectError(400) {
-        try await client.uploads.cancel(
-                    uploadId: "upload_abc123"
-                )
+            try await client.uploads.cancel(
+                uploadId: "upload_abc123"
+            )
         }
     }
 
@@ -50,10 +50,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("completeUpload")
         let actual = try await client.uploads.complete(
-                    uploadId: "upload_abc123",
-                    partIds: ["part_ids"],
-                    md5: "md5"
-                )
+            uploadId: "upload_abc123",
+            partIds: ["part_ids"],
+            md5: "md5"
+        )
         try example.expect(actual)
     }
 
@@ -61,11 +61,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("completeUpload", "400")
         await example.expectError(400) {
-        try await client.uploads.complete(
-                    uploadId: "upload_abc123",
-                    partIds: ["part_ids"],
-                    md5: "md5"
-                )
+            try await client.uploads.complete(
+                uploadId: "upload_abc123",
+                partIds: ["part_ids"],
+                md5: "md5"
+            )
         }
     }
 
@@ -73,12 +73,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createUpload")
         let actual = try await client.uploads.create(
-                    filename: "Example Name",
-                    purpose: example.argument("purpose"),
-                    bytes: 1,
-                    mimeType: "mime_type",
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            filename: "Example Name",
+            purpose: example.argument("purpose"),
+            bytes: 1,
+            mimeType: "mime_type",
+            expiresAfter: example.argument("expiresAfter")
+        )
         try example.expect(actual)
     }
 
@@ -86,13 +86,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createUpload", "400")
         await example.expectError(400) {
-        try await client.uploads.create(
-                    filename: "Example Name",
-                    purpose: example.argument("purpose"),
-                    bytes: 1,
-                    mimeType: "mime_type",
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            try await client.uploads.create(
+                filename: "Example Name",
+                purpose: example.argument("purpose"),
+                bytes: 1,
+                mimeType: "mime_type",
+                expiresAfter: example.argument("expiresAfter")
+            )
         }
     }
 }

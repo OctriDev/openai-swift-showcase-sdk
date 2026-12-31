@@ -9,8 +9,8 @@ import Foundation
 
 public enum AuditLogsMethods {}
 
-extension AuditLogsMethods {
-    public struct ListAuditLogsOptions: Codable {
+public extension AuditLogsMethods {
+    struct ListAuditLogsOptions: Codable {
         public var effectiveAt: ListAuditLogsParameter?
         public var projectIds: [String]?
         public var eventTypes: [AuditLogEventType]?
@@ -77,7 +77,7 @@ extension AuditLogsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listAuditLogs(
+    static func listAuditLogs(
         config: ClientConfig,
         options: ListAuditLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -101,7 +101,8 @@ extension AuditLogsMethods {
             decoder: .json,
             operationId: "listAuditLogs",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -135,7 +136,7 @@ extension AuditLogsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listAuditLogsPaginated(
+    static func listAuditLogsPaginated(
         config: ClientConfig,
         options: ListAuditLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -143,13 +144,13 @@ extension AuditLogsMethods {
         sdkItems(listAuditLogsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListAuditLogsPage {
+    struct ListAuditLogsPage {
         public let data: ListAuditLogsResponse
         public let items: [AuditLog]
         public let hasMore: Bool
     }
 
-    public static func listAuditLogsPages(
+    static func listAuditLogsPages(
         config: ClientConfig,
         options: ListAuditLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -166,11 +167,17 @@ extension AuditLogsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListAuditLogsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

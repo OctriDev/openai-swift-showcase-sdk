@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
-/// Archives a project in the organization. Archived projects cannot be used or updated.
-    public func archive(projectId: String, requestOptions: RequestOptions? = nil) async throws -> Project {
-        return try await ProjectsMethods.archiveProject(
+public extension ProjectsNamespace {
+    /// Archives a project in the organization. Archived projects cannot be used or updated.
+    func archive(projectId: String, requestOptions: RequestOptions? = nil) async throws -> Project {
+        try await ProjectsMethods.archiveProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions

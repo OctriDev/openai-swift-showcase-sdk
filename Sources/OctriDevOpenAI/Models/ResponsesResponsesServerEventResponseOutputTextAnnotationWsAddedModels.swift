@@ -54,30 +54,30 @@ public struct ResponsesServerEventResponseOutputTextAnnotationWsAdded: Codable {
         self.sequenceNumber = sequenceNumber
         self.annotation = annotation
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponsesServerEventResponseOutputTextAnnotationWsAdded {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseOutputTextAnnotationWsAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.annotation = try container.sdkDecodeIfPresent(.annotation)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        annotationIndex = try container.sdkDecodeRequired(.annotationIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        annotation = try container.sdkDecodeIfPresent(.annotation)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseOutputTextAnnotationAddedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -125,21 +125,21 @@ public struct ResponsesServerEventResponseReasoningTextWsDone: Codable {
         self.text = text
         self.sequenceNumber = sequenceNumber
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseReasoningTextDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseReasoningTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseReasoningTextWsDone {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseReasoningTextWsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseReasoningTextDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        text = try container.sdkDecodeRequired(.text)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseReasoningTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -182,28 +182,28 @@ public struct ResponsesServerEventResponseFunctionCallArgumentsWsDone: Codable {
         self.sequenceNumber = sequenceNumber
         self.arguments = arguments
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseFunctionCallArgumentsDoneEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseFunctionCallArgumentsDoneEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponsesServerEventResponseFunctionCallArgumentsWsDone {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseFunctionCallArgumentsWsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseFunctionCallArgumentsDoneEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseFunctionCallArgumentsDoneEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -231,18 +231,18 @@ public struct ResponsesServerEventResponseAudioWsDelta: Codable {
         self.sequenceNumber = sequenceNumber
         self.delta = delta
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseAudioWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseAudioWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        delta = try container.sdkDecodeRequired(.delta)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -280,19 +280,19 @@ public struct ResponsesServerEventResponseImageGenCallWsGenerating: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseImageGenCallWsGenerating {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseImageGenCallWsGenerating {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseImageGenCallGeneratingEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -330,19 +330,19 @@ public struct ResponsesServerEventResponseMcpCallInWsProgress: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseMCPCallInProgressEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseMCPCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseMcpCallInWsProgress {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseMcpCallInWsProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseMCPCallInProgressEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseMCPCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -385,20 +385,20 @@ public struct ResponsesServerEventResponseCustomToolCallInputWsDone: Codable {
         self.itemId = itemId
         self.input = input
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseCustomToolCallInputWsDone {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseCustomToolCallInputWsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        input = try container.sdkDecodeRequired(.input)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -451,22 +451,22 @@ public struct ResponsesServerEventResponseTextWsDone: Codable {
         self.sequenceNumber = sequenceNumber
         self.logprobs = logprobs
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseTextWsDone {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseTextWsDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.logprobs = try container.sdkDecodeRequired(.logprobs)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        text = try container.sdkDecodeRequired(.text)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        logprobs = try container.sdkDecodeRequired(.logprobs)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -509,28 +509,28 @@ public struct ResponsesServerEventResponseCustomToolCallInputWsDelta: Codable {
         self.itemId = itemId
         self.delta = delta
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponsesServerEventResponseCustomToolCallInputWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseCustomToolCallInputWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        delta = try container.sdkDecodeRequired(.delta)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -568,18 +568,18 @@ public struct ResponsesServerEventResponseImageGenCallWsCompleted: Codable {
         self.sequenceNumber = sequenceNumber
         self.itemId = itemId
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponsesServerEventResponseImageGenCallWsCompleted {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseImageGenCallWsCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseImageGenCallCompletedEventType.allCases.map(\.rawValue))
     }
 }

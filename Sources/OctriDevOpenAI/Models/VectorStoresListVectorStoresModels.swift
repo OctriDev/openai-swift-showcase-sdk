@@ -39,14 +39,14 @@ public struct ListVectorStoresResponse: Codable, SdkResource {
     }
 }
 
-extension ListVectorStoresResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListVectorStoresResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 

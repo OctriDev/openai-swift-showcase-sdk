@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelEvalRun")
         let actual = try await client.evals.cancelRun(
-                    evalId: "eval-1",
-                    runId: "run-1"
-                )
+            evalId: "eval-1",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,11 +20,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEval")
         let actual = try await client.evals.create(
-                    dataSourceConfig: example.argument("dataSourceConfig"),
-                    testingCriteria: example.argument("testingCriteria"),
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            dataSourceConfig: example.argument("dataSourceConfig"),
+            testingCriteria: example.argument("testingCriteria"),
+            name: "Example Name",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -32,12 +32,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createEval", "400")
         await example.expectError(400) {
-        try await client.evals.create(
-                    dataSourceConfig: example.argument("dataSourceConfig"),
-                    testingCriteria: example.argument("testingCriteria"),
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            try await client.evals.create(
+                dataSourceConfig: example.argument("dataSourceConfig"),
+                testingCriteria: example.argument("testingCriteria"),
+                name: "Example Name",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -45,11 +45,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEvalRun")
         let actual = try await client.evals.createRun(
-                    evalId: "eval-1",
-                    dataSource: example.argument("dataSource"),
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            evalId: "eval-1",
+            dataSource: example.argument("dataSource"),
+            name: "Example Name",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -57,12 +57,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createEvalRun", "400")
         await example.expectError(400) {
-        try await client.evals.createRun(
-                    evalId: "eval-1",
-                    dataSource: example.argument("dataSource"),
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            try await client.evals.createRun(
+                evalId: "eval-1",
+                dataSource: example.argument("dataSource"),
+                name: "Example Name",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -70,8 +70,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteEval")
         let actual = try await client.evals.delete(
-                    evalId: "eval-1"
-                )
+            evalId: "eval-1"
+        )
         try example.expect(actual)
     }
 
@@ -79,9 +79,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteEval", "400")
         await example.expectError(400) {
-        try await client.evals.delete(
-                    evalId: "eval-1"
-                )
+            try await client.evals.delete(
+                evalId: "eval-1"
+            )
         }
     }
 
@@ -89,9 +89,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteEvalRun")
         let actual = try await client.evals.deleteRun(
-                    evalId: "eval-1",
-                    runId: "run-1"
-                )
+            evalId: "eval-1",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -99,10 +99,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteEvalRun", "400")
         await example.expectError(400) {
-        try await client.evals.deleteRun(
-                    evalId: "eval-1",
-                    runId: "run-1"
-                )
+            try await client.evals.deleteRun(
+                evalId: "eval-1",
+                runId: "run-1"
+            )
         }
     }
 
@@ -110,8 +110,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEval")
         let actual = try await client.evals.get(
-                    evalId: "eval-1"
-                )
+            evalId: "eval-1"
+        )
         try example.expect(actual)
     }
 
@@ -119,9 +119,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getEval", "404")
         await example.expectError(404) {
-        try await client.evals.get(
-                    evalId: "eval-1"
-                )
+            try await client.evals.get(
+                evalId: "eval-1"
+            )
         }
     }
 
@@ -129,9 +129,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEvalRun")
         let actual = try await client.evals.getRun(
-                    evalId: "eval-1",
-                    runId: "run-1"
-                )
+            evalId: "eval-1",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -139,10 +139,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getEvalRun", "400")
         await example.expectError(400) {
-        try await client.evals.getRun(
-                    evalId: "eval-1",
-                    runId: "run-1"
-                )
+            try await client.evals.getRun(
+                evalId: "eval-1",
+                runId: "run-1"
+            )
         }
     }
 
@@ -150,10 +150,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEvalRunOutputItem")
         let actual = try await client.evals.getRunOutputItem(
-                    evalId: "eval-1",
-                    runId: "run-1",
-                    outputItemId: "output_item-1"
-                )
+            evalId: "eval-1",
+            runId: "run-1",
+            outputItemId: "output_item-1"
+        )
         try example.expect(actual)
     }
 
@@ -161,11 +161,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getEvalRunOutputItem", "400")
         await example.expectError(400) {
-        try await client.evals.getRunOutputItem(
-                    evalId: "eval-1",
-                    runId: "run-1",
-                    outputItemId: "output_item-1"
-                )
+            try await client.evals.getRunOutputItem(
+                evalId: "eval-1",
+                runId: "run-1",
+                outputItemId: "output_item-1"
+            )
         }
     }
 
@@ -173,13 +173,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEvalRunOutputItems")
         let actual = try await client.evals.getRunOutputItems(
-                    evalId: "eval-1",
-                    runId: "run-1",
-                    after: "after",
-                    limit: 20,
-                    status: example.argument("status"),
-                    order: example.argument("order")
-                )
+            evalId: "eval-1",
+            runId: "run-1",
+            after: "after",
+            limit: 20,
+            status: example.argument("status"),
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -187,14 +187,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getEvalRunOutputItems", "400")
         await example.expectError(400) {
-        try await client.evals.getRunOutputItems(
-                    evalId: "eval-1",
-                    runId: "run-1",
-                    after: "after",
-                    limit: 20,
-                    status: example.argument("status"),
-                    order: example.argument("order")
-                )
+            try await client.evals.getRunOutputItems(
+                evalId: "eval-1",
+                runId: "run-1",
+                after: "after",
+                limit: 20,
+                status: example.argument("status"),
+                order: example.argument("order")
+            )
         }
     }
 
@@ -202,12 +202,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEvalRuns")
         let actual = try await client.evals.getRuns(
-                    evalId: "eval-1",
-                    after: "after",
-                    limit: 20,
-                    order: example.argument("order"),
-                    status: example.argument("status")
-                )
+            evalId: "eval-1",
+            after: "after",
+            limit: 20,
+            order: example.argument("order"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -215,13 +215,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getEvalRuns", "400")
         await example.expectError(400) {
-        try await client.evals.getRuns(
-                    evalId: "eval-1",
-                    after: "after",
-                    limit: 20,
-                    order: example.argument("order"),
-                    status: example.argument("status")
-                )
+            try await client.evals.getRuns(
+                evalId: "eval-1",
+                after: "after",
+                limit: 20,
+                order: example.argument("order"),
+                status: example.argument("status")
+            )
         }
     }
 
@@ -229,11 +229,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listEvals")
         let actual = try await client.evals.list(
-                    after: "after",
-                    limit: 20,
-                    order: example.argument("order"),
-                    orderBy: example.argument("orderBy")
-                )
+            after: "after",
+            limit: 20,
+            order: example.argument("order"),
+            orderBy: example.argument("orderBy")
+        )
         try example.expect(actual)
     }
 
@@ -241,10 +241,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateEval")
         let actual = try await client.evals.update(
-                    evalId: "eval-1",
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            evalId: "eval-1",
+            name: "Example Name",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -252,11 +252,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateEval", "400")
         await example.expectError(400) {
-        try await client.evals.update(
-                    evalId: "eval-1",
-                    name: "Example Name",
-                    metadata: example.argument("metadata")
-                )
+            try await client.evals.update(
+                evalId: "eval-1",
+                name: "Example Name",
+                metadata: example.argument("metadata")
+            )
         }
     }
 }

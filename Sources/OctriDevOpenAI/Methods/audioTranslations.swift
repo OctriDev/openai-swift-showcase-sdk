@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Translates an audio file into English and returns the result in a selected format. Provide the `file` and
     /// `model`, then optionally use `prompt` to guide the translation style. Send the file as multipart form data with
     /// metadata that lets the service identify its audio format.
@@ -30,7 +30,7 @@ extension AudioMethods {
     ///     it more focused and deterministic. If set to 0, the model will use [log
     ///     probability](https://en.wikipedia.org/wiki/Log_probability) to automatically
     ///     increase the temperature until certain thresholds are hit.
-    public static func createTranslation(
+    static func createTranslation(
         config: ClientConfig,
         file: SdkUploadFile,
         model: String,
@@ -42,13 +42,13 @@ extension AudioMethods {
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
         multipartParts.append(.scalar("model", model))
-        if let prompt = prompt {
+        if let prompt {
             multipartParts.append(.scalar("prompt", prompt))
         }
-        if let responseFormat = responseFormat {
+        if let responseFormat {
             multipartParts.append(.scalar("response_format", responseFormat))
         }
-        if let temperature = temperature {
+        if let temperature {
             multipartParts.append(.scalar("temperature", temperature))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -69,7 +69,7 @@ extension AudioMethods {
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
                 "502": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.data

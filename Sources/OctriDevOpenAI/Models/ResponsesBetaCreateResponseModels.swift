@@ -31,16 +31,16 @@ public struct BetaContextManagementParam: Codable {
     }
 }
 
-extension BetaContextManagementParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContextManagementParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.compactThreshold = try container.sdkDecodeIfPresent(.compactThreshold)
+        type = try container.sdkDecodeRequired(.type)
+        compactThreshold = try container.sdkDecodeIfPresent(.compactThreshold)
     }
 }
 
-extension BetaContextManagementParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaContextManagementParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(compactThreshold, forKey: .compactThreshold)

@@ -28,12 +28,12 @@ public struct GroupRoleAssignment: Codable, SdkResource {
     }
 }
 
-extension GroupRoleAssignment {
-    public init(from decoder: Decoder) throws {
+public extension GroupRoleAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.group = try container.sdkDecodeRequired(.group)
-        self.role = try container.sdkDecodeRequired(.role)
+        object = try container.sdkDecodeRequired(.object)
+        group = try container.sdkDecodeRequired(.group)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -67,14 +67,14 @@ public struct Group: Codable {
     }
 }
 
-extension Group {
-    public init(from decoder: Decoder) throws {
+public extension Group {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.scimManaged = try container.sdkDecodeRequired(.scimManaged)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        scimManaged = try container.sdkDecodeRequired(.scimManaged)
     }
 }
 

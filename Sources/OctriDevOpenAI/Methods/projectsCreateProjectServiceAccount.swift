@@ -51,7 +51,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -69,12 +69,12 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
             try keyedContainer.encodeIfPresent(
-                self.createServiceAccountOnly,
+                createServiceAccountOnly,
                 forKey: SdkCodingKey("create_service_account_only")
             )
-            try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+            try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
         }
     }
 }

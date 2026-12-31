@@ -52,16 +52,16 @@ public struct Role: Codable, SdkResource {
     }
 }
 
-extension Role {
-    public init(from decoder: Decoder) throws {
+public extension Role {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.resourceType = try container.sdkDecodeRequired(.resourceType)
-        self.predefinedRole = try container.sdkDecodeRequired(.predefinedRole)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        resourceType = try container.sdkDecodeRequired(.resourceType)
+        predefinedRole = try container.sdkDecodeRequired(.predefinedRole)
     }
 }
 
@@ -92,13 +92,13 @@ public struct RoleListResource: Codable, SdkResource {
     }
 }
 
-extension RoleListResource {
-    public init(from decoder: Decoder) throws {
+public extension RoleListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 

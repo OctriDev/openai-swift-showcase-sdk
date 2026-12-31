@@ -31,11 +31,11 @@ public struct ChatCompletionStreamOptions: Codable {
     }
 }
 
-extension ChatCompletionStreamOptions {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionStreamOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
-        self.includeObfuscation = try container.sdkDecodeIfPresent(.includeObfuscation)
+        includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
+        includeObfuscation = try container.sdkDecodeIfPresent(.includeObfuscation)
     }
 }
 
@@ -65,12 +65,12 @@ public struct ChatSessionChatkitConfiguration: Codable {
     }
 }
 
-extension ChatSessionChatkitConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionChatkitConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.automaticThreadTitling = try container.sdkDecodeRequired(.automaticThreadTitling)
-        self.fileUpload = try container.sdkDecodeRequired(.fileUpload)
-        self.history = try container.sdkDecodeRequired(.history)
+        automaticThreadTitling = try container.sdkDecodeRequired(.automaticThreadTitling)
+        fileUpload = try container.sdkDecodeRequired(.fileUpload)
+        history = try container.sdkDecodeRequired(.history)
     }
 }
 
@@ -89,16 +89,16 @@ public struct ChatCompletionTool: Codable {
     public init(type: ChatCompletionToolType, function: FunctionObject) throws {
         self.type = type
         self.function = function
-            try sdkValidateRawEnum("type", self.type, ChatCompletionToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionToolType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionTool {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
+        try sdkValidateRawEnum("type", type, ChatCompletionToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -120,11 +120,11 @@ public struct ChatSessionHistory: Codable {
     }
 }
 
-extension ChatSessionHistory {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.recentThreads = try container.sdkDecodeIfPresent(.recentThreads)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        recentThreads = try container.sdkDecodeIfPresent(.recentThreads)
     }
 }
 
@@ -142,10 +142,10 @@ public struct ChatSessionRateLimits: Codable {
     }
 }
 
-extension ChatSessionRateLimits {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionRateLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
+        maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
     }
 }
 
@@ -211,19 +211,19 @@ public struct ChatSessionResource: Codable, SdkResource {
     }
 }
 
-extension ChatSessionResource {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-        self.workflow = try container.sdkDecodeRequired(.workflow)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.rateLimits = try container.sdkDecodeRequired(.rateLimits)
-        self.maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.chatkitConfiguration = try container.sdkDecodeRequired(.chatkitConfiguration)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        workflow = try container.sdkDecodeRequired(.workflow)
+        user = try container.sdkDecodeRequired(.user)
+        rateLimits = try container.sdkDecodeRequired(.rateLimits)
+        maxRequestsPer1Minute = try container.sdkDecodeRequired(.maxRequestsPer1Minute)
+        status = try container.sdkDecodeRequired(.status)
+        chatkitConfiguration = try container.sdkDecodeRequired(.chatkitConfiguration)
     }
 }
 
@@ -249,12 +249,12 @@ public struct ChatSessionFileUpload: Codable {
     }
 }
 
-extension ChatSessionFileUpload {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionFileUpload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxFileSize = try container.sdkDecodeIfPresent(.maxFileSize)
-        self.maxFiles = try container.sdkDecodeIfPresent(.maxFiles)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxFileSize = try container.sdkDecodeIfPresent(.maxFileSize)
+        maxFiles = try container.sdkDecodeIfPresent(.maxFiles)
     }
 }
 
@@ -272,10 +272,10 @@ public struct ChatSessionAutomaticThreadTitling: Codable {
     }
 }
 
-extension ChatSessionAutomaticThreadTitling {
-    public init(from decoder: Decoder) throws {
+public extension ChatSessionAutomaticThreadTitling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 

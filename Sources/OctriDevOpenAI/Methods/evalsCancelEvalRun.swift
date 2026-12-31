@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Cancels an ongoing evaluation run. Use this endpoint to stop a run that is still in progress; the response
     /// contains the canceled run object.
     ///
@@ -16,7 +16,7 @@ extension EvalsMethods {
     /// - Parameters:
     ///   - evalId: The ID of the evaluation whose run you want to cancel.
     ///   - runId: The ID of the run to cancel.
-    public static func cancelEvalRun(
+    static func cancelEvalRun(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -29,7 +29,7 @@ extension EvalsMethods {
                 sdkPathParameter("eval_id", evalId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,

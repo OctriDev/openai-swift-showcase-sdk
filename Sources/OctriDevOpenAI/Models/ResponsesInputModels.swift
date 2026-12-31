@@ -11,7 +11,6 @@ public indirect enum InputParam {
 }
 
 extension InputParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -72,18 +71,18 @@ public struct InputMessageResource: Codable {
         self.content = content
         self.id = id
         self.status = status
-            try sdkValidateRawEnum("type", self.type, InputMessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension InputMessageResource {
-    public init(from decoder: Decoder) throws {
+public extension InputMessageResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, InputMessageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, InputMessageType.allCases.map(\.rawValue))
     }
 }

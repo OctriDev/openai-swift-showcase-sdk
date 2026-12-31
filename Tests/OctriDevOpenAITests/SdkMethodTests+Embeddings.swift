@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEmbedding")
         let actual = try await client.embeddings.create(
-                    input: example.argument("input"),
-                    model: "text-embedding-3-small",
-                    encodingFormat: example.argument("encodingFormat"),
-                    dimensions: 1,
-                    user: "user-1234"
-                )
+            input: example.argument("input"),
+            model: "text-embedding-3-small",
+            encodingFormat: example.argument("encodingFormat"),
+            dimensions: 1,
+            user: "user-1234"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createEmbedding", "400")
         await example.expectError(400) {
-        try await client.embeddings.create(
-                    input: example.argument("input"),
-                    model: "text-embedding-3-small",
-                    encodingFormat: example.argument("encodingFormat"),
-                    dimensions: 1,
-                    user: "user-1234"
-                )
+            try await client.embeddings.create(
+                input: example.argument("input"),
+                model: "text-embedding-3-small",
+                encodingFormat: example.argument("encodingFormat"),
+                dimensions: 1,
+                user: "user-1234"
+            )
         }
     }
 }

@@ -33,18 +33,18 @@ public struct ResponseWebSearchCallSearchingEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchCallSearchingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchCallSearchingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchCallSearchingEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -76,18 +76,18 @@ public struct ResponseWebSearchCallCompletedEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchCallCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchCallCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchCallCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -119,18 +119,18 @@ public struct ResponseWebSearchCallInProgressEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallInProgressEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchCallInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchCallInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchCallInProgressEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchCallInProgressEventType.allCases.map(\.rawValue))
     }
 }
 

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageMethods {
-    public struct DecisionsUsageOptions: Codable {
+public extension UsageMethods {
+    struct DecisionsUsageOptions: Codable {
         public var startTime: Int
         public var endTime: Int?
         public var bucketWidth: DecisionsUsageParameter?
@@ -72,7 +72,7 @@ extension UsageMethods {
     ///   - models: Return only usage for these models.
     ///   - batch: If `true`, return batch jobs only. If `false`, return non-batch
     ///     jobs only. By default, return both.
-    public static func decisionsUsage(
+    static func decisionsUsage(
         config: ClientConfig,
         options: DecisionsUsageOptions,
         requestOptions: RequestOptions? = nil
@@ -100,8 +100,9 @@ extension UsageMethods {
             errors: [
                 "400": DecisionsUsageErrorResponse.self,
                 "403": DecisionsUsagePermissionErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -129,7 +130,7 @@ extension UsageMethods {
     ///   - models: Return only usage for these models.
     ///   - batch: If `true`, return batch jobs only. If `false`, return non-batch
     ///     jobs only. By default, return both.
-    public static func decisionsUsagePaginated(
+    static func decisionsUsagePaginated(
         config: ClientConfig,
         options: DecisionsUsageOptions,
         requestOptions: RequestOptions? = nil
@@ -137,13 +138,13 @@ extension UsageMethods {
         sdkItems(decisionsUsagePages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct DecisionsUsagePage {
+    struct DecisionsUsagePage {
         public let data: PublicDecisionsUsageResponseResource
         public let items: [DecisionsUsageBucket]
         public let hasMore: Bool
     }
 
-    public static func decisionsUsagePages(
+    static func decisionsUsagePages(
         config: ClientConfig,
         options: DecisionsUsageOptions,
         requestOptions: RequestOptions? = nil
@@ -160,11 +161,17 @@ extension UsageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(DecisionsUsagePage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

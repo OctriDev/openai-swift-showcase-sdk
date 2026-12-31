@@ -21,32 +21,32 @@ public struct FileSearchRankingOptions: Codable {
     public init(scoreThreshold: Double, ranker: FileSearchRanker? = nil) throws {
         self.scoreThreshold = scoreThreshold
         self.ranker = ranker
-            try validateRange(
-                "score_threshold",
-                Double(self.scoreThreshold),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "score_threshold",
+            Double(self.scoreThreshold),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension FileSearchRankingOptions {
-    public init(from decoder: Decoder) throws {
+public extension FileSearchRankingOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scoreThreshold = try container.sdkDecodeRequired(.scoreThreshold)
-        self.ranker = try container.sdkDecodeIfPresent(.ranker)
-            try validateRange(
-                "score_threshold",
-                Double(self.scoreThreshold),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        scoreThreshold = try container.sdkDecodeRequired(.scoreThreshold)
+        ranker = try container.sdkDecodeIfPresent(.ranker)
+        try validateRange(
+            "score_threshold",
+            Double(scoreThreshold),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

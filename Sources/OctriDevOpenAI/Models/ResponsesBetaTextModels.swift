@@ -14,7 +14,6 @@ public indirect enum BetaTextResponseFormatConfiguration {
 }
 
 extension BetaTextResponseFormatConfiguration: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension BetaTextResponseFormatConfiguration: Codable {
 extension BetaTextResponseFormatConfiguration {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .betaResponseFormatText(try BetaResponseFormatText(from: decoder))
-        case "json_schema": return .betaTextResponseFormatJsonSchema(
-            try BetaTextResponseFormatJsonSchema(from: decoder)
-        )
-        case "json_object": return .betaResponseFormatJsonObject(try BetaResponseFormatJsonObject(from: decoder))
-        default: return nil
+        case "text": try .betaResponseFormatText(BetaResponseFormatText(from: decoder))
+        case "json_schema": try .betaTextResponseFormatJsonSchema(
+                BetaTextResponseFormatJsonSchema(from: decoder)
+            )
+        case "json_object": try .betaResponseFormatJsonObject(BetaResponseFormatJsonObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -97,24 +96,24 @@ public struct BetaTextResponseFormatJsonSchema: Codable {
         self.description = description
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaTextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaTextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaTextResponseFormatJsonSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaTextResponseFormatJsonSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("type", self.type, BetaTextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        schema = try container.sdkDecodeRequired(.schema)
+        description = try container.sdkDecodeIfPresent(.description)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("type", type, BetaTextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaTextResponseFormatJsonSchema {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaTextResponseFormatJsonSchema {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
@@ -140,16 +139,16 @@ public struct BetaTextContent: Codable {
     public init(type: BetaTextContentType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, BetaTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaTextContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, BetaTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, BetaTextContentType.allCases.map(\.rawValue))
     }
 }
 

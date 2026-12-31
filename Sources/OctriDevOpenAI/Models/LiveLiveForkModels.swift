@@ -26,7 +26,6 @@ public indirect enum LiveForkClientEvent {
 }
 
 extension LiveForkClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,8 +41,12 @@ extension LiveForkClientEvent: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLiveForkSessionStartEvent(to: encoder) { return }
-        if try encodeBranchesFromLiveResponseItemCreateParam(to: encoder) { return }
+        if try encodeBranchesFromLiveForkSessionStartEvent(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromLiveResponseItemCreateParam(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -54,31 +57,31 @@ extension LiveForkClientEvent: Codable {
 extension LiveForkClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "session.start": return .liveForkSessionStartEvent(try LiveForkSessionStartEvent(from: decoder))
-        case "session.update": return .liveSessionUpdateParam(try LiveSessionUpdateParam(from: decoder))
-        case "session.input_audio.append": return .liveInputAudioAppendEvent(
-            try LiveInputAudioAppendEvent(from: decoder)
-        )
-        case "session.input_audio.mute": return .liveInputAudioMuteParam(try LiveInputAudioMuteParam(from: decoder))
-        case "session.input_audio.unmute": return .liveInputAudioUnmuteParam(
-            try LiveInputAudioUnmuteParam(from: decoder)
-        )
+        case "session.start": try .liveForkSessionStartEvent(LiveForkSessionStartEvent(from: decoder))
+        case "session.update": try .liveSessionUpdateParam(LiveSessionUpdateParam(from: decoder))
+        case "session.input_audio.append": try .liveInputAudioAppendEvent(
+                LiveInputAudioAppendEvent(from: decoder)
+            )
+        case "session.input_audio.mute": try .liveInputAudioMuteParam(LiveInputAudioMuteParam(from: decoder))
+        case "session.input_audio.unmute": try .liveInputAudioUnmuteParam(
+                LiveInputAudioUnmuteParam(from: decoder)
+            )
         case "session.output_audio.fixture.play":
-        return .liveOutputAudioFixturePlayParam(try LiveOutputAudioFixturePlayParam(from: decoder))
-        case "session.instructions.append": return .liveInstructionsAppendParam(
-            try LiveInstructionsAppendParam(from: decoder)
-        )
-        case "session.thinking.append": return .liveThinkingAppendParam(try LiveThinkingAppendParam(from: decoder))
-        case "session.commentary.append": return .liveCommentaryAppendParam(
-            try LiveCommentaryAppendParam(from: decoder)
-        )
-        case "decision.create": return .liveDecisionCreateParam(try LiveDecisionCreateParam(from: decoder))
-        case "decision.item.create": return .liveDecisionItemCreateParam(try LiveDecisionItemCreateParam(from: decoder))
-        case "decision.item.delete": return .liveDecisionItemDeleteParam(try LiveDecisionItemDeleteParam(from: decoder))
-        case "response.item.create": return .liveResponseItemCreateParam(try LiveResponseItemCreateParam(from: decoder))
-        case "response.create": return .liveResponseCreateParam(try LiveResponseCreateParam(from: decoder))
-        case "session.close": return .liveSessionCloseParam(try LiveSessionCloseParam(from: decoder))
-        default: return nil
+            try .liveOutputAudioFixturePlayParam(LiveOutputAudioFixturePlayParam(from: decoder))
+        case "session.instructions.append": try .liveInstructionsAppendParam(
+                LiveInstructionsAppendParam(from: decoder)
+            )
+        case "session.thinking.append": try .liveThinkingAppendParam(LiveThinkingAppendParam(from: decoder))
+        case "session.commentary.append": try .liveCommentaryAppendParam(
+                LiveCommentaryAppendParam(from: decoder)
+            )
+        case "decision.create": try .liveDecisionCreateParam(LiveDecisionCreateParam(from: decoder))
+        case "decision.item.create": try .liveDecisionItemCreateParam(LiveDecisionItemCreateParam(from: decoder))
+        case "decision.item.delete": try .liveDecisionItemDeleteParam(LiveDecisionItemDeleteParam(from: decoder))
+        case "response.item.create": try .liveResponseItemCreateParam(LiveResponseItemCreateParam(from: decoder))
+        case "response.create": try .liveResponseCreateParam(LiveResponseCreateParam(from: decoder))
+        case "session.close": try .liveSessionCloseParam(LiveSessionCloseParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -138,11 +141,11 @@ public struct LiveForkRequest: Codable {
     }
 }
 
-extension LiveForkRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveForkRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transport = try container.sdkDecodeRequired(.transport)
-        self.session = try container.sdkDecodeIfPresent(.session)
+        transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeIfPresent(.session)
     }
 }
 
@@ -181,13 +184,13 @@ public struct LiveForkSessionConfigParam: Codable {
     }
 }
 
-extension LiveForkSessionConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveForkSessionConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.delegation = try container.sdkDecodeIfPresent(.delegation)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.client = try container.sdkDecodeIfPresent(.client)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        delegation = try container.sdkDecodeIfPresent(.delegation)
+        store = try container.sdkDecodeIfPresent(.store)
+        client = try container.sdkDecodeIfPresent(.client)
     }
 }
 
@@ -206,10 +209,10 @@ public struct LiveForkAudioParam: Codable {
     }
 }
 
-extension LiveForkAudioParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveForkAudioParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
+        format = try container.sdkDecodeIfPresent(.format)
     }
 }
 
@@ -239,17 +242,17 @@ public struct LiveForkSessionStartEvent: Codable {
         self.type = type
         self.session = session
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveForkSessionStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveForkSessionStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveForkSessionStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveForkSessionStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveForkSessionStartEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveForkSessionStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -267,10 +270,10 @@ public struct LiveForkPathParams: Codable {
     }
 }
 
-extension LiveForkPathParams {
-    public init(from decoder: Decoder) throws {
+public extension LiveForkPathParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
     }
 }
 

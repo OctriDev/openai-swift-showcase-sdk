@@ -38,27 +38,27 @@ public struct BetaResponseFileSearchCallSearchingEvent: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseFileSearchCallSearchingEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFileSearchCallSearchingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseFileSearchCallSearchingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -95,27 +95,27 @@ public struct BetaResponseFileSearchCallInProgressEvent: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseFileSearchCallInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFileSearchCallInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseFileSearchCallInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -152,27 +152,27 @@ public struct BetaResponseFileSearchCallCompletedEvent: Codable {
         self.itemId = itemId
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseFileSearchCallCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFileSearchCallCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseFileSearchCallCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

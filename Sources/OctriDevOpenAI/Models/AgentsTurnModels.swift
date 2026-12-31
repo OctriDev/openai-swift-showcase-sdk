@@ -71,33 +71,33 @@ public struct TurnResource: Codable, SdkResource {
         self.completedAt = completedAt
         self.error = error
         self.usage = usage
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-            try validateLength("agent_id", self.agentId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        try validateLength("agent_id", self.agentId, min: 0, max: nil)
         if let value = self.subagentId {
             try validateLength("subagent_id", value, min: 0, max: nil)
         }
     }
 }
 
-extension TurnResource {
-    public init(from decoder: Decoder) throws {
+public extension TurnResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.agentId = try container.sdkDecodeRequired(.agentId)
-        self.subagentId = try container.sdkDecodeIfPresent(.subagentId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        agentId = try container.sdkDecodeRequired(.agentId)
+        subagentId = try container.sdkDecodeIfPresent(.subagentId)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-            try validateLength("agent_id", self.agentId, min: 0, max: nil)
-        if let value = self.subagentId {
+        usage = try container.sdkDecodeIfPresent(.usage)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        try validateLength("agent_id", agentId, min: 0, max: nil)
+        if let value = subagentId {
             try validateLength("subagent_id", value, min: 0, max: nil)
         }
     }

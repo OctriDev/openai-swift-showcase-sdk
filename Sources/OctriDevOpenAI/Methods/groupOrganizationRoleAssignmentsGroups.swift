@@ -9,7 +9,7 @@ import Foundation
 
 public enum GroupOrganizationRoleAssignmentsMethods {}
 
-extension GroupOrganizationRoleAssignmentsMethods {
+public extension GroupOrganizationRoleAssignmentsMethods {
     /// Lists the organization roles assigned to a group within the organization.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing organization roles.
     ///   - order: Sort order for the returned organization roles.
-    public static func listGroupRoleAssignments(
+    static func listGroupRoleAssignments(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -27,7 +27,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
         order: ListGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -47,8 +47,9 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing organization roles.
     ///   - order: Sort order for the returned organization roles.
-    public static func listGroupRoleAssignmentsPaginated(
+    static func listGroupRoleAssignmentsPaginated(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -81,13 +82,13 @@ extension GroupOrganizationRoleAssignmentsMethods {
         ) { $0.items }
     }
 
-    public struct ListGroupRoleAssignmentsPage {
+    struct ListGroupRoleAssignmentsPage {
         public let data: RoleListResource
         public let items: [AssignedRoleDetails]
         public let hasMore: Bool
     }
 
-    public static func listGroupRoleAssignmentsPages(
+    static func listGroupRoleAssignmentsPages(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -95,7 +96,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
         order: ListGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListGroupRoleAssignmentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listGroupRoleAssignments(
@@ -107,13 +108,19 @@ extension GroupOrganizationRoleAssignmentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(
                     ListGroupRoleAssignmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

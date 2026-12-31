@@ -24,11 +24,11 @@ public struct ProjectModelPermissionsDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension ProjectModelPermissionsDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectModelPermissionsDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 

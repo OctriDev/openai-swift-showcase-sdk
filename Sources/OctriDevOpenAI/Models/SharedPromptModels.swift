@@ -42,17 +42,17 @@ public struct Prompt: Codable {
     }
 }
 
-extension Prompt {
-    public init(from decoder: Decoder) throws {
+public extension Prompt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.variables = try container.sdkDecodeIfPresent(.variables)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        variables = try container.sdkDecodeIfPresent(.variables)
     }
 }
 
-extension Prompt {
-    public func encode(to encoder: Encoder) throws {
+public extension Prompt {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(version, forKey: .version)
@@ -76,10 +76,10 @@ public struct PromptCacheBreakpointConfig: Codable {
     }
 }
 
-extension PromptCacheBreakpointConfig {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheBreakpointConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -98,10 +98,10 @@ public struct PromptCacheBreakpointParam: Codable {
     }
 }
 
-extension PromptCacheBreakpointParam {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheBreakpointParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -132,11 +132,11 @@ public struct PromptCacheOptionsParam: Codable {
     }
 }
 
-extension PromptCacheOptionsParam {
-    public init(from decoder: Decoder) throws {
+public extension PromptCacheOptionsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        mode = try container.sdkDecodeIfPresent(.mode)
     }
 }
 

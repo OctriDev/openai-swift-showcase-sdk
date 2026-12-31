@@ -39,14 +39,14 @@ public struct ListMessagesResponse: Codable, SdkResource {
     }
 }
 
-extension ListMessagesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListMessagesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -84,14 +84,14 @@ public struct ListAssistantsResponse: Codable, SdkResource {
     }
 }
 
-extension ListAssistantsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAssistantsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -129,14 +129,14 @@ public struct ListRunStepsResponse: Codable, SdkResource {
     }
 }
 
-extension ListRunStepsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListRunStepsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -174,14 +174,14 @@ public struct ListRunsResponse: Codable, SdkResource {
     }
 }
 
-extension ListRunsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListRunsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 

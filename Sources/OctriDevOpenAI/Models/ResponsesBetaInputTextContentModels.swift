@@ -29,17 +29,17 @@ public struct BetaInputTextContent: Codable {
         self.type = type
         self.text = text
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum("type", self.type, BetaInputTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaInputTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInputTextContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, BetaInputTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, BetaInputTextContentType.allCases.map(\.rawValue))
     }
 }
 

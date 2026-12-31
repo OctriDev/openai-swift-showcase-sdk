@@ -72,10 +72,10 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-            try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
-            try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+            try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
+            try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

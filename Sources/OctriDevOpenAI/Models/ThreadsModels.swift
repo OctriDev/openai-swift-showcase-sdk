@@ -14,7 +14,6 @@ public indirect enum ThreadResourceStatus {
 }
 
 extension ThreadResourceStatus: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension ThreadResourceStatus: Codable {
 extension ThreadResourceStatus {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "active": return .activeStatus(try ActiveStatus(from: decoder))
-        case "locked": return .lockedStatus(try LockedStatus(from: decoder))
-        case "closed": return .closedStatus(try ClosedStatus(from: decoder))
-        default: return nil
+        case "active": try .activeStatus(ActiveStatus(from: decoder))
+        case "locked": try .lockedStatus(LockedStatus(from: decoder))
+        case "closed": try .closedStatus(ClosedStatus(from: decoder))
+        default: nil
         }
     }
 }
@@ -74,12 +73,12 @@ public struct DeletedThreadResource: Codable, SdkResource {
     }
 }
 
-extension DeletedThreadResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedThreadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -98,16 +97,16 @@ public struct ClosedStatus: Codable {
     public init(type: ClosedStatusType, reason: String?) throws {
         self.type = type
         self.reason = reason
-            try sdkValidateRawEnum("type", self.type, ClosedStatusType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ClosedStatusType.allCases.map(\.rawValue))
     }
 }
 
-extension ClosedStatus {
-    public init(from decoder: Decoder) throws {
+public extension ClosedStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, ClosedStatusType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, ClosedStatusType.allCases.map(\.rawValue))
     }
 }
 
@@ -153,15 +152,15 @@ public struct ThreadResource: Codable, SdkResource {
     }
 }
 
-extension ThreadResource {
-    public init(from decoder: Decoder) throws {
+public extension ThreadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.user = try container.sdkDecodeRequired(.user)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        title = try container.sdkDecodeIfPresent(.title)
+        status = try container.sdkDecodeRequired(.status)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 
@@ -180,16 +179,16 @@ public struct LockedStatus: Codable {
     public init(type: LockedStatusType, reason: String?) throws {
         self.type = type
         self.reason = reason
-            try sdkValidateRawEnum("type", self.type, LockedStatusType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LockedStatusType.allCases.map(\.rawValue))
     }
 }
 
-extension LockedStatus {
-    public init(from decoder: Decoder) throws {
+public extension LockedStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, LockedStatusType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, LockedStatusType.allCases.map(\.rawValue))
     }
 }
 
@@ -230,14 +229,14 @@ public struct ThreadListResource: Codable, SdkResource {
     }
 }
 
-extension ThreadListResource {
-    public init(from decoder: Decoder) throws {
+public extension ThreadListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -252,15 +251,15 @@ public struct ActiveStatus: Codable {
 
     public init(type: ActiveStatusType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ActiveStatusType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ActiveStatusType.allCases.map(\.rawValue))
     }
 }
 
-extension ActiveStatus {
-    public init(from decoder: Decoder) throws {
+public extension ActiveStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ActiveStatusType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ActiveStatusType.allCases.map(\.rawValue))
     }
 }
 

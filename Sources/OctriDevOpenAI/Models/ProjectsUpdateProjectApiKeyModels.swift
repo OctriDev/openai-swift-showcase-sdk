@@ -29,7 +29,7 @@ public struct UpdateProjectApiKeyBody: Codable {
                 "expires_in_seconds",
                 Double(value),
                 min: 1,
-                max: 31536000,
+                max: 31_536_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -38,17 +38,17 @@ public struct UpdateProjectApiKeyBody: Codable {
     }
 }
 
-extension UpdateProjectApiKeyBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectApiKeyBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        if let value = self.expiresInSeconds {
+        expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        if let value = expiresInSeconds {
             try validateRange(
                 "expires_in_seconds",
                 Double(value),
                 min: 1,
-                max: 31536000,
+                max: 31_536_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

@@ -65,7 +65,7 @@ extension BatchMethods {
                 "400": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -84,11 +84,11 @@ extension BatchMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.inputFileId, forKey: SdkCodingKey("input_file_id"))
-            try keyedContainer.encode(self.endpoint, forKey: SdkCodingKey("endpoint"))
-            try keyedContainer.encode(self.completionWindow, forKey: SdkCodingKey("completion_window"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.outputExpiresAfter, forKey: SdkCodingKey("output_expires_after"))
+            try keyedContainer.encode(inputFileId, forKey: SdkCodingKey("input_file_id"))
+            try keyedContainer.encode(endpoint, forKey: SdkCodingKey("endpoint"))
+            try keyedContainer.encode(completionWindow, forKey: SdkCodingKey("completion_window"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(outputExpiresAfter, forKey: SdkCodingKey("output_expires_after"))
         }
     }
 }

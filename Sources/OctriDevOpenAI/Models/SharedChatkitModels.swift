@@ -19,10 +19,10 @@ public struct ChatkitWorkflowTracing: Codable {
     }
 }
 
-extension ChatkitWorkflowTracing {
-    public init(from decoder: Decoder) throws {
+public extension ChatkitWorkflowTracing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -58,13 +58,13 @@ public struct ChatkitWorkflow: Codable {
     }
 }
 
-extension ChatkitWorkflow {
-    public init(from decoder: Decoder) throws {
+public extension ChatkitWorkflow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.stateVariables = try container.sdkDecodeIfPresent(.stateVariables)
-        self.tracing = try container.sdkDecodeRequired(.tracing)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        stateVariables = try container.sdkDecodeIfPresent(.stateVariables)
+        tracing = try container.sdkDecodeRequired(.tracing)
     }
 }
 
@@ -76,7 +76,6 @@ public indirect enum ChatkitWorkflowStateVariablesValue {
 }
 
 extension ChatkitWorkflowStateVariablesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

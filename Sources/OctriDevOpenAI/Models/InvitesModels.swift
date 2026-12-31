@@ -23,11 +23,11 @@ public struct InviteProjectsItem: Codable {
     }
 }
 
-extension InviteProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension InviteProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -55,12 +55,12 @@ public struct InviteRequest: Codable {
     }
 }
 
-extension InviteRequest {
-    public init(from decoder: Decoder) throws {
+public extension InviteRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        projects = try container.sdkDecodeIfPresent(.projects)
     }
 }
 
@@ -87,12 +87,12 @@ public struct InviteDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension InviteDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension InviteDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -153,18 +153,18 @@ public struct Invite: Codable, SdkResource {
     }
 }
 
-extension Invite {
-    public init(from decoder: Decoder) throws {
+public extension Invite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.acceptedAt = try container.sdkDecodeIfPresent(.acceptedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        projects = try container.sdkDecodeRequired(.projects)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        acceptedAt = try container.sdkDecodeIfPresent(.acceptedAt)
     }
 }
 
@@ -205,14 +205,14 @@ public struct InviteListResponse: Codable, SdkResource {
     }
 }
 
-extension InviteListResponse {
-    public init(from decoder: Decoder) throws {
+public extension InviteListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -234,11 +234,11 @@ public struct InviteRequestProjectsItem: Codable {
     }
 }
 
-extension InviteRequestProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension InviteRequestProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 

@@ -14,7 +14,6 @@ public indirect enum BetaOutputContent {
 }
 
 extension BetaOutputContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaOutputContent: Codable {
 extension BetaOutputContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "output_text": return .betaOutputTextContent(try BetaOutputTextContent(from: decoder))
-        case "refusal": return .betaRefusalContent(try BetaRefusalContent(from: decoder))
-        case "reasoning_text": return .betaReasoningTextContent(try BetaReasoningTextContent(from: decoder))
-        default: return nil
+        case "output_text": try .betaOutputTextContent(BetaOutputTextContent(from: decoder))
+        case "refusal": try .betaRefusalContent(BetaRefusalContent(from: decoder))
+        case "reasoning_text": try .betaReasoningTextContent(BetaReasoningTextContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -88,7 +87,6 @@ public indirect enum BetaOutputItem {
 }
 
 extension BetaOutputItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -108,9 +106,15 @@ extension BetaOutputItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaOutputMessage(to: encoder) { return }
-        if try encodeBranchesFromBetaProgramOutput(to: encoder) { return }
-        if try encodeBranchesFromBetaApplyPatchToolCallOutput(to: encoder) { return }
+        if try encodeBranchesFromBetaOutputMessage(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaProgramOutput(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaApplyPatchToolCallOutput(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -121,33 +125,33 @@ extension BetaOutputItem: Codable {
 extension BetaOutputItem {
     static func decodeBranchesFromBetaOutputMessage(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .betaOutputMessage(try BetaOutputMessage(from: decoder))
-        case "file_search_call": return .betaFileSearchToolCall(try BetaFileSearchToolCall(from: decoder))
-        case "function_call": return .betaFunctionToolCall(try BetaFunctionToolCall(from: decoder))
-        case "function_call_output": return .betaFunctionToolCallOutputResource(
-            try BetaFunctionToolCallOutputResource(from: decoder)
-        )
-        case "agent_message": return .betaAgentMessage(try BetaAgentMessage(from: decoder))
-        case "multi_agent_call": return .betaMultiAgentCall(try BetaMultiAgentCall(from: decoder))
-        case "multi_agent_call_output": return .betaMultiAgentCallOutput(try BetaMultiAgentCallOutput(from: decoder))
-        case "web_search_call": return .betaWebSearchToolCall(try BetaWebSearchToolCall(from: decoder))
-        case "computer_call": return .betaComputerToolCall(try BetaComputerToolCall(from: decoder))
-        case "computer_call_output": return .betaComputerToolCallOutputResource(
-            try BetaComputerToolCallOutputResource(from: decoder)
-        )
-        case "reasoning": return .betaReasoningItem(try BetaReasoningItem(from: decoder))
-        case "program": return .betaProgram(try BetaProgram(from: decoder))
-        case "program_output": return .betaProgramOutput(try BetaProgramOutput(from: decoder))
-        case "tool_search_call": return .betaToolSearchCall(try BetaToolSearchCall(from: decoder))
-        case "tool_search_output": return .betaToolSearchOutput(try BetaToolSearchOutput(from: decoder))
-        case "additional_tools": return .betaAdditionalTools(try BetaAdditionalTools(from: decoder))
-        case "compaction": return .betaCompactionBody(try BetaCompactionBody(from: decoder))
-        case "image_generation_call": return .betaImageGenToolCall(try BetaImageGenToolCall(from: decoder))
-        case "code_interpreter_call": return .betaCodeInterpreterToolCall(
-            try BetaCodeInterpreterToolCall(from: decoder)
-        )
-        case "local_shell_call": return .betaLocalShellToolCall(try BetaLocalShellToolCall(from: decoder))
-        default: return nil
+        case "message": try .betaOutputMessage(BetaOutputMessage(from: decoder))
+        case "file_search_call": try .betaFileSearchToolCall(BetaFileSearchToolCall(from: decoder))
+        case "function_call": try .betaFunctionToolCall(BetaFunctionToolCall(from: decoder))
+        case "function_call_output": try .betaFunctionToolCallOutputResource(
+                BetaFunctionToolCallOutputResource(from: decoder)
+            )
+        case "agent_message": try .betaAgentMessage(BetaAgentMessage(from: decoder))
+        case "multi_agent_call": try .betaMultiAgentCall(BetaMultiAgentCall(from: decoder))
+        case "multi_agent_call_output": try .betaMultiAgentCallOutput(BetaMultiAgentCallOutput(from: decoder))
+        case "web_search_call": try .betaWebSearchToolCall(BetaWebSearchToolCall(from: decoder))
+        case "computer_call": try .betaComputerToolCall(BetaComputerToolCall(from: decoder))
+        case "computer_call_output": try .betaComputerToolCallOutputResource(
+                BetaComputerToolCallOutputResource(from: decoder)
+            )
+        case "reasoning": try .betaReasoningItem(BetaReasoningItem(from: decoder))
+        case "program": try .betaProgram(BetaProgram(from: decoder))
+        case "program_output": try .betaProgramOutput(BetaProgramOutput(from: decoder))
+        case "tool_search_call": try .betaToolSearchCall(BetaToolSearchCall(from: decoder))
+        case "tool_search_output": try .betaToolSearchOutput(BetaToolSearchOutput(from: decoder))
+        case "additional_tools": try .betaAdditionalTools(BetaAdditionalTools(from: decoder))
+        case "compaction": try .betaCompactionBody(BetaCompactionBody(from: decoder))
+        case "image_generation_call": try .betaImageGenToolCall(BetaImageGenToolCall(from: decoder))
+        case "code_interpreter_call": try .betaCodeInterpreterToolCall(
+                BetaCodeInterpreterToolCall(from: decoder)
+            )
+        case "local_shell_call": try .betaLocalShellToolCall(BetaLocalShellToolCall(from: decoder))
+        default: nil
         }
     }
 }
@@ -158,26 +162,26 @@ extension BetaOutputItem {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "local_shell_call_output": return .betaLocalShellToolCallOutput(
-            try BetaLocalShellToolCallOutput(from: decoder)
-        )
-        case "shell_call": return .betaFunctionShellCall(try BetaFunctionShellCall(from: decoder))
-        case "shell_call_output": return .betaFunctionShellCallOutput(try BetaFunctionShellCallOutput(from: decoder))
-        case "apply_patch_call": return .betaApplyPatchToolCall(try BetaApplyPatchToolCall(from: decoder))
-        case "apply_patch_call_output": return .betaApplyPatchToolCallOutput(
-            try BetaApplyPatchToolCallOutput(from: decoder)
-        )
-        case "mcp_call": return .betaMcpToolCall(try BetaMCPToolCall(from: decoder))
-        case "mcp_list_tools": return .betaMcpListTools(try BetaMCPListTools(from: decoder))
-        case "mcp_approval_request": return .betaMcpApprovalRequest(try BetaMCPApprovalRequest(from: decoder))
-        case "mcp_approval_response": return .betaMcpApprovalResponseResource(
-            try BetaMCPApprovalResponseResource(from: decoder)
-        )
-        case "custom_tool_call": return .betaCustomToolCall(try BetaCustomToolCall(from: decoder))
-        case "custom_tool_call_output": return .betaCustomToolCallOutputResource(
-            try BetaCustomToolCallOutputResource(from: decoder)
-        )
-        default: return nil
+        case "local_shell_call_output": try .betaLocalShellToolCallOutput(
+                BetaLocalShellToolCallOutput(from: decoder)
+            )
+        case "shell_call": try .betaFunctionShellCall(BetaFunctionShellCall(from: decoder))
+        case "shell_call_output": try .betaFunctionShellCallOutput(BetaFunctionShellCallOutput(from: decoder))
+        case "apply_patch_call": try .betaApplyPatchToolCall(BetaApplyPatchToolCall(from: decoder))
+        case "apply_patch_call_output": try .betaApplyPatchToolCallOutput(
+                BetaApplyPatchToolCallOutput(from: decoder)
+            )
+        case "mcp_call": try .betaMcpToolCall(BetaMCPToolCall(from: decoder))
+        case "mcp_list_tools": try .betaMcpListTools(BetaMCPListTools(from: decoder))
+        case "mcp_approval_request": try .betaMcpApprovalRequest(BetaMCPApprovalRequest(from: decoder))
+        case "mcp_approval_response": try .betaMcpApprovalResponseResource(
+                BetaMCPApprovalResponseResource(from: decoder)
+            )
+        case "custom_tool_call": try .betaCustomToolCall(BetaCustomToolCall(from: decoder))
+        case "custom_tool_call_output": try .betaCustomToolCallOutputResource(
+                BetaCustomToolCallOutputResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -248,7 +252,6 @@ public indirect enum BetaOutputMessageContent {
 }
 
 extension BetaOutputMessageContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -276,9 +279,9 @@ extension BetaOutputMessageContent: Codable {
 extension BetaOutputMessageContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "output_text": return .betaOutputTextContent(try BetaOutputTextContent(from: decoder))
-        case "refusal": return .betaRefusalContent(try BetaRefusalContent(from: decoder))
-        default: return nil
+        case "output_text": try .betaOutputTextContent(BetaOutputTextContent(from: decoder))
+        case "refusal": try .betaRefusalContent(BetaRefusalContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -292,7 +295,6 @@ public indirect enum BetaOutputTextContentParamAnnotationsItem {
 }
 
 extension BetaOutputTextContentParamAnnotationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -321,12 +323,12 @@ extension BetaOutputTextContentParamAnnotationsItem: Codable {
 extension BetaOutputTextContentParamAnnotationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file_citation": return .betaFileCitationParam(try BetaFileCitationParam(from: decoder))
-        case "url_citation": return .betaUrlCitationParam(try BetaUrlCitationParam(from: decoder))
-        case "container_file_citation": return .betaContainerFileCitationParam(
-            try BetaContainerFileCitationParam(from: decoder)
-        )
-        default: return nil
+        case "file_citation": try .betaFileCitationParam(BetaFileCitationParam(from: decoder))
+        case "url_citation": try .betaUrlCitationParam(BetaUrlCitationParam(from: decoder))
+        case "container_file_citation": try .betaContainerFileCitationParam(
+                BetaContainerFileCitationParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -354,17 +356,17 @@ public struct BetaOutputTextContentParam: Codable {
         self.type = type
         self.text = text
         self.annotations = annotations
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        try validateLength("text", self.text, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaOutputTextContentParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputTextContentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        try validateLength("text", text, min: nil, max: 10_485_760)
     }
 }
 
@@ -396,18 +398,18 @@ public struct BetaOutputTextContent: Codable {
         self.text = text
         self.annotations = annotations
         self.logprobs = logprobs
-            try sdkValidateRawEnum("type", self.type, BetaOutputTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOutputTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOutputTextContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
-        self.logprobs = try container.sdkDecodeRequired(.logprobs)
-            try sdkValidateRawEnum("type", self.type, BetaOutputTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        annotations = try container.sdkDecodeRequired(.annotations)
+        logprobs = try container.sdkDecodeRequired(.logprobs)
+        try sdkValidateRawEnum("type", type, BetaOutputTextContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -465,26 +467,26 @@ public struct BetaOutputMessage: Codable {
         self.agent = agent
         self.phase = phase
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaOutputMessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOutputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOutputMessage {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-            try sdkValidateRawEnum("type", self.type, BetaOutputMessageType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        try sdkValidateRawEnum("type", type, BetaOutputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOutputMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaOutputMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)

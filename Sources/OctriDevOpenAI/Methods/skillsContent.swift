@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Retrieves the ZIP bundle for a skill. Use `skill_id` to select the skill whose files you want to download.
     ///
     /// Download a skill zip bundle by its ID.
     ///
     /// - Parameters:
     ///   - skillId: The identifier of the skill to download.
-    public static func getSkillContent(
+    static func getSkillContent(
         config: ClientConfig,
         skillId: String,
         requestOptions: RequestOptions? = nil

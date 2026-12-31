@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChatMethods {
+public extension ChatMethods {
     /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set
     /// `stream` to receive server-sent events instead of a single response object. The response contains completion
     /// choices and usage information when available.
@@ -22,7 +22,7 @@ extension ChatMethods {
     /// supported for reasoning models are noted below. For the current state of unsupported parameters in reasoning
     /// models, [refer to the reasoning guide](https://developers.openai.com/api/docs/guides/reasoning). Returns a chat
     /// completion object, or a streamed sequence of chat completion chunk objects if the request is streamed.
-    public static func createChatCompletion(
+    static func createChatCompletion(
         config: ClientConfig,
         body: CreateChatCompletionRequest,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ChatMethods {
             "POST",
             "/chat/completions",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createChatCompletion",
             options: requestOptions,
@@ -41,7 +41,7 @@ extension ChatMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,12 +61,11 @@ extension ChatMethods {
     /// supported for reasoning models are noted below. For the current state of unsupported parameters in reasoning
     /// models, [refer to the reasoning guide](https://developers.openai.com/api/docs/guides/reasoning). Returns a chat
     /// completion object, or a streamed sequence of chat completion chunk objects if the request is streamed.
-    public static func createChatCompletionStream(
+    static func createChatCompletionStream(
         config: ClientConfig,
         body: CreateChatCompletionRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateChatCompletionStreamResponse, Swift.Error> {
-
         let upstream = try await sdkStream(
             "POST",
             "/chat/completions",
@@ -83,7 +82,7 @@ extension ChatMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -96,7 +95,7 @@ extension ChatMethods {
     ///
     /// - Parameters:
     ///   - completionId: The ID of the chat completion to retrieve.
-    public static func getChatCompletion(
+    static func getChatCompletion(
         config: ClientConfig,
         completionId: String,
         requestOptions: RequestOptions? = nil

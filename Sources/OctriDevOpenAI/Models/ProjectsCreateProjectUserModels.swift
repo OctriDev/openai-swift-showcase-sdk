@@ -36,17 +36,17 @@ public struct ProjectUserCreateRequest: Codable {
     }
 }
 
-extension ProjectUserCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectUserCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        role = try container.sdkDecodeRequired(.role)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
-extension ProjectUserCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectUserCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encodeIfPresent(userId, forKey: .userId)

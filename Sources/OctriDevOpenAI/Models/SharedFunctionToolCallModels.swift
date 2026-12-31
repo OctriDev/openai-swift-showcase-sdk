@@ -68,28 +68,28 @@ public struct FunctionToolCall: Codable {
         self.status = status
         self.async = async
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionToolCall {
-    public init(from decoder: Decoder) throws {
+public extension FunctionToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.async = try container.sdkDecodeIfPresent(.async)
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        status = try container.sdkDecodeIfPresent(.status)
+        async = try container.sdkDecodeIfPresent(.async)
+        try sdkValidateRawEnum("type", type, FunctionToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension FunctionToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)
@@ -119,24 +119,24 @@ public struct FunctionShellCallOutputExitOutcomeParam: Codable {
     public init(type: FunctionShellCallOutputExitOutcomeParamType, exitCode: Int) throws {
         self.type = type
         self.exitCode = exitCode
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FunctionShellCallOutputExitOutcomeParam {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellCallOutputExitOutcomeParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.exitCode = try container.sdkDecodeRequired(.exitCode)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        exitCode = try container.sdkDecodeRequired(.exitCode)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FunctionShellCallOutputExitOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -146,7 +146,6 @@ public indirect enum FunctionToolCallOutputOutput {
 }
 
 extension FunctionToolCallOutputOutput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -204,13 +203,13 @@ public struct FunctionShellCallOutputContent: Codable {
     }
 }
 
-extension FunctionShellCallOutputContent {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellCallOutputContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stdout = try container.sdkDecodeRequired(.stdout)
-        self.stderr = try container.sdkDecodeRequired(.stderr)
-        self.outcome = try container.sdkDecodeRequired(.outcome)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        stdout = try container.sdkDecodeRequired(.stdout)
+        stderr = try container.sdkDecodeRequired(.stderr)
+        outcome = try container.sdkDecodeRequired(.outcome)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
     }
 }
 
@@ -268,23 +267,23 @@ public struct FunctionToolCallOutputResource: Codable {
         self.namespace = namespace
         self.caller = caller
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionToolCallOutputResource {
-    public init(from decoder: Decoder) throws {
+public extension FunctionToolCallOutputResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        status = try container.sdkDecodeRequired(.status)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        name = try container.sdkDecodeIfPresent(.name)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, FunctionToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -336,22 +335,22 @@ public struct FunctionShellCall: Codable {
         self.environment = environment
         self.caller = caller
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionShellCallType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionShellCall {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        status = try container.sdkDecodeRequired(.status)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, FunctionShellCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -410,28 +409,28 @@ public struct FunctionShellCallItemParam: Codable {
         self.status = status
         self.environment = environment
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, FunctionShellCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionShellCallItemParam {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellCallItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        status = try container.sdkDecodeIfPresent(.status)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, FunctionShellCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionShellCallItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension FunctionShellCallItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -493,21 +492,21 @@ public struct FunctionToolCallOutput: Codable {
         self.namespace = namespace
         self.caller = caller
         self.status = status
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension FunctionToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, FunctionToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        name = try container.sdkDecodeIfPresent(.name)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, FunctionToolCallOutputType.allCases.map(\.rawValue))
     }
 }

@@ -13,9 +13,10 @@ public class InvitesNamespace {
         self.config = config
     }
 
-/// Lists organization invites and their status, role, and project access details. Use `limit` to control the number of
-/// results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
-/// paginate.
+    /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number
+    /// of
+    /// results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
+    /// paginate.
     ///
     /// Returns a list of invites in the organization.
     public func list(
@@ -23,7 +24,7 @@ public class InvitesNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InviteListResponse {
-        return try await InvitesMethods.listInvites(
+        try await InvitesMethods.listInvites(
             config: config,
             limit: limit,
             after: after,
@@ -31,9 +32,10 @@ public class InvitesNamespace {
         )
     }
 
-/// Lists organization invites and their status, role, and project access details. Use `limit` to control the number of
-/// results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
-/// paginate.
+    /// Lists organization invites and their status, role, and project access details. Use `limit` to control the number
+    /// of
+    /// results and `after` to continue from an invite ID. The response includes `has_more` and cursor IDs to help you
+    /// paginate.
     ///
     /// Returns a list of invites in the organization.
     public func listPaginated(
@@ -41,7 +43,7 @@ public class InvitesNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Invite, Swift.Error> {
-        return InvitesMethods.listInvitesPaginated(
+        InvitesMethods.listInvitesPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -49,15 +51,16 @@ public class InvitesNamespace {
         )
     }
 
-/// Create an invite for a user to the organization. The invite must be accepted by the user before they have access to
-/// the organization.
+    /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access
+    /// to
+    /// the organization.
     public func create(
         email: String,
         role: InviteRequestRole,
         projects: [InviteRequestProjectsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Invite {
-        return try await InvitesMethods.createInvites(
+        try await InvitesMethods.createInvites(
             config: config,
             email: email,
             role: role,
@@ -66,20 +69,21 @@ public class InvitesNamespace {
         )
     }
 
-/// Retrieves an organization invite by its identifier. Use `invite_id` to select the invite whose email address, role,
-/// status, and project access you need to inspect.
+    /// Retrieves an organization invite by its identifier. Use `invite_id` to select the invite whose email address,
+    /// role,
+    /// status, and project access you need to inspect.
     ///
     /// Retrieves an invite.
     public func retrieve(inviteId: String, requestOptions: RequestOptions? = nil) async throws -> Invite {
-        return try await InvitesMethods.retrieveInvite(
+        try await InvitesMethods.retrieveInvite(
             config: config,
             inviteId: inviteId,
             requestOptions: requestOptions
         )
     }
 
-/// Delete an invite. If the invite has already been accepted, it cannot be deleted.
+    /// Delete an invite. If the invite has already been accepted, it cannot be deleted.
     public func delete(inviteId: String, requestOptions: RequestOptions? = nil) async throws -> InviteDeleteResponse {
-        return try await InvitesMethods.deleteInvite(config: config, inviteId: inviteId, requestOptions: requestOptions)
+        try await InvitesMethods.deleteInvite(config: config, inviteId: inviteId, requestOptions: requestOptions)
     }
 }

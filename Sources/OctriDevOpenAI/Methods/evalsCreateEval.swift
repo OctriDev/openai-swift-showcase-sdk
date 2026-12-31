@@ -72,10 +72,10 @@ extension EvalsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.dataSourceConfig, forKey: SdkCodingKey("data_source_config"))
-            try keyedContainer.encode(self.testingCriteria, forKey: SdkCodingKey("testing_criteria"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encode(dataSourceConfig, forKey: SdkCodingKey("data_source_config"))
+            try keyedContainer.encode(testingCriteria, forKey: SdkCodingKey("testing_criteria"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

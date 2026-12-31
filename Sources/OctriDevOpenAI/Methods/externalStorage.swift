@@ -9,7 +9,7 @@ import Foundation
 
 public enum ExternalStorageMethods {}
 
-extension ExternalStorageMethods {
+public extension ExternalStorageMethods {
     /// Lists the organization's customer-managed external storage configurations. Use `project_id` to scope the results
     /// to a project, and `after` and `limit` to navigate the list. Set `order` to control the sort direction.
     ///
@@ -17,7 +17,7 @@ extension ExternalStorageMethods {
     ///
     /// - Parameters:
     ///   - after: Return external storage configurations after this ID.
-    public static func listExternalStorage(
+    static func listExternalStorage(
         config: ClientConfig,
         projectId: String? = nil,
         after: String? = nil,
@@ -25,7 +25,7 @@ extension ExternalStorageMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalStorageListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -42,7 +42,8 @@ extension ExternalStorageMethods {
             decoder: .json,
             operationId: "listExternalStorage",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": ErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": ErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension ExternalStorageMethods {
     ///
     /// - Parameters:
     ///   - after: Return external storage configurations after this ID.
-    public static func listExternalStoragePaginated(
+    static func listExternalStoragePaginated(
         config: ClientConfig,
         projectId: String? = nil,
         after: String? = nil,
@@ -73,13 +74,13 @@ extension ExternalStorageMethods {
         ) { $0.items }
     }
 
-    public struct ListExternalStoragePage {
+    struct ListExternalStoragePage {
         public let data: ExternalStorageListResource
         public let items: [ExternalStorageResponse]
         public let hasMore: Bool
     }
 
-    public static func listExternalStoragePages(
+    static func listExternalStoragePages(
         config: ClientConfig,
         projectId: String? = nil,
         after: String? = nil,
@@ -87,7 +88,7 @@ extension ExternalStorageMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListExternalStoragePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listExternalStorage(
@@ -99,11 +100,17 @@ extension ExternalStorageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListExternalStoragePage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

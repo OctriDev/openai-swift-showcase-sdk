@@ -24,17 +24,17 @@ public struct CreateVideoExtendMultipartBody: Codable {
         self.video = video
         self.prompt = prompt
         self.seconds = seconds
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoExtendMultipartBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoExtendMultipartBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.video = try container.sdkDecodeRequired(.video)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        video = try container.sdkDecodeRequired(.video)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }
 
@@ -57,17 +57,17 @@ public struct CreateVideoExtendJsonBody: Codable {
         self.video = video
         self.prompt = prompt
         self.seconds = seconds
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoExtendJsonBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoExtendJsonBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.video = try container.sdkDecodeRequired(.video)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        video = try container.sdkDecodeRequired(.video)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }
 
@@ -77,7 +77,6 @@ public indirect enum CreateVideoExtendMultipartBodyVideo {
 }
 
 extension CreateVideoExtendMultipartBodyVideo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(VideoReferenceInputParam.self) {
@@ -102,7 +101,9 @@ extension CreateVideoExtendMultipartBodyVideo: Codable {
 
 extension CreateVideoExtendMultipartBodyVideo: SdkFileContent {
     var fileContent: Data? {
-        if case let .data(value) = self { return value }
+        if case let .data(value) = self {
+            return value
+        }
         return nil
     }
 }

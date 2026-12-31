@@ -38,19 +38,19 @@ public struct BetaResponseMCPListToolsFailedEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPListToolsFailedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseMCPListToolsFailedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseMCPListToolsFailedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseMCPListToolsFailedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPListToolsFailedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaResponseMCPListToolsFailedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -87,27 +87,27 @@ public struct BetaResponseMCPListToolsCompletedEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPListToolsCompletedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseMCPListToolsCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseMCPListToolsCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseMCPListToolsCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPListToolsCompletedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseMCPListToolsCompletedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -144,27 +144,27 @@ public struct BetaResponseMCPListToolsInProgressEvent: Codable {
         self.outputIndex = outputIndex
         self.sequenceNumber = sequenceNumber
         self.agent = agent
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPListToolsInProgressEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseMCPListToolsInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseMCPListToolsInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseMCPListToolsInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseMCPListToolsInProgressEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseMCPListToolsInProgressEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -13,7 +13,6 @@ public indirect enum BetaCompoundFilterFiltersItem {
 }
 
 extension BetaCompoundFilterFiltersItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,15 +41,15 @@ extension BetaCompoundFilterFiltersItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "eq",
-            "ne",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "in",
-            "nin": return .betaComparisonFilter(try BetaComparisonFilter(from: decoder))
-        case "and", "or": return .betaCompoundFilter(try BetaCompoundFilter(from: decoder))
-        default: return nil
+             "ne",
+             "gt",
+             "gte",
+             "lt",
+             "lte",
+             "in",
+             "nin": try .betaComparisonFilter(BetaComparisonFilter(from: decoder))
+        case "and", "or": try .betaCompoundFilter(BetaCompoundFilter(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,16 +69,16 @@ public struct BetaCompoundFilter: Codable {
     public init(type: BetaCompoundFilterType, filters: [BetaCompoundFilterFiltersItem]) throws {
         self.type = type
         self.filters = filters
-            try sdkValidateRawEnum("type", self.type, BetaCompoundFilterType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCompoundFilterType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCompoundFilter {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompoundFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.filters = try container.sdkDecodeRequired(.filters)
-            try sdkValidateRawEnum("type", self.type, BetaCompoundFilterType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        filters = try container.sdkDecodeRequired(.filters)
+        try sdkValidateRawEnum("type", type, BetaCompoundFilterType.allCases.map(\.rawValue))
     }
 }
 

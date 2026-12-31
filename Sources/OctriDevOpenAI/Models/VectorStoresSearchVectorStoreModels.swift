@@ -13,7 +13,6 @@ public indirect enum VectorStoreSearchRequestFilters {
 }
 
 extension VectorStoreSearchRequestFilters: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,15 +41,15 @@ extension VectorStoreSearchRequestFilters {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "eq",
-            "ne",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "in",
-            "nin": return .comparisonFilter(try ComparisonFilter(from: decoder))
-        case "and", "or": return .compoundFilter(try CompoundFilter(from: decoder))
-        default: return nil
+             "ne",
+             "gt",
+             "gte",
+             "lt",
+             "lte",
+             "in",
+             "nin": try .comparisonFilter(ComparisonFilter(from: decoder))
+        case "and", "or": try .compoundFilter(CompoundFilter(from: decoder))
+        default: nil
         }
     }
 }
@@ -61,7 +60,6 @@ public indirect enum VectorStoreSearchRequestQuery {
 }
 
 extension VectorStoreSearchRequestQuery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -129,14 +127,14 @@ public struct VectorStoreSearchResultsPage: Codable, SdkResource {
     }
 }
 
-extension VectorStoreSearchResultsPage {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreSearchResultsPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.searchQuery = try container.sdkDecodeRequired(.searchQuery)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        object = try container.sdkDecodeRequired(.object)
+        searchQuery = try container.sdkDecodeRequired(.searchQuery)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -169,12 +167,12 @@ public struct VectorStoreSearchRequestRankingOptions: Codable {
     }
 }
 
-extension VectorStoreSearchRequestRankingOptions {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreSearchRequestRankingOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ranker = try container.sdkDecodeIfPresent(.ranker)
-        self.scoreThreshold = try container.sdkDecodeIfPresent(.scoreThreshold)
-        if let value = self.scoreThreshold {
+        ranker = try container.sdkDecodeIfPresent(.ranker)
+        scoreThreshold = try container.sdkDecodeIfPresent(.scoreThreshold)
+        if let value = scoreThreshold {
             try validateRange(
                 "score_threshold",
                 Double(value),
@@ -235,15 +233,15 @@ public struct VectorStoreSearchRequest: Codable {
     }
 }
 
-extension VectorStoreSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.rewriteQuery = try container.sdkDecodeIfPresent(.rewriteQuery)
-        self.maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-        self.rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
-        if let value = self.maxNumResults {
+        query = try container.sdkDecodeRequired(.query)
+        rewriteQuery = try container.sdkDecodeIfPresent(.rewriteQuery)
+        maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
+        if let value = maxNumResults {
             try validateRange(
                 "max_num_results",
                 Double(value),
@@ -275,11 +273,11 @@ public struct VectorStoreSearchResultContentObject: Codable {
     }
 }
 
-extension VectorStoreSearchResultContentObject {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreSearchResultContentObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
     }
 }
 
@@ -319,35 +317,35 @@ public struct VectorStoreSearchResultItem: Codable {
         self.score = score
         self.attributes = attributes
         self.content = content
-            try validateRange(
-                "score",
-                Double(self.score),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "score",
+            Double(self.score),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension VectorStoreSearchResultItem {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreSearchResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.content = try container.sdkDecodeRequired(.content)
-            try validateRange(
-                "score",
-                Double(self.score),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        fileId = try container.sdkDecodeRequired(.fileId)
+        filename = try container.sdkDecodeRequired(.filename)
+        score = try container.sdkDecodeRequired(.score)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        content = try container.sdkDecodeRequired(.content)
+        try validateRange(
+            "score",
+            Double(score),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

@@ -11,7 +11,6 @@ public indirect enum DecisionsUsagePermissionErrorResponseError {
 }
 
 extension DecisionsUsagePermissionErrorResponseError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(DecisionsUsageErrorDetails.self) {
@@ -52,8 +51,8 @@ public struct DecisionsUsagePermissionErrorResponse: Codable {
     }
 }
 
-extension DecisionsUsagePermissionErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension DecisionsUsagePermissionErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -85,13 +84,13 @@ public struct DecisionsUsageBucket: Codable {
     }
 }
 
-extension DecisionsUsageBucket {
-    public init(from decoder: Decoder) throws {
+public extension DecisionsUsageBucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.startTime = try container.sdkDecodeRequired(.startTime)
-        self.endTime = try container.sdkDecodeRequired(.endTime)
-        self.results = try container.sdkDecodeRequired(.results)
+        object = try container.sdkDecodeRequired(.object)
+        startTime = try container.sdkDecodeRequired(.startTime)
+        endTime = try container.sdkDecodeRequired(.endTime)
+        results = try container.sdkDecodeRequired(.results)
     }
 }
 
@@ -121,13 +120,13 @@ public struct DecisionsUsageErrorDetails: Codable {
     }
 }
 
-extension DecisionsUsageErrorDetails {
-    public init(from decoder: Decoder) throws {
+public extension DecisionsUsageErrorDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -264,33 +263,33 @@ public struct DecisionsUsageResult: Codable {
     }
 }
 
-extension DecisionsUsageResult {
-    public init(from decoder: Decoder) throws {
+public extension DecisionsUsageResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.apiSource = try container.sdkDecodeIfPresent(.apiSource)
-        self.inputCachedTokens = try container.sdkDecodeIfPresent(.inputCachedTokens)
-        self.inputCacheWriteTokens = try container.sdkDecodeIfPresent(.inputCacheWriteTokens)
-        self.inputCacheWrite12hTokens = try container.sdkDecodeIfPresent(.inputCacheWrite12hTokens)
-        self.inputUncachedTokens = try container.sdkDecodeIfPresent(.inputUncachedTokens)
-        self.inputTextTokens = try container.sdkDecodeIfPresent(.inputTextTokens)
-        self.outputTextTokens = try container.sdkDecodeIfPresent(.outputTextTokens)
-        self.inputCachedTextTokens = try container.sdkDecodeIfPresent(.inputCachedTextTokens)
-        self.inputAudioTokens = try container.sdkDecodeIfPresent(.inputAudioTokens)
-        self.inputCachedAudioTokens = try container.sdkDecodeIfPresent(.inputCachedAudioTokens)
-        self.outputAudioTokens = try container.sdkDecodeIfPresent(.outputAudioTokens)
-        self.inputImageTokens = try container.sdkDecodeIfPresent(.inputImageTokens)
-        self.inputCachedImageTokens = try container.sdkDecodeIfPresent(.inputCachedImageTokens)
-        self.outputImageTokens = try container.sdkDecodeIfPresent(.outputImageTokens)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.batch = try container.sdkDecodeIfPresent(.batch)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        object = try container.sdkDecodeRequired(.object)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        apiSource = try container.sdkDecodeIfPresent(.apiSource)
+        inputCachedTokens = try container.sdkDecodeIfPresent(.inputCachedTokens)
+        inputCacheWriteTokens = try container.sdkDecodeIfPresent(.inputCacheWriteTokens)
+        inputCacheWrite12hTokens = try container.sdkDecodeIfPresent(.inputCacheWrite12hTokens)
+        inputUncachedTokens = try container.sdkDecodeIfPresent(.inputUncachedTokens)
+        inputTextTokens = try container.sdkDecodeIfPresent(.inputTextTokens)
+        outputTextTokens = try container.sdkDecodeIfPresent(.outputTextTokens)
+        inputCachedTextTokens = try container.sdkDecodeIfPresent(.inputCachedTextTokens)
+        inputAudioTokens = try container.sdkDecodeIfPresent(.inputAudioTokens)
+        inputCachedAudioTokens = try container.sdkDecodeIfPresent(.inputCachedAudioTokens)
+        outputAudioTokens = try container.sdkDecodeIfPresent(.outputAudioTokens)
+        inputImageTokens = try container.sdkDecodeIfPresent(.inputImageTokens)
+        inputCachedImageTokens = try container.sdkDecodeIfPresent(.inputCachedImageTokens)
+        outputImageTokens = try container.sdkDecodeIfPresent(.outputImageTokens)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        batch = try container.sdkDecodeIfPresent(.batch)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
     }
 }
 
@@ -308,8 +307,8 @@ public struct DecisionsUsageErrorResponse: Codable {
     }
 }
 
-extension DecisionsUsageErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension DecisionsUsageErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

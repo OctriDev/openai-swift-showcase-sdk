@@ -13,7 +13,6 @@ public indirect enum ChunkingStrategyRequestParam {
 }
 
 extension ChunkingStrategyRequestParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension ChunkingStrategyRequestParam: Codable {
 extension ChunkingStrategyRequestParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "auto": return .autoChunkingStrategyRequestParam(try AutoChunkingStrategyRequestParam(from: decoder))
-        case "static": return .staticChunkingStrategyRequestParam(try StaticChunkingStrategyRequestParam(from: decoder))
-        default: return nil
+        case "auto": try .autoChunkingStrategyRequestParam(AutoChunkingStrategyRequestParam(from: decoder))
+        case "static": try .staticChunkingStrategyRequestParam(StaticChunkingStrategyRequestParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum VectorStoreFileObjectChunkingStrategy {
 }
 
 extension VectorStoreFileObjectChunkingStrategy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,11 +82,11 @@ extension VectorStoreFileObjectChunkingStrategy: Codable {
 extension VectorStoreFileObjectChunkingStrategy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "static": return .staticChunkingStrategyResponseParam(
-            try StaticChunkingStrategyResponseParam(from: decoder)
-        )
-        case "other": return .otherChunkingStrategyResponseParam(try OtherChunkingStrategyResponseParam(from: decoder))
-        default: return nil
+        case "static": try .staticChunkingStrategyResponseParam(
+                StaticChunkingStrategyResponseParam(from: decoder)
+            )
+        case "other": try .otherChunkingStrategyResponseParam(OtherChunkingStrategyResponseParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -136,15 +134,15 @@ public struct VectorStoreFileBatchObject: Codable, SdkResource {
     }
 }
 
-extension VectorStoreFileBatchObject {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileBatchObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.vectorStoreId = try container.sdkDecodeRequired(.vectorStoreId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.fileCounts = try container.sdkDecodeRequired(.fileCounts)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        vectorStoreId = try container.sdkDecodeRequired(.vectorStoreId)
+        status = try container.sdkDecodeRequired(.status)
+        fileCounts = try container.sdkDecodeRequired(.fileCounts)
     }
 }
 
@@ -178,14 +176,14 @@ public struct VectorStoreFileBatchObjectFileCounts: Codable {
     }
 }
 
-extension VectorStoreFileBatchObjectFileCounts {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileBatchObjectFileCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inProgress = try container.sdkDecodeRequired(.inProgress)
-        self.completed = try container.sdkDecodeRequired(.completed)
-        self.failed = try container.sdkDecodeRequired(.failed)
-        self.cancelled = try container.sdkDecodeRequired(.cancelled)
-        self.total = try container.sdkDecodeRequired(.total)
+        inProgress = try container.sdkDecodeRequired(.inProgress)
+        completed = try container.sdkDecodeRequired(.completed)
+        failed = try container.sdkDecodeRequired(.failed)
+        cancelled = try container.sdkDecodeRequired(.cancelled)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
@@ -223,14 +221,14 @@ public struct ListVectorStoreFilesResponse: Codable, SdkResource {
     }
 }
 
-extension ListVectorStoreFilesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListVectorStoreFilesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -246,15 +244,15 @@ public struct OtherChunkingStrategyResponseParam: Codable {
 
     public init(type: OtherChunkingStrategyResponseParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, OtherChunkingStrategyResponseParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OtherChunkingStrategyResponseParamType.allCases.map(\.rawValue))
     }
 }
 
-extension OtherChunkingStrategyResponseParam {
-    public init(from decoder: Decoder) throws {
+public extension OtherChunkingStrategyResponseParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, OtherChunkingStrategyResponseParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, OtherChunkingStrategyResponseParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -276,11 +274,11 @@ public struct VectorStoreFileObjectLastError: Codable {
     }
 }
 
-extension VectorStoreFileObjectLastError {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileObjectLastError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -296,15 +294,15 @@ public struct AutoChunkingStrategyRequestParam: Codable {
 
     public init(type: AutoChunkingStrategyRequestParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, AutoChunkingStrategyRequestParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AutoChunkingStrategyRequestParamType.allCases.map(\.rawValue))
     }
 }
 
-extension AutoChunkingStrategyRequestParam {
-    public init(from decoder: Decoder) throws {
+public extension AutoChunkingStrategyRequestParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, AutoChunkingStrategyRequestParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, AutoChunkingStrategyRequestParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -325,32 +323,32 @@ public struct StaticChunkingStrategy: Codable {
     public init(maxChunkSizeTokens: Int, chunkOverlapTokens: Int) throws {
         self.maxChunkSizeTokens = maxChunkSizeTokens
         self.chunkOverlapTokens = chunkOverlapTokens
-            try validateRange(
-                "max_chunk_size_tokens",
-                Double(self.maxChunkSizeTokens),
-                min: 100,
-                max: 4096,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_chunk_size_tokens",
+            Double(self.maxChunkSizeTokens),
+            min: 100,
+            max: 4096,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension StaticChunkingStrategy {
-    public init(from decoder: Decoder) throws {
+public extension StaticChunkingStrategy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxChunkSizeTokens = try container.sdkDecodeRequired(.maxChunkSizeTokens)
-        self.chunkOverlapTokens = try container.sdkDecodeRequired(.chunkOverlapTokens)
-            try validateRange(
-                "max_chunk_size_tokens",
-                Double(self.maxChunkSizeTokens),
-                min: 100,
-                max: 4096,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        maxChunkSizeTokens = try container.sdkDecodeRequired(.maxChunkSizeTokens)
+        chunkOverlapTokens = try container.sdkDecodeRequired(.chunkOverlapTokens)
+        try validateRange(
+            "max_chunk_size_tokens",
+            Double(maxChunkSizeTokens),
+            min: 100,
+            max: 4096,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -366,19 +364,19 @@ public struct StaticChunkingStrategyResponseParam: Codable {
         case `static`
     }
 
-    public init(type: StaticChunkingStrategyResponseParamType, `static`: StaticChunkingStrategy) throws {
+    public init(type: StaticChunkingStrategyResponseParamType, static: StaticChunkingStrategy) throws {
         self.type = type
-        self.`static` = `static`
-            try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyResponseParamType.allCases.map(\.rawValue))
+        self.static = `static`
+        try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyResponseParamType.allCases.map(\.rawValue))
     }
 }
 
-extension StaticChunkingStrategyResponseParam {
-    public init(from decoder: Decoder) throws {
+public extension StaticChunkingStrategyResponseParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.`static` = try container.sdkDecodeRequired(.`static`)
-            try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyResponseParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        self.static = try container.sdkDecodeRequired(.static)
+        try sdkValidateRawEnum("type", type, StaticChunkingStrategyResponseParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -453,20 +451,20 @@ public struct VectorStoreObject: Codable, SdkResource {
     }
 }
 
-extension VectorStoreObject {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.usageBytes = try container.sdkDecodeRequired(.usageBytes)
-        self.fileCounts = try container.sdkDecodeRequired(.fileCounts)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeRequired(.name)
+        usageBytes = try container.sdkDecodeRequired(.usageBytes)
+        fileCounts = try container.sdkDecodeRequired(.fileCounts)
+        status = try container.sdkDecodeRequired(.status)
+        lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -509,17 +507,17 @@ public struct CreateVectorStoreFileRequest: Codable {
     }
 }
 
-extension CreateVectorStoreFileRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVectorStoreFileRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
-extension CreateVectorStoreFileRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateVectorStoreFileRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(fileId, forKey: .fileId)
         try container.encodeIfPresent(chunkingStrategy, forKey: .chunkingStrategy)
@@ -543,32 +541,32 @@ public struct VectorStoreExpirationAfter: Codable {
     public init(anchor: VectorStoreExpirationAfterAnchor, days: Int) throws {
         self.anchor = anchor
         self.days = days
-            try validateRange(
-                "days",
-                Double(self.days),
-                min: 1,
-                max: 365,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "days",
+            Double(self.days),
+            min: 1,
+            max: 365,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension VectorStoreExpirationAfter {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreExpirationAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.days = try container.sdkDecodeRequired(.days)
-            try validateRange(
-                "days",
-                Double(self.days),
-                min: 1,
-                max: 365,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        anchor = try container.sdkDecodeRequired(.anchor)
+        days = try container.sdkDecodeRequired(.days)
+        try validateRange(
+            "days",
+            Double(days),
+            min: 1,
+            max: 365,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -584,18 +582,18 @@ public struct StaticChunkingStrategyRequestParam: Codable {
         case `static`
     }
 
-    public init(type: StaticChunkingStrategyRequestParamType, `static`: StaticChunkingStrategy) throws {
+    public init(type: StaticChunkingStrategyRequestParamType, static: StaticChunkingStrategy) throws {
         self.type = type
-        self.`static` = `static`
-            try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyRequestParamType.allCases.map(\.rawValue))
+        self.static = `static`
+        try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyRequestParamType.allCases.map(\.rawValue))
     }
 }
 
-extension StaticChunkingStrategyRequestParam {
-    public init(from decoder: Decoder) throws {
+public extension StaticChunkingStrategyRequestParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.`static` = try container.sdkDecodeRequired(.`static`)
-            try sdkValidateRawEnum("type", self.type, StaticChunkingStrategyRequestParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        self.static = try container.sdkDecodeRequired(.static)
+        try sdkValidateRawEnum("type", type, StaticChunkingStrategyRequestParamType.allCases.map(\.rawValue))
     }
 }

@@ -47,15 +47,15 @@ public struct ServiceAccountApiKeyBody: Codable, SdkResource {
     }
 }
 
-extension ServiceAccountApiKeyBody {
-    public init(from decoder: Decoder) throws {
+public extension ServiceAccountApiKeyBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        object = try container.sdkDecodeRequired(.object)
+        value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -94,17 +94,17 @@ public struct CreateProjectServiceAccountApiKeyBody: Codable {
     }
 }
 
-extension CreateProjectServiceAccountApiKeyBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectServiceAccountApiKeyBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
+        name = try container.sdkDecodeIfPresent(.name)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
     }
 }
 
-extension CreateProjectServiceAccountApiKeyBody {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateProjectServiceAccountApiKeyBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(scopes, forKey: .scopes)

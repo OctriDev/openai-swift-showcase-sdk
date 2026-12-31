@@ -38,19 +38,19 @@ public struct ResponseCustomToolCallInputDoneEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.input = input
-            try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseCustomToolCallInputDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCustomToolCallInputDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.input = try container.sdkDecodeRequired(.input)
-            try sdkValidateRawEnum("type", self.type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        input = try container.sdkDecodeRequired(.input)
+        try sdkValidateRawEnum("type", type, ResponseCustomToolCallInputDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -87,27 +87,27 @@ public struct ResponseCustomToolCallInputDeltaEvent: Codable {
         self.outputIndex = outputIndex
         self.itemId = itemId
         self.delta = delta
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseCustomToolCallInputDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCustomToolCallInputDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.delta = try container.sdkDecodeRequired(.delta)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        delta = try container.sdkDecodeRequired(.delta)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseCustomToolCallInputDeltaEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

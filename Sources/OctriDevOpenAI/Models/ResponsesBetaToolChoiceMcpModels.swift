@@ -37,22 +37,22 @@ public struct BetaToolChoiceMCP: Codable {
         self.serverLabel = serverLabel
         self.name = name
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceMCPType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolChoiceMCPType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceMCP {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolChoiceMCP {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceMCPType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, BetaToolChoiceMCPType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceMCP {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaToolChoiceMCP {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverLabel, forKey: .serverLabel)
@@ -116,26 +116,26 @@ public struct BetaToolSearchCallItemParam: Codable {
         self.execution = execution
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchCallItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolSearchCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchCallItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchCallItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchCallItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeIfPresent(.execution)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaToolSearchCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchCallItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaToolSearchCallItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(arguments, forKey: .arguments)
@@ -196,22 +196,22 @@ public struct BetaToolSearchCall: Codable {
         self.status = status
         self.agent = agent
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolSearchCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeRequired(.execution)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeRequired(.execution)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, BetaToolSearchCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -283,46 +283,46 @@ public struct BetaToolSearchOutputFunctionToolParam: Codable {
         self.deferLoading = deferLoading
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue)
-            )
+        try validateLength("name", self.name, min: 1, max: 128)
+        try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue)
+        )
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaToolSearchOutputFunctionToolParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchOutputFunctionToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue)
-            )
-        if let value = self.allowedCallers {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        async = try container.sdkDecodeIfPresent(.async)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try validateLength("name", name, min: 1, max: 128)
+        try sdkValidatePattern("name", name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue)
+        )
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaToolSearchOutputFunctionToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaToolSearchOutputFunctionToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -392,26 +392,26 @@ public struct BetaToolSearchOutputItemParam: Codable {
         self.execution = execution
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        tools = try container.sdkDecodeRequired(.tools)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeIfPresent(.execution)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaToolSearchOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaToolSearchOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(tools, forKey: .tools)
@@ -439,16 +439,16 @@ public struct BetaToolChoiceCustom: Codable {
     public init(type: BetaToolChoiceCustomType, name: String) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceCustomType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolChoiceCustomType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceCustom {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolChoiceCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceCustomType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("type", type, BetaToolChoiceCustomType.allCases.map(\.rawValue))
     }
 }
 
@@ -465,15 +465,15 @@ public struct BetaToolChoiceTypes: Codable {
 
     public init(type: BetaToolChoiceTypesType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceTypesType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolChoiceTypesType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceTypes {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolChoiceTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceTypesType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaToolChoiceTypesType.allCases.map(\.rawValue))
     }
 }
 
@@ -505,30 +505,30 @@ public struct BetaToolSearchOutputNamespaceToolParam: Codable {
         self.name = name
         self.description = description
         self.tools = tools
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateItems("tools", self.tools, min: 1, max: nil)
     }
 }
 
-extension BetaToolSearchOutputNamespaceToolParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchOutputNamespaceToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("name", name, min: 1, max: nil)
+        try validateItems("tools", tools, min: 1, max: nil)
     }
 }
 
@@ -580,21 +580,21 @@ public struct BetaToolSearchOutput: Codable {
         self.status = status
         self.agent = agent
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolSearchOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolSearchOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeRequired(.execution)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, BetaToolSearchOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeRequired(.execution)
+        tools = try container.sdkDecodeRequired(.tools)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, BetaToolSearchOutputType.allCases.map(\.rawValue))
     }
 }

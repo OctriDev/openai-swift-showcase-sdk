@@ -13,8 +13,9 @@ public class ProjectGroupsNamespace {
         self.config = config
     }
 
-/// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous response,
-/// and set `limit` and `order` to control the page size and sort order.
+    /// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous
+    /// response,
+    /// and set `limit` and `order` to control the page size and sort order.
     ///
     /// Lists the groups that have access to a project.
     public func list(
@@ -24,7 +25,7 @@ public class ProjectGroupsNamespace {
         order: ListProjectGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectGroupListResource {
-        return try await ProjectGroupsMethods.listProjectGroups(
+        try await ProjectGroupsMethods.listProjectGroups(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -34,8 +35,9 @@ public class ProjectGroupsNamespace {
         )
     }
 
-/// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous response,
-/// and set `limit` and `order` to control the page size and sort order.
+    /// Lists the groups that have access to a project. Use `after` to continue from the last group in a previous
+    /// response,
+    /// and set `limit` and `order` to control the page size and sort order.
     ///
     /// Lists the groups that have access to a project.
     public func listPaginated(
@@ -45,7 +47,7 @@ public class ProjectGroupsNamespace {
         order: ListProjectGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ProjectGroup, Swift.Error> {
-        return ProjectGroupsMethods.listProjectGroupsPaginated(
+        ProjectGroupsMethods.listProjectGroupsPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -55,8 +57,9 @@ public class ProjectGroupsNamespace {
         )
     }
 
-/// Grants a group access to a project with a specified project role. Supply the group ID and role identifier to create
-/// the group’s project membership.
+    /// Grants a group access to a project with a specified project role. Supply the group ID and role identifier to
+    /// create
+    /// the group’s project membership.
     ///
     /// Grants a group access to a project.
     public func add(
@@ -65,7 +68,7 @@ public class ProjectGroupsNamespace {
         role: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectGroup {
-        return try await ProjectGroupsMethods.addProjectGroup(
+        try await ProjectGroupsMethods.addProjectGroup(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -74,8 +77,9 @@ public class ProjectGroupsNamespace {
         )
     }
 
-/// Retrieves a group's membership details for a project. Use `project_id` and `group_id` to identify the project and
-/// group, and `group_type` to select a group type; it defaults to `group` when omitted.
+    /// Retrieves a group's membership details for a project. Use `project_id` and `group_id` to identify the project
+    /// and
+    /// group, and `group_type` to select a group type; it defaults to `group` when omitted.
     ///
     /// Retrieves a project's group.
     public func retrieve(
@@ -84,7 +88,7 @@ public class ProjectGroupsNamespace {
         groupType: RetrieveProjectGroupGroupType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectGroup {
-        return try await ProjectGroupsMethods.retrieveProjectGroup(
+        try await ProjectGroupsMethods.retrieveProjectGroup(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -93,8 +97,9 @@ public class ProjectGroupsNamespace {
         )
     }
 
-/// Removes a group's access to a project. Use `project_id` and `group_id` to identify the project membership to revoke.
-/// The response confirms whether the membership was removed.
+    /// Removes a group's access to a project. Use `project_id` and `group_id` to identify the project membership to
+    /// revoke.
+    /// The response confirms whether the membership was removed.
     ///
     /// Revokes a group's access to a project.
     public func remove(
@@ -102,7 +107,7 @@ public class ProjectGroupsNamespace {
         groupId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectGroupDeletedResource {
-        return try await ProjectGroupsMethods.removeProjectGroup(
+        try await ProjectGroupsMethods.removeProjectGroup(
             config: config,
             projectId: projectId,
             groupId: groupId,

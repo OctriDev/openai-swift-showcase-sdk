@@ -47,24 +47,24 @@ public struct MCPListTools: Codable {
         self.tools = tools
         self.error = error
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, MCPListToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPListToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPListTools {
-    public init(from decoder: Decoder) throws {
+public extension MCPListTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.tools = try container.sdkDecodeRequired(.tools)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        tools = try container.sdkDecodeRequired(.tools)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum("type", self.type, MCPListToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, MCPListToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPListTools {
-    public func encode(to encoder: Encoder) throws {
+public extension MCPListTools {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -116,18 +116,18 @@ public struct MCPListToolsTool: Codable {
     }
 }
 
-extension MCPListToolsTool {
-    public init(from decoder: Decoder) throws {
+public extension MCPListToolsTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.inputSchema = try container.sdkDecodeRequired(.inputSchema)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
+        name = try container.sdkDecodeRequired(.name)
+        inputSchema = try container.sdkDecodeRequired(.inputSchema)
+        description = try container.sdkDecodeIfPresent(.description)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
     }
 }
 
-extension MCPListToolsTool {
-    public func encode(to encoder: Encoder) throws {
+public extension MCPListToolsTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(inputSchema, forKey: .inputSchema)

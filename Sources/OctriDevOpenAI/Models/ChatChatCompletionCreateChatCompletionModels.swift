@@ -15,18 +15,16 @@ public indirect enum ChatCompletionToolChoiceOption {
 }
 
 extension ChatCompletionToolChoiceOption: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -56,21 +54,23 @@ extension ChatCompletionToolChoiceOption: Codable {
 extension ChatCompletionToolChoiceOption {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "allowed_tools": return .chatCompletionAllowedToolsChoice(
-            try ChatCompletionAllowedToolsChoice(from: decoder)
-        )
-        case "function": return .chatCompletionNamedToolChoice(try ChatCompletionNamedToolChoice(from: decoder))
-        case "custom": return .chatCompletionNamedToolChoiceCustom(
-            try ChatCompletionNamedToolChoiceCustom(from: decoder)
-        )
-        default: return nil
+        case "allowed_tools": try .chatCompletionAllowedToolsChoice(
+                ChatCompletionAllowedToolsChoice(from: decoder)
+            )
+        case "function": try .chatCompletionNamedToolChoice(ChatCompletionNamedToolChoice(from: decoder))
+        case "custom": try .chatCompletionNamedToolChoiceCustom(
+                ChatCompletionNamedToolChoiceCustom(from: decoder)
+            )
+        default: nil
         }
     }
 }
 
 extension ChatCompletionToolChoiceOption {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         if let value = try? container.decode(ChatCompletionAllowedToolsChoice.self) {
             return .chatCompletionAllowedToolsChoice(value)
         }
@@ -80,7 +80,7 @@ extension ChatCompletionToolChoiceOption {
         if let value = try? container.decode(
             ChatCompletionNamedToolChoiceCustom.self
         ) {
-            return             .chatCompletionNamedToolChoiceCustom(value)
+            return .chatCompletionNamedToolChoiceCustom(value)
         }
         return nil
     }
@@ -115,12 +115,12 @@ public struct ChatCompletionFunctions: Codable {
     }
 }
 
-extension ChatCompletionFunctions {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionFunctions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
     }
 }
 
@@ -138,10 +138,10 @@ public struct ChatCompletionFunctionCallOption: Codable {
     }
 }
 
-extension ChatCompletionFunctionCallOption {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionFunctionCallOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -166,11 +166,11 @@ public struct ChatCompletionStreamResponseDeltaFunctionCall: Codable {
     }
 }
 
-extension ChatCompletionStreamResponseDeltaFunctionCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionStreamResponseDeltaFunctionCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -218,15 +218,15 @@ public struct ChatCompletionStreamResponseDelta: Codable {
     }
 }
 
-extension ChatCompletionStreamResponseDelta {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionStreamResponseDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.functionCall = try container.sdkDecodeIfPresent(.functionCall)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        content = try container.sdkDecodeIfPresent(.content)
+        functionCall = try container.sdkDecodeIfPresent(.functionCall)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        role = try container.sdkDecodeIfPresent(.role)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -258,13 +258,13 @@ public struct ChatCompletionStreamResponseDeltaAudio: Codable {
     }
 }
 
-extension ChatCompletionStreamResponseDeltaAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionStreamResponseDeltaAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.transcript = try container.sdkDecodeIfPresent(.transcript)
+        id = try container.sdkDecodeIfPresent(.id)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        data = try container.sdkDecodeIfPresent(.data)
+        transcript = try container.sdkDecodeIfPresent(.transcript)
     }
 }
 

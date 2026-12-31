@@ -13,9 +13,11 @@ public class AssistantsNamespace {
         self.config = config
     }
 
-/// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the list,
-/// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on a
-/// date not specified here.
+    /// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the
+    /// list,
+    /// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on
+    /// a
+    /// date not specified here.
     ///
     /// Returns a list of assistants.
     ///
@@ -27,7 +29,7 @@ public class AssistantsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAssistantsResponse {
-        return try await AssistantsMethods.listAssistants(
+        try await AssistantsMethods.listAssistants(
             config: config,
             limit: limit,
             order: order,
@@ -37,9 +39,11 @@ public class AssistantsNamespace {
         )
     }
 
-/// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the list,
-/// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on a
-/// date not specified here.
+    /// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the
+    /// list,
+    /// and `limit` and `order` to control page size and sorting. This operation is closing down and will be removed on
+    /// a
+    /// date not specified here.
     ///
     /// Returns a list of assistants.
     ///
@@ -51,7 +55,7 @@ public class AssistantsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AssistantObject, Swift.Error> {
-        return AssistantsMethods.listAssistantsPaginated(
+        AssistantsMethods.listAssistantsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -61,9 +65,9 @@ public class AssistantsNamespace {
         )
     }
 
-/// Creates an assistant configuration with a model and optional instructions, tools, and response settings. Supply
-/// `model` and add only the configuration fields you need; numeric sampling settings and text lengths have schema
-/// limits. This operation is closing down and will be removed on a date not specified here.
+    /// Creates an assistant configuration with a model and optional instructions, tools, and response settings. Supply
+    /// `model` and add only the configuration fields you need; numeric sampling settings and text lengths have schema
+    /// limits. This operation is closing down and will be removed on a date not specified here.
     ///
     /// Create an assistant with a model and instructions.
     ///
@@ -72,31 +76,33 @@ public class AssistantsNamespace {
         options: AssistantsMethods.CreateAssistantOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssistantObject {
-        return try await AssistantsMethods.createAssistant(
+        try await AssistantsMethods.createAssistant(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves an assistant configuration by its identifier. Use `assistant_id` to select the assistant whose model,
-/// instructions, tools, and other settings you need to inspect. This operation is closing down and will be removed on a
-/// date not specified here.
+    /// Retrieves an assistant configuration by its identifier. Use `assistant_id` to select the assistant whose model,
+    /// instructions, tools, and other settings you need to inspect. This operation is closing down and will be removed
+    /// on a
+    /// date not specified here.
     ///
     /// Retrieves an assistant.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func get(assistantId: String, requestOptions: RequestOptions? = nil) async throws -> AssistantObject {
-        return try await AssistantsMethods.getAssistant(
+        try await AssistantsMethods.getAssistant(
             config: config,
             assistantId: assistantId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an assistant's model, instructions, tools, or other configuration. Supply only the fields you want to
-/// change; fields not included in the request are not specified for update. This operation is closing down and will be
-/// removed on a date not specified here.
+    /// Updates an assistant's model, instructions, tools, or other configuration. Supply only the fields you want to
+    /// change; fields not included in the request are not specified for update. This operation is closing down and will
+    /// be
+    /// removed on a date not specified here.
     ///
     /// Modifies an assistant.
     ///
@@ -105,16 +111,17 @@ public class AssistantsNamespace {
         options: AssistantsMethods.ModifyAssistantOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssistantObject {
-        return try await AssistantsMethods.modifyAssistant(
+        try await AssistantsMethods.modifyAssistant(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an assistant configuration identified by `assistant_id`. Use this operation when the assistant is no longer
-/// needed; the response confirms the deletion. This operation is closing down and will be removed on a date not
-/// specified here.
+    /// Deletes an assistant configuration identified by `assistant_id`. Use this operation when the assistant is no
+    /// longer
+    /// needed; the response confirms the deletion. This operation is closing down and will be removed on a date not
+    /// specified here.
     ///
     /// Delete an assistant.
     ///
@@ -123,7 +130,7 @@ public class AssistantsNamespace {
         assistantId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAssistantResponse {
-        return try await AssistantsMethods.deleteAssistant(
+        try await AssistantsMethods.deleteAssistant(
             config: config,
             assistantId: assistantId,
             requestOptions: requestOptions

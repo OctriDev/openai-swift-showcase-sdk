@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists immutable artifacts published by completed hosted session turns. See session artifacts.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension AgentsMethods {
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - environmentId: Restrict the listing to artifacts produced by this
     ///     environment.
-    public static func listAgentSessionArtifacts(
+    static func listAgentSessionArtifacts(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -27,18 +27,18 @@ extension AgentsMethods {
         environmentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionArtifactListResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
-        if let environmentId = environmentId {
-            try validateLength("environment_id", environmentId, min: 0, max: 1048576)
+        if let environmentId {
+            try validateLength("environment_id", environmentId, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<SessionArtifactListResource> = try await sdkRequest(
@@ -61,8 +61,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension AgentsMethods {
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - environmentId: Restrict the listing to artifacts produced by this
     ///     environment.
-    public static func listAgentSessionArtifactsPaginated(
+    static func listAgentSessionArtifactsPaginated(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -98,13 +99,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListAgentSessionArtifactsPage {
+    struct ListAgentSessionArtifactsPage {
         public let data: SessionArtifactListResource
         public let items: [SessionArtifactResource]
         public let hasMore: Bool
     }
 
-    public static func listAgentSessionArtifactsPages(
+    static func listAgentSessionArtifactsPages(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -113,7 +114,7 @@ extension AgentsMethods {
         environmentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAgentSessionArtifactsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAgentSessionArtifacts(
@@ -126,13 +127,19 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListAgentSessionArtifactsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

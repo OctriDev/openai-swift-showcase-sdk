@@ -13,7 +13,7 @@ public class VideosNamespace {
         self.config = config
     }
 
-/// Create a new video generation job from a prompt and optional reference assets.
+    /// Create a new video generation job from a prompt and optional reference assets.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func create(
@@ -21,7 +21,7 @@ public class VideosNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoResource {
-        return try await VideosMethods.createVideo(
+        try await VideosMethods.createVideo(
             config: config,
             body: body,
             contentType: contentType,
@@ -29,7 +29,7 @@ public class VideosNamespace {
         )
     }
 
-/// List recently generated videos for the current project.
+    /// List recently generated videos for the current project.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func list(
@@ -38,7 +38,7 @@ public class VideosNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoListResource {
-        return try await VideosMethods.listVideos(
+        try await VideosMethods.listVideos(
             config: config,
             limit: limit,
             order: order,
@@ -47,7 +47,7 @@ public class VideosNamespace {
         )
     }
 
-/// List recently generated videos for the current project.
+    /// List recently generated videos for the current project.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func listPaginated(
@@ -56,7 +56,7 @@ public class VideosNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VideoResource, Swift.Error> {
-        return VideosMethods.listVideosPaginated(
+        VideosMethods.listVideosPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -65,8 +65,9 @@ public class VideosNamespace {
         )
     }
 
-/// Creates a character from an uploaded video. Send the video in `video` and provide a `name` of 1 to 80 characters.
-/// This operation is closing down and will be removed on a date not specified in the API definition.
+    /// Creates a character from an uploaded video. Send the video in `video` and provide a `name` of 1 to 80
+    /// characters.
+    /// This operation is closing down and will be removed on a date not specified in the API definition.
     ///
     /// Create a character from an uploaded video.
     ///
@@ -76,7 +77,7 @@ public class VideosNamespace {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoCharacterResource {
-        return try await VideosMethods.createVideoCharacter(
+        try await VideosMethods.createVideoCharacter(
             config: config,
             video: video,
             name: name,
@@ -84,8 +85,9 @@ public class VideosNamespace {
         )
     }
 
-/// Retrieves metadata for a video character. Use `character_id` to identify the character whose details you need. This
-/// operation is closing down and will be removed on a date not specified in the API definition.
+    /// Retrieves metadata for a video character. Use `character_id` to identify the character whose details you need.
+    /// This
+    /// operation is closing down and will be removed on a date not specified in the API definition.
     ///
     /// Fetch a character.
     ///
@@ -94,14 +96,14 @@ public class VideosNamespace {
         characterId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoCharacterResource {
-        return try await VideosMethods.getVideoCharacter(
+        try await VideosMethods.getVideoCharacter(
             config: config,
             characterId: characterId,
             requestOptions: requestOptions
         )
     }
 
-/// Create a new video generation job by editing a source video or existing generated video.
+    /// Create a new video generation job by editing a source video or existing generated video.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func createEdit(
@@ -109,7 +111,7 @@ public class VideosNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoResource {
-        return try await VideosMethods.createVideoEdit(
+        try await VideosMethods.createVideoEdit(
             config: config,
             body: body,
             contentType: contentType,
@@ -117,9 +119,11 @@ public class VideosNamespace {
         )
     }
 
-/// Creates an extension of a completed video and returns a video generation job. Provide the source video, an updated
-/// `prompt`, and `seconds` set to an accepted duration. This operation is closing down and will be removed on a date
-/// not specified in the API definition.
+    /// Creates an extension of a completed video and returns a video generation job. Provide the source video, an
+    /// updated
+    /// `prompt`, and `seconds` set to an accepted duration. This operation is closing down and will be removed on a
+    /// date
+    /// not specified in the API definition.
     ///
     /// Create an extension of a completed video.
     ///
@@ -129,7 +133,7 @@ public class VideosNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoResource {
-        return try await VideosMethods.createVideoExtend(
+        try await VideosMethods.createVideoExtend(
             config: config,
             body: body,
             contentType: contentType,
@@ -137,35 +141,37 @@ public class VideosNamespace {
         )
     }
 
-/// Retrieves the latest metadata for a generated video. Use `video_id` to identify the video job and check its current
-/// status, progress, and other job details.
+    /// Retrieves the latest metadata for a generated video. Use `video_id` to identify the video job and check its
+    /// current
+    /// status, progress, and other job details.
     ///
     /// Fetch the latest metadata for a generated video.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func get(videoId: String, requestOptions: RequestOptions? = nil) async throws -> VideoResource {
-        return try await VideosMethods.getVideo(config: config, videoId: videoId, requestOptions: requestOptions)
+        try await VideosMethods.getVideo(config: config, videoId: videoId, requestOptions: requestOptions)
     }
 }
 
-extension VideosNamespace {
-/// Permanently delete a completed or failed video and its stored assets.
+public extension VideosNamespace {
+    /// Permanently delete a completed or failed video and its stored assets.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func delete(videoId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedVideoResource {
-        return try await VideosMethods.deleteVideo(config: config, videoId: videoId, requestOptions: requestOptions)
+    func delete(videoId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedVideoResource {
+        try await VideosMethods.deleteVideo(config: config, videoId: videoId, requestOptions: requestOptions)
     }
 
-/// Download the generated video bytes or a derived preview asset. Streams the rendered video content for the specified
-/// video job.
+    /// Download the generated video bytes or a derived preview asset. Streams the rendered video content for the
+    /// specified
+    /// video job.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func retrieveContent(
+    func retrieveContent(
         videoId: String,
         variant: VideoContentVariant? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await VideosMethods.retrieveVideoContent(
+        try await VideosMethods.retrieveVideoContent(
             config: config,
             videoId: videoId,
             variant: variant,
@@ -173,16 +179,16 @@ extension VideosNamespace {
         )
     }
 
-/// Create a remix of a completed video using a refreshed prompt.
+    /// Create a remix of a completed video using a refreshed prompt.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func createRemix(
+    func createRemix(
         videoId: String,
         prompt: String,
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoResource {
-        return try await VideosMethods.createVideoRemix(
+        try await VideosMethods.createVideoRemix(
             config: config,
             videoId: videoId,
             prompt: prompt,

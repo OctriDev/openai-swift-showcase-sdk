@@ -23,11 +23,11 @@ public struct ThreadObjectToolResourcesCodeInterpreter: Codable {
     }
 }
 
-extension ThreadObjectToolResourcesCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension ThreadObjectToolResourcesCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 20)
         }
     }
@@ -52,17 +52,17 @@ public struct ThreadStreamEvent: Codable {
         self.event = event
         self.data = data
         self.enabled = enabled
-            try sdkValidateRawEnum("event", self.event, ThreadStreamEventEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, ThreadStreamEventEvent.allCases.map(\.rawValue))
     }
 }
 
-extension ThreadStreamEvent {
-    public init(from decoder: Decoder) throws {
+public extension ThreadStreamEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum("event", self.event, ThreadStreamEventEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum("event", event, ThreadStreamEventEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -108,14 +108,14 @@ public struct ThreadObject: Codable, SdkResource {
     }
 }
 
-extension ThreadObject {
-    public init(from decoder: Decoder) throws {
+public extension ThreadObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.toolResources = try container.sdkDecodeIfPresent(.toolResources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        toolResources = try container.sdkDecodeIfPresent(.toolResources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -142,11 +142,11 @@ public struct ThreadObjectToolResources: Codable {
     }
 }
 
-extension ThreadObjectToolResources {
-    public init(from decoder: Decoder) throws {
+public extension ThreadObjectToolResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
     }
 }
 
@@ -167,11 +167,11 @@ public struct ThreadObjectToolResourcesFileSearch: Codable {
     }
 }
 
-extension ThreadObjectToolResourcesFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension ThreadObjectToolResourcesFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
-        if let value = self.vectorStoreIds {
+        vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
+        if let value = vectorStoreIds {
             try validateItems("vector_store_ids", value, min: nil, max: 1)
         }
     }

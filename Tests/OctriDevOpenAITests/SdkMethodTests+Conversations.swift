@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConversation")
         let actual = try await client.conversations.create(
-                    metadata: example.argument("metadata"),
-                    items: example.argument("items")
-                )
+            metadata: example.argument("metadata"),
+            items: example.argument("items")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createConversation", "400")
         await example.expectError(400) {
-        try await client.conversations.create(
-                    metadata: example.argument("metadata"),
-                    items: example.argument("items")
-                )
+            try await client.conversations.create(
+                metadata: example.argument("metadata"),
+                items: example.argument("items")
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConversationItems")
         let actual = try await client.conversations.createItems(
-                    conversationId: "conv_123",
-                    items: example.argument("items"),
-                    include: example.argument("include")
-                )
+            conversationId: "conv_123",
+            items: example.argument("items"),
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createConversationItems", "400")
         await example.expectError(400) {
-        try await client.conversations.createItems(
-                    conversationId: "conv_123",
-                    items: example.argument("items"),
-                    include: example.argument("include")
-                )
+            try await client.conversations.createItems(
+                conversationId: "conv_123",
+                items: example.argument("items"),
+                include: example.argument("include")
+            )
         }
     }
 
@@ -54,8 +54,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteConversation")
         let actual = try await client.conversations.delete(
-                    conversationId: "conv_123"
-                )
+            conversationId: "conv_123"
+        )
         try example.expect(actual)
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteConversation", "404")
         await example.expectError(404) {
-        try await client.conversations.delete(
-                    conversationId: "conv_123"
-                )
+            try await client.conversations.delete(
+                conversationId: "conv_123"
+            )
         }
     }
 
@@ -73,9 +73,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteConversationItem")
         let actual = try await client.conversations.deleteItem(
-                    conversationId: "conv_123",
-                    itemId: "msg_abc"
-                )
+            conversationId: "conv_123",
+            itemId: "msg_abc"
+        )
         try example.expect(actual)
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteConversationItem", "400")
         await example.expectError(400) {
-        try await client.conversations.deleteItem(
-                    conversationId: "conv_123",
-                    itemId: "msg_abc"
-                )
+            try await client.conversations.deleteItem(
+                conversationId: "conv_123",
+                itemId: "msg_abc"
+            )
         }
     }
 
@@ -94,8 +94,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConversation")
         let actual = try await client.conversations.get(
-                    conversationId: "conv_123"
-                )
+            conversationId: "conv_123"
+        )
         try example.expect(actual)
     }
 
@@ -103,9 +103,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getConversation", "404")
         await example.expectError(404) {
-        try await client.conversations.get(
-                    conversationId: "conv_123"
-                )
+            try await client.conversations.get(
+                conversationId: "conv_123"
+            )
         }
     }
 
@@ -113,10 +113,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConversationItem")
         let actual = try await client.conversations.getItem(
-                    conversationId: "conv_123",
-                    itemId: "msg_abc",
-                    include: example.argument("include")
-                )
+            conversationId: "conv_123",
+            itemId: "msg_abc",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -124,11 +124,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getConversationItem", "404")
         await example.expectError(404) {
-        try await client.conversations.getItem(
-                    conversationId: "conv_123",
-                    itemId: "msg_abc",
-                    include: example.argument("include")
-                )
+            try await client.conversations.getItem(
+                conversationId: "conv_123",
+                itemId: "msg_abc",
+                include: example.argument("include")
+            )
         }
     }
 
@@ -136,12 +136,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConversationItems")
         let actual = try await client.conversations.listItems(
-                    conversationId: "conv_123",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include")
-                )
+            conversationId: "conv_123",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -149,13 +149,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listConversationItems", "400")
         await example.expectError(400) {
-        try await client.conversations.listItems(
-                    conversationId: "conv_123",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include")
-                )
+            try await client.conversations.listItems(
+                conversationId: "conv_123",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                include: example.argument("include")
+            )
         }
     }
 
@@ -163,9 +163,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConversation")
         let actual = try await client.conversations.update(
-                    conversationId: "conv_123",
-                    metadata: example.argument("metadata")
-                )
+            conversationId: "conv_123",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -173,10 +173,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateConversation", "400")
         await example.expectError(400) {
-        try await client.conversations.update(
-                    conversationId: "conv_123",
-                    metadata: example.argument("metadata")
-                )
+            try await client.conversations.update(
+                conversationId: "conv_123",
+                metadata: example.argument("metadata")
+            )
         }
     }
 }

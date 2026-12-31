@@ -19,10 +19,10 @@ public struct SafetyCaseNotice: Codable {
     }
 }
 
-extension SafetyCaseNotice {
-    public init(from decoder: Decoder) throws {
+public extension SafetyCaseNotice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -68,14 +68,14 @@ public struct SafetyCaseResource: Codable, SdkResource {
     }
 }
 
-extension SafetyCaseResource {
-    public init(from decoder: Decoder) throws {
+public extension SafetyCaseResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.entityIdentifier = try container.sdkDecodeRequired(.entityIdentifier)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        entityIdentifier = try container.sdkDecodeRequired(.entityIdentifier)
+        reason = try container.sdkDecodeIfPresent(.reason)
         self.notice = try container.sdkDecodeRequired(.notice)
     }
 }

@@ -20,16 +20,16 @@ public struct LiveFunctionToolChoiceParam: Codable {
     public init(type: LiveFunctionToolChoiceParamType, name: String) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, LiveFunctionToolChoiceParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveFunctionToolChoiceParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveFunctionToolChoiceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveFunctionToolChoiceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("type", self.type, LiveFunctionToolChoiceParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("type", type, LiveFunctionToolChoiceParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -77,24 +77,24 @@ public struct LiveFunctionToolInputParam: Codable {
         self.parameters = parameters
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveFunctionToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveFunctionToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveFunctionToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveFunctionToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("type", self.type, LiveFunctionToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("type", type, LiveFunctionToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveFunctionToolInputParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveFunctionToolInputParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)

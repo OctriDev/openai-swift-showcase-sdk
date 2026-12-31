@@ -66,10 +66,10 @@ public struct SessionAgentConfigParam: Codable {
         self.tools = tools
         self.clear = clear
         if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
         if let value = self.instructions {
-            try validateLength("instructions", value, min: 0, max: 1048576)
+            try validateLength("instructions", value, min: 0, max: 1_048_576)
         }
         if let value = self.tools {
             try validateItems("tools", value, min: 0, max: 16384)
@@ -77,30 +77,30 @@ public struct SessionAgentConfigParam: Codable {
     }
 }
 
-extension SessionAgentConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension SessionAgentConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        text = try container.sdkDecodeIfPresent(.text)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        if let value = model {
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
-        if let value = self.instructions {
-            try validateLength("instructions", value, min: 0, max: 1048576)
+        if let value = instructions {
+            try validateLength("instructions", value, min: 0, max: 1_048_576)
         }
-        if let value = self.tools {
+        if let value = tools {
             try validateItems("tools", value, min: 0, max: 16384)
         }
     }
 }
 
-extension SessionAgentConfigParam {
-    public func encode(to encoder: Encoder) throws {
+public extension SessionAgentConfigParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(reasoning, forKey: .reasoning)
@@ -167,38 +167,38 @@ public struct SessionAgentResource: Codable {
         self.instructions = instructions
         self.tools = tools
         self.multiAgent = multiAgent
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateLength("model", self.model, min: 0, max: nil)
+        try validateLength("model", self.model, min: 0, max: nil)
         if let value = self.instructions {
             try validateLength("instructions", value, min: 0, max: nil)
         }
-            try validateItems("tools", self.tools, min: 0, max: 2000)
+        try validateItems("tools", self.tools, min: 0, max: 2000)
     }
 }
 
-extension SessionAgentResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionAgentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.reasoning = try container.sdkDecodeRequired(.reasoning)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.serviceTier = try container.sdkDecodeRequired(.serviceTier)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.multiAgent = try container.sdkDecodeRequired(.multiAgent)
-            try validateLength("id", self.id, min: 0, max: nil)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        model = try container.sdkDecodeRequired(.model)
+        reasoning = try container.sdkDecodeRequired(.reasoning)
+        text = try container.sdkDecodeRequired(.text)
+        serviceTier = try container.sdkDecodeRequired(.serviceTier)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tools = try container.sdkDecodeRequired(.tools)
+        multiAgent = try container.sdkDecodeRequired(.multiAgent)
+        try validateLength("id", id, min: 0, max: nil)
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateLength("model", self.model, min: 0, max: nil)
-        if let value = self.instructions {
+        try validateLength("model", model, min: 0, max: nil)
+        if let value = instructions {
             try validateLength("instructions", value, min: 0, max: nil)
         }
-            try validateItems("tools", self.tools, min: 0, max: 2000)
+        try validateItems("tools", tools, min: 0, max: 2000)
     }
 }

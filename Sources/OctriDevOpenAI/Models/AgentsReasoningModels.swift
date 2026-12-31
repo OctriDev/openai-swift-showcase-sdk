@@ -38,25 +38,25 @@ public struct ReasoningItemResource: Codable {
         self.turnId = turnId
         self.summary = summary
         self.status = status
-            try sdkValidateRawEnum("type", self.type, ReasoningItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("summary", self.summary, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, ReasoningItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateItems("summary", self.summary, min: 0, max: 2000)
     }
 }
 
-extension ReasoningItemResource {
-    public init(from decoder: Decoder) throws {
+public extension ReasoningItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, ReasoningItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("summary", self.summary, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        summary = try container.sdkDecodeRequired(.summary)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, ReasoningItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateItems("summary", summary, min: 0, max: 2000)
     }
 }
 
@@ -78,11 +78,11 @@ public struct ReasoningResource: Codable {
     }
 }
 
-extension ReasoningResource {
-    public init(from decoder: Decoder) throws {
+public extension ReasoningResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        summary = try container.sdkDecodeIfPresent(.summary)
     }
 }
 
@@ -117,16 +117,16 @@ public struct ReasoningParam: Codable {
     }
 }
 
-extension ReasoningParam {
-    public init(from decoder: Decoder) throws {
+public extension ReasoningParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        summary = try container.sdkDecodeIfPresent(.summary)
     }
 }
 
-extension ReasoningParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ReasoningParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try container.encodeIfPresent(summary, forKey: .summary)

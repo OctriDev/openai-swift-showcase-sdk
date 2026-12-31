@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Deletes a skill by its identifier. Use `skill_id` to select the skill to remove. The response confirms whether
     /// the skill was deleted and includes its identifier.
     ///
@@ -15,7 +15,7 @@ extension SkillsMethods {
     ///
     /// - Parameters:
     ///   - skillId: The identifier of the skill to delete.
-    public static func deleteSkill(
+    static func deleteSkill(
         config: ClientConfig,
         skillId: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension SkillsMethods {
     ///
     /// - Parameters:
     ///   - skillId: The identifier of the skill to retrieve.
-    public static func getSkill(
+    static func getSkill(
         config: ClientConfig,
         skillId: String,
         requestOptions: RequestOptions? = nil

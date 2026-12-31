@@ -60,7 +60,7 @@ public struct CreateAssistantRequestModel: SdkOpenEnum {
 public enum CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType: String,
     CaseIterable,
     Codable {
-    case `static` = "static"
+    case `static`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

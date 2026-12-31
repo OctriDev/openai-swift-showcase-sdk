@@ -20,7 +20,6 @@ public indirect enum ComputerAction {
 }
 
 extension ComputerAction: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -55,16 +54,16 @@ extension ComputerAction: Codable {
 extension ComputerAction {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "click": return .clickParam(try ClickParam(from: decoder))
-        case "double_click": return .doubleClickAction(try DoubleClickAction(from: decoder))
-        case "drag": return .dragParam(try DragParam(from: decoder))
-        case "keypress": return .keyPressAction(try KeyPressAction(from: decoder))
-        case "move": return .moveParam(try MoveParam(from: decoder))
-        case "screenshot": return .screenshotParam(try ScreenshotParam(from: decoder))
-        case "scroll": return .scrollParam(try ScrollParam(from: decoder))
-        case "type": return .typeParam(try TypeParam(from: decoder))
-        case "wait": return .waitParam(try WaitParam(from: decoder))
-        default: return nil
+        case "click": try .clickParam(ClickParam(from: decoder))
+        case "double_click": try .doubleClickAction(DoubleClickAction(from: decoder))
+        case "drag": try .dragParam(DragParam(from: decoder))
+        case "keypress": try .keyPressAction(KeyPressAction(from: decoder))
+        case "move": try .moveParam(MoveParam(from: decoder))
+        case "screenshot": try .screenshotParam(ScreenshotParam(from: decoder))
+        case "scroll": try .scrollParam(ScrollParam(from: decoder))
+        case "type": try .typeParam(TypeParam(from: decoder))
+        case "wait": try .waitParam(WaitParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -106,19 +105,19 @@ public struct ComputerScreenshotContent: Codable {
         self.fileId = fileId
         self.detail = detail
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum("type", self.type, ComputerScreenshotContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerScreenshotContentType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerScreenshotContent {
-    public init(from decoder: Decoder) throws {
+public extension ComputerScreenshotContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.detail = try container.sdkDecodeRequired(.detail)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, ComputerScreenshotContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        detail = try container.sdkDecodeRequired(.detail)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, ComputerScreenshotContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -167,21 +166,21 @@ public struct ComputerToolCall: Codable {
         self.status = status
         self.action = action
         self.actions = actions
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ComputerToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.pendingSafetyChecks = try container.sdkDecodeRequired(.pendingSafetyChecks)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        pendingSafetyChecks = try container.sdkDecodeRequired(.pendingSafetyChecks)
+        status = try container.sdkDecodeRequired(.status)
+        action = try container.sdkDecodeIfPresent(.action)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        try sdkValidateRawEnum("type", type, ComputerToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -210,13 +209,13 @@ public struct ComputerScreenshotImage: Codable {
     }
 }
 
-extension ComputerScreenshotImage {
-    public init(from decoder: Decoder) throws {
+public extension ComputerScreenshotImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }
@@ -261,20 +260,20 @@ public struct ComputerToolCallOutput: Codable {
         self.id = id
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.status = status
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension ComputerToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, ComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -327,27 +326,27 @@ public struct ComputerCallOutputItemParam: Codable {
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.status = status
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, ComputerCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, ComputerCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ComputerCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, ComputerCallOutputItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, ComputerCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -403,21 +402,21 @@ public struct ComputerToolCallOutputResource: Codable {
         self.status = status
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerToolCallOutputResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerToolCallOutputResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, ComputerToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        status = try container.sdkDecodeRequired(.status)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, ComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -452,17 +451,17 @@ public struct ComputerCallSafetyCheckParam: Codable {
     }
 }
 
-extension ComputerCallSafetyCheckParam {
-    public init(from decoder: Decoder) throws {
+public extension ComputerCallSafetyCheckParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        id = try container.sdkDecodeRequired(.id)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
-extension ComputerCallSafetyCheckParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerCallSafetyCheckParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(code, forKey: .code)
@@ -499,18 +498,18 @@ public struct ComputerUsePreviewTool: Codable {
         self.environment = environment
         self.displayWidth = displayWidth
         self.displayHeight = displayHeight
-            try sdkValidateRawEnum("type", self.type, ComputerUsePreviewToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerUsePreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerUsePreviewTool {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUsePreviewTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.displayWidth = try container.sdkDecodeRequired(.displayWidth)
-        self.displayHeight = try container.sdkDecodeRequired(.displayHeight)
-            try sdkValidateRawEnum("type", self.type, ComputerUsePreviewToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        environment = try container.sdkDecodeRequired(.environment)
+        displayWidth = try container.sdkDecodeRequired(.displayWidth)
+        displayHeight = try container.sdkDecodeRequired(.displayHeight)
+        try sdkValidateRawEnum("type", type, ComputerUsePreviewToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -525,15 +524,15 @@ public struct ComputerTool: Codable {
 
     public init(type: ComputerToolType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ComputerToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComputerToolType.allCases.map(\.rawValue))
     }
 }
 
-extension ComputerTool {
-    public init(from decoder: Decoder) throws {
+public extension ComputerTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ComputerToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ComputerToolType.allCases.map(\.rawValue))
     }
 }
 

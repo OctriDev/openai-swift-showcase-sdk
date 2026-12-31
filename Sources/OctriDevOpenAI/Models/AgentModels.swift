@@ -16,14 +16,14 @@ public struct AgentEnvironmentEvent: Codable {
 
     public init(id: String) throws {
         self.id = id
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension AgentEnvironmentEvent {
-    public init(from decoder: Decoder) throws {
+public extension AgentEnvironmentEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }

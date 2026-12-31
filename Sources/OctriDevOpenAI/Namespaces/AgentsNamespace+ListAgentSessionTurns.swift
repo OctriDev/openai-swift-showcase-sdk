@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
-/// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session turns.
-    public func listSessionTurns(
+public extension AgentsNamespace {
+    /// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session
+    /// turns.
+    func listSessionTurns(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionTurnListResource {
-        return try await AgentsMethods.listAgentSessionTurns(
+        try await AgentsMethods.listAgentSessionTurns(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -26,15 +27,16 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session turns.
-    public func listSessionTurnsPaginated(
+    /// Lists turns by creation time and turn ID. The after cursor is exclusive in the selected order. See session
+    /// turns.
+    func listSessionTurnsPaginated(
         sessionId: String,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TurnResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionTurnsPaginated(
+        AgentsMethods.listAgentSessionTurnsPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -44,14 +46,14 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
-/// session. See session turns.
-    public func retrieveSessionTurn(
+    /// Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
+    /// session. See session turns.
+    func retrieveSessionTurn(
         sessionId: String,
         turnId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TurnResource {
-        return try await AgentsMethods.retrieveAgentSessionTurn(
+        try await AgentsMethods.retrieveAgentSessionTurn(
             config: config,
             sessionId: sessionId,
             turnId: turnId,
@@ -59,9 +61,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
-/// output.
-    public func listSessionTurnItems(
+    /// Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
+    /// output.
+    func listSessionTurnItems(
         sessionId: String,
         turnId: String,
         limit: Int? = nil,
@@ -69,7 +71,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionItemListResource {
-        return try await AgentsMethods.listAgentSessionTurnItems(
+        try await AgentsMethods.listAgentSessionTurnItems(
             config: config,
             sessionId: sessionId,
             turnId: turnId,
@@ -80,9 +82,9 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
-/// output.
-    public func listSessionTurnItemsPaginated(
+    /// Lists items belonging to one root-agent turn, including its interactions with subagents. See inspecting agent
+    /// output.
+    func listSessionTurnItemsPaginated(
         sessionId: String,
         turnId: String,
         limit: Int? = nil,
@@ -90,7 +92,7 @@ extension AgentsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTurnItemResource, Swift.Error> {
-        return AgentsMethods.listAgentSessionTurnItemsPaginated(
+        AgentsMethods.listAgentSessionTurnItemsPaginated(
             config: config,
             sessionId: sessionId,
             turnId: turnId,

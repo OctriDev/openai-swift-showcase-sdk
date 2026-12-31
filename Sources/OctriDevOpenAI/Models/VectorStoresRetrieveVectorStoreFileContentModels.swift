@@ -37,13 +37,13 @@ public struct VectorStoreFileContentResponse: Codable, SdkResource {
     }
 }
 
-extension VectorStoreFileContentResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileContentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -65,11 +65,11 @@ public struct VectorStoreFileContentResponseDataItem: Codable {
     }
 }
 
-extension VectorStoreFileContentResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension VectorStoreFileContentResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 

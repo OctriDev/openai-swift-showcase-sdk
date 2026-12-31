@@ -27,12 +27,12 @@ public struct LiveLocalSkillParam: Codable {
     }
 }
 
-extension LiveLocalSkillParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveLocalSkillParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.path = try container.sdkDecodeRequired(.path)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 
@@ -63,27 +63,27 @@ public struct LiveLocalEnvironmentParam: Codable {
         self.type = type
         self.skills = skills
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveLocalEnvironmentParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveLocalEnvironmentParamType.allCases.map(\.rawValue))
         if let value = self.skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension LiveLocalEnvironmentParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveLocalEnvironmentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum("type", self.type, LiveLocalEnvironmentParamType.allCases.map(\.rawValue))
-        if let value = self.skills {
+        type = try container.sdkDecodeRequired(.type)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum("type", type, LiveLocalEnvironmentParamType.allCases.map(\.rawValue))
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension LiveLocalEnvironmentParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveLocalEnvironmentParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(skills, forKey: .skills)

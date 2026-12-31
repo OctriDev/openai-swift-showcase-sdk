@@ -13,8 +13,9 @@ public class ProjectsNamespace {
         self.config = config
     }
 
-/// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after` to
-/// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
+    /// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after`
+    /// to
+    /// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
     ///
     /// Returns a list of projects.
     public func list(
@@ -23,7 +24,7 @@ public class ProjectsNamespace {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectListResponse {
-        return try await ProjectsMethods.listProjects(
+        try await ProjectsMethods.listProjects(
             config: config,
             limit: limit,
             after: after,
@@ -32,8 +33,9 @@ public class ProjectsNamespace {
         )
     }
 
-/// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after` to
-/// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
+    /// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after`
+    /// to
+    /// control and continue through the results. The response includes a `has_more` flag and cursor IDs for pagination.
     ///
     /// Returns a list of projects.
     public func listPaginated(
@@ -42,7 +44,7 @@ public class ProjectsNamespace {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Project, Swift.Error> {
-        return ProjectsMethods.listProjectsPaginated(
+        ProjectsMethods.listProjectsPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -51,7 +53,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
+    /// Create a new project in the organization. Projects can be created and archived, but cannot be deleted.
     public func create(
         name: String,
         geography: String? = nil,
@@ -59,7 +61,7 @@ public class ProjectsNamespace {
         externalKeyId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Project {
-        return try await ProjectsMethods.createProject(
+        try await ProjectsMethods.createProject(
             config: config,
             name: name,
             geography: geography,
@@ -69,21 +71,21 @@ public class ProjectsNamespace {
         )
     }
 
-/// Retrieves a project in the organization by its identifier. Use `project_id` to select the project whose name,
-/// status, and residency configuration you need to inspect.
+    /// Retrieves a project in the organization by its identifier. Use `project_id` to select the project whose name,
+    /// status, and residency configuration you need to inspect.
     ///
     /// Retrieves a project.
     public func retrieve(projectId: String, requestOptions: RequestOptions? = nil) async throws -> Project {
-        return try await ProjectsMethods.retrieveProject(
+        try await ProjectsMethods.retrieveProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates a project in the organization. Supply any of `name`, `external_key_id`, or `geography` to change the
-/// corresponding project value; omitted fields are not specified for update. The `geography` field is retained for
-/// backward compatibility, while data residency is configured with `residency` when creating a project.
+    /// Updates a project in the organization. Supply any of `name`, `external_key_id`, or `geography` to change the
+    /// corresponding project value; omitted fields are not specified for update. The `geography` field is retained for
+    /// backward compatibility, while data residency is configured with `residency` when creating a project.
     ///
     /// Modifies a project in the organization.
     public func modify(
@@ -93,7 +95,7 @@ public class ProjectsNamespace {
         geography: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Project {
-        return try await ProjectsMethods.modifyProject(
+        try await ProjectsMethods.modifyProject(
             config: config,
             projectId: projectId,
             name: name,

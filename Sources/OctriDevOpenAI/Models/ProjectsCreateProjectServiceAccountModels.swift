@@ -48,15 +48,15 @@ public struct ProjectServiceAccountCreateResponse: Codable, SdkResource {
     }
 }
 
-extension ProjectServiceAccountCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectServiceAccountCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        role = try container.sdkDecodeRequired(.role)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
     }
 }
 
@@ -99,17 +99,17 @@ public struct ProjectServiceAccountCreateRequest: Codable {
     }
 }
 
-extension ProjectServiceAccountCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectServiceAccountCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createServiceAccountOnly = try container.sdkDecodeIfPresent(.createServiceAccountOnly)
-        self.expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
+        name = try container.sdkDecodeRequired(.name)
+        createServiceAccountOnly = try container.sdkDecodeIfPresent(.createServiceAccountOnly)
+        expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
     }
 }
 
-extension ProjectServiceAccountCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectServiceAccountCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(createServiceAccountOnly, forKey: .createServiceAccountOnly)
@@ -159,15 +159,15 @@ public struct ProjectServiceAccountApiKey: Codable {
     }
 }
 
-extension ProjectServiceAccountApiKey {
-    public init(from decoder: Decoder) throws {
+public extension ProjectServiceAccountApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        object = try container.sdkDecodeRequired(.object)
+        value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 

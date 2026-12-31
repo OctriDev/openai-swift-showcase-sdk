@@ -12,18 +12,16 @@ public indirect enum CreateVoiceRequest {
 }
 
 extension CreateVoiceRequest: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -50,8 +48,8 @@ extension CreateVoiceRequest: Codable {
 extension CreateVoiceRequest {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "audio_sample": return .createVoiceFromConsentRequest(try CreateVoiceFromConsentRequest(from: decoder))
-        default: return nil
+        case "audio_sample": try .createVoiceFromConsentRequest(CreateVoiceFromConsentRequest(from: decoder))
+        default: nil
         }
     }
 }
@@ -96,14 +94,14 @@ public struct VoiceResource: Codable, SdkResource {
     }
 }
 
-extension VoiceResource {
-    public init(from decoder: Decoder) throws {
+public extension VoiceResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -136,22 +134,22 @@ public struct CreateVoiceFromConsentRequest: Codable {
         self.audioSample = audioSample
         self.consent = consent
         self.type = type
-            try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("name", self.name, min: 1, max: 256)
         if let value = self.type {
             try sdkValidateRawEnum("type", value, CreateVoiceFromConsentRequestType.allCases.map(\.rawValue))
         }
     }
 }
 
-extension CreateVoiceFromConsentRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVoiceFromConsentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.audioSample = try container.sdkDecodeRequired(.audioSample)
-        self.consent = try container.sdkDecodeRequired(.consent)
-        self.type = try container.sdkDecodeIfPresent(.type)
-            try validateLength("name", self.name, min: 1, max: 256)
-        if let value = self.type {
+        name = try container.sdkDecodeRequired(.name)
+        audioSample = try container.sdkDecodeRequired(.audioSample)
+        consent = try container.sdkDecodeRequired(.consent)
+        type = try container.sdkDecodeIfPresent(.type)
+        try validateLength("name", name, min: 1, max: 256)
+        if let value = type {
             try sdkValidateRawEnum("type", value, CreateVoiceFromConsentRequestType.allCases.map(\.rawValue))
         }
     }

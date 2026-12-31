@@ -11,7 +11,6 @@ public indirect enum DecisionInput {
 }
 
 extension DecisionInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -44,7 +43,6 @@ public indirect enum DecisionInputContent {
 }
 
 extension DecisionInputContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -83,7 +81,6 @@ public indirect enum DecisionInputContentPartsItem {
 }
 
 extension DecisionInputContentPartsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -113,11 +110,11 @@ extension DecisionInputContentPartsItem: Codable {
 extension DecisionInputContentPartsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .decisionInputText(try DecisionInputText(from: decoder))
-        case "input_image": return .decisionInputImage(try DecisionInputImage(from: decoder))
-        case "output_text": return .decisionInputOutputText(try DecisionInputOutputText(from: decoder))
-        case "refusal": return .decisionInputRefusal(try DecisionInputRefusal(from: decoder))
-        default: return nil
+        case "input_text": try .decisionInputText(DecisionInputText(from: decoder))
+        case "input_image": try .decisionInputImage(DecisionInputImage(from: decoder))
+        case "output_text": try .decisionInputOutputText(DecisionInputOutputText(from: decoder))
+        case "refusal": try .decisionInputRefusal(DecisionInputRefusal(from: decoder))
+        default: nil
         }
     }
 }
@@ -133,18 +130,16 @@ public indirect enum DecisionInputItem {
 }
 
 extension DecisionInputItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -175,23 +170,25 @@ extension DecisionInputItem: Codable {
 extension DecisionInputItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .decisionInputMessage(try DecisionInputMessage(from: decoder))
-        case "function_call": return .decisionInputFunctionCall(try DecisionInputFunctionCall(from: decoder))
-        case "function_call_output": return .decisionInputFunctionCallOutput(
-            try DecisionInputFunctionCallOutput(from: decoder)
-        )
-        case "custom_tool_call": return .decisionInputCustomToolCall(try DecisionInputCustomToolCall(from: decoder))
-        case "custom_tool_call_output": return .decisionInputCustomToolCallOutput(
-            try DecisionInputCustomToolCallOutput(from: decoder)
-        )
-        default: return nil
+        case "message": try .decisionInputMessage(DecisionInputMessage(from: decoder))
+        case "function_call": try .decisionInputFunctionCall(DecisionInputFunctionCall(from: decoder))
+        case "function_call_output": try .decisionInputFunctionCallOutput(
+                DecisionInputFunctionCallOutput(from: decoder)
+            )
+        case "custom_tool_call": try .decisionInputCustomToolCall(DecisionInputCustomToolCall(from: decoder))
+        case "custom_tool_call_output": try .decisionInputCustomToolCallOutput(
+                DecisionInputCustomToolCallOutput(from: decoder)
+            )
+        default: nil
         }
     }
 }
 
 extension DecisionInputItem {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DecisionInputMessage.self) { return .decisionInputMessage(value) }
+        if let value = try? container.decode(DecisionInputMessage.self) {
+            return .decisionInputMessage(value)
+        }
         if let value = try? container.decode(DecisionInputFunctionCall.self) {
             return .decisionInputFunctionCall(value)
         }
@@ -214,7 +211,6 @@ public indirect enum DecisionInputToolOutputContent {
 }
 
 extension DecisionInputToolOutputContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -251,7 +247,6 @@ public indirect enum DecisionInputToolOutputContentPartsItem {
 }
 
 extension DecisionInputToolOutputContentPartsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -279,9 +274,9 @@ extension DecisionInputToolOutputContentPartsItem: Codable {
 extension DecisionInputToolOutputContentPartsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .decisionInputText(try DecisionInputText(from: decoder))
-        case "input_image": return .decisionInputImage(try DecisionInputImage(from: decoder))
-        default: return nil
+        case "input_text": try .decisionInputText(DecisionInputText(from: decoder))
+        case "input_image": try .decisionInputImage(DecisionInputImage(from: decoder))
+        default: nil
         }
     }
 }
@@ -329,32 +324,32 @@ public struct DecisionInputFunctionCallOutput: Codable {
         self.id = id
         self.status = status
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, DecisionInputFunctionCallOutputType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, DecisionInputFunctionCallOutputType.allCases.map(\.rawValue))
         if let value = self.id {
-            try validateLength("id", value, min: 0, max: 1048576)
+            try validateLength("id", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension DecisionInputFunctionCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension DecisionInputFunctionCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, DecisionInputFunctionCallOutputType.allCases.map(\.rawValue))
-        if let value = self.id {
-            try validateLength("id", value, min: 0, max: 1048576)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, DecisionInputFunctionCallOutputType.allCases.map(\.rawValue))
+        if let value = id {
+            try validateLength("id", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension DecisionInputFunctionCallOutput {
-    public func encode(to encoder: Encoder) throws {
+public extension DecisionInputFunctionCallOutput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(output, forKey: .output)
@@ -408,32 +403,32 @@ public struct DecisionInputCustomToolCallOutput: Codable {
         self.id = id
         self.status = status
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, DecisionInputCustomToolCallOutputType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, DecisionInputCustomToolCallOutputType.allCases.map(\.rawValue))
         if let value = self.id {
-            try validateLength("id", value, min: 0, max: 1048576)
+            try validateLength("id", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension DecisionInputCustomToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension DecisionInputCustomToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, DecisionInputCustomToolCallOutputType.allCases.map(\.rawValue))
-        if let value = self.id {
-            try validateLength("id", value, min: 0, max: 1048576)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, DecisionInputCustomToolCallOutputType.allCases.map(\.rawValue))
+        if let value = id {
+            try validateLength("id", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension DecisionInputCustomToolCallOutput {
-    public func encode(to encoder: Encoder) throws {
+public extension DecisionInputCustomToolCallOutput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(output, forKey: .output)
@@ -503,8 +498,8 @@ public struct DecisionRequest: Codable {
         self.promptCacheKey = promptCacheKey
         self.promptCacheOptions = promptCacheOptions
         self.clear = clear
-            try validateLength("model", self.model, min: 0, max: 1048576)
-            try validateItems("questions", self.questions, min: 1, max: 200)
+        try validateLength("model", self.model, min: 0, max: 1_048_576)
+        try validateItems("questions", self.questions, min: 1, max: 200)
         if let value = self.safetyIdentifier {
             try validateLength("safety_identifier", value, min: 0, max: 128)
         }
@@ -514,28 +509,28 @@ public struct DecisionRequest: Codable {
     }
 }
 
-extension DecisionRequest {
-    public init(from decoder: Decoder) throws {
+public extension DecisionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.questions = try container.sdkDecodeRequired(.questions)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-            try validateLength("model", self.model, min: 0, max: 1048576)
-            try validateItems("questions", self.questions, min: 1, max: 200)
-        if let value = self.safetyIdentifier {
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        questions = try container.sdkDecodeRequired(.questions)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        try validateLength("model", model, min: 0, max: 1_048_576)
+        try validateItems("questions", questions, min: 1, max: 200)
+        if let value = safetyIdentifier {
             try validateLength("safety_identifier", value, min: 0, max: 128)
         }
-        if let value = self.promptCacheKey {
+        if let value = promptCacheKey {
             try validateLength("prompt_cache_key", value, min: 0, max: 64)
         }
     }
 }
 
-extension DecisionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension DecisionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(input, forKey: .input)
@@ -562,17 +557,17 @@ public struct DecisionInputRefusal: Codable {
     public init(type: DecisionInputRefusalType, refusal: String) throws {
         self.type = type
         self.refusal = refusal
-            try sdkValidateRawEnum("type", self.type, DecisionInputRefusalType.allCases.map(\.rawValue))
-            try validateLength("refusal", self.refusal, min: 0, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, DecisionInputRefusalType.allCases.map(\.rawValue))
+        try validateLength("refusal", self.refusal, min: 0, max: 10_485_760)
     }
 }
 
-extension DecisionInputRefusal {
-    public init(from decoder: Decoder) throws {
+public extension DecisionInputRefusal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.refusal = try container.sdkDecodeRequired(.refusal)
-            try sdkValidateRawEnum("type", self.type, DecisionInputRefusalType.allCases.map(\.rawValue))
-            try validateLength("refusal", self.refusal, min: 0, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        refusal = try container.sdkDecodeRequired(.refusal)
+        try sdkValidateRawEnum("type", type, DecisionInputRefusalType.allCases.map(\.rawValue))
+        try validateLength("refusal", refusal, min: 0, max: 10_485_760)
     }
 }

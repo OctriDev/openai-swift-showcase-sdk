@@ -38,71 +38,71 @@ public struct ResponseUsageResource: Codable {
         self.outputTokens = outputTokens
         self.outputTokensDetails = outputTokensDetails
         self.totalTokens = totalTokens
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "total_tokens",
-                Double(self.totalTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "total_tokens",
+            Double(self.totalTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ResponseUsageResource {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsageResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "total_tokens",
-                Double(self.totalTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "total_tokens",
+            Double(totalTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -117,31 +117,31 @@ public struct OutputTokensDetailsResource: Codable {
 
     public init(reasoningTokens: Int) throws {
         self.reasoningTokens = reasoningTokens
-            try validateRange(
-                "reasoning_tokens",
-                Double(self.reasoningTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "reasoning_tokens",
+            Double(self.reasoningTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension OutputTokensDetailsResource {
-    public init(from decoder: Decoder) throws {
+public extension OutputTokensDetailsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
-            try validateRange(
-                "reasoning_tokens",
-                Double(self.reasoningTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
+        try validateRange(
+            "reasoning_tokens",
+            Double(reasoningTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -160,50 +160,50 @@ public struct InputTokensDetailsResource: Codable {
     public init(cachedTokens: Int, cacheWriteTokens: Int) throws {
         self.cachedTokens = cachedTokens
         self.cacheWriteTokens = cacheWriteTokens
-            try validateRange(
-                "cached_tokens",
-                Double(self.cachedTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_write_tokens",
-                Double(self.cacheWriteTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "cached_tokens",
+            Double(self.cachedTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_write_tokens",
+            Double(self.cacheWriteTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension InputTokensDetailsResource {
-    public init(from decoder: Decoder) throws {
+public extension InputTokensDetailsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
-        self.cacheWriteTokens = try container.sdkDecodeRequired(.cacheWriteTokens)
-            try validateRange(
-                "cached_tokens",
-                Double(self.cachedTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_write_tokens",
-                Double(self.cacheWriteTokens),
-                min: -2147483648,
-                max: 2147483647,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
+        cacheWriteTokens = try container.sdkDecodeRequired(.cacheWriteTokens)
+        try validateRange(
+            "cached_tokens",
+            Double(cachedTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_write_tokens",
+            Double(cacheWriteTokens),
+            min: -2_147_483_648,
+            max: 2_147_483_647,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -239,13 +239,13 @@ public struct PublicDecisionsUsageResponseResource: Codable, SdkResource {
     }
 }
 
-extension PublicDecisionsUsageResponseResource {
-    public init(from decoder: Decoder) throws {
+public extension PublicDecisionsUsageResponseResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

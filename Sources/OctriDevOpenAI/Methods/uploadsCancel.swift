@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UploadsMethods {
+public extension UploadsMethods {
     /// Cancels a pending upload so that no more parts can be added. Use this operation when you no longer intend to
     /// complete the upload; the returned upload object has status `cancelled`.
     ///
@@ -16,7 +16,7 @@ extension UploadsMethods {
     ///
     /// - Parameters:
     ///   - uploadId: The ID of the Upload.
-    public static func cancelUpload(
+    static func cancelUpload(
         config: ClientConfig,
         uploadId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension UploadsMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "410": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -9,7 +9,7 @@ import Foundation
 
 public enum GroupUsersMethods {}
 
-extension GroupUsersMethods {
+public extension GroupUsersMethods {
     /// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous
     /// response, and use `limit` and `order` to control the page size and sort order. The response indicates whether
     /// more users are available and provides the cursor for the next page.
@@ -23,7 +23,7 @@ extension GroupUsersMethods {
     ///   - after: A cursor for use in pagination. Provide the ID of the last user
     ///     from the previous list response to retrieve the next page.
     ///   - order: Specifies the sort order of users in the list.
-    public static func listGroupUsers(
+    static func listGroupUsers(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -31,7 +31,7 @@ extension GroupUsersMethods {
         order: ListGroupUsersOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -52,8 +52,9 @@ extension GroupUsersMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "502": ErrorResponse.self
-            ])
+                "502": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -70,7 +71,7 @@ extension GroupUsersMethods {
     ///   - after: A cursor for use in pagination. Provide the ID of the last user
     ///     from the previous list response to retrieve the next page.
     ///   - order: Specifies the sort order of users in the list.
-    public static func listGroupUsersPaginated(
+    static func listGroupUsersPaginated(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -90,13 +91,13 @@ extension GroupUsersMethods {
         ) { $0.items }
     }
 
-    public struct ListGroupUsersPage {
+    struct ListGroupUsersPage {
         public let data: UserListResource
         public let items: [GroupUser]
         public let hasMore: Bool
     }
 
-    public static func listGroupUsersPages(
+    static func listGroupUsersPages(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -104,7 +105,7 @@ extension GroupUsersMethods {
         order: ListGroupUsersOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListGroupUsersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listGroupUsers(
@@ -116,11 +117,17 @@ extension GroupUsersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(ListGroupUsersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

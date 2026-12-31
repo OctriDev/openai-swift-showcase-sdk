@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelFineTuningJob")
         let actual = try await client.fineTuning.cancelJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelFineTuningJob", "400")
         await example.expectError(400) {
-        try await client.fineTuning.cancelJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            try await client.fineTuning.cancelJob(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFineTuningCheckpointPermission")
         let actual = try await client.fineTuning.createCheckpointPermission(
-                    fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
-                    projectIds: ["project_ids"]
-                )
+            fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+            projectIds: ["project_ids"]
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createFineTuningCheckpointPermission", "400")
         await example.expectError(400) {
-        try await client.fineTuning.createCheckpointPermission(
-                    fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
-                    projectIds: ["project_ids"]
-                )
+            try await client.fineTuning.createCheckpointPermission(
+                fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+                projectIds: ["project_ids"]
+            )
         }
     }
 
@@ -50,18 +50,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFineTuningJob")
         let actual = try await client.fineTuning.createJob(
-                    options: FineTuningMethods.CreateFineTuningJobOptions(
-                        model: "gpt-4o-mini",
-                        trainingFile: "file-abc123",
-                        hyperparameters: example.argument("hyperparameters"),
-                        suffix: example.argument("suffix"),
-                        validationFile: "file-abc123",
-                        integrations: example.argument("integrations"),
-                        seed: 42,
-                        method: example.argument("method"),
-                        metadata: example.argument("metadata")
-                    )
-                )
+            options: FineTuningMethods.CreateFineTuningJobOptions(
+                model: "gpt-4o-mini",
+                trainingFile: "file-abc123",
+                hyperparameters: example.argument("hyperparameters"),
+                suffix: example.argument("suffix"),
+                validationFile: "file-abc123",
+                integrations: example.argument("integrations"),
+                seed: 42,
+                method: example.argument("method"),
+                metadata: example.argument("metadata")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -69,19 +69,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createFineTuningJob", "400")
         await example.expectError(400) {
-        try await client.fineTuning.createJob(
-                    options: FineTuningMethods.CreateFineTuningJobOptions(
-                        model: "gpt-4o-mini",
-                        trainingFile: "file-abc123",
-                        hyperparameters: example.argument("hyperparameters"),
-                        suffix: example.argument("suffix"),
-                        validationFile: "file-abc123",
-                        integrations: example.argument("integrations"),
-                        seed: 42,
-                        method: example.argument("method"),
-                        metadata: example.argument("metadata")
-                    )
+            try await client.fineTuning.createJob(
+                options: FineTuningMethods.CreateFineTuningJobOptions(
+                    model: "gpt-4o-mini",
+                    trainingFile: "file-abc123",
+                    hyperparameters: example.argument("hyperparameters"),
+                    suffix: example.argument("suffix"),
+                    validationFile: "file-abc123",
+                    integrations: example.argument("integrations"),
+                    seed: 42,
+                    method: example.argument("method"),
+                    metadata: example.argument("metadata")
                 )
+            )
         }
     }
 
@@ -89,9 +89,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteFineTuningCheckpointPermission")
         let actual = try await client.fineTuning.deleteCheckpointPermission(
-                    fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
-                    permissionId: "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
-                )
+            fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+            permissionId: "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
+        )
         try example.expect(actual)
     }
 
@@ -99,10 +99,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteFineTuningCheckpointPermission", "400")
         await example.expectError(400) {
-        try await client.fineTuning.deleteCheckpointPermission(
-                    fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
-                    permissionId: "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
-                )
+            try await client.fineTuning.deleteCheckpointPermission(
+                fineTunedModelCheckpoint: "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+                permissionId: "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
+            )
         }
     }
 
@@ -110,12 +110,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFineTuningCheckpointPermissions")
         let actual = try await client.fineTuning.listCheckpointPermissions(
-                    fineTunedModelCheckpoint: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    projectId: "project-1",
-                    after: "after",
-                    limit: 10,
-                    order: example.argument("order")
-                )
+            fineTunedModelCheckpoint: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+            projectId: "project-1",
+            after: "after",
+            limit: 10,
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -123,13 +123,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFineTuningCheckpointPermissions", "400")
         await example.expectError(400) {
-        try await client.fineTuning.listCheckpointPermissions(
-                    fineTunedModelCheckpoint: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    projectId: "project-1",
-                    after: "after",
-                    limit: 10,
-                    order: example.argument("order")
-                )
+            try await client.fineTuning.listCheckpointPermissions(
+                fineTunedModelCheckpoint: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+                projectId: "project-1",
+                after: "after",
+                limit: 10,
+                order: example.argument("order")
+            )
         }
     }
 
@@ -137,10 +137,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFineTuningEvents")
         let actual = try await client.fineTuning.listEvents(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    after: "after",
-                    limit: 20
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+            after: "after",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -148,11 +148,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFineTuningEvents", "400")
         await example.expectError(400) {
-        try await client.fineTuning.listEvents(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    after: "after",
-                    limit: 20
-                )
+            try await client.fineTuning.listEvents(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+                after: "after",
+                limit: 20
+            )
         }
     }
 
@@ -160,10 +160,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFineTuningJobCheckpoints")
         let actual = try await client.fineTuning.listJobCheckpoints(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    after: "after",
-                    limit: 10
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+            after: "after",
+            limit: 10
+        )
         try example.expect(actual)
     }
 
@@ -171,11 +171,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFineTuningJobCheckpoints", "400")
         await example.expectError(400) {
-        try await client.fineTuning.listJobCheckpoints(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
-                    after: "after",
-                    limit: 10
-                )
+            try await client.fineTuning.listJobCheckpoints(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F",
+                after: "after",
+                limit: 10
+            )
         }
     }
 
@@ -183,10 +183,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFineTuningJobs")
         let actual = try await client.fineTuning.listJobs(
-                    after: "after",
-                    limit: 20,
-                    metadata: example.argument("metadata")
-                )
+            after: "after",
+            limit: 20,
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -194,11 +194,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFineTuningJobs", "400")
         await example.expectError(400) {
-        try await client.fineTuning.listJobs(
-                    after: "after",
-                    limit: 20,
-                    metadata: example.argument("metadata")
-                )
+            try await client.fineTuning.listJobs(
+                after: "after",
+                limit: 20,
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -206,8 +206,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("pauseFineTuningJob")
         let actual = try await client.fineTuning.pauseJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+        )
         try example.expect(actual)
     }
 
@@ -215,9 +215,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("pauseFineTuningJob", "400")
         await example.expectError(400) {
-        try await client.fineTuning.pauseJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            try await client.fineTuning.pauseJob(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+            )
         }
     }
 
@@ -225,8 +225,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("resumeFineTuningJob")
         let actual = try await client.fineTuning.resumeJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+        )
         try example.expect(actual)
     }
 
@@ -234,9 +234,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("resumeFineTuningJob", "400")
         await example.expectError(400) {
-        try await client.fineTuning.resumeJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            try await client.fineTuning.resumeJob(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+            )
         }
     }
 
@@ -244,8 +244,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveFineTuningJob")
         let actual = try await client.fineTuning.retrieveJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+        )
         try example.expect(actual)
     }
 
@@ -253,9 +253,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("retrieveFineTuningJob", "404")
         await example.expectError(404) {
-        try await client.fineTuning.retrieveJob(
-                    fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
-                )
+            try await client.fineTuning.retrieveJob(
+                fineTuningJobId: "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
+            )
         }
     }
 
@@ -263,10 +263,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("runGrader")
         let actual = try await client.fineTuning.runGrader(
-                    grader: example.argument("grader"),
-                    modelSample: "model_sample",
-                    item: example.argument("item")
-                )
+            grader: example.argument("grader"),
+            modelSample: "model_sample",
+            item: example.argument("item")
+        )
         try example.expect(actual)
     }
 
@@ -274,11 +274,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("runGrader", "400")
         await example.expectError(400) {
-        try await client.fineTuning.runGrader(
-                    grader: example.argument("grader"),
-                    modelSample: "model_sample",
-                    item: example.argument("item")
-                )
+            try await client.fineTuning.runGrader(
+                grader: example.argument("grader"),
+                modelSample: "model_sample",
+                item: example.argument("item")
+            )
         }
     }
 
@@ -286,8 +286,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("validateGrader")
         let actual = try await client.fineTuning.validateGrader(
-                    grader: example.argument("grader")
-                )
+            grader: example.argument("grader")
+        )
         try example.expect(actual)
     }
 
@@ -295,9 +295,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("validateGrader", "400")
         await example.expectError(400) {
-        try await client.fineTuning.validateGrader(
-                    grader: example.argument("grader")
-                )
+            try await client.fineTuning.validateGrader(
+                grader: example.argument("grader")
+            )
         }
     }
 }

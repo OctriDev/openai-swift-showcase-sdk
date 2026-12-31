@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Deletes a vector store. Use this operation when you no longer need the store or its associated collection of
     /// processed files.
     ///
@@ -15,7 +15,7 @@ extension VectorStoresMethods {
     ///
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store to delete.
-    public static func deleteVectorStore(
+    static func deleteVectorStore(
         config: ClientConfig,
         vectorStoreId: String,
         requestOptions: RequestOptions? = nil

@@ -39,19 +39,19 @@ public struct GraderStringCheck: Codable {
         self.input = input
         self.reference = reference
         self.operation = operation
-            try sdkValidateRawEnum("type", self.type, GraderStringCheckType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderStringCheckType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderStringCheck {
-    public init(from decoder: Decoder) throws {
+public extension GraderStringCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.reference = try container.sdkDecodeRequired(.reference)
-        self.operation = try container.sdkDecodeRequired(.operation)
-            try sdkValidateRawEnum("type", self.type, GraderStringCheckType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
+        reference = try container.sdkDecodeRequired(.reference)
+        operation = try container.sdkDecodeRequired(.operation)
+        try sdkValidateRawEnum("type", type, GraderStringCheckType.allCases.map(\.rawValue))
     }
 }
 
@@ -94,20 +94,20 @@ public struct GraderScoreModel: Codable {
         self.input = input
         self.samplingParams = samplingParams
         self.range = range
-            try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderScoreModel {
-    public init(from decoder: Decoder) throws {
+public extension GraderScoreModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
-        self.range = try container.sdkDecodeIfPresent(.range)
-            try sdkValidateRawEnum("type", self.type, GraderScoreModelType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
+        range = try container.sdkDecodeIfPresent(.range)
+        try sdkValidateRawEnum("type", type, GraderScoreModelType.allCases.map(\.rawValue))
     }
 }
 
@@ -134,18 +134,18 @@ public struct GraderPython: Codable {
         self.name = name
         self.source = source
         self.imageTag = imageTag
-            try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderPython {
-    public init(from decoder: Decoder) throws {
+public extension GraderPython {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.imageTag = try container.sdkDecodeIfPresent(.imageTag)
-            try sdkValidateRawEnum("type", self.type, GraderPythonType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        imageTag = try container.sdkDecodeIfPresent(.imageTag)
+        try sdkValidateRawEnum("type", type, GraderPythonType.allCases.map(\.rawValue))
     }
 }
 
@@ -183,19 +183,19 @@ public struct GraderTextSimilarity: Codable {
         self.input = input
         self.reference = reference
         self.evaluationMetric = evaluationMetric
-            try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderTextSimilarity {
-    public init(from decoder: Decoder) throws {
+public extension GraderTextSimilarity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.reference = try container.sdkDecodeRequired(.reference)
-        self.evaluationMetric = try container.sdkDecodeRequired(.evaluationMetric)
-            try sdkValidateRawEnum("type", self.type, GraderTextSimilarityType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
+        reference = try container.sdkDecodeRequired(.reference)
+        evaluationMetric = try container.sdkDecodeRequired(.evaluationMetric)
+        try sdkValidateRawEnum("type", type, GraderTextSimilarityType.allCases.map(\.rawValue))
     }
 }
 
@@ -237,20 +237,20 @@ public struct GraderLabelModel: Codable {
         self.input = input
         self.labels = labels
         self.passingLabels = passingLabels
-            try sdkValidateRawEnum("type", self.type, GraderLabelModelType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderLabelModelType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderLabelModel {
-    public init(from decoder: Decoder) throws {
+public extension GraderLabelModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.passingLabels = try container.sdkDecodeRequired(.passingLabels)
-            try sdkValidateRawEnum("type", self.type, GraderLabelModelType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        labels = try container.sdkDecodeRequired(.labels)
+        passingLabels = try container.sdkDecodeRequired(.passingLabels)
+        try sdkValidateRawEnum("type", type, GraderLabelModelType.allCases.map(\.rawValue))
     }
 }
 
@@ -303,19 +303,19 @@ public struct GraderScoreModelSamplingParams: Codable {
     }
 }
 
-extension GraderScoreModelSamplingParams {
-    public init(from decoder: Decoder) throws {
+public extension GraderScoreModelSamplingParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.maxCompletionsTokens = try container.sdkDecodeIfPresent(.maxCompletionsTokens)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        maxCompletionsTokens = try container.sdkDecodeIfPresent(.maxCompletionsTokens)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
     }
 }
 
-extension GraderScoreModelSamplingParams {
-    public func encode(to encoder: Encoder) throws {
+public extension GraderScoreModelSamplingParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(seed, forKey: .seed)
         try container.encodeIfPresent(topP, forKey: .topP)

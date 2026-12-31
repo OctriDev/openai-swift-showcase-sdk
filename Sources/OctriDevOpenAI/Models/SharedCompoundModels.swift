@@ -13,7 +13,6 @@ public indirect enum CompoundFilterFiltersItem {
 }
 
 extension CompoundFilterFiltersItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,15 +41,15 @@ extension CompoundFilterFiltersItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "eq",
-            "ne",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "in",
-            "nin": return .comparisonFilter(try ComparisonFilter(from: decoder))
-        case "and", "or": return .compoundFilter(try CompoundFilter(from: decoder))
-        default: return nil
+             "ne",
+             "gt",
+             "gte",
+             "lt",
+             "lte",
+             "in",
+             "nin": try .comparisonFilter(ComparisonFilter(from: decoder))
+        case "and", "or": try .compoundFilter(CompoundFilter(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,16 +69,16 @@ public struct CompoundFilter: Codable {
     public init(type: CompoundFilterType, filters: [CompoundFilterFiltersItem]) throws {
         self.type = type
         self.filters = filters
-            try sdkValidateRawEnum("type", self.type, CompoundFilterType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CompoundFilterType.allCases.map(\.rawValue))
     }
 }
 
-extension CompoundFilter {
-    public init(from decoder: Decoder) throws {
+public extension CompoundFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.filters = try container.sdkDecodeRequired(.filters)
-            try sdkValidateRawEnum("type", self.type, CompoundFilterType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        filters = try container.sdkDecodeRequired(.filters)
+        try sdkValidateRawEnum("type", type, CompoundFilterType.allCases.map(\.rawValue))
     }
 }
 

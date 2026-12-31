@@ -16,15 +16,15 @@ public struct BetaLocalShellToolParam: Codable {
 
     public init(type: BetaLocalShellToolParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLocalShellToolParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalShellToolParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalShellToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaLocalShellToolParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -50,12 +50,12 @@ public struct BetaLocalSkillParam: Codable {
     }
 }
 
-extension BetaLocalSkillParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalSkillParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.path = try container.sdkDecodeRequired(.path)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 
@@ -70,15 +70,15 @@ public struct BetaLocalEnvironmentResource: Codable {
 
     public init(type: BetaLocalEnvironmentResourceType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalEnvironmentResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalEnvironmentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaLocalEnvironmentResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -129,25 +129,25 @@ public struct BetaLocalShellToolCall: Codable {
         self.status = status
         self.agent = agent
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalShellToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalShellToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaLocalShellToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalShellToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaLocalShellToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -211,20 +211,20 @@ public struct BetaLocalShellExecAction: Codable {
     }
 }
 
-extension BetaLocalShellExecAction {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalShellExecAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.env = try container.sdkDecodeRequired(.env)
-        self.timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
-        self.workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        type = try container.sdkDecodeRequired(.type)
+        command = try container.sdkDecodeRequired(.command)
+        env = try container.sdkDecodeRequired(.env)
+        timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
+        workingDirectory = try container.sdkDecodeIfPresent(.workingDirectory)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
-extension BetaLocalShellExecAction {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaLocalShellExecAction {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(command, forKey: .command)
@@ -279,24 +279,24 @@ public struct BetaLocalShellToolCallOutput: Codable {
         self.agent = agent
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalShellToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalShellToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaLocalShellToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaLocalShellToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLocalShellToolCallOutput {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaLocalShellToolCallOutput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -322,20 +322,20 @@ public struct BetaLocalEnvironmentParam: Codable {
     public init(type: BetaLocalEnvironmentParamType, skills: [BetaLocalSkillParam]? = nil) throws {
         self.type = type
         self.skills = skills
-            try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentParamType.allCases.map(\.rawValue))
         if let value = self.skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension BetaLocalEnvironmentParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaLocalEnvironmentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum("type", self.type, BetaLocalEnvironmentParamType.allCases.map(\.rawValue))
-        if let value = self.skills {
+        type = try container.sdkDecodeRequired(.type)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum("type", type, BetaLocalEnvironmentParamType.allCases.map(\.rawValue))
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }

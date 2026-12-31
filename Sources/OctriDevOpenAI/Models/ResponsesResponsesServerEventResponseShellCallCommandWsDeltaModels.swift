@@ -49,29 +49,29 @@ public struct ResponsesServerEventResponseShellCallCommandWsDelta: Codable {
         self.delta = delta
         self.obfuscation = obfuscation
         self.streamId = streamId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseShellCallCommandDeltaStreamingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseShellCallCommandDeltaStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponsesServerEventResponseShellCallCommandWsDelta {
-    public init(from decoder: Decoder) throws {
+public extension ResponsesServerEventResponseShellCallCommandWsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.commandIndex = try container.sdkDecodeRequired(.commandIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseShellCallCommandDeltaStreamingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        commandIndex = try container.sdkDecodeRequired(.commandIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseShellCallCommandDeltaStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -25,12 +25,12 @@ public struct DeleteResponseResponse: Codable {
     }
 }
 
-extension DeleteResponseResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteResponseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -60,12 +60,12 @@ public struct BetaDeleteResponseResponse: Codable {
     }
 }
 
-extension BetaDeleteResponseResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteResponseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

@@ -13,14 +13,14 @@ public class AgentsNamespace {
         self.config = config
     }
 
-/// Lists reusable agents in the current project. See agent configuration.
+    /// Lists reusable agents in the current project. See agent configuration.
     public func list(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentListResource {
-        return try await AgentsMethods.listAgents(
+        try await AgentsMethods.listAgents(
             config: config,
             limit: limit,
             order: order,
@@ -29,14 +29,14 @@ public class AgentsNamespace {
         )
     }
 
-/// Lists reusable agents in the current project. See agent configuration.
+    /// Lists reusable agents in the current project. See agent configuration.
     public func listPaginated(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentResource, Swift.Error> {
-        return AgentsMethods.listAgentsPaginated(
+        AgentsMethods.listAgentsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -45,29 +45,29 @@ public class AgentsNamespace {
         )
     }
 
-/// Creates a reusable agent without storing credentials. See agent configuration.
+    /// Creates a reusable agent without storing credentials. See agent configuration.
     public func create(
         options: AgentsMethods.CreateAgentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentResource {
-        return try await AgentsMethods.createAgent(config: config, options: options, requestOptions: requestOptions)
+        try await AgentsMethods.createAgent(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves a reusable agent by ID. See agent configuration.
+    /// Retrieves a reusable agent by ID. See agent configuration.
     public func retrieve(agentId: String, requestOptions: RequestOptions? = nil) async throws -> AgentResource {
-        return try await AgentsMethods.retrieveAgent(config: config, agentId: agentId, requestOptions: requestOptions)
+        try await AgentsMethods.retrieveAgent(config: config, agentId: agentId, requestOptions: requestOptions)
     }
 
-/// Updates a reusable agent. See agent configuration.
+    /// Updates a reusable agent. See agent configuration.
     public func update(
         options: AgentsMethods.UpdateAgentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentResource {
-        return try await AgentsMethods.updateAgent(config: config, options: options, requestOptions: requestOptions)
+        try await AgentsMethods.updateAgent(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Deletes a reusable agent. See agent configuration.
+    /// Deletes a reusable agent. See agent configuration.
     public func delete(agentId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedAgentResource {
-        return try await AgentsMethods.deleteAgent(config: config, agentId: agentId, requestOptions: requestOptions)
+        try await AgentsMethods.deleteAgent(config: config, agentId: agentId, requestOptions: requestOptions)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Uploads a file for use across supported API endpoints. Send the file and its `purpose` as multipart form data,
     /// and use `expires_after` when you want to set an expiration policy. File uploads are limited to 512 MB per file
     /// and 2.5 TB of storage per project.
@@ -34,7 +34,7 @@ extension FilesMethods {
     ///   - expiresAfter: The expiration policy for a file. By default, files with
     ///     `purpose=batch` expire after 30 days and all other files are persisted until
     ///     they are manually deleted.
-    public static func createFile(
+    static func createFile(
         config: ClientConfig,
         file: SdkUploadFile,
         purpose: CreateFileRequestPurpose,
@@ -44,8 +44,8 @@ extension FilesMethods {
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
         multipartParts.append(.scalar("purpose", purpose))
-        if let expiresAfter = expiresAfter {
-            multipartParts.append(try .json("expires_after", expiresAfter))
+        if let expiresAfter {
+            try multipartParts.append(.json("expires_after", expiresAfter))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
 

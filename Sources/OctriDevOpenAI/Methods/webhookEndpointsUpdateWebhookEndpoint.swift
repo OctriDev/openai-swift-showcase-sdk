@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhookEndpointsMethods {
+public extension WebhookEndpointsMethods {
     /// Updates a webhook endpoint for the authenticated project.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension WebhookEndpointsMethods {
     ///   - url: A new HTTPS URL that receives webhook deliveries.
     ///   - eventTypes: The complete set of event types that should trigger
     ///     deliveries.
-    public static func updateWebhookEndpoint(
+    static func updateWebhookEndpoint(
         config: ClientConfig,
         webhookEndpointId: String,
         name: String? = nil,
@@ -24,16 +24,16 @@ extension WebhookEndpointsMethods {
         eventTypes: [ProjectEventTypeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointBody {
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 256)
         }
 
-        if let url = url {
+        if let url {
             try validateLength("url", url, max: 2048)
             try sdkValidatePattern("url", url, #"^https://"#)
         }
 
-        if let eventTypes = eventTypes {
+        if let eventTypes {
             try validateItems("event_types", eventTypes, min: 1)
         }
 
@@ -56,7 +56,7 @@ extension WebhookEndpointsMethods {
     ///
     /// - Parameters:
     ///   - webhookEndpointId: The ID of the webhook endpoint to delete.
-    public static func deleteWebhookEndpoint(
+    static func deleteWebhookEndpoint(
         config: ClientConfig,
         webhookEndpointId: String,
         requestOptions: RequestOptions? = nil
@@ -81,8 +81,8 @@ struct UpdateWebhookEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.eventTypes, forKey: SdkCodingKey("event_types"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(eventTypes, forKey: SdkCodingKey("event_types"))
     }
 }

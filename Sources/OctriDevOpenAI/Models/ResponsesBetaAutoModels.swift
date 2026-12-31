@@ -13,7 +13,6 @@ public indirect enum BetaAutoCodeInterpreterToolParamNetworkPolicy {
 }
 
 extension BetaAutoCodeInterpreterToolParamNetworkPolicy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension BetaAutoCodeInterpreterToolParamNetworkPolicy: Codable {
 extension BetaAutoCodeInterpreterToolParamNetworkPolicy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "disabled": return .betaContainerNetworkPolicyDisabledParam(
-            try BetaContainerNetworkPolicyDisabledParam(from: decoder)
-        )
-        case "allowlist": return .betaContainerNetworkPolicyAllowlistParam(
-            try BetaContainerNetworkPolicyAllowlistParam(from: decoder)
-        )
-        default: return nil
+        case "disabled": try .betaContainerNetworkPolicyDisabledParam(
+                BetaContainerNetworkPolicyDisabledParam(from: decoder)
+            )
+        case "allowlist": try .betaContainerNetworkPolicyAllowlistParam(
+                BetaContainerNetworkPolicyAllowlistParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -95,21 +94,21 @@ public struct BetaAutoCodeInterpreterToolParam: Codable {
     }
 }
 
-extension BetaAutoCodeInterpreterToolParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaAutoCodeInterpreterToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
-        if let value = self.fileIds {
+        type = try container.sdkDecodeRequired(.type)
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 50)
         }
     }
 }
 
-extension BetaAutoCodeInterpreterToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaAutoCodeInterpreterToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)

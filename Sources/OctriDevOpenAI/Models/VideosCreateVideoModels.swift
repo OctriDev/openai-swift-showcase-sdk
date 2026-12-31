@@ -22,19 +22,19 @@ public struct ImageRefParam2: Codable {
         self.imageUrl = imageUrl
         self.fileId = fileId
         if let value = self.imageUrl {
-            try validateLength("image_url", value, min: nil, max: 20971520)
+            try validateLength("image_url", value, min: nil, max: 20_971_520)
             try sdkValidateUri("image_url", value)
         }
     }
 }
 
-extension ImageRefParam2 {
-    public init(from decoder: Decoder) throws {
+public extension ImageRefParam2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        if let value = self.imageUrl {
-            try validateLength("image_url", value, min: nil, max: 20971520)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        if let value = imageUrl {
+            try validateLength("image_url", value, min: nil, max: 20_971_520)
             try sdkValidateUri("image_url", value)
         }
     }
@@ -74,19 +74,19 @@ public struct CreateVideoJsonBody: Codable {
         self.inputReference = inputReference
         self.seconds = seconds
         self.size = size
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoJsonBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoJsonBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.inputReference = try container.sdkDecodeIfPresent(.inputReference)
-        self.seconds = try container.sdkDecodeIfPresent(.seconds)
-        self.size = try container.sdkDecodeIfPresent(.size)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeIfPresent(.model)
+        inputReference = try container.sdkDecodeIfPresent(.inputReference)
+        seconds = try container.sdkDecodeIfPresent(.seconds)
+        size = try container.sdkDecodeIfPresent(.size)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }
 
@@ -124,19 +124,19 @@ public struct CreateVideoMultipartBody: Codable {
         self.inputReference = inputReference
         self.seconds = seconds
         self.size = size
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoMultipartBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoMultipartBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.inputReference = try container.sdkDecodeIfPresent(.inputReference)
-        self.seconds = try container.sdkDecodeIfPresent(.seconds)
-        self.size = try container.sdkDecodeIfPresent(.size)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeIfPresent(.model)
+        inputReference = try container.sdkDecodeIfPresent(.inputReference)
+        seconds = try container.sdkDecodeIfPresent(.seconds)
+        size = try container.sdkDecodeIfPresent(.size)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }
 
@@ -146,7 +146,6 @@ public indirect enum CreateVideoMultipartBodyInputReference {
 }
 
 extension CreateVideoMultipartBodyInputReference: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Data.self) {
@@ -171,7 +170,9 @@ extension CreateVideoMultipartBodyInputReference: Codable {
 
 extension CreateVideoMultipartBodyInputReference: SdkFileContent {
     var fileContent: Data? {
-        if case let .data(value) = self { return value }
+        if case let .data(value) = self {
+            return value
+        }
         return nil
     }
 }

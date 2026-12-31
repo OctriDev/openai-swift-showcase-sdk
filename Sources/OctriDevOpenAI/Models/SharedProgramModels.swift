@@ -20,18 +20,18 @@ public struct ProgramToolCallCallerParam: Codable {
     public init(type: ProgramToolCallCallerParamType, callerId: String) throws {
         self.type = type
         self.callerId = callerId
-            try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerParamType.allCases.map(\.rawValue))
-            try validateLength("caller_id", self.callerId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerParamType.allCases.map(\.rawValue))
+        try validateLength("caller_id", self.callerId, min: 1, max: 64)
     }
 }
 
-extension ProgramToolCallCallerParam {
-    public init(from decoder: Decoder) throws {
+public extension ProgramToolCallCallerParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callerId = try container.sdkDecodeRequired(.callerId)
-            try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerParamType.allCases.map(\.rawValue))
-            try validateLength("caller_id", self.callerId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        callerId = try container.sdkDecodeRequired(.callerId)
+        try sdkValidateRawEnum("type", type, ProgramToolCallCallerParamType.allCases.map(\.rawValue))
+        try validateLength("caller_id", callerId, min: 1, max: 64)
     }
 }
 
@@ -50,16 +50,16 @@ public struct ProgramToolCallCaller: Codable {
     public init(type: ProgramToolCallCallerType, callerId: String) throws {
         self.type = type
         self.callerId = callerId
-            try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension ProgramToolCallCaller {
-    public init(from decoder: Decoder) throws {
+public extension ProgramToolCallCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callerId = try container.sdkDecodeRequired(.callerId)
-            try sdkValidateRawEnum("type", self.type, ProgramToolCallCallerType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callerId = try container.sdkDecodeRequired(.callerId)
+        try sdkValidateRawEnum("type", type, ProgramToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -96,19 +96,19 @@ public struct ProgramOutput: Codable {
         self.callId = callId
         self.result = result
         self.status = status
-            try sdkValidateRawEnum("type", self.type, ProgramOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ProgramOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension ProgramOutput {
-    public init(from decoder: Decoder) throws {
+public extension ProgramOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.status = try container.sdkDecodeRequired(.status)
-            try sdkValidateRawEnum("type", self.type, ProgramOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        result = try container.sdkDecodeRequired(.result)
+        status = try container.sdkDecodeRequired(.status)
+        try sdkValidateRawEnum("type", type, ProgramOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -139,19 +139,19 @@ public struct Program: Codable {
         self.callId = callId
         self.code = code
         self.fingerprint = fingerprint
-            try sdkValidateRawEnum("type", self.type, ProgramType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ProgramType.allCases.map(\.rawValue))
     }
 }
 
-extension Program {
-    public init(from decoder: Decoder) throws {
+public extension Program {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.fingerprint = try container.sdkDecodeRequired(.fingerprint)
-            try sdkValidateRawEnum("type", self.type, ProgramType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        code = try container.sdkDecodeRequired(.code)
+        fingerprint = try container.sdkDecodeRequired(.fingerprint)
+        try sdkValidateRawEnum("type", type, ProgramType.allCases.map(\.rawValue))
     }
 }
 
@@ -189,23 +189,23 @@ public struct ProgramOutputItemParam: Codable {
         self.callId = callId
         self.result = result
         self.status = status
-            try sdkValidateRawEnum("type", self.type, ProgramOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("result", self.result, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, ProgramOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try validateLength("result", self.result, min: nil, max: 10_485_760)
     }
 }
 
-extension ProgramOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ProgramOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.status = try container.sdkDecodeRequired(.status)
-            try sdkValidateRawEnum("type", self.type, ProgramOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("result", self.result, min: nil, max: 10485760)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        result = try container.sdkDecodeRequired(.result)
+        status = try container.sdkDecodeRequired(.status)
+        try sdkValidateRawEnum("type", type, ProgramOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try validateLength("result", result, min: nil, max: 10_485_760)
     }
 }
 
@@ -237,25 +237,25 @@ public struct ProgramItemParam: Codable {
         self.callId = callId
         self.code = code
         self.fingerprint = fingerprint
-            try sdkValidateRawEnum("type", self.type, ProgramItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("code", self.code, min: nil, max: 10485760)
-            try validateLength("fingerprint", self.fingerprint, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, ProgramItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try validateLength("code", self.code, min: nil, max: 10_485_760)
+        try validateLength("fingerprint", self.fingerprint, min: nil, max: 10_485_760)
     }
 }
 
-extension ProgramItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ProgramItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.fingerprint = try container.sdkDecodeRequired(.fingerprint)
-            try sdkValidateRawEnum("type", self.type, ProgramItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try validateLength("code", self.code, min: nil, max: 10485760)
-            try validateLength("fingerprint", self.fingerprint, min: nil, max: 10485760)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        code = try container.sdkDecodeRequired(.code)
+        fingerprint = try container.sdkDecodeRequired(.fingerprint)
+        try sdkValidateRawEnum("type", type, ProgramItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try validateLength("code", code, min: nil, max: 10_485_760)
+        try validateLength("fingerprint", fingerprint, min: nil, max: 10_485_760)
     }
 }
 

@@ -32,57 +32,57 @@ public struct BetaUrlCitationParam: Codable {
         self.endIndex = endIndex
         self.url = url
         self.title = title
-            try sdkValidateRawEnum("type", self.type, BetaUrlCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateUri("url", self.url)
+        try sdkValidateRawEnum("type", self.type, BetaUrlCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "start_index",
+            Double(self.startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(self.endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension BetaUrlCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaUrlCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-            try sdkValidateRawEnum("type", self.type, BetaUrlCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        try sdkValidateRawEnum("type", type, BetaUrlCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "start_index",
+            Double(startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -113,21 +113,21 @@ public struct BetaUrlCitationBody: Codable {
         self.startIndex = startIndex
         self.endIndex = endIndex
         self.title = title
-            try sdkValidateRawEnum("type", self.type, BetaUrlCitationBodyType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateRawEnum("type", self.type, BetaUrlCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension BetaUrlCitationBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaUrlCitationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.title = try container.sdkDecodeRequired(.title)
-            try sdkValidateRawEnum("type", self.type, BetaUrlCitationBodyType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        title = try container.sdkDecodeRequired(.title)
+        try sdkValidateRawEnum("type", type, BetaUrlCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", url)
     }
 }
 

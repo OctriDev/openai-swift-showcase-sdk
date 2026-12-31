@@ -35,18 +35,18 @@ public struct BetaResponseConfigurationUpdate: Codable {
         self.type = type
         self.agent = agent
         self.reasoning = reasoning
-            try sdkValidateRawEnum("type", self.type, BetaResponseConfigurationUpdateType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseConfigurationUpdateType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseConfigurationUpdate {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseConfigurationUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-            try sdkValidateRawEnum("type", self.type, BetaResponseConfigurationUpdateType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        try sdkValidateRawEnum("type", type, BetaResponseConfigurationUpdateType.allCases.map(\.rawValue))
     }
 }
 
@@ -89,31 +89,31 @@ public struct BetaResponseConfigurationUpdateItemParam: Codable {
         self.id = id
         self.reasoning = reasoning
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseConfigurationUpdateItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseConfigurationUpdateItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseConfigurationUpdateItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaResponseConfigurationUpdateItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(agent, forKey: .agent)
@@ -137,10 +137,10 @@ public struct BetaResponseConfigurationUpdateReasoning: Codable {
     }
 }
 
-extension BetaResponseConfigurationUpdateReasoning {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseConfigurationUpdateReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 
@@ -166,15 +166,15 @@ public struct BetaResponseConfigurationUpdateItemParamReasoning: Codable {
     }
 }
 
-extension BetaResponseConfigurationUpdateItemParamReasoning {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseConfigurationUpdateItemParamReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 
-extension BetaResponseConfigurationUpdateItemParamReasoning {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaResponseConfigurationUpdateItemParamReasoning {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))

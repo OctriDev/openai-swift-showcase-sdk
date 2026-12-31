@@ -20,32 +20,32 @@ public struct UpdateVectorStoreRequestExpiresAfter: Codable {
     public init(anchor: VectorStoreExpirationAfterAnchor, days: Int) throws {
         self.anchor = anchor
         self.days = days
-            try validateRange(
-                "days",
-                Double(self.days),
-                min: 1,
-                max: 365,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "days",
+            Double(self.days),
+            min: 1,
+            max: 365,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateVectorStoreRequestExpiresAfter {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVectorStoreRequestExpiresAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.days = try container.sdkDecodeRequired(.days)
-            try validateRange(
-                "days",
-                Double(self.days),
-                min: 1,
-                max: 365,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        anchor = try container.sdkDecodeRequired(.anchor)
+        days = try container.sdkDecodeRequired(.days)
+        try validateRange(
+            "days",
+            Double(days),
+            min: 1,
+            max: 365,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -88,17 +88,17 @@ public struct UpdateVectorStoreRequest: Codable {
     }
 }
 
-extension UpdateVectorStoreRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVectorStoreRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension UpdateVectorStoreRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateVectorStoreRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(expiresAfter, forKey: .expiresAfter)

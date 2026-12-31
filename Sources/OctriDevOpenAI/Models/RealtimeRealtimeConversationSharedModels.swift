@@ -20,18 +20,16 @@ public indirect enum RealtimeConversationItem {
 }
 
 extension RealtimeConversationItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -66,20 +64,20 @@ extension RealtimeConversationItem: Codable {
 extension RealtimeConversationItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function_call": return .realtimeConversationItemFunctionCall(
-            try RealtimeConversationItemFunctionCall(from: decoder)
-        )
+        case "function_call": try .realtimeConversationItemFunctionCall(
+                RealtimeConversationItemFunctionCall(from: decoder)
+            )
         case "function_call_output":
-        return .realtimeConversationItemFunctionCallOutput(
-            try RealtimeConversationItemFunctionCallOutput(from: decoder)
-        )
-        case "mcp_approval_response": return .realtimeMcpApprovalResponse(
-            try RealtimeMCPApprovalResponse(from: decoder)
-        )
-        case "mcp_list_tools": return .realtimeMcpListTools(try RealtimeMCPListTools(from: decoder))
-        case "mcp_call": return .realtimeMcpToolCall(try RealtimeMCPToolCall(from: decoder))
-        case "mcp_approval_request": return .realtimeMcpApprovalRequest(try RealtimeMCPApprovalRequest(from: decoder))
-        default: return nil
+            try .realtimeConversationItemFunctionCallOutput(
+                RealtimeConversationItemFunctionCallOutput(from: decoder)
+            )
+        case "mcp_approval_response": try .realtimeMcpApprovalResponse(
+                RealtimeMCPApprovalResponse(from: decoder)
+            )
+        case "mcp_list_tools": try .realtimeMcpListTools(RealtimeMCPListTools(from: decoder))
+        case "mcp_call": try .realtimeMcpToolCall(RealtimeMCPToolCall(from: decoder))
+        case "mcp_approval_request": try .realtimeMcpApprovalRequest(RealtimeMCPApprovalRequest(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,17 +87,17 @@ extension RealtimeConversationItem {
         if let value = try? container.decode(
             RealtimeConversationItemMessageSystem.self
         ) {
-            return             .realtimeConversationItemMessageSystem(value)
+            return .realtimeConversationItemMessageSystem(value)
         }
         if let value = try? container.decode(
             RealtimeConversationItemMessageUser.self
         ) {
-            return             .realtimeConversationItemMessageUser(value)
+            return .realtimeConversationItemMessageUser(value)
         }
         if let value = try? container.decode(
             RealtimeConversationItemMessageAssistant.self
         ) {
-            return             .realtimeConversationItemMessageAssistant(value)
+            return .realtimeConversationItemMessageAssistant(value)
         }
         return nil
     }
@@ -123,11 +121,11 @@ public struct RealtimeConversationItemMessageSystemContentItem: Codable {
     }
 }
 
-extension RealtimeConversationItemMessageSystemContentItem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageSystemContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -169,20 +167,20 @@ public struct RealtimeConversationItemMessageUser: Codable {
         self.id = id
         self.object = object
         self.status = status
-            try sdkValidateRawEnum("type", self.type, RealtimeConversationItemMessageUserType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeConversationItemMessageUserType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeConversationItemMessageUser {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, RealtimeConversationItemMessageUserType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, RealtimeConversationItemMessageUserType.allCases.map(\.rawValue))
     }
 }
 
@@ -219,13 +217,13 @@ public struct RealtimeConversationItemMessageAssistantContentItem: Codable {
     }
 }
 
-extension RealtimeConversationItemMessageAssistantContentItem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageAssistantContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.transcript = try container.sdkDecodeIfPresent(.transcript)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        transcript = try container.sdkDecodeIfPresent(.transcript)
     }
 }
 
@@ -267,28 +265,28 @@ public struct RealtimeConversationItemFunctionCallOutput: Codable {
         self.id = id
         self.object = object
         self.status = status
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemFunctionCallOutputType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeConversationItemFunctionCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeConversationItemFunctionCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemFunctionCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemFunctionCallOutputType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeConversationItemFunctionCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -336,21 +334,21 @@ public struct RealtimeConversationItemFunctionCall: Codable {
         self.object = object
         self.status = status
         self.callId = callId
-            try sdkValidateRawEnum("type", self.type, RealtimeConversationItemFunctionCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeConversationItemFunctionCallType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeConversationItemFunctionCall {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemFunctionCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-            try sdkValidateRawEnum("type", self.type, RealtimeConversationItemFunctionCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        try sdkValidateRawEnum("type", type, RealtimeConversationItemFunctionCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -392,28 +390,28 @@ public struct RealtimeConversationItemMessageAssistant: Codable {
         self.id = id
         self.object = object
         self.status = status
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemMessageAssistantType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeConversationItemMessageAssistantType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeConversationItemMessageAssistant {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageAssistant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemMessageAssistantType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeConversationItemMessageAssistantType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -486,19 +484,19 @@ public struct RealtimeConversationItemWithReference: Codable {
     }
 }
 
-extension RealtimeConversationItemWithReference {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemWithReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        role = try container.sdkDecodeIfPresent(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        name = try container.sdkDecodeIfPresent(.name)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -539,14 +537,14 @@ public struct RealtimeConversationItemWithReferenceContentItem: Codable {
     }
 }
 
-extension RealtimeConversationItemWithReferenceContentItem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemWithReferenceContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.transcript = try container.sdkDecodeIfPresent(.transcript)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        id = try container.sdkDecodeIfPresent(.id)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        transcript = try container.sdkDecodeIfPresent(.transcript)
     }
 }
 
@@ -597,16 +595,16 @@ public struct RealtimeConversationItemMessageUserContentItem: Codable {
     }
 }
 
-extension RealtimeConversationItemMessageUserContentItem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageUserContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-        self.transcript = try container.sdkDecodeIfPresent(.transcript)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        transcript = try container.sdkDecodeIfPresent(.transcript)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }

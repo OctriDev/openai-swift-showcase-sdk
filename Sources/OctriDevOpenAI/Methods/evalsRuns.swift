@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Lists runs for a specified evaluation, with optional cursor pagination, ordering, and status filtering. Use
     /// `after` to continue from a run in a previous response, and use `status` to limit results to runs in a particular
     /// state.
@@ -22,7 +22,7 @@ extension EvalsMethods {
     ///     `desc` for descending order. Defaults to `asc`.
     ///   - status: Filter runs by status. One of `queued` | `in_progress` | `failed`
     ///     | `completed` | `canceled`.
-    public static func getEvalRuns(
+    static func getEvalRuns(
         config: ClientConfig,
         evalId: String,
         after: String? = nil,
@@ -44,7 +44,8 @@ extension EvalsMethods {
             decoder: .json,
             operationId: "getEvalRuns",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension EvalsMethods {
     ///     `desc` for descending order. Defaults to `asc`.
     ///   - status: Filter runs by status. One of `queued` | `in_progress` | `failed`
     ///     | `completed` | `canceled`.
-    public static func getEvalRunsPaginated(
+    static func getEvalRunsPaginated(
         config: ClientConfig,
         evalId: String,
         after: String? = nil,
@@ -84,13 +85,13 @@ extension EvalsMethods {
         ) { $0.items }
     }
 
-    public struct GetEvalRunsPage {
+    struct GetEvalRunsPage {
         public let data: EvalRunList
         public let items: [EvalRun]
         public let hasMore: Bool
     }
 
-    public static func getEvalRunsPages(
+    static func getEvalRunsPages(
         config: ClientConfig,
         evalId: String,
         after: String? = nil,
@@ -99,7 +100,7 @@ extension EvalsMethods {
         status: GetEvalRunsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetEvalRunsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await getEvalRuns(
@@ -112,11 +113,17 @@ extension EvalsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(GetEvalRunsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

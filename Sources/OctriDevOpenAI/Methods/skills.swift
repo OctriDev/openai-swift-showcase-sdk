@@ -9,7 +9,7 @@ import Foundation
 
 public enum SkillsMethods {}
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Creates a new skill from uploaded files or a ZIP archive. Include `files` with the skill contents, either as a
     /// directory upload or a single ZIP file. The response includes the created skill and its version identifiers.
     ///
@@ -17,7 +17,7 @@ extension SkillsMethods {
     ///
     /// - Parameters:
     ///   - files: Skill files to upload (directory upload) or a single zip file.
-    public static func createSkill(
+    static func createSkill(
         config: ClientConfig,
         files: [Data],
         contentType: String? = nil,
@@ -53,6 +53,6 @@ struct CreateSkillRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encode(files, forKey: SdkCodingKey("files"))
     }
 }

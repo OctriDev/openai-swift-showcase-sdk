@@ -23,11 +23,11 @@ public struct CodeInterpreterFileOutputFilesItem: Codable {
     }
 }
 
-extension CodeInterpreterFileOutputFilesItem {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterFileOutputFilesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mimeType = try container.sdkDecodeRequired(.mimeType)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
+        mimeType = try container.sdkDecodeRequired(.mimeType)
+        fileId = try container.sdkDecodeRequired(.fileId)
     }
 }
 
@@ -49,11 +49,11 @@ public struct CodeInterpreterFileOutput: Codable {
     }
 }
 
-extension CodeInterpreterFileOutput {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterFileOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.files = try container.sdkDecodeRequired(.files)
+        type = try container.sdkDecodeRequired(.type)
+        files = try container.sdkDecodeRequired(.files)
     }
 }
 
@@ -75,11 +75,11 @@ public struct CodeInterpreterTextOutput: Codable {
     }
 }
 
-extension CodeInterpreterTextOutput {
-    public init(from decoder: Decoder) throws {
+public extension CodeInterpreterTextOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.logs = try container.sdkDecodeRequired(.logs)
+        type = try container.sdkDecodeRequired(.type)
+        logs = try container.sdkDecodeRequired(.logs)
     }
 }
 

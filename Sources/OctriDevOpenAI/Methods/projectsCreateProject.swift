@@ -64,10 +64,10 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.geography, forKey: SdkCodingKey("geography"))
-            try keyedContainer.encodeIfPresent(self.residency, forKey: SdkCodingKey("residency"))
-            try keyedContainer.encodeIfPresent(self.externalKeyId, forKey: SdkCodingKey("external_key_id"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(geography, forKey: SdkCodingKey("geography"))
+            try keyedContainer.encodeIfPresent(residency, forKey: SdkCodingKey("residency"))
+            try keyedContainer.encodeIfPresent(externalKeyId, forKey: SdkCodingKey("external_key_id"))
         }
     }
 }

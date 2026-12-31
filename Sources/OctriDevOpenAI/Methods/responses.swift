@@ -9,7 +9,7 @@ import Foundation
 
 public enum ResponsesMethods {}
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input`
     /// and `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in
     /// tools. Set `background` to run the response asynchronously or `stream` to receive generated events as they are
@@ -24,7 +24,7 @@ extension ResponsesMethods {
     /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
     /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
     /// model's response.
-    public static func createResponse(
+    static func createResponse(
         config: ClientConfig,
         body: CreateResponse,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension ResponsesMethods {
             "POST",
             "/responses",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createResponse",
             options: requestOptions,
@@ -41,7 +41,7 @@ extension ResponsesMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,12 +61,11 @@ extension ResponsesMethods {
     /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
     /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
     /// model's response.
-    public static func createResponseStream(
+    static func createResponseStream(
         config: ClientConfig,
         body: CreateResponse,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ResponseStreamEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "POST",
             "/responses",
@@ -81,7 +80,7 @@ extension ResponsesMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in

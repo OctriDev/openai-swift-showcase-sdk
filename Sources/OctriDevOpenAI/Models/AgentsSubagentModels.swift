@@ -60,39 +60,39 @@ public struct SubagentResource: Codable, SdkResource {
         self.status = status
         self.openedAt = openedAt
         self.closedAt = closedAt
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("session_id", self.sessionId, min: 0, max: nil)
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
         if let value = self.instructions {
             try validateItems("instructions", value, min: 0, max: 2000)
         }
-            try validateLength("parent_agent_id", self.parentAgentId, min: 0, max: nil)
+        try validateLength("parent_agent_id", self.parentAgentId, min: 0, max: nil)
     }
 }
 
-extension SubagentResource {
-    public init(from decoder: Decoder) throws {
+public extension SubagentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.parentAgentId = try container.sdkDecodeRequired(.parentAgentId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.openedAt = try container.sdkDecodeRequired(.openedAt)
-        self.closedAt = try container.sdkDecodeIfPresent(.closedAt)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        name = try container.sdkDecodeIfPresent(.name)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        parentAgentId = try container.sdkDecodeRequired(.parentAgentId)
+        status = try container.sdkDecodeRequired(.status)
+        openedAt = try container.sdkDecodeRequired(.openedAt)
+        closedAt = try container.sdkDecodeIfPresent(.closedAt)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-        if let value = self.instructions {
+        if let value = instructions {
             try validateItems("instructions", value, min: 0, max: 2000)
         }
-            try validateLength("parent_agent_id", self.parentAgentId, min: 0, max: nil)
+        try validateLength("parent_agent_id", parentAgentId, min: 0, max: nil)
     }
 }
 

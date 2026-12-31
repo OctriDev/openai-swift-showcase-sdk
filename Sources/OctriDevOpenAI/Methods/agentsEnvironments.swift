@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension AgentsMethods {
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - type: The hosting type to list. Defaults to `openai_hosted`.
-    public static func listAgentEnvironments(
+    static func listAgentEnvironments(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -24,12 +24,12 @@ extension AgentsMethods {
         type: EnvironmentTypeParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentEnvironmentListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<AgentEnvironmentListResource> = try await sdkRequest(
@@ -52,8 +52,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension AgentsMethods {
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
     ///   - type: The hosting type to list. Defaults to `openai_hosted`.
-    public static func listAgentEnvironmentsPaginated(
+    static func listAgentEnvironmentsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -85,13 +86,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListAgentEnvironmentsPage {
+    struct ListAgentEnvironmentsPage {
         public let data: AgentEnvironmentListResource
         public let items: [PublicEnvironmentResource]
         public let hasMore: Bool
     }
 
-    public static func listAgentEnvironmentsPages(
+    static func listAgentEnvironmentsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -99,7 +100,7 @@ extension AgentsMethods {
         type: EnvironmentTypeParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAgentEnvironmentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAgentEnvironments(
@@ -111,13 +112,19 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListAgentEnvironmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

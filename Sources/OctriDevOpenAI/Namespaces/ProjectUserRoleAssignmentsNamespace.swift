@@ -13,7 +13,7 @@ public class ProjectUserRoleAssignmentsNamespace {
         self.config = config
     }
 
-/// Lists the project roles assigned to a user within a project.
+    /// Lists the project roles assigned to a user within a project.
     public func list(
         projectId: String,
         userId: String,
@@ -22,7 +22,7 @@ public class ProjectUserRoleAssignmentsNamespace {
         order: ListProjectUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        return try await ProjectUserRoleAssignmentsMethods.listProjectUserRoleAssignments(
+        try await ProjectUserRoleAssignmentsMethods.listProjectUserRoleAssignments(
             config: config,
             projectId: projectId,
             userId: userId,
@@ -33,7 +33,7 @@ public class ProjectUserRoleAssignmentsNamespace {
         )
     }
 
-/// Lists the project roles assigned to a user within a project.
+    /// Lists the project roles assigned to a user within a project.
     public func listPaginated(
         projectId: String,
         userId: String,
@@ -42,7 +42,7 @@ public class ProjectUserRoleAssignmentsNamespace {
         order: ListProjectUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AssignedRoleDetails, Swift.Error> {
-        return ProjectUserRoleAssignmentsMethods.listProjectUserRoleAssignmentsPaginated(
+        ProjectUserRoleAssignmentsMethods.listProjectUserRoleAssignmentsPaginated(
             config: config,
             projectId: projectId,
             userId: userId,
@@ -53,14 +53,14 @@ public class ProjectUserRoleAssignmentsNamespace {
         )
     }
 
-/// Assigns a project role to a user within a project.
+    /// Assigns a project role to a user within a project.
     public func assignProjectUserRole(
         projectId: String,
         userId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserRoleAssignment {
-        return try await ProjectUserRoleAssignmentsMethods.assignProjectUserRole(
+        try await ProjectUserRoleAssignmentsMethods.assignProjectUserRole(
             config: config,
             projectId: projectId,
             userId: userId,
@@ -69,8 +69,8 @@ public class ProjectUserRoleAssignmentsNamespace {
         )
     }
 
-/// Retrieves a project role assigned to a user. Use `project_id`, `user_id`, and `role_id` to identify the role
-/// assignment and its project context.
+    /// Retrieves a project role assigned to a user. Use `project_id`, `user_id`, and `role_id` to identify the role
+    /// assignment and its project context.
     ///
     /// Retrieves a project role assigned to a user.
     public func retrieveProjectUserRole(
@@ -79,7 +79,7 @@ public class ProjectUserRoleAssignmentsNamespace {
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedRoleDetails {
-        return try await ProjectUserRoleAssignmentsMethods.retrieveProjectUserRole(
+        try await ProjectUserRoleAssignmentsMethods.retrieveProjectUserRole(
             config: config,
             projectId: projectId,
             userId: userId,
@@ -88,14 +88,14 @@ public class ProjectUserRoleAssignmentsNamespace {
         )
     }
 
-/// Unassigns a project role from a user within a project.
+    /// Unassigns a project role from a user within a project.
     public func unassignProjectUserRole(
         projectId: String,
         userId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedRoleAssignmentResource {
-        return try await ProjectUserRoleAssignmentsMethods.unassignProjectUserRole(
+        try await ProjectUserRoleAssignmentsMethods.unassignProjectUserRole(
             config: config,
             projectId: projectId,
             userId: userId,

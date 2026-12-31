@@ -9,7 +9,7 @@ import Foundation
 
 public enum ContainersMethods {}
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Lists containers available to the authenticated user. Filter the results by `name` and use `after` to continue
     /// from a container ID returned in a previous page. Results are ordered by creation time, descending by default.
     ///
@@ -25,7 +25,7 @@ extension ContainersMethods {
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - name: Filter results by container name.
-    public static func listContainers(
+    static func listContainers(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListContainersOrder? = nil,
@@ -46,7 +46,8 @@ extension ContainersMethods {
             decoder: .json,
             operationId: "ListContainers",
             options: requestOptions,
-            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension ContainersMethods {
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - name: Filter results by container name.
-    public static func listContainersPaginated(
+    static func listContainersPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListContainersOrder? = nil,
@@ -85,13 +86,13 @@ extension ContainersMethods {
         ) { $0.items }
     }
 
-    public struct ListContainersPage {
+    struct ListContainersPage {
         public let data: ContainerListResource
         public let items: [ContainerResource]
         public let hasMore: Bool
     }
 
-    public static func listContainersPages(
+    static func listContainersPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListContainersOrder? = nil,
@@ -99,7 +100,7 @@ extension ContainersMethods {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListContainersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listContainers(
@@ -111,11 +112,17 @@ extension ContainersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListContainersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

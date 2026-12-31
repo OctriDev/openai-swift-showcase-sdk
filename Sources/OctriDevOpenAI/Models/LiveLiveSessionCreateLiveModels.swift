@@ -13,18 +13,16 @@ public indirect enum LiveSessionCreateRequestTransportRequest {
 }
 
 extension LiveSessionCreateRequestTransportRequest: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -52,15 +50,17 @@ extension LiveSessionCreateRequestTransportRequest: Codable {
 extension LiveSessionCreateRequestTransportRequest {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "webrtc": return .liveWebRtcTransport(try LiveWebRTCTransport(from: decoder))
-        default: return nil
+        case "webrtc": try .liveWebRtcTransport(LiveWebRTCTransport(from: decoder))
+        default: nil
         }
     }
 }
 
 extension LiveSessionCreateRequestTransportRequest {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LiveSIPTransportRequest.self) { return .liveSipTransportRequest(value) }
+        if let value = try? container.decode(LiveSIPTransportRequest.self) {
+            return .liveSipTransportRequest(value)
+        }
         return nil
     }
 }
@@ -71,14 +71,11 @@ public indirect enum LiveSessionCreateResponseTransport {
 }
 
 extension LiveSessionCreateResponseTransport: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -102,7 +99,7 @@ extension LiveSessionCreateResponseTransport {
             return .liveWebRtcTransport(value)
         }
         if let value = try? container.decode(LiveSessionCreateResponseTransportSip.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .liveSessionCreateResponseTransportSip(value)
         }
         return nil
@@ -111,11 +108,13 @@ extension LiveSessionCreateResponseTransport {
 
 extension LiveSessionCreateResponseTransport {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LiveWebRTCTransport.self) { return .liveWebRtcTransport(value) }
+        if let value = try? container.decode(LiveWebRTCTransport.self) {
+            return .liveWebRtcTransport(value)
+        }
         if let value = try? container.decode(
             LiveSessionCreateResponseTransportSip.self
         ) {
-            return             .liveSessionCreateResponseTransportSip(value)
+            return .liveSessionCreateResponseTransportSip(value)
         }
         return nil
     }
@@ -132,23 +131,23 @@ public struct LiveSessionCreateResponseTransportSip: Codable {
 
     public init(type: LiveSessionCreateResponseTransportSipType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveSessionCreateResponseTransportSipType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            LiveSessionCreateResponseTransportSipType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension LiveSessionCreateResponseTransportSip {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionCreateResponseTransportSip {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveSessionCreateResponseTransportSipType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            LiveSessionCreateResponseTransportSipType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -172,11 +171,11 @@ public struct LiveSessionCreateRequestRequest: Codable {
     }
 }
 
-extension LiveSessionCreateRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionCreateRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeRequired(.session)
+        transport = try container.sdkDecodeRequired(.transport)
     }
 }
 
@@ -203,11 +202,11 @@ public struct LiveSessionCreateResponse: Codable, SdkResource {
     }
 }
 
-extension LiveSessionCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeRequired(.session)
+        transport = try container.sdkDecodeRequired(.transport)
     }
 }
 

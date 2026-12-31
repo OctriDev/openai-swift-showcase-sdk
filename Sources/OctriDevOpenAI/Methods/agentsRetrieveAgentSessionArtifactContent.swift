@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Downloads immutable session artifact bytes after the execution environment expires. See session artifacts.
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session that owns the artifact.
     ///   - artifactId: The immutable session artifact ID.
-    public static func retrieveAgentSessionArtifactContent(
+    static func retrieveAgentSessionArtifactContent(
         config: ClientConfig,
         sessionId: String,
         artifactId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("artifact_id", artifactId, min: 0, max: 1048576)
+        try validateLength("artifact_id", artifactId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<Data> = try await sdkRequest(
             "GET",
@@ -30,7 +30,7 @@ extension AgentsMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/artifacts/",
                 sdkPathParameter("artifact_id", artifactId),
-                "/content"
+                "/content",
             ].joined(),
             config: config,
             decoder: .bytes,
@@ -43,7 +43,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.data
@@ -53,12 +53,11 @@ extension AgentsMethods {
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session.
-    public static func listAgentSessionEvents(
+    static func listAgentSessionEvents(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<SessionEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "GET",
             ["/agents/sessions/", sdkPathParameter("session_id", sessionId), "/events"].joined(),
@@ -75,7 +74,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in

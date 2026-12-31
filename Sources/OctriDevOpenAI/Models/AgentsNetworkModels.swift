@@ -48,23 +48,23 @@ public struct NetworkPolicyParam: Codable {
     }
 }
 
-extension NetworkPolicyParam {
-    public init(from decoder: Decoder) throws {
+public extension NetworkPolicyParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        if let value = self.allowedDomains {
+        access = try container.sdkDecodeRequired(.access)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        if let value = allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 16384)
         }
-        if let value = self.blockedDomains {
+        if let value = blockedDomains {
             try validateItems("blocked_domains", value, min: 0, max: 100)
         }
     }
 }
 
-extension NetworkPolicyParam {
-    public func encode(to encoder: Encoder) throws {
+public extension NetworkPolicyParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(access, forKey: .access)
         try container.encodeIfPresent(allowedDomains, forKey: .allowedDomains)
@@ -88,16 +88,16 @@ public struct NetworkPolicyResource: Codable {
     public init(access: NetworkAccessResource, allowedDomains: [String]) throws {
         self.access = access
         self.allowedDomains = allowedDomains
-            try validateItems("allowed_domains", self.allowedDomains, min: 0, max: 2000)
+        try validateItems("allowed_domains", self.allowedDomains, min: 0, max: 2000)
     }
 }
 
-extension NetworkPolicyResource {
-    public init(from decoder: Decoder) throws {
+public extension NetworkPolicyResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
-            try validateItems("allowed_domains", self.allowedDomains, min: 0, max: 2000)
+        access = try container.sdkDecodeRequired(.access)
+        allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
+        try validateItems("allowed_domains", allowedDomains, min: 0, max: 2000)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpendLimitsMethods {
+public extension SpendLimitsMethods {
     /// Retrieves the hard spend limit configured for a project. Use `project_id` to identify the project whose limit
     /// and enforcement state you want to inspect.
     ///
@@ -15,7 +15,7 @@ extension SpendLimitsMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project whose hard spend limit is being managed.
-    public static func retrieveSpendLimitsProject(
+    static func retrieveSpendLimitsProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension SpendLimitsMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project whose hard spend limit is being managed.
-    public static func deleteSpendLimitsProject(
+    static func deleteSpendLimitsProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil

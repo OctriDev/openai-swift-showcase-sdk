@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAuditLogs")
         let actual = try await client.auditLogs.list(
-                    options: AuditLogsMethods.ListAuditLogsOptions(
-                        effectiveAt: example.argument("effectiveAt"),
-                        projectIds: ["project_ids[]"],
-                        eventTypes: example.argument("eventTypes"),
-                        actorIds: ["actor_ids[]"],
-                        actorEmails: ["user@example.com"],
-                        resourceIds: ["resource_ids[]"],
-                        tenantOnly: false,
-                        limit: 20,
-                        after: "after",
-                        before: "before"
-                    )
-                )
+            options: AuditLogsMethods.ListAuditLogsOptions(
+                effectiveAt: example.argument("effectiveAt"),
+                projectIds: ["project_ids[]"],
+                eventTypes: example.argument("eventTypes"),
+                actorIds: ["actor_ids[]"],
+                actorEmails: ["user@example.com"],
+                resourceIds: ["resource_ids[]"],
+                tenantOnly: false,
+                limit: 20,
+                after: "after",
+                before: "before"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listAuditLogs", "400")
         await example.expectError(400) {
-        try await client.auditLogs.list(
-                    options: AuditLogsMethods.ListAuditLogsOptions(
-                        effectiveAt: example.argument("effectiveAt"),
-                        projectIds: ["project_ids[]"],
-                        eventTypes: example.argument("eventTypes"),
-                        actorIds: ["actor_ids[]"],
-                        actorEmails: ["user@example.com"],
-                        resourceIds: ["resource_ids[]"],
-                        tenantOnly: false,
-                        limit: 20,
-                        after: "after",
-                        before: "before"
-                    )
+            try await client.auditLogs.list(
+                options: AuditLogsMethods.ListAuditLogsOptions(
+                    effectiveAt: example.argument("effectiveAt"),
+                    projectIds: ["project_ids[]"],
+                    eventTypes: example.argument("eventTypes"),
+                    actorIds: ["actor_ids[]"],
+                    actorEmails: ["user@example.com"],
+                    resourceIds: ["resource_ids[]"],
+                    tenantOnly: false,
+                    limit: 20,
+                    after: "after",
+                    before: "before"
                 )
+            )
         }
     }
 }

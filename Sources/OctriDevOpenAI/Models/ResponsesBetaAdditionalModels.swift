@@ -38,19 +38,19 @@ public struct BetaAdditionalTools: Codable {
         self.role = role
         self.tools = tools
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdditionalTools {
-    public init(from decoder: Decoder) throws {
+public extension BetaAdditionalTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
+        tools = try container.sdkDecodeRequired(.tools)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaAdditionalToolsType.allCases.map(\.rawValue))
     }
 }
 
@@ -97,24 +97,24 @@ public struct BetaAdditionalToolsItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdditionalToolsItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaAdditionalToolsItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, BetaAdditionalToolsItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        tools = try container.sdkDecodeRequired(.tools)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, BetaAdditionalToolsItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdditionalToolsItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaAdditionalToolsItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(role, forKey: .role)

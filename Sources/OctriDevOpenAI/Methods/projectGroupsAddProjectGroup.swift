@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectGroupsMethods {
+public extension ProjectGroupsMethods {
     /// Grants a group access to a project with a specified project role. Supply the group ID and role identifier to
     /// create the group’s project membership.
     ///
@@ -17,7 +17,7 @@ extension ProjectGroupsMethods {
     ///   - projectId: The ID of the project to update.
     ///   - groupId: Identifier of the group to add to the project.
     ///   - role: Identifier of the project role to grant to the group.
-    public static func addProjectGroup(
+    static func addProjectGroup(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -39,7 +39,7 @@ extension ProjectGroupsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension ProjectGroupsMethods {
     ///   - projectId: The ID of the project to inspect.
     ///   - groupId: The ID of the group to retrieve.
     ///   - groupType: The type of group to retrieve.
-    public static func retrieveProjectGroup(
+    static func retrieveProjectGroup(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -67,7 +67,7 @@ extension ProjectGroupsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/groups/",
-                sdkPathParameter("group_id", groupId)
+                sdkPathParameter("group_id", groupId),
             ].joined(),
             config: config,
             query: [
@@ -80,8 +80,9 @@ extension ProjectGroupsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -92,7 +93,7 @@ struct AddProjectGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.groupId, forKey: SdkCodingKey("group_id"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(groupId, forKey: SdkCodingKey("group_id"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

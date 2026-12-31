@@ -13,7 +13,6 @@ public indirect enum ResponsesClientEvent {
 }
 
 extension ResponsesClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension ResponsesClientEvent: Codable {
 extension ResponsesClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "response.create": return .responsesClientEventResponseCreate(
-            try ResponsesClientEventResponseCreate(from: decoder)
-        )
-        case "response.steer": return .responseSteerEvent(try ResponseSteerEvent(from: decoder))
-        default: return nil
+        case "response.create": try .responsesClientEventResponseCreate(
+                ResponsesClientEventResponseCreate(from: decoder)
+            )
+        case "response.steer": try .responseSteerEvent(ResponseSteerEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -140,18 +139,16 @@ public indirect enum ResponsesServerEvent {
 }
 
 extension ResponsesServerEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntaggedFromResponsesServerEventResponseAudioWsDelta(from: container) {
@@ -178,25 +175,37 @@ extension ResponsesServerEvent: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromResponsesServerEventResponseAudioWsDelta(to: encoder) { return }
-        if try encodeBranchesFromResponsesServerEventResponseContentPartWsDone(to: encoder) { return }
-        if try encodeBranchesFromResponsesServerEventResponseInWsProgress(to: encoder) { return }
-        if try encodeBranchesFromResponsesServerEventResponseRefusalWsDone(to: encoder) { return }
-        if try encodeBranchesFromResponsesServerEventResponseMcpCallWsCompleted(to: encoder) { return }
-        if try encodeBranchesFromResponseSteerPendingEvent(to: encoder) { return }
+        if try encodeBranchesFromResponsesServerEventResponseAudioWsDelta(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromResponsesServerEventResponseContentPartWsDone(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromResponsesServerEventResponseInWsProgress(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromResponsesServerEventResponseRefusalWsDone(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromResponsesServerEventResponseMcpCallWsCompleted(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromResponseSteerPendingEvent(to: encoder) {
+            return
+        }
     }
 }
 
 extension ResponsesServerEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "error": return .responseWsError(try ResponseWsError(from: decoder))
-        case "response.steer.accepted": return .responseSteerAcceptedEvent(
-            try ResponseSteerAcceptedEvent(from: decoder)
-        )
-        case "response.steer.pending": return .responseSteerPendingEvent(try ResponseSteerPendingEvent(from: decoder))
-        case "response.steer.failed": return .responseSteerFailedEvent(try ResponseSteerFailedEvent(from: decoder))
-        default: return nil
+        case "error": try .responseWsError(ResponseWsError(from: decoder))
+        case "response.steer.accepted": try .responseSteerAcceptedEvent(
+                ResponseSteerAcceptedEvent(from: decoder)
+            )
+        case "response.steer.pending": try .responseSteerPendingEvent(ResponseSteerPendingEvent(from: decoder))
+        case "response.steer.failed": try .responseSteerFailedEvent(ResponseSteerFailedEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -208,62 +217,62 @@ extension ResponsesServerEvent {
         if let value = try? container.decode(
             ResponsesServerEventResponseAudioWsDelta.self
         ) {
-            return             .responsesServerEventResponseAudioWsDelta(value)
+            return .responsesServerEventResponseAudioWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseAudioWsDone.self
         ) {
-            return             .responsesServerEventResponseAudioWsDone(value)
+            return .responsesServerEventResponseAudioWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseAudioTranscriptWsDelta.self
         ) {
-            return             .responsesServerEventResponseAudioTranscriptWsDelta(value)
+            return .responsesServerEventResponseAudioTranscriptWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseAudioTranscriptWsDone.self
         ) {
-            return             .responsesServerEventResponseAudioTranscriptWsDone(value)
+            return .responsesServerEventResponseAudioTranscriptWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCodeInterpreterCallCodeWsDelta.self
         ) {
-            return             .responsesServerEventResponseCodeInterpreterCallCodeWsDelta(value)
+            return .responsesServerEventResponseCodeInterpreterCallCodeWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCodeInterpreterCallCodeWsDone.self
         ) {
-            return             .responsesServerEventResponseCodeInterpreterCallCodeWsDone(value)
+            return .responsesServerEventResponseCodeInterpreterCallCodeWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCodeInterpreterCallWsCompleted.self
         ) {
-            return             .responsesServerEventResponseCodeInterpreterCallWsCompleted(value)
+            return .responsesServerEventResponseCodeInterpreterCallWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCodeInterpreterCallInWsProgress.self
         ) {
-            return             .responsesServerEventResponseCodeInterpreterCallInWsProgress(value)
+            return .responsesServerEventResponseCodeInterpreterCallInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCodeInterpreterCallWsInterpreting.self
         ) {
-            return             .responsesServerEventResponseCodeInterpreterCallWsInterpreting(value)
+            return .responsesServerEventResponseCodeInterpreterCallWsInterpreting(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCompactionWsCompacting.self
         ) {
-            return             .responsesServerEventResponseCompactionWsCompacting(value)
+            return .responsesServerEventResponseCompactionWsCompacting(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWsCompleted.self
         ) {
-            return             .responsesServerEventResponseWsCompleted(value)
+            return .responsesServerEventResponseWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseContentPartWsAdded.self
         ) {
-            return             .responsesServerEventResponseContentPartWsAdded(value)
+            return .responsesServerEventResponseContentPartWsAdded(value)
         }
         return nil
     }
@@ -276,62 +285,62 @@ extension ResponsesServerEvent {
         if let value = try? container.decode(
             ResponsesServerEventResponseContentPartWsDone.self
         ) {
-            return             .responsesServerEventResponseContentPartWsDone(value)
+            return .responsesServerEventResponseContentPartWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWsCreated.self
         ) {
-            return             .responsesServerEventResponseWsCreated(value)
+            return .responsesServerEventResponseWsCreated(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseFileSearchCallWsCompleted.self
         ) {
-            return             .responsesServerEventResponseFileSearchCallWsCompleted(value)
+            return .responsesServerEventResponseFileSearchCallWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseFileSearchCallInWsProgress.self
         ) {
-            return             .responsesServerEventResponseFileSearchCallInWsProgress(value)
+            return .responsesServerEventResponseFileSearchCallInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseFileSearchCallWsSearching.self
         ) {
-            return             .responsesServerEventResponseFileSearchCallWsSearching(value)
+            return .responsesServerEventResponseFileSearchCallWsSearching(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseFunctionCallArgumentsWsDelta.self
         ) {
-            return             .responsesServerEventResponseFunctionCallArgumentsWsDelta(value)
+            return .responsesServerEventResponseFunctionCallArgumentsWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseFunctionCallArgumentsWsDone.self
         ) {
-            return             .responsesServerEventResponseFunctionCallArgumentsWsDone(value)
+            return .responsesServerEventResponseFunctionCallArgumentsWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseShellCallCommandWsAdded.self
         ) {
-            return             .responsesServerEventResponseShellCallCommandWsAdded(value)
+            return .responsesServerEventResponseShellCallCommandWsAdded(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseShellCallCommandWsDelta.self
         ) {
-            return             .responsesServerEventResponseShellCallCommandWsDelta(value)
+            return .responsesServerEventResponseShellCallCommandWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseShellCallCommandWsDone.self
         ) {
-            return             .responsesServerEventResponseShellCallCommandWsDone(value)
+            return .responsesServerEventResponseShellCallCommandWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseShellCallOutputContentWsDelta.self
         ) {
-            return             .responsesServerEventResponseShellCallOutputContentWsDelta(value)
+            return .responsesServerEventResponseShellCallOutputContentWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseShellCallOutputContentWsDone.self
         ) {
-            return             .responsesServerEventResponseShellCallOutputContentWsDone(value)
+            return .responsesServerEventResponseShellCallOutputContentWsDone(value)
         }
         return nil
     }
@@ -344,62 +353,62 @@ extension ResponsesServerEvent {
         if let value = try? container.decode(
             ResponsesServerEventResponseInWsProgress.self
         ) {
-            return             .responsesServerEventResponseInWsProgress(value)
+            return .responsesServerEventResponseInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWsFailed.self
         ) {
-            return             .responsesServerEventResponseWsFailed(value)
+            return .responsesServerEventResponseWsFailed(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWsIncomplete.self
         ) {
-            return             .responsesServerEventResponseWsIncomplete(value)
+            return .responsesServerEventResponseWsIncomplete(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseOutputItemWsAdded.self
         ) {
-            return             .responsesServerEventResponseOutputItemWsAdded(value)
+            return .responsesServerEventResponseOutputItemWsAdded(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseOutputItemWsDone.self
         ) {
-            return             .responsesServerEventResponseOutputItemWsDone(value)
+            return .responsesServerEventResponseOutputItemWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningSummaryPartWsAdded.self
         ) {
-            return             .responsesServerEventResponseReasoningSummaryPartWsAdded(value)
+            return .responsesServerEventResponseReasoningSummaryPartWsAdded(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningSummaryPartWsDone.self
         ) {
-            return             .responsesServerEventResponseReasoningSummaryPartWsDone(value)
+            return .responsesServerEventResponseReasoningSummaryPartWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningSummaryTextWsDelta.self
         ) {
-            return             .responsesServerEventResponseReasoningSummaryTextWsDelta(value)
+            return .responsesServerEventResponseReasoningSummaryTextWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningSummaryTextWsDone.self
         ) {
-            return             .responsesServerEventResponseReasoningSummaryTextWsDone(value)
+            return .responsesServerEventResponseReasoningSummaryTextWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningTextWsDelta.self
         ) {
-            return             .responsesServerEventResponseReasoningTextWsDelta(value)
+            return .responsesServerEventResponseReasoningTextWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseReasoningTextWsDone.self
         ) {
-            return             .responsesServerEventResponseReasoningTextWsDone(value)
+            return .responsesServerEventResponseReasoningTextWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseRefusalWsDelta.self
         ) {
-            return             .responsesServerEventResponseRefusalWsDelta(value)
+            return .responsesServerEventResponseRefusalWsDelta(value)
         }
         return nil
     }
@@ -412,62 +421,62 @@ extension ResponsesServerEvent {
         if let value = try? container.decode(
             ResponsesServerEventResponseRefusalWsDone.self
         ) {
-            return             .responsesServerEventResponseRefusalWsDone(value)
+            return .responsesServerEventResponseRefusalWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseTextWsDelta.self
         ) {
-            return             .responsesServerEventResponseTextWsDelta(value)
+            return .responsesServerEventResponseTextWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseTextWsDone.self
         ) {
-            return             .responsesServerEventResponseTextWsDone(value)
+            return .responsesServerEventResponseTextWsDone(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWebSearchCallWsCompleted.self
         ) {
-            return             .responsesServerEventResponseWebSearchCallWsCompleted(value)
+            return .responsesServerEventResponseWebSearchCallWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWebSearchCallInWsProgress.self
         ) {
-            return             .responsesServerEventResponseWebSearchCallInWsProgress(value)
+            return .responsesServerEventResponseWebSearchCallInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWebSearchCallWsSearching.self
         ) {
-            return             .responsesServerEventResponseWebSearchCallWsSearching(value)
+            return .responsesServerEventResponseWebSearchCallWsSearching(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseImageGenCallWsCompleted.self
         ) {
-            return             .responsesServerEventResponseImageGenCallWsCompleted(value)
+            return .responsesServerEventResponseImageGenCallWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseImageGenCallWsGenerating.self
         ) {
-            return             .responsesServerEventResponseImageGenCallWsGenerating(value)
+            return .responsesServerEventResponseImageGenCallWsGenerating(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseImageGenCallInWsProgress.self
         ) {
-            return             .responsesServerEventResponseImageGenCallInWsProgress(value)
+            return .responsesServerEventResponseImageGenCallInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseImageGenCallPartialWsImage.self
         ) {
-            return             .responsesServerEventResponseImageGenCallPartialWsImage(value)
+            return .responsesServerEventResponseImageGenCallPartialWsImage(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpCallArgumentsWsDelta.self
         ) {
-            return             .responsesServerEventResponseMcpCallArgumentsWsDelta(value)
+            return .responsesServerEventResponseMcpCallArgumentsWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpCallArgumentsWsDone.self
         ) {
-            return             .responsesServerEventResponseMcpCallArgumentsWsDone(value)
+            return .responsesServerEventResponseMcpCallArgumentsWsDone(value)
         }
         return nil
     }
@@ -480,52 +489,52 @@ extension ResponsesServerEvent {
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpCallWsCompleted.self
         ) {
-            return             .responsesServerEventResponseMcpCallWsCompleted(value)
+            return .responsesServerEventResponseMcpCallWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpCallWsFailed.self
         ) {
-            return             .responsesServerEventResponseMcpCallWsFailed(value)
+            return .responsesServerEventResponseMcpCallWsFailed(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpCallInWsProgress.self
         ) {
-            return             .responsesServerEventResponseMcpCallInWsProgress(value)
+            return .responsesServerEventResponseMcpCallInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpListToolsWsCompleted.self
         ) {
-            return             .responsesServerEventResponseMcpListToolsWsCompleted(value)
+            return .responsesServerEventResponseMcpListToolsWsCompleted(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpListToolsWsFailed.self
         ) {
-            return             .responsesServerEventResponseMcpListToolsWsFailed(value)
+            return .responsesServerEventResponseMcpListToolsWsFailed(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseMcpListToolsInWsProgress.self
         ) {
-            return             .responsesServerEventResponseMcpListToolsInWsProgress(value)
+            return .responsesServerEventResponseMcpListToolsInWsProgress(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseOutputTextAnnotationWsAdded.self
         ) {
-            return             .responsesServerEventResponseOutputTextAnnotationWsAdded(value)
+            return .responsesServerEventResponseOutputTextAnnotationWsAdded(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseWsQueued.self
         ) {
-            return             .responsesServerEventResponseWsQueued(value)
+            return .responsesServerEventResponseWsQueued(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCustomToolCallInputWsDelta.self
         ) {
-            return             .responsesServerEventResponseCustomToolCallInputWsDelta(value)
+            return .responsesServerEventResponseCustomToolCallInputWsDelta(value)
         }
         if let value = try? container.decode(
             ResponsesServerEventResponseCustomToolCallInputWsDone.self
         ) {
-            return             .responsesServerEventResponseCustomToolCallInputWsDone(value)
+            return .responsesServerEventResponseCustomToolCallInputWsDone(value)
         }
         return nil
     }
@@ -539,11 +548,16 @@ extension ResponsesServerEvent {
         case let .responsesServerEventResponseAudioWsDone(value): try container.encode(value); return true
         case let .responsesServerEventResponseAudioTranscriptWsDelta(value): try container.encode(value); return true
         case let .responsesServerEventResponseAudioTranscriptWsDone(value): try container.encode(value); return true
-        case let .responsesServerEventResponseCodeInterpreterCallCodeWsDelta(value): try container.encode(value); return true
-        case let .responsesServerEventResponseCodeInterpreterCallCodeWsDone(value): try container.encode(value); return true
-        case let .responsesServerEventResponseCodeInterpreterCallWsCompleted(value): try container.encode(value); return true
-        case let .responsesServerEventResponseCodeInterpreterCallInWsProgress(value): try container.encode(value); return true
-        case let .responsesServerEventResponseCodeInterpreterCallWsInterpreting(value): try container.encode(value); return true
+        case let .responsesServerEventResponseCodeInterpreterCallCodeWsDelta(value): try container
+            .encode(value); return true
+        case let .responsesServerEventResponseCodeInterpreterCallCodeWsDone(value): try container
+            .encode(value); return true
+        case let .responsesServerEventResponseCodeInterpreterCallWsCompleted(value): try container
+            .encode(value); return true
+        case let .responsesServerEventResponseCodeInterpreterCallInWsProgress(value): try container
+            .encode(value); return true
+        case let .responsesServerEventResponseCodeInterpreterCallWsInterpreting(value): try container
+            .encode(value); return true
         case let .responsesServerEventResponseCompactionWsCompacting(value): try container.encode(value); return true
         case let .responsesServerEventResponseWsCompleted(value): try container.encode(value); return true
         case let .responsesServerEventResponseContentPartWsAdded(value): try container.encode(value); return true

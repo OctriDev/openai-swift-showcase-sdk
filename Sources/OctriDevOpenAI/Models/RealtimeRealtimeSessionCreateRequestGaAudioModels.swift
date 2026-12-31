@@ -26,11 +26,11 @@ public struct RealtimeSessionCreateRequestGAAudio: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestGAAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestGAAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -40,7 +40,6 @@ public indirect enum RealtimeSessionCreateRequestGAMaxOutputTokens {
 }
 
 extension RealtimeSessionCreateRequestGAMaxOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -98,10 +97,10 @@ public struct RealtimeSessionInputAudioNoiseReduction: Codable {
     }
 }
 
-extension RealtimeSessionInputAudioNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionInputAudioNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -209,33 +208,33 @@ public struct RealtimeSessionCreateRequestGA: Codable {
         self.truncation = truncation
         self.prompt = prompt
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateRequestGAType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateRequestGAType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeSessionCreateRequestGA {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestGA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.tracing = try container.sdkDecodeIfPresent(.tracing)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-            try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateRequestGAType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        model = try container.sdkDecodeIfPresent(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        include = try container.sdkDecodeIfPresent(.include)
+        tracing = try container.sdkDecodeIfPresent(.tracing)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        try sdkValidateRawEnum("type", type, RealtimeSessionCreateRequestGAType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeSessionCreateRequestGA {
-    public func encode(to encoder: Encoder) throws {
+public extension RealtimeSessionCreateRequestGA {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(outputModalities, forKey: .outputModalities)
@@ -277,12 +276,12 @@ public struct RealtimeSessionTracingTracingConfiguration: Codable {
     }
 }
 
-extension RealtimeSessionTracingTracingConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionTracingTracingConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowName = try container.sdkDecodeIfPresent(.workflowName)
-        self.groupId = try container.sdkDecodeIfPresent(.groupId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        workflowName = try container.sdkDecodeIfPresent(.workflowName)
+        groupId = try container.sdkDecodeIfPresent(.groupId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -304,10 +303,10 @@ public struct RealtimeSessionCreateRequestGAAudioInputNoiseReduction: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestGAAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestGAAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

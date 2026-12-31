@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activateCertificatesForOrganization")
         let actual = try await client.certificates.activateForOrganization(
-                    certificateIds: ["cert_abc"]
-                )
+            certificateIds: ["cert_abc"]
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("activateCertificatesForOrganization", "400")
         await example.expectError(400) {
-        try await client.certificates.activateForOrganization(
-                    certificateIds: ["cert_abc"]
-                )
+            try await client.certificates.activateForOrganization(
+                certificateIds: ["cert_abc"]
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activateCertificatesForProject")
         let actual = try await client.certificates.activateForProject(
-                    projectId: "project-1",
-                    certificateIds: ["cert_abc"]
-                )
+            projectId: "project-1",
+            certificateIds: ["cert_abc"]
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("activateCertificatesForProject", "400")
         await example.expectError(400) {
-        try await client.certificates.activateForProject(
-                    projectId: "project-1",
-                    certificateIds: ["cert_abc"]
-                )
+            try await client.certificates.activateForProject(
+                projectId: "project-1",
+                certificateIds: ["cert_abc"]
+            )
         }
     }
 
@@ -50,8 +50,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deactivateCertificatesForOrganization")
         let actual = try await client.certificates.deactivateForOrganization(
-                    certificateIds: ["cert_abc"]
-                )
+            certificateIds: ["cert_abc"]
+        )
         try example.expect(actual)
     }
 
@@ -59,9 +59,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deactivateCertificatesForOrganization", "400")
         await example.expectError(400) {
-        try await client.certificates.deactivateForOrganization(
-                    certificateIds: ["cert_abc"]
-                )
+            try await client.certificates.deactivateForOrganization(
+                certificateIds: ["cert_abc"]
+            )
         }
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deactivateCertificatesForProject")
         let actual = try await client.certificates.deactivateForProject(
-                    projectId: "project-1",
-                    certificateIds: ["cert_abc"]
-                )
+            projectId: "project-1",
+            certificateIds: ["cert_abc"]
+        )
         try example.expect(actual)
     }
 
@@ -79,10 +79,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deactivateCertificatesForProject", "400")
         await example.expectError(400) {
-        try await client.certificates.deactivateForProject(
-                    projectId: "project-1",
-                    certificateIds: ["cert_abc"]
-                )
+            try await client.certificates.deactivateForProject(
+                projectId: "project-1",
+                certificateIds: ["cert_abc"]
+            )
         }
     }
 
@@ -90,8 +90,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteCertificate")
         let actual = try await client.certificates.delete(
-                    certificateId: "certificate-1"
-                )
+            certificateId: "certificate-1"
+        )
         try example.expect(actual)
     }
 
@@ -99,9 +99,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteCertificate", "400")
         await example.expectError(400) {
-        try await client.certificates.delete(
-                    certificateId: "certificate-1"
-                )
+            try await client.certificates.delete(
+                certificateId: "certificate-1"
+            )
         }
     }
 
@@ -109,9 +109,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getCertificate")
         let actual = try await client.certificates.get(
-                    certificateId: "certificate-1",
-                    include: example.argument("include")
-                )
+            certificateId: "certificate-1",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -119,10 +119,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getCertificate", "400")
         await example.expectError(400) {
-        try await client.certificates.get(
-                    certificateId: "certificate-1",
-                    include: example.argument("include")
-                )
+            try await client.certificates.get(
+                certificateId: "certificate-1",
+                include: example.argument("include")
+            )
         }
     }
 
@@ -130,10 +130,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCertificatesForOrganization")
         let actual = try await client.certificates.listForOrganization(
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            limit: 20,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -141,11 +141,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listCertificatesForOrganization", "400")
         await example.expectError(400) {
-        try await client.certificates.listForOrganization(
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.certificates.listForOrganization(
+                limit: 20,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -153,11 +153,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCertificatesForProject")
         let actual = try await client.certificates.listForProject(
-                    projectId: "project-1",
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            projectId: "project-1",
+            limit: 20,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -165,12 +165,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listCertificatesForProject", "400")
         await example.expectError(400) {
-        try await client.certificates.listForProject(
-                    projectId: "project-1",
-                    limit: 20,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.certificates.listForProject(
+                projectId: "project-1",
+                limit: 20,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -178,9 +178,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyCertificate")
         let actual = try await client.certificates.modify(
-                    certificateId: "certificate-1",
-                    name: "Example Name"
-                )
+            certificateId: "certificate-1",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -188,10 +188,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("modifyCertificate", "400")
         await example.expectError(400) {
-        try await client.certificates.modify(
-                    certificateId: "certificate-1",
-                    name: "Example Name"
-                )
+            try await client.certificates.modify(
+                certificateId: "certificate-1",
+                name: "Example Name"
+            )
         }
     }
 
@@ -199,9 +199,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uploadCertificate")
         let actual = try await client.certificates.upload(
-                    certificate: "certificate",
-                    name: "Example Name"
-                )
+            certificate: "certificate",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -209,10 +209,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("uploadCertificate", "400")
         await example.expectError(400) {
-        try await client.certificates.upload(
-                    certificate: "certificate",
-                    name: "Example Name"
-                )
+            try await client.certificates.upload(
+                certificate: "certificate",
+                name: "Example Name"
+            )
         }
     }
 }

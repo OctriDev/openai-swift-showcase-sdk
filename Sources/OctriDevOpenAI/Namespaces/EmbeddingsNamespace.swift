@@ -13,8 +13,9 @@ public class EmbeddingsNamespace {
         self.config = config
     }
 
-/// Creates embedding vectors for the supplied text or token input. Provide `model` and `input`, and use
-/// `encoding_format` or `dimensions` to control the returned vectors when the selected model supports those options.
+    /// Creates embedding vectors for the supplied text or token input. Provide `model` and `input`, and use
+    /// `encoding_format` or `dimensions` to control the returned vectors when the selected model supports those
+    /// options.
     ///
     /// Creates an embedding vector representing the input text.
     public func create(
@@ -25,7 +26,7 @@ public class EmbeddingsNamespace {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEmbeddingResponse {
-        return try await EmbeddingsMethods.createEmbedding(
+        try await EmbeddingsMethods.createEmbedding(
             config: config,
             input: input,
             model: model,

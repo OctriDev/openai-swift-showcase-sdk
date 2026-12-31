@@ -16,23 +16,23 @@ public struct BetaFunctionShellCallOutputTimeoutOutcomeParam: Codable {
 
     public init(type: BetaFunctionShellCallOutputTimeoutOutcomeParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputTimeoutOutcomeParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaFunctionShellCallOutputTimeoutOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaFunctionShellCallOutputTimeoutOutcomeParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellCallOutputTimeoutOutcomeParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputTimeoutOutcomeParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaFunctionShellCallOutputTimeoutOutcomeParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -105,29 +105,29 @@ public struct BetaFunctionToolCall: Codable {
         self.status = status
         self.async = async
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaFunctionToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFunctionToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.async = try container.sdkDecodeIfPresent(.async)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        status = try container.sdkDecodeIfPresent(.status)
+        async = try container.sdkDecodeIfPresent(.async)
+        try sdkValidateRawEnum("type", type, BetaFunctionToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFunctionToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)
@@ -165,12 +165,12 @@ public struct BetaFunctionShellAction: Codable {
     }
 }
 
-extension BetaFunctionShellAction {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commands = try container.sdkDecodeRequired(.commands)
-        self.timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
-        self.maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
+        commands = try container.sdkDecodeRequired(.commands)
+        timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
+        maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
     }
 }
 
@@ -242,38 +242,38 @@ public struct BetaFunctionToolParam: Codable {
         self.deferLoading = deferLoading
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: 128)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaFunctionToolParamType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaFunctionToolParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionToolParamType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        async = try container.sdkDecodeIfPresent(.async)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try validateLength("name", name, min: 1, max: 128)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaFunctionToolParamType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaFunctionToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFunctionToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -303,24 +303,24 @@ public struct BetaFunctionShellCallOutputExitOutcome: Codable {
     public init(type: BetaFunctionShellCallOutputExitOutcomeType, exitCode: Int) throws {
         self.type = type
         self.exitCode = exitCode
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaFunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaFunctionShellCallOutputExitOutcome {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellCallOutputExitOutcome {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.exitCode = try container.sdkDecodeRequired(.exitCode)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaFunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        exitCode = try container.sdkDecodeRequired(.exitCode)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaFunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -385,29 +385,29 @@ public struct BetaFunctionShellCallOutputItemParam: Codable {
         self.status = status
         self.maxOutputLength = maxOutputLength
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionShellCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallOutputItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        status = try container.sdkDecodeIfPresent(.status)
+        maxOutputLength = try container.sdkDecodeIfPresent(.maxOutputLength)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, BetaFunctionShellCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionShellCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFunctionShellCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -474,23 +474,23 @@ public struct BetaFunctionShellCall: Codable {
         self.agent = agent
         self.caller = caller
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFunctionShellCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaFunctionShellCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, BetaFunctionShellCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        status = try container.sdkDecodeRequired(.status)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, BetaFunctionShellCallType.allCases.map(\.rawValue))
     }
 }
 

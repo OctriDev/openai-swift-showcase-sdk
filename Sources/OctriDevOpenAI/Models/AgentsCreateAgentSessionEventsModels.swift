@@ -16,14 +16,14 @@ public struct CreateSessionEventsParams: Codable {
 
     public init(events: [SessionInputParam]) throws {
         self.events = events
-            try validateItems("events", self.events, min: 0, max: 16384)
+        try validateItems("events", self.events, min: 0, max: 16384)
     }
 }
 
-extension CreateSessionEventsParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateSessionEventsParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.events = try container.sdkDecodeRequired(.events)
-            try validateItems("events", self.events, min: 0, max: 16384)
+        events = try container.sdkDecodeRequired(.events)
+        try validateItems("events", events, min: 0, max: 16384)
     }
 }

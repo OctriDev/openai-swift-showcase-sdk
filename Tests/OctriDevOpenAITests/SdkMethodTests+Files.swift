@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFile")
         let actual = try await client.files.create(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    purpose: example.argument("purpose"),
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            purpose: example.argument("purpose"),
+            expiresAfter: example.argument("expiresAfter")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createFile", "400")
         await example.expectError(400) {
-        try await client.files.create(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    purpose: example.argument("purpose"),
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            try await client.files.create(
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                purpose: example.argument("purpose"),
+                expiresAfter: example.argument("expiresAfter")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteFile")
         let actual = try await client.files.delete(
-                    fileId: "file-1"
-                )
+            fileId: "file-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,17 +42,17 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteFile", "404")
         await example.expectError(404) {
-        try await client.files.delete(
-                    fileId: "file-1"
-                )
+            try await client.files.delete(
+                fileId: "file-1"
+            )
         }
     }
 
     func testDownloadFile() async throws {
         let client = try mockClient()
         let actual = try await client.files.download(
-                    fileId: "file-1"
-                )
+            fileId: "file-1"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -60,9 +60,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("downloadFile", "400")
         await example.expectError(400) {
-        try await client.files.download(
-                    fileId: "file-1"
-                )
+            try await client.files.download(
+                fileId: "file-1"
+            )
         }
     }
 
@@ -70,11 +70,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFiles")
         let actual = try await client.files.list(
-                    purpose: "purpose",
-                    limit: 10000,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            purpose: "purpose",
+            limit: 10000,
+            order: example.argument("order"),
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -82,12 +82,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFiles", "400")
         await example.expectError(400) {
-        try await client.files.list(
-                    purpose: "purpose",
-                    limit: 10000,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            try await client.files.list(
+                purpose: "purpose",
+                limit: 10000,
+                order: example.argument("order"),
+                after: "after"
+            )
         }
     }
 
@@ -95,8 +95,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveFile")
         let actual = try await client.files.retrieve(
-                    fileId: "file-1"
-                )
+            fileId: "file-1"
+        )
         try example.expect(actual)
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("retrieveFile", "404")
         await example.expectError(404) {
-        try await client.files.retrieve(
-                    fileId: "file-1"
-                )
+            try await client.files.retrieve(
+                fileId: "file-1"
+            )
         }
     }
 }

@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsNamespace {
-/// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
-    public func listEnvironments(
+public extension AgentsNamespace {
+    /// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+    func listEnvironments(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         type: EnvironmentTypeParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentEnvironmentListResource {
-        return try await AgentsMethods.listAgentEnvironments(
+        try await AgentsMethods.listAgentEnvironments(
             config: config,
             limit: limit,
             order: order,
@@ -26,15 +26,15 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
-    public func listEnvironmentsPaginated(
+    /// Lists OpenAI-hosted environments owned by the authenticated principal. Requires access to the prewarming beta.
+    func listEnvironmentsPaginated(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         type: EnvironmentTypeParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<PublicEnvironmentResource, Swift.Error> {
-        return AgentsMethods.listAgentEnvironmentsPaginated(
+        AgentsMethods.listAgentEnvironmentsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -44,14 +44,14 @@ extension AgentsNamespace {
         )
     }
 
-/// Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
-    public func createEnvironment(
+    /// Creates an OpenAI-hosted environment before creating a session. Requires access to the prewarming beta.
+    func createEnvironment(
         environment: CreateEnvironmentParam,
         idempotencyKey: String? = nil,
         vaultIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicEnvironmentResource {
-        return try await AgentsMethods.createAgentEnvironment(
+        try await AgentsMethods.createAgentEnvironment(
             config: config,
             environment: environment,
             idempotencyKey: idempotencyKey,
@@ -60,21 +60,21 @@ extension AgentsNamespace {
         )
     }
 
-/// Retrieves an execution environment's connection status and safe installed metadata. See environment lifecycle.
-    public func retrieveEnvironment(
+    /// Retrieves an execution environment's connection status and safe installed metadata. See environment lifecycle.
+    func retrieveEnvironment(
         environmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicEnvironmentResource {
-        return try await AgentsMethods.retrieveAgentEnvironment(
+        try await AgentsMethods.retrieveAgentEnvironment(
             config: config,
             environmentId: environmentId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists live files on a connected execution environment with optional directory filtering and opaque cursor
-/// pagination. See environment files.
-    public func listEnvironmentFiles(
+    /// Lists live files on a connected execution environment with optional directory filtering and opaque cursor
+    /// pagination. See environment files.
+    func listEnvironmentFiles(
         environmentId: String,
         path: String? = nil,
         limit: Int? = nil,
@@ -82,7 +82,7 @@ extension AgentsNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentFileListResource {
-        return try await AgentsMethods.listAgentEnvironmentFiles(
+        try await AgentsMethods.listAgentEnvironmentFiles(
             config: config,
             environmentId: environmentId,
             path: path,
@@ -93,20 +93,22 @@ extension AgentsNamespace {
         )
     }
 
-/// Writes a file to a connected agent execution environment, using either inline base64 data or a file uploaded through
-/// the Files API. Choose the `inline` or `file_id` body variant and provide the absolute destination `path`; writing to
-/// an existing regular file at that path replaces it. Upload the file between turns and wait for success before
-/// starting the next turn.
+    /// Writes a file to a connected agent execution environment, using either inline base64 data or a file uploaded
+    /// through
+    /// the Files API. Choose the `inline` or `file_id` body variant and provide the absolute destination `path`;
+    /// writing to
+    /// an existing regular file at that path replaces it. Upload the file between turns and wait for success before
+    /// starting the next turn.
     ///
     /// Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular
     /// file at the same path. Upload between turns and wait for success before starting the next turn. See environment
     /// files.
-    public func createEnvironmentFile(
+    func createEnvironmentFile(
         environmentId: String,
         body: HostedEnvironmentFileParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentFileResource {
-        return try await AgentsMethods.createAgentEnvironmentFile(
+        try await AgentsMethods.createAgentEnvironmentFile(
             config: config,
             environmentId: environmentId,
             body: body,
@@ -114,14 +116,14 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
-    public func listEnvironmentTemplates(
+    /// Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
+    func listEnvironmentTemplates(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateListResource {
-        return try await AgentsMethods.listAgentEnvironmentTemplates(
+        try await AgentsMethods.listAgentEnvironmentTemplates(
             config: config,
             limit: limit,
             order: order,
@@ -130,14 +132,14 @@ extension AgentsNamespace {
         )
     }
 
-/// Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
-    public func listEnvironmentTemplatesPaginated(
+    /// Lists reusable environment templates without returning confidential values. See reusing a hosted setup.
+    func listEnvironmentTemplatesPaginated(
         limit: Int? = nil,
         order: ListOrderParam? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<EnvironmentTemplateResource, Swift.Error> {
-        return AgentsMethods.listAgentEnvironmentTemplatesPaginated(
+        AgentsMethods.listAgentEnvironmentTemplatesPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -147,50 +149,51 @@ extension AgentsNamespace {
     }
 }
 
-extension AgentsNamespace {
-/// Creates reusable environment configuration without returning confidential setup commands or environment values. See
-/// reusing a hosted setup.
-    public func createEnvironmentTemplate(
+public extension AgentsNamespace {
+    /// Creates reusable environment configuration without returning confidential setup commands or environment values.
+    /// See
+    /// reusing a hosted setup.
+    func createEnvironmentTemplate(
         options: AgentsMethods.CreateAgentEnvironmentTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateResource {
-        return try await AgentsMethods.createAgentEnvironmentTemplate(
+        try await AgentsMethods.createAgentEnvironmentTemplate(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves reusable environment configuration without returning confidential values. See reusing a hosted setup.
-    public func retrieveEnvironmentTemplate(
+    /// Retrieves reusable environment configuration without returning confidential values. See reusing a hosted setup.
+    func retrieveEnvironmentTemplate(
         environmentTemplateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateResource {
-        return try await AgentsMethods.retrieveAgentEnvironmentTemplate(
+        try await AgentsMethods.retrieveAgentEnvironmentTemplate(
             config: config,
             environmentTemplateId: environmentTemplateId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates reusable environment configuration without returning confidential values. See reusing a hosted setup.
-    public func updateEnvironmentTemplate(
+    /// Updates reusable environment configuration without returning confidential values. See reusing a hosted setup.
+    func updateEnvironmentTemplate(
         options: AgentsMethods.UpdateAgentEnvironmentTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentTemplateResource {
-        return try await AgentsMethods.updateAgentEnvironmentTemplate(
+        try await AgentsMethods.updateAgentEnvironmentTemplate(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes reusable environment configuration and all confidential template inputs. See reusing a hosted setup.
-    public func deleteEnvironmentTemplate(
+    /// Deletes reusable environment configuration and all confidential template inputs. See reusing a hosted setup.
+    func deleteEnvironmentTemplate(
         environmentTemplateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedEnvironmentTemplateResource {
-        return try await AgentsMethods.deleteAgentEnvironmentTemplate(
+        try await AgentsMethods.deleteAgentEnvironmentTemplate(
             config: config,
             environmentTemplateId: environmentTemplateId,
             requestOptions: requestOptions

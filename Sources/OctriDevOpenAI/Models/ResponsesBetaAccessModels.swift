@@ -23,10 +23,10 @@ public struct BetaAccessProgramsParam: Codable {
     }
 }
 
-extension BetaAccessProgramsParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaAccessProgramsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cyber = try container.sdkDecodeIfPresent(.cyber)
+        cyber = try container.sdkDecodeIfPresent(.cyber)
     }
 }
 
@@ -44,9 +44,9 @@ public struct BetaAccessProgramsBody: Codable {
     }
 }
 
-extension BetaAccessProgramsBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaAccessProgramsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cyber = try container.sdkDecodeRequired(.cyber)
+        cyber = try container.sdkDecodeRequired(.cyber)
     }
 }

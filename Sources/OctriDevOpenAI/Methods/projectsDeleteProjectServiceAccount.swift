@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
     /// project is archived (archived projects have no service accounts).
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - serviceAccountId: The ID of the service account.
-    public static func deleteProjectServiceAccount(
+    static func deleteProjectServiceAccount(
         config: ClientConfig,
         projectId: String,
         serviceAccountId: String,
@@ -26,7 +26,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/service_accounts/",
-                sdkPathParameter("service_account_id", serviceAccountId)
+                sdkPathParameter("service_account_id", serviceAccountId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -36,7 +36,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension ProjectsMethods {
     ///   - scopes: API key scopes.
     ///   - expiresInSeconds: Optional API value serialized in the
     ///     `expires_in_seconds` wire field.
-    public static func createProjectsServiceAccountApiKey(
+    static func createProjectsServiceAccountApiKey(
         config: ClientConfig,
         projectId: String,
         serviceAccountId: String,
@@ -77,7 +77,7 @@ extension ProjectsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/service_accounts/",
                 sdkPathParameter("service_account_id", serviceAccountId),
-                "/api_keys"
+                "/api_keys",
             ].joined(),
             config: config,
             body: requestBody,
@@ -89,7 +89,7 @@ extension ProjectsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -106,9 +106,9 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-            try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+            try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
         }
     }
 }

@@ -28,18 +28,18 @@ public struct BetaFileCitationBody: Codable {
         self.fileId = fileId
         self.index = index
         self.filename = filename
-            try sdkValidateRawEnum("type", self.type, BetaFileCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileCitationBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileCitationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try sdkValidateRawEnum("type", self.type, BetaFileCitationBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        index = try container.sdkDecodeRequired(.index)
+        filename = try container.sdkDecodeRequired(.filename)
+        try sdkValidateRawEnum("type", type, BetaFileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -91,19 +91,19 @@ public struct BetaFileSearchToolCallResultsItem: Codable {
     }
 }
 
-extension BetaFileSearchToolCallResultsItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileSearchToolCallResultsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.score = try container.sdkDecodeIfPresent(.score)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        text = try container.sdkDecodeIfPresent(.text)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        score = try container.sdkDecodeIfPresent(.score)
     }
 }
 
-extension BetaFileSearchToolCallResultsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFileSearchToolCallResultsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileId, forKey: .fileId)
         try container.encodeIfPresent(text, forKey: .text)
@@ -162,25 +162,25 @@ public struct BetaFileSearchToolCall: Codable {
         self.agent = agent
         self.results = results
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaFileSearchToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileSearchToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileSearchToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.queries = try container.sdkDecodeRequired(.queries)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.results = try container.sdkDecodeIfPresent(.results)
-            try sdkValidateRawEnum("type", self.type, BetaFileSearchToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        queries = try container.sdkDecodeRequired(.queries)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        results = try container.sdkDecodeIfPresent(.results)
+        try sdkValidateRawEnum("type", type, BetaFileSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileSearchToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFileSearchToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -216,36 +216,36 @@ public struct BetaFileCitationParam: Codable {
         self.index = index
         self.fileId = fileId
         self.filename = filename
-            try sdkValidateRawEnum("type", self.type, BetaFileCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "index",
-                Double(self.index),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaFileCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "index",
+            Double(self.index),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaFileCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try sdkValidateRawEnum("type", self.type, BetaFileCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "index",
-                Double(self.index),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        index = try container.sdkDecodeRequired(.index)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        filename = try container.sdkDecodeRequired(.filename)
+        try sdkValidateRawEnum("type", type, BetaFileCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "index",
+            Double(index),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -268,17 +268,17 @@ public struct BetaFilePath: Codable {
         self.type = type
         self.fileId = fileId
         self.index = index
-            try sdkValidateRawEnum("type", self.type, BetaFilePathType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFilePathType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFilePath {
-    public init(from decoder: Decoder) throws {
+public extension BetaFilePath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.index = try container.sdkDecodeRequired(.index)
-            try sdkValidateRawEnum("type", self.type, BetaFilePathType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        index = try container.sdkDecodeRequired(.index)
+        try sdkValidateRawEnum("type", type, BetaFilePathType.allCases.map(\.rawValue))
     }
 }
 
@@ -324,24 +324,24 @@ public struct BetaFileSearchTool: Codable {
         self.rankingOptions = rankingOptions
         self.filters = filters
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaFileSearchToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileSearchTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileSearchTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.vectorStoreIds = try container.sdkDecodeRequired(.vectorStoreIds)
-        self.maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
-        self.rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-            try sdkValidateRawEnum("type", self.type, BetaFileSearchToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        vectorStoreIds = try container.sdkDecodeRequired(.vectorStoreIds)
+        maxNumResults = try container.sdkDecodeIfPresent(.maxNumResults)
+        rankingOptions = try container.sdkDecodeIfPresent(.rankingOptions)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        try sdkValidateRawEnum("type", type, BetaFileSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileSearchTool {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFileSearchTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(vectorStoreIds, forKey: .vectorStoreIds)

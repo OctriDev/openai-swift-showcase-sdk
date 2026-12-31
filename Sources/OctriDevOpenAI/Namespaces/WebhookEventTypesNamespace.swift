@@ -13,8 +13,8 @@ public class WebhookEventTypesNamespace {
         self.config = config
     }
 
-/// Returns webhook event types visible to the authenticated project.
+    /// Returns webhook event types visible to the authenticated project.
     public func list(requestOptions: RequestOptions? = nil) async throws -> WebhookEventTypeListResource {
-        return try await WebhookEventTypesMethods.listWebhookEventTypes(config: config, requestOptions: requestOptions)
+        try await WebhookEventTypesMethods.listWebhookEventTypes(config: config, requestOptions: requestOptions)
     }
 }

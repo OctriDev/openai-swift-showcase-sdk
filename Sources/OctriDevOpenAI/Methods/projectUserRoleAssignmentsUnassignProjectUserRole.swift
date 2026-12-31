@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectUserRoleAssignmentsMethods {
+public extension ProjectUserRoleAssignmentsMethods {
     /// Unassigns a project role from a user within a project.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ProjectUserRoleAssignmentsMethods {
     ///   - userId: The ID of the user whose project role assignment should be
     ///     removed.
     ///   - roleId: The ID of the project role to remove from the user.
-    public static func unassignProjectUserRole(
+    static func unassignProjectUserRole(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -30,7 +30,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

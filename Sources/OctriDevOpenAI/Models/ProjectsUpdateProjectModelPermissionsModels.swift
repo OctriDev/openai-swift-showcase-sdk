@@ -23,11 +23,11 @@ public struct ProjectModelPermissionsUpdateRequest: Codable {
     }
 }
 
-extension ProjectModelPermissionsUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectModelPermissionsUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.modelIds = try container.sdkDecodeRequired(.modelIds)
+        mode = try container.sdkDecodeRequired(.mode)
+        modelIds = try container.sdkDecodeRequired(.modelIds)
     }
 }
 

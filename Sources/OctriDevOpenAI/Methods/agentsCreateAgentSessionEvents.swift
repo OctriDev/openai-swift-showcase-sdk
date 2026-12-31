@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session.
     /// Cancellation can recover a still-open turn whose backend execution has ended by marking it cancelled and
     /// abandoning unpublished outputs. Saved results, published files, and existing terminal outcomes are preserved.
@@ -18,18 +18,18 @@ extension AgentsMethods {
     ///   - events: The input events to submit to the session.
     ///   - idempotencyKey: An optional client-generated key that makes retries of
     ///     submitted messages idempotent.
-    public static func createAgentSessionEvents(
+    static func createAgentSessionEvents(
         config: ClientConfig,
         sessionId: String,
         events: [SessionInputParam],
         idempotencyKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
         try validateItems("events", events, min: 0, max: 16384)
 
-        if let idempotencyKey = idempotencyKey {
+        if let idempotencyKey {
             try validateLength("Idempotency-Key", idempotencyKey, min: 1, max: 256)
         }
 
@@ -53,8 +53,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -64,6 +65,6 @@ struct CreateAgentSessionEventsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encode(events, forKey: SdkCodingKey("events"))
     }
 }

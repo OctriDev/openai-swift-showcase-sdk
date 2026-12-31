@@ -15,7 +15,6 @@ public indirect enum ComputerUseApprovalResponseParam {
 }
 
 extension ComputerUseApprovalResponseParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -44,14 +43,14 @@ extension ComputerUseApprovalResponseParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "browser_authentication":
-        return .computerUseApprovalResponseParamBrowserAuthentication(
-            try ComputerUseApprovalResponseParamBrowserAuthentication(from: decoder)
-        )
+            try .computerUseApprovalResponseParamBrowserAuthentication(
+                ComputerUseApprovalResponseParamBrowserAuthentication(from: decoder)
+            )
         case "browser_origin_access":
-        return .computerUseApprovalResponseParamBrowserOriginAccessParam(
-            try ComputerUseApprovalResponseParamBrowserOriginAccessParam(from: decoder)
-        )
-        default: return nil
+            try .computerUseApprovalResponseParamBrowserOriginAccessParam(
+                ComputerUseApprovalResponseParamBrowserOriginAccessParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -68,7 +67,6 @@ public indirect enum ComputerUseApprovalResponseParamBrowserAuthentication {
 }
 
 extension ComputerUseApprovalResponseParamBrowserAuthentication: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "action"
     }
@@ -97,14 +95,14 @@ extension ComputerUseApprovalResponseParamBrowserAuthentication {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "submit":
-        return .computerUseApprovalResponseParamBrowserAuthenticationSubmitParam(
-            try ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam(from: decoder)
-        )
+            try .computerUseApprovalResponseParamBrowserAuthenticationSubmitParam(
+                ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam(from: decoder)
+            )
         case "cancel":
-        return .computerUseApprovalResponseParamBrowserAuthenticationCancelParam(
-            try ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam(from: decoder)
-        )
-        default: return nil
+            try .computerUseApprovalResponseParamBrowserAuthenticationCancelParam(
+                ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -127,24 +125,24 @@ public struct ComputerUseApprovalResponseParamBrowserOriginAccessParam: Codable 
     ) throws {
         self.type = type
         self.decision = decision
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserOriginAccessParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalResponseParamBrowserOriginAccessParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ComputerUseApprovalResponseParamBrowserOriginAccessParam {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalResponseParamBrowserOriginAccessParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.decision = try container.sdkDecodeRequired(.decision)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserOriginAccessParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        decision = try container.sdkDecodeRequired(.decision)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalResponseParamBrowserOriginAccessParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -186,49 +184,49 @@ public struct ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam: 
         self.fields = fields
         self.selectedOption = selectedOption
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.allCases.map(\.rawValue)
-            )
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.allCases.map(\.rawValue)
-            )
-            try validateItems("fields", self.fields, min: 0, max: 6)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.allCases.map(\.rawValue)
+        )
+        try sdkValidateRawEnum(
+            "action",
+            self.action,
+            ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.allCases.map(\.rawValue)
+        )
+        try validateItems("fields", self.fields, min: 0, max: 6)
         if let value = self.selectedOption {
-            try validateLength("selected_option", value, min: 0, max: 1048576)
+            try validateLength("selected_option", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.selectedOption = try container.sdkDecodeIfPresent(.selectedOption)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.allCases.map(\.rawValue)
-            )
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.allCases.map(\.rawValue)
-            )
-            try validateItems("fields", self.fields, min: 0, max: 6)
-        if let value = self.selectedOption {
-            try validateLength("selected_option", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        fields = try container.sdkDecodeRequired(.fields)
+        selectedOption = try container.sdkDecodeIfPresent(.selectedOption)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamType.allCases.map(\.rawValue)
+        )
+        try sdkValidateRawEnum(
+            "action",
+            action,
+            ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParamAction.allCases.map(\.rawValue)
+        )
+        try validateItems("fields", fields, min: 0, max: 6)
+        if let value = selectedOption {
+            try validateLength("selected_option", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(action, forKey: .action)
@@ -256,34 +254,34 @@ public struct ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam: 
     ) throws {
         self.type = type
         self.action = action
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamType.allCases.map(\.rawValue)
-            )
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamAction.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamType.allCases.map(\.rawValue)
+        )
+        try sdkValidateRawEnum(
+            "action",
+            self.action,
+            ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamAction.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamType.allCases.map(\.rawValue)
-            )
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamAction.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamType.allCases.map(\.rawValue)
+        )
+        try sdkValidateRawEnum(
+            "action",
+            action,
+            ComputerUseApprovalResponseParamBrowserAuthenticationCancelParamAction.allCases.map(\.rawValue)
+        )
     }
 }
 

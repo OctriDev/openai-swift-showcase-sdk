@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Retrieves a message from a thread. Provide both identifiers to select the thread and the message whose role,
     /// content, status, and associated details you need.
     ///
@@ -18,7 +18,7 @@ extension AssistantsMethods {
     ///     [thread](https://developers.openai.com/api/docs/assistants/migration) to
     ///     which this message belongs.
     ///   - messageId: The ID of the message to retrieve.
-    public static func getMessage(
+    static func getMessage(
         config: ClientConfig,
         threadId: String,
         messageId: String,
@@ -30,7 +30,7 @@ extension AssistantsMethods {
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
                 "/messages/",
-                sdkPathParameter("message_id", messageId)
+                sdkPathParameter("message_id", messageId),
             ].joined(),
             config: config,
             decoder: .json,

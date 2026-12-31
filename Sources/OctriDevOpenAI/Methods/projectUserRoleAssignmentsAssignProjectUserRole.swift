@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectUserRoleAssignmentsMethods {
+public extension ProjectUserRoleAssignmentsMethods {
     /// Assigns a project role to a user within a project.
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - userId: The ID of the user that should receive the project role.
     ///   - roleId: Identifier of the role to assign.
-    public static func assignProjectUserRole(
+    static func assignProjectUserRole(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -30,7 +30,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/users/",
                 sdkPathParameter("user_id", userId),
-                "/roles"
+                "/roles",
             ].joined(),
             config: config,
             body: requestBody,
@@ -41,7 +41,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension ProjectUserRoleAssignmentsMethods {
     ///   - projectId: The ID of the project to inspect.
     ///   - userId: The ID of the user to inspect.
     ///   - roleId: The ID of the project role to retrieve for the user.
-    public static func retrieveProjectUserRole(
+    static func retrieveProjectUserRole(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -71,7 +71,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -81,7 +81,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,6 +93,6 @@ struct AssignProjectUserRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
     }
 }

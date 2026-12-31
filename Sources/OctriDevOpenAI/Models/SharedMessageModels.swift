@@ -20,7 +20,6 @@ public indirect enum MessageContentItem {
 }
 
 extension MessageContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -55,16 +54,16 @@ extension MessageContentItem: Codable {
 extension MessageContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContent(try InputTextContent(from: decoder))
-        case "output_text": return .outputTextContent(try OutputTextContent(from: decoder))
-        case "text": return .textContent(try TextContent(from: decoder))
-        case "summary_text": return .summaryTextContent(try SummaryTextContent(from: decoder))
-        case "reasoning_text": return .reasoningTextContent(try ReasoningTextContent(from: decoder))
-        case "refusal": return .refusalContent(try RefusalContent(from: decoder))
-        case "input_image": return .inputImageContent(try InputImageContent(from: decoder))
-        case "computer_screenshot": return .computerScreenshotContent(try ComputerScreenshotContent(from: decoder))
-        case "input_file": return .inputFileContent(try InputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContent(InputTextContent(from: decoder))
+        case "output_text": try .outputTextContent(OutputTextContent(from: decoder))
+        case "text": try .textContent(TextContent(from: decoder))
+        case "summary_text": try .summaryTextContent(SummaryTextContent(from: decoder))
+        case "reasoning_text": try .reasoningTextContent(ReasoningTextContent(from: decoder))
+        case "refusal": try .refusalContent(RefusalContent(from: decoder))
+        case "input_image": try .inputImageContent(InputImageContent(from: decoder))
+        case "computer_screenshot": try .computerScreenshotContent(ComputerScreenshotContent(from: decoder))
+        case "input_file": try .inputFileContent(InputFileContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -109,20 +108,20 @@ public struct Message: Codable {
         self.role = role
         self.content = content
         self.phase = phase
-            try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
     }
 }
 
-extension Message {
-    public init(from decoder: Decoder) throws {
+public extension Message {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-            try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        try sdkValidateRawEnum("type", type, MessageType.allCases.map(\.rawValue))
     }
 }
 

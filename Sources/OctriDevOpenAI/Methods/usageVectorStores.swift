@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageMethods {
+public extension UsageMethods {
     /// Get vector stores usage details for the organization.
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageVectorStores(
+    static func usageVectorStores(
         config: ClientConfig,
         startTime: Int,
         endTime: Int? = nil,
@@ -50,7 +50,8 @@ extension UsageMethods {
             decoder: .json,
             operationId: "usageVectorStores",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -69,7 +70,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageVectorStoresPaginated(
+    static func usageVectorStoresPaginated(
         config: ClientConfig,
         startTime: Int,
         endTime: Int? = nil,
@@ -95,13 +96,13 @@ extension UsageMethods {
         ) { $0.items }
     }
 
-    public struct UsageVectorStoresPage {
+    struct UsageVectorStoresPage {
         public let data: UsageResponse
         public let items: [UsageTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func usageVectorStoresPages(
+    static func usageVectorStoresPages(
         config: ClientConfig,
         startTime: Int,
         endTime: Int? = nil,
@@ -112,7 +113,7 @@ extension UsageMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<UsageVectorStoresPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await usageVectorStores(
@@ -127,11 +128,17 @@ extension UsageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(UsageVectorStoresPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

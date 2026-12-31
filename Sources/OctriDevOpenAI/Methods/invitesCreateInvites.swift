@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitesMethods {
+public extension InvitesMethods {
     /// Create an invite for a user to the organization. The invite must be accepted by the user before they have access
     /// to the organization.
     ///
@@ -19,7 +19,7 @@ extension InvitesMethods {
     ///     default project for compatibility with legacy behavior. If empty list is
     ///     passed, the user will not be invited to any projects, including the default
     ///     one.
-    public static func createInvites(
+    static func createInvites(
         config: ClientConfig,
         email: String,
         role: InviteRequestRole,
@@ -48,7 +48,7 @@ extension InvitesMethods {
     ///
     /// - Parameters:
     ///   - inviteId: The ID of the invite to retrieve.
-    public static func retrieveInvite(
+    static func retrieveInvite(
         config: ClientConfig,
         inviteId: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +65,7 @@ extension InvitesMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,8 +79,8 @@ struct CreateInvitesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-        try keyedContainer.encodeIfPresent(self.projects, forKey: SdkCodingKey("projects"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(projects, forKey: SdkCodingKey("projects"))
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgentEnvironment")
         let actual = try await client.agents.createEnvironment(
-                    environment: example.argument("environment"),
-                    idempotencyKey: "x",
-                    vaultIds: ["vault_ids"]
-                )
+            environment: example.argument("environment"),
+            idempotencyKey: "x",
+            vaultIds: ["vault_ids"]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAgentEnvironment", "400")
         await example.expectError(400) {
-        try await client.agents.createEnvironment(
-                    environment: example.argument("environment"),
-                    idempotencyKey: "x",
-                    vaultIds: ["vault_ids"]
-                )
+            try await client.agents.createEnvironment(
+                environment: example.argument("environment"),
+                idempotencyKey: "x",
+                vaultIds: ["vault_ids"]
+            )
         }
     }
 }

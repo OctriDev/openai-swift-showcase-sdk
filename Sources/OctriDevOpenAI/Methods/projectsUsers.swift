@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Lists users in a project using cursor-based pagination. Set `limit` to control the number of results and pass an
     /// `after` cursor from a previous response to continue through the list.
     ///
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listProjectUsers(
+    static func listProjectUsers(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -43,8 +43,9 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listProjectUsersPaginated(
+    static func listProjectUsersPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -79,20 +80,20 @@ extension ProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectUsersPage {
+    struct ListProjectUsersPage {
         public let data: ProjectUserListResponse
         public let items: [ProjectUser]
         public let hasMore: Bool
     }
 
-    public static func listProjectUsersPages(
+    static func listProjectUsersPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectUsersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectUsers(
@@ -103,11 +104,17 @@ extension ProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListProjectUsersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

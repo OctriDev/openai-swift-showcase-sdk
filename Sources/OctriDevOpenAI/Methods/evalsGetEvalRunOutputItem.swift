@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Retrieves a specific output item from an evaluation run. Use `eval_id`, `run_id`, and `output_item_id` to
     /// identify the evaluation, run, and item whose grader results and sample you need.
     ///
@@ -17,7 +17,7 @@ extension EvalsMethods {
     ///   - evalId: The ID of the evaluation to retrieve runs for.
     ///   - runId: The ID of the run to retrieve.
     ///   - outputItemId: The ID of the output item to retrieve.
-    public static func getEvalRunOutputItem(
+    static func getEvalRunOutputItem(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -32,7 +32,7 @@ extension EvalsMethods {
                 "/runs/",
                 sdkPathParameter("run_id", runId),
                 "/output_items/",
-                sdkPathParameter("output_item_id", outputItemId)
+                sdkPathParameter("output_item_id", outputItemId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAgentSession")
         let actual = try await client.agents.updateSession(
-                    sessionId: "session-1",
-                    spendControl: example.argument("spendControl"),
-                    agent: example.argument("agent"),
-                    metadata: example.argument("metadata")
-                )
+            sessionId: "session-1",
+            spendControl: example.argument("spendControl"),
+            agent: example.argument("agent"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateAgentSession", "400")
         await example.expectError(400) {
-        try await client.agents.updateSession(
-                    sessionId: "session-1",
-                    spendControl: example.argument("spendControl"),
-                    agent: example.argument("agent"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.agents.updateSession(
+                sessionId: "session-1",
+                spendControl: example.argument("spendControl"),
+                agent: example.argument("agent"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct UpdateProjectRateLimitsOptions: Codable {
+public extension ProjectsMethods {
+    struct UpdateProjectRateLimitsOptions: Codable {
         public var projectId: String
         public var rateLimitId: String
         public var maxRequestsPer1Minute: Int?
@@ -58,7 +58,7 @@ extension ProjectsMethods {
     ///     certain models.
     ///   - batch1DayMaxInputTokens: The maximum batch input tokens per day. Only
     ///     relevant for certain models.
-    public static func updateProjectRateLimits(
+    static func updateProjectRateLimits(
         config: ClientConfig,
         options: UpdateProjectRateLimitsOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", options.projectId),
                 "/rate_limits/",
-                sdkPathParameter("rate_limit_id", options.rateLimitId)
+                sdkPathParameter("rate_limit_id", options.rateLimitId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,28 +95,28 @@ struct UpdateProjectRateLimitsRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.maxRequestsPer1Minute,
+            maxRequestsPer1Minute,
             forKey: SdkCodingKey("max_requests_per_1_minute")
         )
-        try keyedContainer.encodeIfPresent(self.maxTokensPer1Minute, forKey: SdkCodingKey("max_tokens_per_1_minute"))
-        try keyedContainer.encodeIfPresent(self.maxImagesPer1Minute, forKey: SdkCodingKey("max_images_per_1_minute"))
+        try keyedContainer.encodeIfPresent(maxTokensPer1Minute, forKey: SdkCodingKey("max_tokens_per_1_minute"))
+        try keyedContainer.encodeIfPresent(maxImagesPer1Minute, forKey: SdkCodingKey("max_images_per_1_minute"))
         try keyedContainer.encodeIfPresent(
-            self.maxAudioMegabytesPer1Minute,
+            maxAudioMegabytesPer1Minute,
             forKey: SdkCodingKey("max_audio_megabytes_per_1_minute")
         )
-        try keyedContainer.encodeIfPresent(self.maxRequestsPer1Day, forKey: SdkCodingKey("max_requests_per_1_day"))
+        try keyedContainer.encodeIfPresent(maxRequestsPer1Day, forKey: SdkCodingKey("max_requests_per_1_day"))
         try keyedContainer.encodeIfPresent(
-            self.batch1DayMaxInputTokens,
+            batch1DayMaxInputTokens,
             forKey: SdkCodingKey("batch_1_day_max_input_tokens")
         )
     }
 
     init(options: ProjectsMethods.UpdateProjectRateLimitsOptions) {
-        self.maxRequestsPer1Minute = options.maxRequestsPer1Minute
-        self.maxTokensPer1Minute = options.maxTokensPer1Minute
-        self.maxImagesPer1Minute = options.maxImagesPer1Minute
-        self.maxAudioMegabytesPer1Minute = options.maxAudioMegabytesPer1Minute
-        self.maxRequestsPer1Day = options.maxRequestsPer1Day
-        self.batch1DayMaxInputTokens = options.batch1DayMaxInputTokens
+        maxRequestsPer1Minute = options.maxRequestsPer1Minute
+        maxTokensPer1Minute = options.maxTokensPer1Minute
+        maxImagesPer1Minute = options.maxImagesPer1Minute
+        maxAudioMegabytesPer1Minute = options.maxAudioMegabytesPer1Minute
+        maxRequestsPer1Day = options.maxRequestsPer1Day
+        batch1DayMaxInputTokens = options.batch1DayMaxInputTokens
     }
 }

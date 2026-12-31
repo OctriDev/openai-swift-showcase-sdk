@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves a turn belonging to this subagent. See [subagent
     /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
     ///
@@ -15,18 +15,18 @@ extension AgentsMethods {
     ///   - sessionId: The ID of the session.
     ///   - subagentId: The ID of the subagent in this session.
     ///   - turnId: The ID of a turn belonging to this subagent.
-    public static func retrieveAgentSessionSubagentTurn(
+    static func retrieveAgentSessionSubagentTurn(
         config: ClientConfig,
         sessionId: String,
         subagentId: String,
         turnId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TurnResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("subagent_id", subagentId, min: 0, max: 1048576)
+        try validateLength("subagent_id", subagentId, min: 0, max: 1_048_576)
 
-        try validateLength("turn_id", turnId, min: 0, max: 1048576)
+        try validateLength("turn_id", turnId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<TurnResource> = try await sdkRequest(
             "GET",
@@ -36,7 +36,7 @@ extension AgentsMethods {
                 "/subagents/",
                 sdkPathParameter("subagent_id", subagentId),
                 "/turns/",
-                sdkPathParameter("turn_id", turnId)
+                sdkPathParameter("turn_id", turnId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -28,12 +28,12 @@ public struct DeleteAssistantResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteAssistantResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteAssistantResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -60,12 +60,12 @@ public struct DeleteThreadResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteThreadResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteThreadResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -92,12 +92,12 @@ public struct DeleteMessageResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteMessageResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteMessageResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 

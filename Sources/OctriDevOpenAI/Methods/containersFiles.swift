@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Creates a file in a container from raw multipart file content or a file ID supplied in a JSON request. Choose
     /// the request format based on whether you are uploading file content or referencing a file, and use `container_id`
     /// to identify the destination container.
@@ -18,7 +18,7 @@ extension ContainersMethods {
     /// - Parameters:
     ///   - fileId: Name of the file to create.
     ///   - file: The File object (not file name) to be uploaded.
-    public static func createContainerFile(
+    static func createContainerFile(
         config: ClientConfig,
         containerId: String,
         fileId: String? = nil,
@@ -55,7 +55,7 @@ struct CreateContainerFileRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.fileId, forKey: SdkCodingKey("file_id"))
-        try keyedContainer.encodeIfPresent(self.file, forKey: SdkCodingKey("file"))
+        try keyedContainer.encodeIfPresent(fileId, forKey: SdkCodingKey("file_id"))
+        try keyedContainer.encodeIfPresent(file, forKey: SdkCodingKey("file"))
     }
 }

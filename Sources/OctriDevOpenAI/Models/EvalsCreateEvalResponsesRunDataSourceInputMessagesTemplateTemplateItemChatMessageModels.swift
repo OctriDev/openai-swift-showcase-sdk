@@ -23,11 +23,11 @@ public struct CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
     }
 }
 
-extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
@@ -54,24 +54,24 @@ public struct CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate
     ) throws {
         self.type = type
         self.template = template
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.template = try container.sdkDecodeRequired(.template)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        template = try container.sdkDecodeRequired(.template)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -135,21 +135,21 @@ public struct CreateEvalCompletionsRunDataSourceSamplingParams: Codable {
     }
 }
 
-extension CreateEvalCompletionsRunDataSourceSamplingParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalCompletionsRunDataSourceSamplingParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        tools = try container.sdkDecodeIfPresent(.tools)
     }
 }
 
-extension CreateEvalCompletionsRunDataSourceSamplingParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEvalCompletionsRunDataSourceSamplingParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(reasoningEffort, forKey: .reasoningEffort)
         try container.encodeIfPresent(temperature, forKey: .temperature)
@@ -180,24 +180,24 @@ public struct CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemRefe
     ) throws {
         self.type = type
         self.itemReference = itemReference
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemReference = try container.sdkDecodeRequired(.itemReference)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemReference = try container.sdkDecodeRequired(.itemReference)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReferenceType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -220,10 +220,10 @@ public struct CreateEvalResponsesRunDataSourceSamplingParamsText: Codable {
     }
 }
 
-extension CreateEvalResponsesRunDataSourceSamplingParamsText {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSourceSamplingParamsText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
+        format = try container.sdkDecodeIfPresent(.format)
     }
 }
 
@@ -262,19 +262,19 @@ public struct CreateEvalResponsesRunDataSource: Codable {
         self.inputMessages = inputMessages
         self.samplingParams = samplingParams
         self.model = model
-            try sdkValidateRawEnum("type", self.type, CreateEvalResponsesRunDataSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalResponsesRunDataSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalResponsesRunDataSource {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inputMessages = try container.sdkDecodeIfPresent(.inputMessages)
-        self.samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("type", self.type, CreateEvalResponsesRunDataSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        inputMessages = try container.sdkDecodeIfPresent(.inputMessages)
+        samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("type", type, CreateEvalResponsesRunDataSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -284,14 +284,11 @@ public indirect enum CreateEvalCompletionsRunDataSourceInputMessagesTemplateInpu
 }
 
 extension CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -323,8 +320,12 @@ extension CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTe
 
 extension CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesTemplateItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(EasyInputMessage.self) { return .easyInputMessage(value) }
-        if let value = try? container.decode(EvalItem.self) { return .evalItem(value) }
+        if let value = try? container.decode(EasyInputMessage.self) {
+            return .easyInputMessage(value)
+        }
+        if let value = try? container.decode(EvalItem.self) {
+            return .evalItem(value)
+        }
         return nil
     }
 }
@@ -347,24 +348,24 @@ public struct CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputM
     ) throws {
         self.type = type
         self.itemReference = itemReference
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemReference = try container.sdkDecodeRequired(.itemReference)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        itemReference = try container.sdkDecodeRequired(.itemReference)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessagesType.allCases.map(\.rawValue)
+        )
     }
 }
 

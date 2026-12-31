@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Lists fine-tuning jobs belonging to your organization. Use `after` to continue from the last job in a previous
     /// page, and use `limit` to control how many jobs to retrieve. You can filter jobs by metadata using the
     /// `metadata[k]=v` query syntax.
@@ -24,7 +24,7 @@ extension FineTuningMethods {
     ///     literal query string `metadata=null`. Nullable caller types do not specify
     ///     how a client serializes null for a deep-object parameter. Use a raw query
     ///     parameter if the client omits null. Do not combine the two query forms.
-    public static func listFineTuningJobs(
+    static func listFineTuningJobs(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -43,7 +43,8 @@ extension FineTuningMethods {
             decoder: .json,
             operationId: "listFineTuningJobs",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension FineTuningMethods {
     ///
     /// - Parameters:
     ///   - fineTuningJobId: The ID of the fine-tuning job.
-    public static func retrieveFineTuningJob(
+    static func retrieveFineTuningJob(
         config: ClientConfig,
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil

@@ -9,7 +9,7 @@ import Foundation
 
 public enum AssistantsMethods {}
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Lists assistant configurations available to the authenticated user. Use `after` or `before` to navigate the
     /// list, and `limit` and `order` to control page size and sorting. This operation is closing down and will be
     /// removed on a date not specified here.
@@ -31,7 +31,7 @@ extension AssistantsMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listAssistants(
+    static func listAssistants(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListAssistantsOrder? = nil,
@@ -52,7 +52,8 @@ extension AssistantsMethods {
             decoder: .json,
             operationId: "listAssistants",
             options: requestOptions,
-            errors: ["429": ErrorResponse.self])
+            errors: ["429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -77,7 +78,7 @@ extension AssistantsMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listAssistantsPaginated(
+    static func listAssistantsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListAssistantsOrder? = nil,
@@ -97,13 +98,13 @@ extension AssistantsMethods {
         ) { $0.items }
     }
 
-    public struct ListAssistantsPage {
+    struct ListAssistantsPage {
         public let data: ListAssistantsResponse
         public let items: [AssistantObject]
         public let hasMore: Bool
     }
 
-    public static func listAssistantsPages(
+    static func listAssistantsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListAssistantsOrder? = nil,
@@ -111,7 +112,7 @@ extension AssistantsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAssistantsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAssistants(
@@ -123,11 +124,17 @@ extension AssistantsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListAssistantsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

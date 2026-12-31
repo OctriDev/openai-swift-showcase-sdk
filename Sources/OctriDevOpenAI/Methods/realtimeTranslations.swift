@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Create a Realtime translation client secret with an associated translation session configuration. Client secrets
     /// are short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants
     /// access to the Realtime Translation API without leaking your main API key. You can configure a custom TTL for
@@ -22,7 +22,7 @@ extension RealtimeMethods {
     ///     refers to the time after which a client secret will no longer be valid for
     ///     creating sessions. The session itself may continue after that time once
     ///     started. A secret can be used to create multiple sessions until it expires.
-    public static func createRealtimeTranslationClientSecret(
+    static func createRealtimeTranslationClientSecret(
         config: ClientConfig,
         session: RealtimeTranslationSessionCreateRequest,
         expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter? = nil,
@@ -50,7 +50,7 @@ struct CreateRealtimeTranslationClientSecretRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.session, forKey: SdkCodingKey("session"))
-        try keyedContainer.encodeIfPresent(self.expiresAfter, forKey: SdkCodingKey("expires_after"))
+        try keyedContainer.encode(session, forKey: SdkCodingKey("session"))
+        try keyedContainer.encodeIfPresent(expiresAfter, forKey: SdkCodingKey("expires_after"))
     }
 }

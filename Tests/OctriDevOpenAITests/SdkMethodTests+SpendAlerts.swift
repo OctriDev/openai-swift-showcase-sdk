@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOrganizationSpendAlert")
         let actual = try await client.spendAlerts.createOrganization(
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            thresholdAmount: 0,
+            currency: example.argument("currency"),
+            interval: example.argument("interval"),
+            notificationChannel: example.argument("notificationChannel")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createOrganizationSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.createOrganization(
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            try await client.spendAlerts.createOrganization(
+                thresholdAmount: 0,
+                currency: example.argument("currency"),
+                interval: example.argument("interval"),
+                notificationChannel: example.argument("notificationChannel")
+            )
         }
     }
 
@@ -35,12 +35,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProjectSpendAlert")
         let actual = try await client.spendAlerts.create(
-                    projectId: "project-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            projectId: "project-1",
+            thresholdAmount: 0,
+            currency: example.argument("currency"),
+            interval: example.argument("interval"),
+            notificationChannel: example.argument("notificationChannel")
+        )
         try example.expect(actual)
     }
 
@@ -48,13 +48,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createProjectSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.create(
-                    projectId: "project-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            try await client.spendAlerts.create(
+                projectId: "project-1",
+                thresholdAmount: 0,
+                currency: example.argument("currency"),
+                interval: example.argument("interval"),
+                notificationChannel: example.argument("notificationChannel")
+            )
         }
     }
 
@@ -62,8 +62,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteOrganizationSpendAlert")
         let actual = try await client.spendAlerts.deleteOrganization(
-                    alertId: "alert-1"
-                )
+            alertId: "alert-1"
+        )
         try example.expect(actual)
     }
 
@@ -71,9 +71,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("deleteOrganizationSpendAlert", "403")
         await example.expectError(403) {
-        try await client.spendAlerts.deleteOrganization(
-                    alertId: "alert-1"
-                )
+            try await client.spendAlerts.deleteOrganization(
+                alertId: "alert-1"
+            )
         }
     }
 
@@ -81,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteProjectSpendAlert")
         let actual = try await client.spendAlerts.delete(
-                    projectId: "project-1",
-                    alertId: "alert-1"
-                )
+            projectId: "project-1",
+            alertId: "alert-1"
+        )
         try example.expect(actual)
     }
 
@@ -91,10 +91,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteProjectSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.delete(
-                    projectId: "project-1",
-                    alertId: "alert-1"
-                )
+            try await client.spendAlerts.delete(
+                projectId: "project-1",
+                alertId: "alert-1"
+            )
         }
     }
 
@@ -102,11 +102,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationSpendAlerts")
         let actual = try await client.spendAlerts.listOrganization(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            limit: 0,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -114,12 +114,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listOrganizationSpendAlerts", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.listOrganization(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            try await client.spendAlerts.listOrganization(
+                limit: 0,
+                order: example.argument("order"),
+                after: "after",
+                before: "before"
+            )
         }
     }
 
@@ -127,12 +127,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectSpendAlerts")
         let actual = try await client.spendAlerts.list(
-                    projectId: "project-1",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            projectId: "project-1",
+            limit: 0,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -140,13 +140,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listProjectSpendAlerts", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.list(
-                    projectId: "project-1",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            try await client.spendAlerts.list(
+                projectId: "project-1",
+                limit: 0,
+                order: example.argument("order"),
+                after: "after",
+                before: "before"
+            )
         }
     }
 
@@ -154,8 +154,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveOrganizationSpendAlert")
         let actual = try await client.spendAlerts.retrieveOrganization(
-                    alertId: "alert-1"
-                )
+            alertId: "alert-1"
+        )
         try example.expect(actual)
     }
 
@@ -163,9 +163,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveOrganizationSpendAlert", "403")
         await example.expectError(403) {
-        try await client.spendAlerts.retrieveOrganization(
-                    alertId: "alert-1"
-                )
+            try await client.spendAlerts.retrieveOrganization(
+                alertId: "alert-1"
+            )
         }
     }
 
@@ -173,9 +173,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveProjectSpendAlert")
         let actual = try await client.spendAlerts.retrieve(
-                    projectId: "project-1",
-                    alertId: "alert-1"
-                )
+            projectId: "project-1",
+            alertId: "alert-1"
+        )
         try example.expect(actual)
     }
 
@@ -183,10 +183,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveProjectSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.retrieve(
-                    projectId: "project-1",
-                    alertId: "alert-1"
-                )
+            try await client.spendAlerts.retrieve(
+                projectId: "project-1",
+                alertId: "alert-1"
+            )
         }
     }
 
@@ -194,12 +194,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOrganizationSpendAlert")
         let actual = try await client.spendAlerts.updateOrganization(
-                    alertId: "alert-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            alertId: "alert-1",
+            thresholdAmount: 0,
+            currency: example.argument("currency"),
+            interval: example.argument("interval"),
+            notificationChannel: example.argument("notificationChannel")
+        )
         try example.expect(actual)
     }
 
@@ -207,13 +207,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateOrganizationSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.updateOrganization(
-                    alertId: "alert-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            try await client.spendAlerts.updateOrganization(
+                alertId: "alert-1",
+                thresholdAmount: 0,
+                currency: example.argument("currency"),
+                interval: example.argument("interval"),
+                notificationChannel: example.argument("notificationChannel")
+            )
         }
     }
 
@@ -221,13 +221,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectSpendAlert")
         let actual = try await client.spendAlerts.update(
-                    projectId: "project-1",
-                    alertId: "alert-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            projectId: "project-1",
+            alertId: "alert-1",
+            thresholdAmount: 0,
+            currency: example.argument("currency"),
+            interval: example.argument("interval"),
+            notificationChannel: example.argument("notificationChannel")
+        )
         try example.expect(actual)
     }
 
@@ -235,14 +235,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateProjectSpendAlert", "400")
         await example.expectError(400) {
-        try await client.spendAlerts.update(
-                    projectId: "project-1",
-                    alertId: "alert-1",
-                    thresholdAmount: 0,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval"),
-                    notificationChannel: example.argument("notificationChannel")
-                )
+            try await client.spendAlerts.update(
+                projectId: "project-1",
+                alertId: "alert-1",
+                thresholdAmount: 0,
+                currency: example.argument("currency"),
+                interval: example.argument("interval"),
+                notificationChannel: example.argument("notificationChannel")
+            )
         }
     }
 }

@@ -13,8 +13,9 @@ public class GroupsNamespace {
         self.config = config
     }
 
-/// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with a
-/// group ID from the previous page to continue through the results.
+    /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with
+    /// a
+    /// group ID from the previous page to continue through the results.
     ///
     /// Lists all groups in the organization.
     public func list(
@@ -23,7 +24,7 @@ public class GroupsNamespace {
         order: ListGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupListResource {
-        return try await GroupsMethods.listGroups(
+        try await GroupsMethods.listGroups(
             config: config,
             limit: limit,
             after: after,
@@ -32,8 +33,9 @@ public class GroupsNamespace {
         )
     }
 
-/// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with a
-/// group ID from the previous page to continue through the results.
+    /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with
+    /// a
+    /// group ID from the previous page to continue through the results.
     ///
     /// Lists all groups in the organization.
     public func listPaginated(
@@ -42,7 +44,7 @@ public class GroupsNamespace {
         order: ListGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GroupResponse, Swift.Error> {
-        return GroupsMethods.listGroupsPaginated(
+        GroupsMethods.listGroupsPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -51,24 +53,26 @@ public class GroupsNamespace {
         )
     }
 
-/// Creates a new group in the organization. Provide a human-readable `name` between 1 and 255 characters; the response
-/// includes the group's generated ID and management details.
+    /// Creates a new group in the organization. Provide a human-readable `name` between 1 and 255 characters; the
+    /// response
+    /// includes the group's generated ID and management details.
     ///
     /// Creates a new group in the organization.
     public func create(name: String, requestOptions: RequestOptions? = nil) async throws -> GroupResponse {
-        return try await GroupsMethods.createGroup(config: config, name: name, requestOptions: requestOptions)
+        try await GroupsMethods.createGroup(config: config, name: name, requestOptions: requestOptions)
     }
 
-/// Retrieves a group from the organization by its ID. Use `group_id` to identify the group whose name, creation time,
-/// management status, and type you need.
+    /// Retrieves a group from the organization by its ID. Use `group_id` to identify the group whose name, creation
+    /// time,
+    /// management status, and type you need.
     ///
     /// Retrieves a group.
     public func retrieve(groupId: String, requestOptions: RequestOptions? = nil) async throws -> GroupResponse {
-        return try await GroupsMethods.retrieveGroup(config: config, groupId: groupId, requestOptions: requestOptions)
+        try await GroupsMethods.retrieveGroup(config: config, groupId: groupId, requestOptions: requestOptions)
     }
 
-/// Updates a group's display name in the organization. Supply `name` as a string between 1 and 255 characters. The
-/// response includes the group's identifier, updated name, creation timestamp, and SCIM management status.
+    /// Updates a group's display name in the organization. Supply `name` as a string between 1 and 255 characters. The
+    /// response includes the group's identifier, updated name, creation timestamp, and SCIM management status.
     ///
     /// Updates a group's information.
     public func update(
@@ -76,7 +80,7 @@ public class GroupsNamespace {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupResourceWithSuccess {
-        return try await GroupsMethods.updateGroup(
+        try await GroupsMethods.updateGroup(
             config: config,
             groupId: groupId,
             name: name,
@@ -84,11 +88,11 @@ public class GroupsNamespace {
         )
     }
 
-/// Deletes a group from the organization. Use the group's identifier to select which group to remove. The response
-/// confirms the deleted group by its identifier and deletion status.
+    /// Deletes a group from the organization. Use the group's identifier to select which group to remove. The response
+    /// confirms the deleted group by its identifier and deletion status.
     ///
     /// Deletes a group from the organization.
     public func delete(groupId: String, requestOptions: RequestOptions? = nil) async throws -> GroupDeletedResource {
-        return try await GroupsMethods.deleteGroup(config: config, groupId: groupId, requestOptions: requestOptions)
+        try await GroupsMethods.deleteGroup(config: config, groupId: groupId, requestOptions: requestOptions)
     }
 }

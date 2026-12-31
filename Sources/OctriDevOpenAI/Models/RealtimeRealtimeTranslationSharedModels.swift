@@ -14,7 +14,6 @@ public indirect enum RealtimeTranslationClientEvent {
 }
 
 extension RealtimeTranslationClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -44,18 +43,18 @@ extension RealtimeTranslationClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "session.update":
-        return .realtimeTranslationClientEventSessionUpdate(
-            try RealtimeTranslationClientEventSessionUpdate(from: decoder)
-        )
+            try .realtimeTranslationClientEventSessionUpdate(
+                RealtimeTranslationClientEventSessionUpdate(from: decoder)
+            )
         case "session.input_audio_buffer.append":
-        return .realtimeTranslationClientEventInputAudioBufferAppend(
-            try RealtimeTranslationClientEventInputAudioBufferAppend(from: decoder)
-        )
+            try .realtimeTranslationClientEventInputAudioBufferAppend(
+                RealtimeTranslationClientEventInputAudioBufferAppend(from: decoder)
+            )
         case "session.close":
-        return .realtimeTranslationClientEventSessionClose(
-            try RealtimeTranslationClientEventSessionClose(from: decoder)
-        )
-        default: return nil
+            try .realtimeTranslationClientEventSessionClose(
+                RealtimeTranslationClientEventSessionClose(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -77,7 +76,6 @@ public indirect enum RealtimeTranslationServerEvent {
 }
 
 extension RealtimeTranslationServerEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -110,32 +108,32 @@ extension RealtimeTranslationServerEvent: Codable {
 extension RealtimeTranslationServerEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "error": return .realtimeServerEventError(try RealtimeServerEventError(from: decoder))
+        case "error": try .realtimeServerEventError(RealtimeServerEventError(from: decoder))
         case "session.created":
-        return .realtimeTranslationServerEventSessionCreated(
-            try RealtimeTranslationServerEventSessionCreated(from: decoder)
-        )
+            try .realtimeTranslationServerEventSessionCreated(
+                RealtimeTranslationServerEventSessionCreated(from: decoder)
+            )
         case "session.updated":
-        return .realtimeTranslationServerEventSessionUpdated(
-            try RealtimeTranslationServerEventSessionUpdated(from: decoder)
-        )
+            try .realtimeTranslationServerEventSessionUpdated(
+                RealtimeTranslationServerEventSessionUpdated(from: decoder)
+            )
         case "session.closed":
-        return .realtimeTranslationServerEventSessionClosed(
-            try RealtimeTranslationServerEventSessionClosed(from: decoder)
-        )
+            try .realtimeTranslationServerEventSessionClosed(
+                RealtimeTranslationServerEventSessionClosed(from: decoder)
+            )
         case "session.input_transcript.delta":
-        return .realtimeTranslationServerEventSessionInputTranscriptDelta(
-            try RealtimeTranslationServerEventSessionInputTranscriptDelta(from: decoder)
-        )
+            try .realtimeTranslationServerEventSessionInputTranscriptDelta(
+                RealtimeTranslationServerEventSessionInputTranscriptDelta(from: decoder)
+            )
         case "session.output_transcript.delta":
-        return .realtimeTranslationServerEventSessionOutputTranscriptDelta(
-            try RealtimeTranslationServerEventSessionOutputTranscriptDelta(from: decoder)
-        )
+            try .realtimeTranslationServerEventSessionOutputTranscriptDelta(
+                RealtimeTranslationServerEventSessionOutputTranscriptDelta(from: decoder)
+            )
         case "session.output_audio.delta":
-        return .realtimeTranslationServerEventSessionOutputAudioDelta(
-            try RealtimeTranslationServerEventSessionOutputAudioDelta(from: decoder)
-        )
-        default: return nil
+            try .realtimeTranslationServerEventSessionOutputAudioDelta(
+                RealtimeTranslationServerEventSessionOutputAudioDelta(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -155,24 +153,24 @@ public struct RealtimeTranslationServerEventSessionClosed: Codable {
     public init(eventId: String, type: RealtimeTranslationServerEventSessionClosedType) throws {
         self.eventId = eventId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionClosedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionClosedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionClosed {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionClosed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionClosedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionClosedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -220,29 +218,29 @@ public struct RealtimeTranslationServerEventSessionOutputAudioDelta: Codable {
         self.channels = channels
         self.format = format
         self.elapsedMs = elapsedMs
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionOutputAudioDeltaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionOutputAudioDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionOutputAudioDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionOutputAudioDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sampleRate = try container.sdkDecodeIfPresent(.sampleRate)
-        self.channels = try container.sdkDecodeIfPresent(.channels)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionOutputAudioDeltaType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        delta = try container.sdkDecodeRequired(.delta)
+        sampleRate = try container.sdkDecodeIfPresent(.sampleRate)
+        channels = try container.sdkDecodeIfPresent(.channels)
+        format = try container.sdkDecodeIfPresent(.format)
+        elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionOutputAudioDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -261,10 +259,10 @@ public struct RealtimeTranslationSessionUpdateRequestAudioInputNoiseReduction: C
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequestAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequestAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -297,26 +295,26 @@ public struct RealtimeTranslationServerEventSessionOutputTranscriptDelta: Codabl
         self.type = type
         self.delta = delta
         self.elapsedMs = elapsedMs
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionOutputTranscriptDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionOutputTranscriptDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        delta = try container.sdkDecodeRequired(.delta)
+        elapsedMs = try container.sdkDecodeIfPresent(.elapsedMs)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionOutputTranscriptDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -334,10 +332,10 @@ public struct RealtimeTranslationSessionUpdateRequestAudioOutput: Codable {
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequestAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequestAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.language = try container.sdkDecodeIfPresent(.language)
+        language = try container.sdkDecodeIfPresent(.language)
     }
 }
 
@@ -355,10 +353,10 @@ public struct RealtimeTranslationSessionUpdateRequest: Codable {
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
+        audio = try container.sdkDecodeIfPresent(.audio)
     }
 }
 
@@ -389,29 +387,29 @@ public struct RealtimeTranslationClientEventInputAudioBufferAppend: Codable {
         self.type = type
         self.audio = audio
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeTranslationClientEventInputAudioBufferAppend {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientEventInputAudioBufferAppend {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -441,25 +439,25 @@ public struct RealtimeTranslationServerEventSessionCreated: Codable {
         self.eventId = eventId
         self.type = type
         self.session = session
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionCreatedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationServerEventSessionCreatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranslationServerEventSessionCreated {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationServerEventSessionCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationServerEventSessionCreatedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationServerEventSessionCreatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -479,28 +477,28 @@ public struct RealtimeTranslationClientEventSessionClose: Codable {
     public init(type: RealtimeTranslationClientEventSessionCloseType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventSessionCloseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationClientEventSessionCloseType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeTranslationClientEventSessionClose {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientEventSessionClose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventSessionCloseType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationClientEventSessionCloseType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -531,29 +529,29 @@ public struct RealtimeTranslationClientEventSessionUpdate: Codable {
         self.type = type
         self.session = session
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventSessionUpdateType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranslationClientEventSessionUpdateType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeTranslationClientEventSessionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationClientEventSessionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranslationClientEventSessionUpdateType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranslationClientEventSessionUpdateType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -580,10 +578,10 @@ public struct RealtimeTranslationSessionUpdateRequestAudio: Codable {
     }
 }
 
-extension RealtimeTranslationSessionUpdateRequestAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranslationSessionUpdateRequestAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }

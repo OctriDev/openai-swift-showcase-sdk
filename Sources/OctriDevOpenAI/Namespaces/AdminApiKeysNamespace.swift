@@ -13,9 +13,10 @@ public class AdminApiKeysNamespace {
         self.config = config
     }
 
-/// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
-/// `order` to control creation-time sorting. The response includes pagination metadata to help you determine whether
-/// more keys are available.
+    /// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
+    /// `order` to control creation-time sorting. The response includes pagination metadata to help you determine
+    /// whether
+    /// more keys are available.
     ///
     /// List organization API keys
     public func list(
@@ -24,7 +25,7 @@ public class AdminApiKeysNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiKeyList {
-        return try await AdminApiKeysMethods.listAdminApiKeys(
+        try await AdminApiKeysMethods.listAdminApiKeys(
             config: config,
             after: after,
             order: order,
@@ -33,9 +34,10 @@ public class AdminApiKeysNamespace {
         )
     }
 
-/// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
-/// `order` to control creation-time sorting. The response includes pagination metadata to help you determine whether
-/// more keys are available.
+    /// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
+    /// `order` to control creation-time sorting. The response includes pagination metadata to help you determine
+    /// whether
+    /// more keys are available.
     ///
     /// List organization API keys
     public func listPaginated(
@@ -44,7 +46,7 @@ public class AdminApiKeysNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AdminApiKey, Swift.Error> {
-        return AdminApiKeysMethods.listAdminApiKeysPaginated(
+        AdminApiKeysMethods.listAdminApiKeysPaginated(
             config: config,
             after: after,
             order: order,
@@ -53,8 +55,8 @@ public class AdminApiKeysNamespace {
         )
     }
 
-/// Creates an organization admin API key. Provide a `name` and, optionally, `expires_in_seconds` to set the key's
-/// lifetime. The response includes the key value, which is returned only once when the key is created.
+    /// Creates an organization admin API key. Provide a `name` and, optionally, `expires_in_seconds` to set the key's
+    /// lifetime. The response includes the key value, which is returned only once when the key is created.
     ///
     /// Create an organization admin API key
     public func create(
@@ -62,7 +64,7 @@ public class AdminApiKeysNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AdminApiKeyCreateResponse {
-        return try await AdminApiKeysMethods.createAdminApiKeys(
+        try await AdminApiKeysMethods.createAdminApiKeys(
             config: config,
             name: name,
             expiresInSeconds: expiresInSeconds,
@@ -70,27 +72,28 @@ public class AdminApiKeysNamespace {
         )
     }
 
-/// Retrieves details for an organization API key. Use `key_id` to identify the key whose metadata you need. The
-/// response includes the redacted key value, creation and expiration timestamps, last-use time, and owner details.
+    /// Retrieves details for an organization API key. Use `key_id` to identify the key whose metadata you need. The
+    /// response includes the redacted key value, creation and expiration timestamps, last-use time, and owner details.
     ///
     /// Retrieve a single organization API key
     public func retrieve(keyId: String, requestOptions: RequestOptions? = nil) async throws -> AdminApiKey {
-        return try await AdminApiKeysMethods.retrieveAdminApiKeys(
+        try await AdminApiKeysMethods.retrieveAdminApiKeys(
             config: config,
             keyId: keyId,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an organization admin API key. Use `key_id` to identify the key to remove. The response confirms deletion
-/// with the key identifier and a `deleted` flag.
+    /// Deletes an organization admin API key. Use `key_id` to identify the key to remove. The response confirms
+    /// deletion
+    /// with the key identifier and a `deleted` flag.
     ///
     /// Delete an organization admin API key
     public func delete(
         keyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAdminApiKeysResponse {
-        return try await AdminApiKeysMethods.deleteAdminApiKeys(
+        try await AdminApiKeysMethods.deleteAdminApiKeys(
             config: config,
             keyId: keyId,
             requestOptions: requestOptions

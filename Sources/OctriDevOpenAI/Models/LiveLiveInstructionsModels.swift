@@ -36,18 +36,18 @@ public struct LiveInstructionsAppendParam: Codable {
         self.delegationId = delegationId
         self.content = content
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInstructionsAppendParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveInstructionsAppendParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delegationId = try container.sdkDecodeIfPresent(.delegationId)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        delegationId = try container.sdkDecodeIfPresent(.delegationId)
+        content = try container.sdkDecodeRequired(.content)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveInstructionsAppendParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -86,19 +86,19 @@ public struct LiveInstructionsAppended: Codable {
         self.endMs = endMs
         self.type = type
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInstructionsAppended {
-    public init(from decoder: Decoder) throws {
+public extension LiveInstructionsAppended {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.startMs = try container.sdkDecodeRequired(.startMs)
-        self.endMs = try container.sdkDecodeRequired(.endMs)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveInstructionsAppendedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        startMs = try container.sdkDecodeRequired(.startMs)
+        endMs = try container.sdkDecodeRequired(.endMs)
+        type = try container.sdkDecodeRequired(.type)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveInstructionsAppendedType.allCases.map(\.rawValue))
     }
 }
 

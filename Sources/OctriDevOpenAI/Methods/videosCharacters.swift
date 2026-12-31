@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Creates a character from an uploaded video. Send the video in `video` and provide a `name` of 1 to 80
     /// characters. This operation is closing down and will be removed on a date not specified in the API definition.
     ///
@@ -18,7 +18,7 @@ extension VideosMethods {
     ///   - name: Display name for this API character.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createVideoCharacter(
+    static func createVideoCharacter(
         config: ClientConfig,
         video: SdkUploadFile,
         name: String,
@@ -44,7 +44,7 @@ extension VideosMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "504": ErrorResponse.self
+                "504": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ extension VideosMethods {
     ///   - characterId: The identifier of the character to retrieve.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getVideoCharacter(
+    static func getVideoCharacter(
         config: ClientConfig,
         characterId: String,
         requestOptions: RequestOptions? = nil

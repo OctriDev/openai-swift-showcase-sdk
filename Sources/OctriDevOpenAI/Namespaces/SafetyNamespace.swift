@@ -13,16 +13,17 @@ public class SafetyNamespace {
         self.config = config
     }
 
-/// Retrieves a safety case by its identifier. Use `id` to specify the safety case you want to inspect; it can contain
-/// at most 128 characters.
+    /// Retrieves a safety case by its identifier. Use `id` to specify the safety case you want to inspect; it can
+    /// contain
+    /// at most 128 characters.
     ///
     /// Get a safety case by ID.
     public func retrieveCase(id: String, requestOptions: RequestOptions? = nil) async throws -> SafetyCaseResource {
-        return try await SafetyMethods.retrieveSafetyCase(config: config, id: id, requestOptions: requestOptions)
+        try await SafetyMethods.retrieveSafetyCase(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Get a safety alert belonging to the authenticated API project.
+    /// Get a safety alert belonging to the authenticated API project.
     public func retrieveAlert(id: String, requestOptions: RequestOptions? = nil) async throws -> SafetyAlertResource {
-        return try await SafetyMethods.retrieveSafetyAlert(config: config, id: id, requestOptions: requestOptions)
+        try await SafetyMethods.retrieveSafetyAlert(config: config, id: id, requestOptions: requestOptions)
     }
 }

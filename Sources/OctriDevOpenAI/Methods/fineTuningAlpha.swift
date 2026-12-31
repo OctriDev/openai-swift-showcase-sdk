@@ -9,7 +9,7 @@ import Foundation
 
 public enum FineTuningMethods {}
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Runs a grader against a model sample and, optionally, a data source item. Supply a grader definition and
     /// `model_sample` to receive the overall reward, grader metadata, and any sub-rewards.
     ///
@@ -26,7 +26,7 @@ extension FineTuningMethods {
     ///     populate the `item` namespace. See [the
     ///     guide](https://developers.openai.com/api/docs/guides/graders) for more
     ///     details.
-    public static func runGrader(
+    static func runGrader(
         config: ClientConfig,
         grader: RunGraderRequestGrader,
         modelSample: String,
@@ -55,7 +55,7 @@ extension FineTuningMethods {
     ///
     /// - Parameters:
     ///   - grader: The grader used for the fine-tuning job.
-    public static func validateGrader(
+    static func validateGrader(
         config: ClientConfig,
         grader: ValidateGraderRequestGrader,
         requestOptions: RequestOptions? = nil
@@ -83,9 +83,9 @@ struct RunGraderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.grader, forKey: SdkCodingKey("grader"))
-        try keyedContainer.encode(self.modelSample, forKey: SdkCodingKey("model_sample"))
-        try keyedContainer.encodeIfPresent(self.item, forKey: SdkCodingKey("item"))
+        try keyedContainer.encode(grader, forKey: SdkCodingKey("grader"))
+        try keyedContainer.encode(modelSample, forKey: SdkCodingKey("model_sample"))
+        try keyedContainer.encodeIfPresent(item, forKey: SdkCodingKey("item"))
     }
 }
 
@@ -94,6 +94,6 @@ struct ValidateGraderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.grader, forKey: SdkCodingKey("grader"))
+        try keyedContainer.encode(grader, forKey: SdkCodingKey("grader"))
     }
 }

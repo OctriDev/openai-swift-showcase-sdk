@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GroupUsersMethods {
+public extension GroupUsersMethods {
     /// Removes a user's membership from a group. Supply `group_id` and `user_id` to identify the group membership to
     /// remove. The response confirms whether the membership was deleted.
     ///
@@ -16,7 +16,7 @@ extension GroupUsersMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to update.
     ///   - userId: The ID of the user to remove from the group.
-    public static func removeGroupUser(
+    static func removeGroupUser(
         config: ClientConfig,
         groupId: String,
         userId: String,
@@ -28,7 +28,7 @@ extension GroupUsersMethods {
                 "/organization/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/users/",
-                sdkPathParameter("user_id", userId)
+                sdkPathParameter("user_id", userId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -39,7 +39,7 @@ extension GroupUsersMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

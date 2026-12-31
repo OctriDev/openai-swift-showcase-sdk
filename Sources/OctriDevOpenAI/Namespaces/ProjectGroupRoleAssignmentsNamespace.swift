@@ -13,7 +13,7 @@ public class ProjectGroupRoleAssignmentsNamespace {
         self.config = config
     }
 
-/// Lists the project roles assigned to a group within a project.
+    /// Lists the project roles assigned to a group within a project.
     public func list(
         projectId: String,
         groupId: String,
@@ -22,7 +22,7 @@ public class ProjectGroupRoleAssignmentsNamespace {
         order: ListProjectGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        return try await ProjectGroupRoleAssignmentsMethods.listProjectGroupRoleAssignments(
+        try await ProjectGroupRoleAssignmentsMethods.listProjectGroupRoleAssignments(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -33,7 +33,7 @@ public class ProjectGroupRoleAssignmentsNamespace {
         )
     }
 
-/// Lists the project roles assigned to a group within a project.
+    /// Lists the project roles assigned to a group within a project.
     public func listPaginated(
         projectId: String,
         groupId: String,
@@ -42,7 +42,7 @@ public class ProjectGroupRoleAssignmentsNamespace {
         order: ListProjectGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AssignedRoleDetails, Swift.Error> {
-        return ProjectGroupRoleAssignmentsMethods.listProjectGroupRoleAssignmentsPaginated(
+        ProjectGroupRoleAssignmentsMethods.listProjectGroupRoleAssignmentsPaginated(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -53,14 +53,14 @@ public class ProjectGroupRoleAssignmentsNamespace {
         )
     }
 
-/// Assigns a project role to a group within a project.
+    /// Assigns a project role to a group within a project.
     public func assignProjectGroupRole(
         projectId: String,
         groupId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupRoleAssignment {
-        return try await ProjectGroupRoleAssignmentsMethods.assignProjectGroupRole(
+        try await ProjectGroupRoleAssignmentsMethods.assignProjectGroupRole(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -69,8 +69,9 @@ public class ProjectGroupRoleAssignmentsNamespace {
         )
     }
 
-/// Retrieves a role assigned to a group within a project. Use the project, group, and role identifiers to locate the
-/// assignment and inspect its permissions and assignment details.
+    /// Retrieves a role assigned to a group within a project. Use the project, group, and role identifiers to locate
+    /// the
+    /// assignment and inspect its permissions and assignment details.
     ///
     /// Retrieves a project role assigned to a group.
     public func retrieveProjectGroupRole(
@@ -79,7 +80,7 @@ public class ProjectGroupRoleAssignmentsNamespace {
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedRoleDetails {
-        return try await ProjectGroupRoleAssignmentsMethods.retrieveProjectGroupRole(
+        try await ProjectGroupRoleAssignmentsMethods.retrieveProjectGroupRole(
             config: config,
             projectId: projectId,
             groupId: groupId,
@@ -88,14 +89,14 @@ public class ProjectGroupRoleAssignmentsNamespace {
         )
     }
 
-/// Unassigns a project role from a group within a project.
+    /// Unassigns a project role from a group within a project.
     public func unassignProjectGroupRole(
         projectId: String,
         groupId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedRoleAssignmentResource {
-        return try await ProjectGroupRoleAssignmentsMethods.unassignProjectGroupRole(
+        try await ProjectGroupRoleAssignmentsMethods.unassignProjectGroupRole(
             config: config,
             projectId: projectId,
             groupId: groupId,

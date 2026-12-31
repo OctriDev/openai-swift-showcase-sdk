@@ -28,7 +28,6 @@ public indirect enum SessionTurnItemResource {
 }
 
 extension SessionTurnItemResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -44,8 +43,12 @@ extension SessionTurnItemResource: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromMessageItemResource(to: encoder) { return }
-        if try encodeBranchesFromSendSubagentInputCallItemResource(to: encoder) { return }
+        if try encodeBranchesFromMessageItemResource(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromSendSubagentInputCallItemResource(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -56,42 +59,42 @@ extension SessionTurnItemResource: Codable {
 extension SessionTurnItemResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .messageItemResource(try MessageItemResource(from: decoder))
-        case "reasoning": return .reasoningItemResource(try ReasoningItemResource(from: decoder))
-        case "function_call": return .functionCallItemResource(try FunctionCallItemResource(from: decoder))
-        case "function_call_output": return .functionCallOutputItemResource(
-            try FunctionCallOutputItemResource(from: decoder)
-        )
-        case "agent_message": return .agentMessageItemResource(try AgentMessageItemResource(from: decoder))
-        case "mcp_call": return .mcpCallItemResource(try McpCallItemResource(from: decoder))
-        case "computer_use_call": return .computerUseCallItemResource(try ComputerUseCallItemResource(from: decoder))
+        case "message": try .messageItemResource(MessageItemResource(from: decoder))
+        case "reasoning": try .reasoningItemResource(ReasoningItemResource(from: decoder))
+        case "function_call": try .functionCallItemResource(FunctionCallItemResource(from: decoder))
+        case "function_call_output": try .functionCallOutputItemResource(
+                FunctionCallOutputItemResource(from: decoder)
+            )
+        case "agent_message": try .agentMessageItemResource(AgentMessageItemResource(from: decoder))
+        case "mcp_call": try .mcpCallItemResource(McpCallItemResource(from: decoder))
+        case "computer_use_call": try .computerUseCallItemResource(ComputerUseCallItemResource(from: decoder))
         case "computer_use_approval_request":
-        return .browserAuthenticationRequestItemResource(try BrowserAuthenticationRequestItemResource(from: decoder))
+            try .browserAuthenticationRequestItemResource(BrowserAuthenticationRequestItemResource(from: decoder))
         case "computer_use_approval_request_result":
-        return .computerUseApprovalRequestResultItemResource(
-            try ComputerUseApprovalRequestResultItemResource(from: decoder)
-        )
-        case "web_search_call": return .webSearchCallItemResource(try WebSearchCallItemResource(from: decoder))
-        case "command_execution": return .commandExecutionItemResource(try CommandExecutionItemResource(from: decoder))
-        case "create_subagent_call": return .createSubagentCallItemResource(
-            try CreateSubagentCallItemResource(from: decoder)
-        )
-        case "send_subagent_input_call": return .sendSubagentInputCallItemResource(
-            try SendSubagentInputCallItemResource(from: decoder)
-        )
-        case "resume_subagent_call": return .resumeSubagentCallItemResource(
-            try ResumeSubagentCallItemResource(from: decoder)
-        )
-        case "wait_for_subagents_call": return .waitForSubagentsCallItemResource(
-            try WaitForSubagentsCallItemResource(from: decoder)
-        )
-        case "interrupt_subagent_call": return .interruptSubagentCallItemResource(
-            try InterruptSubagentCallItemResource(from: decoder)
-        )
-        case "close_subagent_call": return .closeSubagentCallItemResource(
-            try CloseSubagentCallItemResource(from: decoder)
-        )
-        default: return nil
+            try .computerUseApprovalRequestResultItemResource(
+                ComputerUseApprovalRequestResultItemResource(from: decoder)
+            )
+        case "web_search_call": try .webSearchCallItemResource(WebSearchCallItemResource(from: decoder))
+        case "command_execution": try .commandExecutionItemResource(CommandExecutionItemResource(from: decoder))
+        case "create_subagent_call": try .createSubagentCallItemResource(
+                CreateSubagentCallItemResource(from: decoder)
+            )
+        case "send_subagent_input_call": try .sendSubagentInputCallItemResource(
+                SendSubagentInputCallItemResource(from: decoder)
+            )
+        case "resume_subagent_call": try .resumeSubagentCallItemResource(
+                ResumeSubagentCallItemResource(from: decoder)
+            )
+        case "wait_for_subagents_call": try .waitForSubagentsCallItemResource(
+                WaitForSubagentsCallItemResource(from: decoder)
+            )
+        case "interrupt_subagent_call": try .interruptSubagentCallItemResource(
+                InterruptSubagentCallItemResource(from: decoder)
+            )
+        case "close_subagent_call": try .closeSubagentCallItemResource(
+                CloseSubagentCallItemResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -146,16 +149,16 @@ public struct SessionTurnErrorResource: Codable {
     public init(code: SessionTurnErrorCodeResource, message: String) throws {
         self.code = code
         self.message = message
-            try validateLength("message", self.message, min: 0, max: nil)
+        try validateLength("message", self.message, min: 0, max: nil)
     }
 }
 
-extension SessionTurnErrorResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionTurnErrorResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try validateLength("message", self.message, min: 0, max: nil)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try validateLength("message", message, min: 0, max: nil)
     }
 }
 
@@ -194,7 +197,7 @@ public struct SessionTurnListResource: Codable, SdkResource {
         self.firstId = firstId
         self.lastId = lastId
         self.hasMore = hasMore
-            try validateItems("data", self.data, min: 0, max: 2000)
+        try validateItems("data", self.data, min: 0, max: 2000)
         if let value = self.firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
@@ -204,19 +207,19 @@ public struct SessionTurnListResource: Codable, SdkResource {
     }
 }
 
-extension SessionTurnListResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionTurnListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-            try validateItems("data", self.data, min: 0, max: 2000)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        try validateItems("data", data, min: 0, max: 2000)
+        if let value = firstId {
             try validateLength("first_id", value, min: 0, max: nil)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try validateLength("last_id", value, min: 0, max: nil)
         }
     }
@@ -256,21 +259,21 @@ public struct SessionTurnTraceResource: Codable {
         self.sessionId = sessionId
         self.createdAt = createdAt
         self.otlp = otlp
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("session_id", self.sessionId, min: 0, max: nil)
     }
 }
 
-extension SessionTurnTraceResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionTurnTraceResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.otlp = try container.sdkDecodeRequired(.otlp)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        otlp = try container.sdkDecodeRequired(.otlp)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
     }
 }
 

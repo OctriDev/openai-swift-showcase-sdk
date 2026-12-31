@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Creates a vault for the current project. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -16,14 +16,14 @@ extension VaultsMethods {
     ///     bytes after trimming.
     ///   - metadata: Key-value pairs to associate with the vault, such as an
     ///     application or team identifier.
-    public static func createVault(
+    static func createVault(
         config: ClientConfig,
         name: String? = nil,
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultResource {
-        if let name = name {
-            try validateLength("name", name, min: 1, max: 1048576)
+        if let name {
+            try validateLength("name", name, min: 1, max: 1_048_576)
         }
 
         let requestBody = CreateVaultRequestBody(name: name, metadata: metadata)
@@ -43,7 +43,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,8 +59,8 @@ extension VaultsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 
@@ -69,12 +69,12 @@ extension VaultsMethods {
     ///
     /// - Parameters:
     ///   - vaultId: The ID of the vault.
-    public static func retrieveVault(
+    static func retrieveVault(
         config: ClientConfig,
         vaultId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<VaultResource> = try await sdkRequest(
             "GET",
@@ -90,7 +90,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

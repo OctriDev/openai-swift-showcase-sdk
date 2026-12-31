@@ -20,7 +20,6 @@ public indirect enum BetaComputerAction {
 }
 
 extension BetaComputerAction: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -55,16 +54,16 @@ extension BetaComputerAction: Codable {
 extension BetaComputerAction {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "click": return .betaClickParam(try BetaClickParam(from: decoder))
-        case "double_click": return .betaDoubleClickAction(try BetaDoubleClickAction(from: decoder))
-        case "drag": return .betaDragParam(try BetaDragParam(from: decoder))
-        case "keypress": return .betaKeyPressAction(try BetaKeyPressAction(from: decoder))
-        case "move": return .betaMoveParam(try BetaMoveParam(from: decoder))
-        case "screenshot": return .betaScreenshotParam(try BetaScreenshotParam(from: decoder))
-        case "scroll": return .betaScrollParam(try BetaScrollParam(from: decoder))
-        case "type": return .betaTypeParam(try BetaTypeParam(from: decoder))
-        case "wait": return .betaWaitParam(try BetaWaitParam(from: decoder))
-        default: return nil
+        case "click": try .betaClickParam(BetaClickParam(from: decoder))
+        case "double_click": try .betaDoubleClickAction(BetaDoubleClickAction(from: decoder))
+        case "drag": try .betaDragParam(BetaDragParam(from: decoder))
+        case "keypress": try .betaKeyPressAction(BetaKeyPressAction(from: decoder))
+        case "move": try .betaMoveParam(BetaMoveParam(from: decoder))
+        case "screenshot": try .betaScreenshotParam(BetaScreenshotParam(from: decoder))
+        case "scroll": try .betaScrollParam(BetaScrollParam(from: decoder))
+        case "type": try .betaTypeParam(BetaTypeParam(from: decoder))
+        case "wait": try .betaWaitParam(BetaWaitParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -126,28 +125,28 @@ public struct BetaComputerCallOutputItemParam: Codable {
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.status = status
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaComputerCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, BetaComputerCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaComputerCallOutputItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, BetaComputerCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -204,21 +203,21 @@ public struct BetaComputerToolCallOutput: Codable {
         self.id = id
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.status = status
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -257,19 +256,19 @@ public struct BetaComputerScreenshotContent: Codable {
         self.fileId = fileId
         self.detail = detail
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum("type", self.type, BetaComputerScreenshotContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerScreenshotContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerScreenshotContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerScreenshotContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.detail = try container.sdkDecodeRequired(.detail)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, BetaComputerScreenshotContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        detail = try container.sdkDecodeRequired(.detail)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, BetaComputerScreenshotContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -301,18 +300,18 @@ public struct BetaComputerUsePreviewTool: Codable {
         self.environment = environment
         self.displayWidth = displayWidth
         self.displayHeight = displayHeight
-            try sdkValidateRawEnum("type", self.type, BetaComputerUsePreviewToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerUsePreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerUsePreviewTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerUsePreviewTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.displayWidth = try container.sdkDecodeRequired(.displayWidth)
-        self.displayHeight = try container.sdkDecodeRequired(.displayHeight)
-            try sdkValidateRawEnum("type", self.type, BetaComputerUsePreviewToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        environment = try container.sdkDecodeRequired(.environment)
+        displayWidth = try container.sdkDecodeRequired(.displayWidth)
+        displayHeight = try container.sdkDecodeRequired(.displayHeight)
+        try sdkValidateRawEnum("type", type, BetaComputerUsePreviewToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -327,15 +326,15 @@ public struct BetaComputerTool: Codable {
 
     public init(type: BetaComputerToolType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaComputerToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -364,13 +363,13 @@ public struct BetaComputerScreenshotImage: Codable {
     }
 }
 
-extension BetaComputerScreenshotImage {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerScreenshotImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }
@@ -407,17 +406,17 @@ public struct BetaComputerCallSafetyCheckParam: Codable {
     }
 }
 
-extension BetaComputerCallSafetyCheckParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerCallSafetyCheckParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        id = try container.sdkDecodeRequired(.id)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
-extension BetaComputerCallSafetyCheckParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerCallSafetyCheckParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(code, forKey: .code)
@@ -485,27 +484,27 @@ public struct BetaComputerToolCall: Codable {
         self.action = action
         self.actions = actions
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.pendingSafetyChecks = try container.sdkDecodeRequired(.pendingSafetyChecks)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        pendingSafetyChecks = try container.sdkDecodeRequired(.pendingSafetyChecks)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        action = try container.sdkDecodeIfPresent(.action)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        try sdkValidateRawEnum("type", type, BetaComputerToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -568,22 +567,22 @@ public struct BetaComputerToolCallOutputResource: Codable {
         self.agent = agent
         self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerToolCallOutputResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerToolCallOutputResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        status = try container.sdkDecodeRequired(.status)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        acknowledgedSafetyChecks = try container.sdkDecodeIfPresent(.acknowledgedSafetyChecks)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, BetaComputerToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 

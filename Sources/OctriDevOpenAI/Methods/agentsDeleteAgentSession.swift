@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution
     /// has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must
     /// be cancelled first. Physical cleanup may continue asynchronously. See managing sessions.
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session.
-    public static func deleteAgentSession(
+    static func deleteAgentSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSessionResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<DeletedSessionResource> = try await sdkRequest(
             "DELETE",
@@ -35,7 +35,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

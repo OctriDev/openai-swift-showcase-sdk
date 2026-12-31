@@ -19,10 +19,10 @@ public struct DesktopParam: Codable {
     }
 }
 
-extension DesktopParam {
-    public init(from decoder: Decoder) throws {
+public extension DesktopParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -40,9 +40,9 @@ public struct DesktopResource: Codable {
     }
 }
 
-extension DesktopResource {
-    public init(from decoder: Decoder) throws {
+public extension DesktopResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }

@@ -28,12 +28,12 @@ public struct ProjectApiKeyDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension ProjectApiKeyDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectApiKeyDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 

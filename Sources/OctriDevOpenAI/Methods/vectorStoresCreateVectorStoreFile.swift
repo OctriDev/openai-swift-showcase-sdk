@@ -56,7 +56,7 @@ extension VectorStoresMethods {
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -73,9 +73,9 @@ extension VectorStoresMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.fileId, forKey: SdkCodingKey("file_id"))
-            try keyedContainer.encodeIfPresent(self.chunkingStrategy, forKey: SdkCodingKey("chunking_strategy"))
-            try keyedContainer.encodeIfPresent(self.attributes, forKey: SdkCodingKey("attributes"))
+            try keyedContainer.encode(fileId, forKey: SdkCodingKey("file_id"))
+            try keyedContainer.encodeIfPresent(chunkingStrategy, forKey: SdkCodingKey("chunking_strategy"))
+            try keyedContainer.encodeIfPresent(attributes, forKey: SdkCodingKey("attributes"))
         }
     }
 }

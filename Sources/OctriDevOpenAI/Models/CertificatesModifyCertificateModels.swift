@@ -19,9 +19,9 @@ public struct ModifyCertificateRequest: Codable {
     }
 }
 
-extension ModifyCertificateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModifyCertificateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

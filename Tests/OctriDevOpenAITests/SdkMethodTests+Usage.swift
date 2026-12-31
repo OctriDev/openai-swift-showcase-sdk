@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("decisionsUsage")
         let actual = try await client.usage.decisions(
-                    options: UsageMethods.DecisionsUsageOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        limit: 1,
-                        page: "page",
-                        projectIds: example.argument("projectIds"),
-                        groupBy: example.argument("groupBy"),
-                        userIds: example.argument("userIds"),
-                        apiKeyIds: example.argument("apiKeyIds"),
-                        models: example.argument("models"),
-                        batch: false
-                    )
-                )
+            options: UsageMethods.DecisionsUsageOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                limit: 1,
+                page: "page",
+                projectIds: example.argument("projectIds"),
+                groupBy: example.argument("groupBy"),
+                userIds: example.argument("userIds"),
+                apiKeyIds: example.argument("apiKeyIds"),
+                models: example.argument("models"),
+                batch: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("decisionsUsage", "400")
         await example.expectError(400) {
-        try await client.usage.decisions(
-                    options: UsageMethods.DecisionsUsageOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        limit: 1,
-                        page: "page",
-                        projectIds: example.argument("projectIds"),
-                        groupBy: example.argument("groupBy"),
-                        userIds: example.argument("userIds"),
-                        apiKeyIds: example.argument("apiKeyIds"),
-                        models: example.argument("models"),
-                        batch: false
-                    )
+            try await client.usage.decisions(
+                options: UsageMethods.DecisionsUsageOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    limit: 1,
+                    page: "page",
+                    projectIds: example.argument("projectIds"),
+                    groupBy: example.argument("groupBy"),
+                    userIds: example.argument("userIds"),
+                    apiKeyIds: example.argument("apiKeyIds"),
+                    models: example.argument("models"),
+                    batch: false
                 )
+            )
         }
     }
 
@@ -53,19 +53,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageAudioSpeeches")
         let actual = try await client.usage.audioSpeeches(
-                    options: UsageMethods.UsageAudioSpeechesOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageAudioSpeechesOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -73,20 +73,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageAudioSpeeches", "400")
         await example.expectError(400) {
-        try await client.usage.audioSpeeches(
-                    options: UsageMethods.UsageAudioSpeechesOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.audioSpeeches(
+                options: UsageMethods.UsageAudioSpeechesOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -94,19 +94,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageAudioTranscriptions")
         let actual = try await client.usage.audioTranscriptions(
-                    options: UsageMethods.UsageAudioTranscriptionsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageAudioTranscriptionsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -114,20 +114,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageAudioTranscriptions", "400")
         await example.expectError(400) {
-        try await client.usage.audioTranscriptions(
-                    options: UsageMethods.UsageAudioTranscriptionsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.audioTranscriptions(
+                options: UsageMethods.UsageAudioTranscriptionsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -135,14 +135,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageCodeInterpreterSessions")
         let actual = try await client.usage.codeInterpreterSessions(
-                    startTime: 1,
-                    endTime: 1,
-                    bucketWidth: example.argument("bucketWidth"),
-                    projectIds: ["project_ids"],
-                    groupBy: example.argument("groupBy"),
-                    limit: 1,
-                    page: "page"
-                )
+            startTime: 1,
+            endTime: 1,
+            bucketWidth: example.argument("bucketWidth"),
+            projectIds: ["project_ids"],
+            groupBy: example.argument("groupBy"),
+            limit: 1,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -150,15 +150,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageCodeInterpreterSessions", "400")
         await example.expectError(400) {
-        try await client.usage.codeInterpreterSessions(
-                    startTime: 1,
-                    endTime: 1,
-                    bucketWidth: example.argument("bucketWidth"),
-                    projectIds: ["project_ids"],
-                    groupBy: example.argument("groupBy"),
-                    limit: 1,
-                    page: "page"
-                )
+            try await client.usage.codeInterpreterSessions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
         }
     }
 
@@ -166,20 +166,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageCompletions")
         let actual = try await client.usage.completions(
-                    options: UsageMethods.UsageCompletionsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        batch: false,
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageCompletionsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                batch: false,
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -187,21 +187,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageCompletions", "400")
         await example.expectError(400) {
-        try await client.usage.completions(
-                    options: UsageMethods.UsageCompletionsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        batch: false,
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.completions(
+                options: UsageMethods.UsageCompletionsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    batch: false,
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -209,18 +209,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageCosts")
         let actual = try await client.usage.costs(
-                    options: UsageMethods.UsageCostsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        lineItems: ["line_items"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 7,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageCostsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                apiKeyIds: ["api_key_ids"],
+                lineItems: ["line_items"],
+                groupBy: example.argument("groupBy"),
+                limit: 7,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -228,19 +228,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageCosts", "400")
         await example.expectError(400) {
-        try await client.usage.costs(
-                    options: UsageMethods.UsageCostsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        lineItems: ["line_items"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 7,
-                        page: "page"
-                    )
+            try await client.usage.costs(
+                options: UsageMethods.UsageCostsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    lineItems: ["line_items"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 7,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -248,19 +248,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageEmbeddings")
         let actual = try await client.usage.embeddings(
-                    options: UsageMethods.UsageEmbeddingsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageEmbeddingsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -268,20 +268,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageEmbeddings", "400")
         await example.expectError(400) {
-        try await client.usage.embeddings(
-                    options: UsageMethods.UsageEmbeddingsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.embeddings(
+                options: UsageMethods.UsageEmbeddingsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -289,19 +289,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageFileSearchCalls")
         let actual = try await client.usage.fileSearchCalls(
-                    options: UsageMethods.UsageFileSearchCallsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        vectorStoreIds: ["vector_store_ids"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageFileSearchCallsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                vectorStoreIds: ["vector_store_ids"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -309,20 +309,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageFileSearchCalls", "400")
         await example.expectError(400) {
-        try await client.usage.fileSearchCalls(
-                    options: UsageMethods.UsageFileSearchCallsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        vectorStoreIds: ["vector_store_ids"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.fileSearchCalls(
+                options: UsageMethods.UsageFileSearchCallsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    vectorStoreIds: ["vector_store_ids"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -330,21 +330,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageImages")
         let actual = try await client.usage.images(
-                    options: UsageMethods.UsageImagesOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        sources: example.argument("sources"),
-                        sizes: example.argument("sizes"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageImagesOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                sources: example.argument("sources"),
+                sizes: example.argument("sizes"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -352,22 +352,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageImages", "400")
         await example.expectError(400) {
-        try await client.usage.images(
-                    options: UsageMethods.UsageImagesOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        sources: example.argument("sources"),
-                        sizes: example.argument("sizes"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.images(
+                options: UsageMethods.UsageImagesOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    sources: example.argument("sources"),
+                    sizes: example.argument("sizes"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -375,19 +375,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageModerations")
         let actual = try await client.usage.moderations(
-                    options: UsageMethods.UsageModerationsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageModerationsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -395,20 +395,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageModerations", "400")
         await example.expectError(400) {
-        try await client.usage.moderations(
-                    options: UsageMethods.UsageModerationsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.moderations(
+                options: UsageMethods.UsageModerationsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 
@@ -416,14 +416,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageVectorStores")
         let actual = try await client.usage.vectorStores(
-                    startTime: 1,
-                    endTime: 1,
-                    bucketWidth: example.argument("bucketWidth"),
-                    projectIds: ["project_ids"],
-                    groupBy: example.argument("groupBy"),
-                    limit: 1,
-                    page: "page"
-                )
+            startTime: 1,
+            endTime: 1,
+            bucketWidth: example.argument("bucketWidth"),
+            projectIds: ["project_ids"],
+            groupBy: example.argument("groupBy"),
+            limit: 1,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -431,15 +431,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageVectorStores", "400")
         await example.expectError(400) {
-        try await client.usage.vectorStores(
-                    startTime: 1,
-                    endTime: 1,
-                    bucketWidth: example.argument("bucketWidth"),
-                    projectIds: ["project_ids"],
-                    groupBy: example.argument("groupBy"),
-                    limit: 1,
-                    page: "page"
-                )
+            try await client.usage.vectorStores(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
         }
     }
 
@@ -447,20 +447,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("usageWebSearchCalls")
         let actual = try await client.usage.webSearchCalls(
-                    options: UsageMethods.UsageWebSearchCallsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        contextLevels: example.argument("contextLevels"),
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
-                )
+            options: UsageMethods.UsageWebSearchCallsOptions(
+                startTime: 1,
+                endTime: 1,
+                bucketWidth: example.argument("bucketWidth"),
+                projectIds: ["project_ids"],
+                userIds: ["user_ids"],
+                apiKeyIds: ["api_key_ids"],
+                models: ["models"],
+                contextLevels: example.argument("contextLevels"),
+                groupBy: example.argument("groupBy"),
+                limit: 1,
+                page: "page"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -468,21 +468,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("usageWebSearchCalls", "400")
         await example.expectError(400) {
-        try await client.usage.webSearchCalls(
-                    options: UsageMethods.UsageWebSearchCallsOptions(
-                        startTime: 1,
-                        endTime: 1,
-                        bucketWidth: example.argument("bucketWidth"),
-                        projectIds: ["project_ids"],
-                        userIds: ["user_ids"],
-                        apiKeyIds: ["api_key_ids"],
-                        models: ["models"],
-                        contextLevels: example.argument("contextLevels"),
-                        groupBy: example.argument("groupBy"),
-                        limit: 1,
-                        page: "page"
-                    )
+            try await client.usage.webSearchCalls(
+                options: UsageMethods.UsageWebSearchCallsOptions(
+                    startTime: 1,
+                    endTime: 1,
+                    bucketWidth: example.argument("bucketWidth"),
+                    projectIds: ["project_ids"],
+                    userIds: ["user_ids"],
+                    apiKeyIds: ["api_key_ids"],
+                    models: ["models"],
+                    contextLevels: example.argument("contextLevels"),
+                    groupBy: example.argument("groupBy"),
+                    limit: 1,
+                    page: "page"
                 )
+            )
         }
     }
 }

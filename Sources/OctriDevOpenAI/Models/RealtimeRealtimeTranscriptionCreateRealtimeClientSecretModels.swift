@@ -44,28 +44,28 @@ public struct RealtimeTranscriptionSessionCreateResponseGA: Codable {
         self.expiresAt = expiresAt
         self.include = include
         self.audio = audio
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranscriptionSessionCreateResponseGAType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranscriptionSessionCreateResponseGAType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranscriptionSessionCreateResponseGA {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateResponseGA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranscriptionSessionCreateResponseGAType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        include = try container.sdkDecodeIfPresent(.include)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranscriptionSessionCreateResponseGAType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -120,18 +120,18 @@ public struct RealtimeTranscriptionSessionCreateRequestGAAudioInput: Codable {
     }
 }
 
-extension RealtimeTranscriptionSessionCreateRequestGAAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateRequestGAAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
-        self.turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
+        format = try container.sdkDecodeIfPresent(.format)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
     }
 }
 
-extension RealtimeTranscriptionSessionCreateRequestGAAudioInput {
-    public func encode(to encoder: Encoder) throws {
+public extension RealtimeTranscriptionSessionCreateRequestGAAudioInput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(format, forKey: .format)
         try container.encodeIfPresent(transcription, forKey: .transcription)
@@ -165,25 +165,25 @@ public struct RealtimeTranscriptionSessionCreateRequestGA: Codable {
         self.type = type
         self.audio = audio
         self.include = include
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranscriptionSessionCreateRequestGAType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeTranscriptionSessionCreateRequestGAType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeTranscriptionSessionCreateRequestGA {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateRequestGA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.include = try container.sdkDecodeIfPresent(.include)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeTranscriptionSessionCreateRequestGAType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        include = try container.sdkDecodeIfPresent(.include)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeTranscriptionSessionCreateRequestGAType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -218,13 +218,13 @@ public struct RealtimeTranscriptionSessionCreateResponseGAAudioInput: Codable {
     }
 }
 
-extension RealtimeTranscriptionSessionCreateResponseGAAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateResponseGAAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
-        self.turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
+        format = try container.sdkDecodeIfPresent(.format)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
     }
 }
 
@@ -242,10 +242,10 @@ public struct RealtimeTranscriptionSessionCreateRequestGAAudio: Codable {
     }
 }
 
-extension RealtimeTranscriptionSessionCreateRequestGAAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateRequestGAAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
+        input = try container.sdkDecodeIfPresent(.input)
     }
 }
 
@@ -263,10 +263,10 @@ public struct RealtimeTranscriptionSessionCreateResponseGAAudio: Codable {
     }
 }
 
-extension RealtimeTranscriptionSessionCreateResponseGAAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateResponseGAAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
+        input = try container.sdkDecodeIfPresent(.input)
     }
 }
 
@@ -288,10 +288,10 @@ public struct RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReductio
     }
 }
 
-extension RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateRequestGAAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -328,13 +328,13 @@ public struct RealtimeTranscriptionSessionCreateResponseGAAudioInputTurnDetectio
     }
 }
 
-extension RealtimeTranscriptionSessionCreateResponseGAAudioInputTurnDetection {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateResponseGAAudioInputTurnDetection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
-        self.silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
+        type = try container.sdkDecodeIfPresent(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
+        silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
     }
 }
 
@@ -353,10 +353,10 @@ public struct RealtimeTranscriptionSessionCreateResponseGAAudioInputNoiseReducti
     }
 }
 
-extension RealtimeTranscriptionSessionCreateResponseGAAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTranscriptionSessionCreateResponseGAAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

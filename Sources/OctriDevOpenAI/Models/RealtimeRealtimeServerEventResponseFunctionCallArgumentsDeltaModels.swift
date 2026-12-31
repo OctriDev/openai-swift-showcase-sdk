@@ -48,29 +48,29 @@ public struct RealtimeServerEventResponseFunctionCallArgumentsDelta: Codable {
         self.outputIndex = outputIndex
         self.callId = callId
         self.delta = delta
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseFunctionCallArgumentsDeltaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventResponseFunctionCallArgumentsDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventResponseFunctionCallArgumentsDelta {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventResponseFunctionCallArgumentsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.delta = try container.sdkDecodeRequired(.delta)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseFunctionCallArgumentsDeltaType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        callId = try container.sdkDecodeRequired(.callId)
+        delta = try container.sdkDecodeRequired(.delta)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventResponseFunctionCallArgumentsDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -107,27 +107,27 @@ public struct RealtimeServerEventResponseOutputItemAdded: Codable {
         self.responseId = responseId
         self.outputIndex = outputIndex
         self.item = item
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseOutputItemAddedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventResponseOutputItemAddedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventResponseOutputItemAdded {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventResponseOutputItemAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.item = try container.sdkDecodeRequired(.item)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseOutputItemAddedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        item = try container.sdkDecodeRequired(.item)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventResponseOutputItemAddedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -167,27 +167,27 @@ public struct RealtimeServerEventConversationItemTruncated: Codable {
         self.itemId = itemId
         self.contentIndex = contentIndex
         self.audioEndMs = audioEndMs
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventConversationItemTruncatedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventConversationItemTruncatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventConversationItemTruncated {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventConversationItemTruncated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventConversationItemTruncatedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        audioEndMs = try container.sdkDecodeRequired(.audioEndMs)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventConversationItemTruncatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -221,14 +221,14 @@ public struct RealtimeServerEventErrorError: Codable {
     }
 }
 
-extension RealtimeServerEventErrorError {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        param = try container.sdkDecodeIfPresent(.param)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }
 
@@ -276,29 +276,29 @@ public struct RealtimeServerEventResponseAudioTranscriptDone: Codable {
         self.outputIndex = outputIndex
         self.contentIndex = contentIndex
         self.transcript = transcript
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseAudioTranscriptDoneType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventResponseAudioTranscriptDoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventResponseAudioTranscriptDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventResponseAudioTranscriptDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.transcript = try container.sdkDecodeRequired(.transcript)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseAudioTranscriptDoneType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        transcript = try container.sdkDecodeRequired(.transcript)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventResponseAudioTranscriptDoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -346,29 +346,29 @@ public struct RealtimeServerEventResponseContentPartDone: Codable {
         self.outputIndex = outputIndex
         self.contentIndex = contentIndex
         self.part = part
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseContentPartDoneType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventResponseContentPartDoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventResponseContentPartDone {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventResponseContentPartDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.part = try container.sdkDecodeRequired(.part)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseContentPartDoneType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        part = try container.sdkDecodeRequired(.part)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventResponseContentPartDoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -397,25 +397,25 @@ public struct RealtimeServerEventConversationItemRetrieved: Codable {
         self.eventId = eventId
         self.type = type
         self.item = item
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventConversationItemRetrievedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventConversationItemRetrievedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventConversationItemRetrieved {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventConversationItemRetrieved {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventConversationItemRetrievedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventConversationItemRetrievedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -443,17 +443,17 @@ public struct RealtimeServerEventSessionCreated: Codable {
         self.eventId = eventId
         self.type = type
         self.session = session
-            try sdkValidateRawEnum("type", self.type, RealtimeServerEventSessionCreatedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeServerEventSessionCreatedType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeServerEventSessionCreated {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventSessionCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum("type", self.type, RealtimeServerEventSessionCreatedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum("type", type, RealtimeServerEventSessionCreatedType.allCases.map(\.rawValue))
     }
 }
 
@@ -476,25 +476,25 @@ public struct RealtimeServerEventMCPListToolsInProgress: Codable {
         self.eventId = eventId
         self.type = type
         self.itemId = itemId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventMCPListToolsInProgressType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventMCPListToolsInProgressType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventMCPListToolsInProgress {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventMCPListToolsInProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventMCPListToolsInProgressType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventMCPListToolsInProgressType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -519,25 +519,25 @@ public struct RealtimeServerEventInputAudioBufferDtmfEventReceived: Codable {
         self.type = type
         self.event = event
         self.receivedAt = receivedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventInputAudioBufferDtmfEventReceivedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventInputAudioBufferDtmfEventReceivedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventInputAudioBufferDtmfEventReceived {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventInputAudioBufferDtmfEventReceived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.receivedAt = try container.sdkDecodeRequired(.receivedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventInputAudioBufferDtmfEventReceivedType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        event = try container.sdkDecodeRequired(.event)
+        receivedAt = try container.sdkDecodeRequired(.receivedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventInputAudioBufferDtmfEventReceivedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -569,25 +569,25 @@ public struct RealtimeServerEventResponseMCPCallFailed: Codable {
         self.type = type
         self.outputIndex = outputIndex
         self.itemId = itemId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseMCPCallFailedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeServerEventResponseMCPCallFailedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeServerEventResponseMCPCallFailed {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeServerEventResponseMCPCallFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeServerEventResponseMCPCallFailedType.allCases.map(\.rawValue)
-            )
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeServerEventResponseMCPCallFailedType.allCases.map(\.rawValue)
+        )
     }
 }

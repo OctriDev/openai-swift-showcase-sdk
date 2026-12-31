@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Download the generated video bytes or a derived preview asset. Streams the rendered video content for the
     /// specified video job.
     ///
@@ -16,7 +16,7 @@ extension VideosMethods {
     ///   - variant: Which downloadable asset to return. Defaults to the MP4 video.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func retrieveVideoContent(
+    static func retrieveVideoContent(
         config: ClientConfig,
         videoId: String,
         variant: VideoContentVariant? = nil,
@@ -32,7 +32,8 @@ extension VideosMethods {
             decoder: .bytes,
             operationId: "RetrieveVideoContent",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "500": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "500": ErrorResponse.self]
+        )
         return responseEnvelope.data
     }
 }

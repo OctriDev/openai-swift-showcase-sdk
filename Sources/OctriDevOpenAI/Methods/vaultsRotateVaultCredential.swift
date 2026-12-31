@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Updates credential metadata or rotates its write-only secret. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -19,7 +19,7 @@ extension VaultsMethods {
     ///   - metadata: Replaces all metadata. Omit to preserve it, or pass {} to clear
     ///     it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512
     ///     characters.
-    public static func rotateVaultCredential(
+    static func rotateVaultCredential(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
@@ -27,9 +27,9 @@ extension VaultsMethods {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        try validateLength("credential_id", credentialId, min: 0, max: 1048576)
+        try validateLength("credential_id", credentialId, min: 0, max: 1_048_576)
 
         let requestBody = RotateVaultCredentialRequestBody(auth: auth, metadata: metadata)
 
@@ -39,7 +39,7 @@ extension VaultsMethods {
                 "/vaults/",
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
-                sdkPathParameter("credential_id", credentialId)
+                sdkPathParameter("credential_id", credentialId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -53,7 +53,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,15 +64,15 @@ extension VaultsMethods {
     /// - Parameters:
     ///   - vaultId: The ID of the vault.
     ///   - credentialId: The ID of the vault credential.
-    public static func deleteVaultCredential(
+    static func deleteVaultCredential(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedVaultCredentialResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        try validateLength("credential_id", credentialId, min: 0, max: 1048576)
+        try validateLength("credential_id", credentialId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<DeletedVaultCredentialResource> = try await sdkRequest(
             "DELETE",
@@ -80,7 +80,7 @@ extension VaultsMethods {
                 "/vaults/",
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
-                sdkPathParameter("credential_id", credentialId)
+                sdkPathParameter("credential_id", credentialId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -93,7 +93,7 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -106,7 +106,7 @@ struct RotateVaultCredentialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.auth, forKey: SdkCodingKey("auth"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(auth, forKey: SdkCodingKey("auth"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

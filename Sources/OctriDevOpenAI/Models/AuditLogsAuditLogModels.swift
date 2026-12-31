@@ -207,83 +207,83 @@ extension AuditLog {
     }
 }
 
-extension AuditLog {
+public extension AuditLog {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.id),
-            type: try container.sdkDecodeRequired(.type),
-            effectiveAt: try container.sdkDecodeRequired(.effectiveAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.id),
+            type: container.sdkDecodeRequired(.type),
+            effectiveAt: container.sdkDecodeRequired(.effectiveAt)
         )
-        self.project = try container.sdkDecodeIfPresent(.project)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-        self.apiKeyCreated = try container.sdkDecodeIfPresent(.apiKeyCreated)
-        self.apiKeyUpdated = try container.sdkDecodeIfPresent(.apiKeyUpdated)
-        self.apiKeyDeleted = try container.sdkDecodeIfPresent(.apiKeyDeleted)
-        self.checkpointPermissionCreated = try container.sdkDecodeIfPresent(.checkpointPermissionCreated)
-        self.checkpointPermissionDeleted = try container.sdkDecodeIfPresent(.checkpointPermissionDeleted)
-        self.externalKeyRegistered = try container.sdkDecodeIfPresent(.externalKeyRegistered)
-        self.externalKeyRemoved = try container.sdkDecodeIfPresent(.externalKeyRemoved)
-        self.externalStorageRegistered = try container.sdkDecodeIfPresent(.externalStorageRegistered)
-        self.externalStorageRemoved = try container.sdkDecodeIfPresent(.externalStorageRemoved)
-        self.groupCreated = try container.sdkDecodeIfPresent(.groupCreated)
-        self.groupUpdated = try container.sdkDecodeIfPresent(.groupUpdated)
-        self.groupDeleted = try container.sdkDecodeIfPresent(.groupDeleted)
-        self.scimEnabled = try container.sdkDecodeIfPresent(.scimEnabled)
-        self.scimDisabled = try container.sdkDecodeIfPresent(.scimDisabled)
-        self.inviteSent = try container.sdkDecodeIfPresent(.inviteSent)
-        self.inviteAccepted = try container.sdkDecodeIfPresent(.inviteAccepted)
-        self.inviteDeleted = try container.sdkDecodeIfPresent(.inviteDeleted)
-        self.ipAllowlistCreated = try container.sdkDecodeIfPresent(.ipAllowlistCreated)
-        self.ipAllowlistUpdated = try container.sdkDecodeIfPresent(.ipAllowlistUpdated)
-        self.ipAllowlistDeleted = try container.sdkDecodeIfPresent(.ipAllowlistDeleted)
-        self.ipAllowlistConfigActivated = try container.sdkDecodeIfPresent(.ipAllowlistConfigActivated)
-        self.ipAllowlistConfigDeactivated = try container.sdkDecodeIfPresent(.ipAllowlistConfigDeactivated)
-        self.loginSucceeded = try container.sdkDecodeIfPresent(.loginSucceeded)
-        self.loginFailed = try container.sdkDecodeIfPresent(.loginFailed)
-        self.logoutSucceeded = try container.sdkDecodeIfPresent(.logoutSucceeded)
-        self.logoutFailed = try container.sdkDecodeIfPresent(.logoutFailed)
-        self.organizationUpdated = try container.sdkDecodeIfPresent(.organizationUpdated)
-        self.projectCreated = try container.sdkDecodeIfPresent(.projectCreated)
-        self.projectUpdated = try container.sdkDecodeIfPresent(.projectUpdated)
-        self.projectArchived = try container.sdkDecodeIfPresent(.projectArchived)
-        self.projectDeleted = try container.sdkDecodeIfPresent(.projectDeleted)
-        self.rateLimitUpdated = try container.sdkDecodeIfPresent(.rateLimitUpdated)
-        self.rateLimitDeleted = try container.sdkDecodeIfPresent(.rateLimitDeleted)
-        self.roleCreated = try container.sdkDecodeIfPresent(.roleCreated)
-        self.roleUpdated = try container.sdkDecodeIfPresent(.roleUpdated)
-        self.roleDeleted = try container.sdkDecodeIfPresent(.roleDeleted)
-        self.roleAssignmentCreated = try container.sdkDecodeIfPresent(.roleAssignmentCreated)
-        self.roleAssignmentDeleted = try container.sdkDecodeIfPresent(.roleAssignmentDeleted)
-        self.roleBoundToResource = try container.sdkDecodeIfPresent(.roleBoundToResource)
-        self.roleUnboundFromResource = try container.sdkDecodeIfPresent(.roleUnboundFromResource)
-        self.serviceAccountCreated = try container.sdkDecodeIfPresent(.serviceAccountCreated)
-        self.serviceAccountUpdated = try container.sdkDecodeIfPresent(.serviceAccountUpdated)
-        self.serviceAccountDeleted = try container.sdkDecodeIfPresent(.serviceAccountDeleted)
-        self.workloadIdentityProviderCreated = try container.sdkDecodeIfPresent(.workloadIdentityProviderCreated)
-        self.workloadIdentityProviderUpdated = try container.sdkDecodeIfPresent(.workloadIdentityProviderUpdated)
-        self.workloadIdentityProviderDeleted = try container.sdkDecodeIfPresent(.workloadIdentityProviderDeleted)
-        self.workloadIdentityProviderMappingCreated =
+        project = try container.sdkDecodeIfPresent(.project)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        apiKeyCreated = try container.sdkDecodeIfPresent(.apiKeyCreated)
+        apiKeyUpdated = try container.sdkDecodeIfPresent(.apiKeyUpdated)
+        apiKeyDeleted = try container.sdkDecodeIfPresent(.apiKeyDeleted)
+        checkpointPermissionCreated = try container.sdkDecodeIfPresent(.checkpointPermissionCreated)
+        checkpointPermissionDeleted = try container.sdkDecodeIfPresent(.checkpointPermissionDeleted)
+        externalKeyRegistered = try container.sdkDecodeIfPresent(.externalKeyRegistered)
+        externalKeyRemoved = try container.sdkDecodeIfPresent(.externalKeyRemoved)
+        externalStorageRegistered = try container.sdkDecodeIfPresent(.externalStorageRegistered)
+        externalStorageRemoved = try container.sdkDecodeIfPresent(.externalStorageRemoved)
+        groupCreated = try container.sdkDecodeIfPresent(.groupCreated)
+        groupUpdated = try container.sdkDecodeIfPresent(.groupUpdated)
+        groupDeleted = try container.sdkDecodeIfPresent(.groupDeleted)
+        scimEnabled = try container.sdkDecodeIfPresent(.scimEnabled)
+        scimDisabled = try container.sdkDecodeIfPresent(.scimDisabled)
+        inviteSent = try container.sdkDecodeIfPresent(.inviteSent)
+        inviteAccepted = try container.sdkDecodeIfPresent(.inviteAccepted)
+        inviteDeleted = try container.sdkDecodeIfPresent(.inviteDeleted)
+        ipAllowlistCreated = try container.sdkDecodeIfPresent(.ipAllowlistCreated)
+        ipAllowlistUpdated = try container.sdkDecodeIfPresent(.ipAllowlistUpdated)
+        ipAllowlistDeleted = try container.sdkDecodeIfPresent(.ipAllowlistDeleted)
+        ipAllowlistConfigActivated = try container.sdkDecodeIfPresent(.ipAllowlistConfigActivated)
+        ipAllowlistConfigDeactivated = try container.sdkDecodeIfPresent(.ipAllowlistConfigDeactivated)
+        loginSucceeded = try container.sdkDecodeIfPresent(.loginSucceeded)
+        loginFailed = try container.sdkDecodeIfPresent(.loginFailed)
+        logoutSucceeded = try container.sdkDecodeIfPresent(.logoutSucceeded)
+        logoutFailed = try container.sdkDecodeIfPresent(.logoutFailed)
+        organizationUpdated = try container.sdkDecodeIfPresent(.organizationUpdated)
+        projectCreated = try container.sdkDecodeIfPresent(.projectCreated)
+        projectUpdated = try container.sdkDecodeIfPresent(.projectUpdated)
+        projectArchived = try container.sdkDecodeIfPresent(.projectArchived)
+        projectDeleted = try container.sdkDecodeIfPresent(.projectDeleted)
+        rateLimitUpdated = try container.sdkDecodeIfPresent(.rateLimitUpdated)
+        rateLimitDeleted = try container.sdkDecodeIfPresent(.rateLimitDeleted)
+        roleCreated = try container.sdkDecodeIfPresent(.roleCreated)
+        roleUpdated = try container.sdkDecodeIfPresent(.roleUpdated)
+        roleDeleted = try container.sdkDecodeIfPresent(.roleDeleted)
+        roleAssignmentCreated = try container.sdkDecodeIfPresent(.roleAssignmentCreated)
+        roleAssignmentDeleted = try container.sdkDecodeIfPresent(.roleAssignmentDeleted)
+        roleBoundToResource = try container.sdkDecodeIfPresent(.roleBoundToResource)
+        roleUnboundFromResource = try container.sdkDecodeIfPresent(.roleUnboundFromResource)
+        serviceAccountCreated = try container.sdkDecodeIfPresent(.serviceAccountCreated)
+        serviceAccountUpdated = try container.sdkDecodeIfPresent(.serviceAccountUpdated)
+        serviceAccountDeleted = try container.sdkDecodeIfPresent(.serviceAccountDeleted)
+        workloadIdentityProviderCreated = try container.sdkDecodeIfPresent(.workloadIdentityProviderCreated)
+        workloadIdentityProviderUpdated = try container.sdkDecodeIfPresent(.workloadIdentityProviderUpdated)
+        workloadIdentityProviderDeleted = try container.sdkDecodeIfPresent(.workloadIdentityProviderDeleted)
+        workloadIdentityProviderMappingCreated =
             try container.sdkDecodeIfPresent(.workloadIdentityProviderMappingCreated)
-        self.workloadIdentityProviderMappingUpdated =
+        workloadIdentityProviderMappingUpdated =
             try container.sdkDecodeIfPresent(.workloadIdentityProviderMappingUpdated)
-        self.workloadIdentityProviderMappingDeleted =
+        workloadIdentityProviderMappingDeleted =
             try container.sdkDecodeIfPresent(.workloadIdentityProviderMappingDeleted)
-        self.userAdded = try container.sdkDecodeIfPresent(.userAdded)
-        self.userUpdated = try container.sdkDecodeIfPresent(.userUpdated)
-        self.userDeleted = try container.sdkDecodeIfPresent(.userDeleted)
-        self.certificateCreated = try container.sdkDecodeIfPresent(.certificateCreated)
-        self.certificateUpdated = try container.sdkDecodeIfPresent(.certificateUpdated)
-        self.certificateDeleted = try container.sdkDecodeIfPresent(.certificateDeleted)
-        self.certificatesActivated = try container.sdkDecodeIfPresent(.certificatesActivated)
-        self.certificatesDeactivated = try container.sdkDecodeIfPresent(.certificatesDeactivated)
+        userAdded = try container.sdkDecodeIfPresent(.userAdded)
+        userUpdated = try container.sdkDecodeIfPresent(.userUpdated)
+        userDeleted = try container.sdkDecodeIfPresent(.userDeleted)
+        certificateCreated = try container.sdkDecodeIfPresent(.certificateCreated)
+        certificateUpdated = try container.sdkDecodeIfPresent(.certificateUpdated)
+        certificateDeleted = try container.sdkDecodeIfPresent(.certificateDeleted)
+        certificatesActivated = try container.sdkDecodeIfPresent(.certificatesActivated)
+        certificatesDeactivated = try container.sdkDecodeIfPresent(.certificatesDeactivated)
     }
 }
 
-extension AuditLog {
+public extension AuditLog {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: String,
         type: AuditLogEventType,
         effectiveAt: Int,

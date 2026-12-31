@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitesMethods {
+public extension InvitesMethods {
     /// Delete an invite. If the invite has already been accepted, it cannot be deleted.
     ///
     /// - Parameters:
     ///   - inviteId: The ID of the invite to delete.
-    public static func deleteInvite(
+    static func deleteInvite(
         config: ClientConfig,
         inviteId: String,
         requestOptions: RequestOptions? = nil
@@ -28,7 +28,7 @@ extension InvitesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -20,16 +20,16 @@ public struct ResponseAudioDoneEvent: Codable {
     public init(type: ResponseAudioDoneEventType, sequenceNumber: Int) throws {
         self.type = type
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseAudioDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseAudioDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseAudioDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseAudioDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -48,16 +48,16 @@ public struct ResponseAudioTranscriptDoneEvent: Codable {
     public init(type: ResponseAudioTranscriptDoneEventType, sequenceNumber: Int) throws {
         self.type = type
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseAudioTranscriptDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseAudioTranscriptDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseAudioTranscriptDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -80,17 +80,17 @@ public struct ResponseAudioTranscriptDeltaEvent: Codable {
         self.type = type
         self.delta = delta
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseAudioTranscriptDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseAudioTranscriptDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseAudioTranscriptDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        delta = try container.sdkDecodeRequired(.delta)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseAudioTranscriptDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -113,17 +113,17 @@ public struct ResponseAudioDeltaEvent: Codable {
         self.type = type
         self.sequenceNumber = sequenceNumber
         self.delta = delta
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseAudioDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseAudioDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.delta = try container.sdkDecodeRequired(.delta)
-            try sdkValidateRawEnum("type", self.type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        delta = try container.sdkDecodeRequired(.delta)
+        try sdkValidateRawEnum("type", type, ResponseAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 

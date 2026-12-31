@@ -11,14 +11,11 @@ public indirect enum BetaContent {
 }
 
 extension BetaContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension BetaContent {
 
 extension BetaContent {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaInputContent.self) { return .betaInputContent(value) }
-        if let value = try? container.decode(BetaOutputContent.self) { return .betaOutputContent(value) }
+        if let value = try? container.decode(BetaInputContent.self) {
+            return .betaInputContent(value)
+        }
+        if let value = try? container.decode(BetaOutputContent.self) {
+            return .betaOutputContent(value)
+        }
         return nil
     }
 }
@@ -80,12 +81,12 @@ public struct BetaOutputAudio: Codable {
     }
 }
 
-extension BetaOutputAudio {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.transcript = try container.sdkDecodeRequired(.transcript)
+        type = try container.sdkDecodeRequired(.type)
+        data = try container.sdkDecodeRequired(.data)
+        transcript = try container.sdkDecodeRequired(.transcript)
     }
 }
 
@@ -107,11 +108,11 @@ public struct BetaInputAudio: Codable {
     }
 }
 
-extension BetaInputAudio {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.inputAudio = try container.sdkDecodeRequired(.inputAudio)
+        type = try container.sdkDecodeRequired(.type)
+        inputAudio = try container.sdkDecodeRequired(.inputAudio)
     }
 }
 
@@ -133,11 +134,11 @@ public struct BetaInputAudioInputAudio: Codable {
     }
 }
 
-extension BetaInputAudioInputAudio {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputAudioInputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.format = try container.sdkDecodeRequired(.format)
+        data = try container.sdkDecodeRequired(.data)
+        format = try container.sdkDecodeRequired(.format)
     }
 }
 
@@ -182,15 +183,15 @@ public struct BetaErrorPayload: Codable {
     }
 }
 
-extension BetaErrorPayload {
-    public init(from decoder: Decoder) throws {
+public extension BetaErrorPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }
 

@@ -14,7 +14,6 @@ public indirect enum ServiceTier {
 }
 
 extension ServiceTier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -55,11 +54,11 @@ public struct PredictionContent: Codable {
     }
 }
 
-extension PredictionContent {
-    public init(from decoder: Decoder) throws {
+public extension PredictionContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
@@ -69,7 +68,6 @@ public indirect enum PredictionContentContent {
 }
 
 extension PredictionContentContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

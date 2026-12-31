@@ -9,7 +9,7 @@ import Foundation
 
 public enum EmbeddingsMethods {}
 
-extension EmbeddingsMethods {
+public extension EmbeddingsMethods {
     /// Creates embedding vectors for the supplied text or token input. Provide `model` and `input`, and use
     /// `encoding_format` or `dimensions` to control the returned vectors when the selected model supports those
     /// options.
@@ -35,7 +35,7 @@ extension EmbeddingsMethods {
     ///     should have. Only supported in `text-embedding-3` and later models.
     ///   - user: A unique identifier representing your end-user, which can help
     ///     OpenAI to monitor and detect abuse. Learn more.
-    public static func createEmbedding(
+    static func createEmbedding(
         config: ClientConfig,
         input: CreateEmbeddingRequestInput,
         model: String,
@@ -44,7 +44,7 @@ extension EmbeddingsMethods {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEmbeddingResponse {
-        if let dimensions = dimensions {
+        if let dimensions {
             try validateRange("dimensions", Double(dimensions), min: 1)
         }
 
@@ -69,7 +69,7 @@ extension EmbeddingsMethods {
                 "401": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,10 +85,10 @@ struct CreateEmbeddingRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encodeIfPresent(self.encodingFormat, forKey: SdkCodingKey("encoding_format"))
-        try keyedContainer.encodeIfPresent(self.dimensions, forKey: SdkCodingKey("dimensions"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encodeIfPresent(encodingFormat, forKey: SdkCodingKey("encoding_format"))
+        try keyedContainer.encodeIfPresent(dimensions, forKey: SdkCodingKey("dimensions"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
     }
 }

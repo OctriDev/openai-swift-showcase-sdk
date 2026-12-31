@@ -13,7 +13,6 @@ public indirect enum BetaContainerAutoParamNetworkPolicy {
 }
 
 extension BetaContainerAutoParamNetworkPolicy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension BetaContainerAutoParamNetworkPolicy: Codable {
 extension BetaContainerAutoParamNetworkPolicy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "disabled": return .betaContainerNetworkPolicyDisabledParam(
-            try BetaContainerNetworkPolicyDisabledParam(from: decoder)
-        )
-        case "allowlist": return .betaContainerNetworkPolicyAllowlistParam(
-            try BetaContainerNetworkPolicyAllowlistParam(from: decoder)
-        )
-        default: return nil
+        case "disabled": try .betaContainerNetworkPolicyDisabledParam(
+                BetaContainerNetworkPolicyDisabledParam(from: decoder)
+            )
+        case "allowlist": try .betaContainerNetworkPolicyAllowlistParam(
+                BetaContainerNetworkPolicyAllowlistParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum BetaContainerAutoParamSkillsItem {
 }
 
 extension BetaContainerAutoParamSkillsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,9 +86,9 @@ extension BetaContainerAutoParamSkillsItem: Codable {
 extension BetaContainerAutoParamSkillsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "skill_reference": return .betaSkillReferenceParam(try BetaSkillReferenceParam(from: decoder))
-        case "inline": return .betaInlineSkillParam(try BetaInlineSkillParam(from: decoder))
-        default: return nil
+        case "skill_reference": try .betaSkillReferenceParam(BetaSkillReferenceParam(from: decoder))
+        case "inline": try .betaInlineSkillParam(BetaInlineSkillParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -110,16 +108,16 @@ public struct BetaContainerReferenceResource: Codable {
     public init(type: BetaContainerReferenceResourceType, containerId: String) throws {
         self.type = type
         self.containerId = containerId
-            try sdkValidateRawEnum("type", self.type, BetaContainerReferenceResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContainerReferenceResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContainerReferenceResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerReferenceResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-            try sdkValidateRawEnum("type", self.type, BetaContainerReferenceResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        try sdkValidateRawEnum("type", type, BetaContainerReferenceResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -142,21 +140,21 @@ public struct BetaContainerNetworkPolicyDomainSecretParam: Codable {
         self.domain = domain
         self.name = name
         self.value = value
-            try validateLength("domain", self.domain, min: 1, max: nil)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("value", self.value, min: 1, max: 10485760)
+        try validateLength("domain", self.domain, min: 1, max: nil)
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateLength("value", self.value, min: 1, max: 10_485_760)
     }
 }
 
-extension BetaContainerNetworkPolicyDomainSecretParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerNetworkPolicyDomainSecretParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateLength("domain", self.domain, min: 1, max: nil)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("value", self.value, min: 1, max: 10485760)
+        domain = try container.sdkDecodeRequired(.domain)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
+        try validateLength("domain", domain, min: 1, max: nil)
+        try validateLength("name", name, min: 1, max: nil)
+        try validateLength("value", value, min: 1, max: 10_485_760)
     }
 }
 
@@ -198,20 +196,20 @@ public struct BetaContainerFileCitationBody: Codable {
         self.startIndex = startIndex
         self.endIndex = endIndex
         self.filename = filename
-            try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContainerFileCitationBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerFileCitationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        filename = try container.sdkDecodeRequired(.filename)
+        try sdkValidateRawEnum("type", type, BetaContainerFileCitationBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -231,16 +229,16 @@ public struct BetaContainerReferenceParam: Codable {
     public init(type: BetaContainerReferenceParamType, containerId: String) throws {
         self.type = type
         self.containerId = containerId
-            try sdkValidateRawEnum("type", self.type, BetaContainerReferenceParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContainerReferenceParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContainerReferenceParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerReferenceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-            try sdkValidateRawEnum("type", self.type, BetaContainerReferenceParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        try sdkValidateRawEnum("type", type, BetaContainerReferenceParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -284,56 +282,56 @@ public struct BetaContainerFileCitationParam: Codable {
         self.containerId = containerId
         self.fileId = fileId
         self.filename = filename
-            try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "start_index",
+            Double(self.startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(self.endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaContainerFileCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerFileCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try sdkValidateRawEnum("type", self.type, BetaContainerFileCitationParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        filename = try container.sdkDecodeRequired(.filename)
+        try sdkValidateRawEnum("type", type, BetaContainerFileCitationParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "start_index",
+            Double(startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -360,31 +358,31 @@ public struct BetaContainerNetworkPolicyAllowlistParam: Codable {
         self.type = type
         self.allowedDomains = allowedDomains
         self.domainSecrets = domainSecrets
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaContainerNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaContainerNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
         if let value = self.domainSecrets {
             try validateItems("domain_secrets", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaContainerNetworkPolicyAllowlistParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerNetworkPolicyAllowlistParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
-        self.domainSecrets = try container.sdkDecodeIfPresent(.domainSecrets)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaContainerNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
-        if let value = self.domainSecrets {
+        type = try container.sdkDecodeRequired(.type)
+        allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
+        domainSecrets = try container.sdkDecodeIfPresent(.domainSecrets)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaContainerNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_domains", allowedDomains, min: 1, max: nil)
+        if let value = domainSecrets {
             try validateItems("domain_secrets", value, min: 1, max: nil)
         }
     }
@@ -401,23 +399,23 @@ public struct BetaContainerNetworkPolicyDisabledParam: Codable {
 
     public init(type: BetaContainerNetworkPolicyDisabledParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaContainerNetworkPolicyDisabledParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerNetworkPolicyDisabledParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -463,7 +461,7 @@ public struct BetaContainerAutoParam: Codable {
         self.networkPolicy = networkPolicy
         self.skills = skills
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaContainerAutoParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContainerAutoParamType.allCases.map(\.rawValue))
         if let value = self.fileIds {
             try validateItems("file_ids", value, min: nil, max: 50)
         }
@@ -473,26 +471,26 @@ public struct BetaContainerAutoParam: Codable {
     }
 }
 
-extension BetaContainerAutoParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerAutoParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum("type", self.type, BetaContainerAutoParamType.allCases.map(\.rawValue))
-        if let value = self.fileIds {
+        type = try container.sdkDecodeRequired(.type)
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum("type", type, BetaContainerAutoParamType.allCases.map(\.rawValue))
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 50)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension BetaContainerAutoParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaContainerAutoParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)

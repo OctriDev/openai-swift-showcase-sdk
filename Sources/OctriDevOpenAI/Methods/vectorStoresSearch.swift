@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Searches a vector store for relevant file chunks using one or more queries and optional file-attribute filters.
     /// Set `max_num_results` to control the result count and `ranking_options` to configure ranking; use `next_page` to
     /// continue when more results are available.
@@ -23,7 +23,7 @@ extension VectorStoresMethods {
     ///     be between 1 and 50 inclusive.
     ///   - filters: A filter to apply based on file attributes.
     ///   - rankingOptions: Ranking options for search.
-    public static func searchVectorStore(
+    static func searchVectorStore(
         config: ClientConfig,
         vectorStoreId: String,
         query: VectorStoreSearchRequestQuery,
@@ -33,7 +33,7 @@ extension VectorStoresMethods {
         rankingOptions: VectorStoreSearchRequestRankingOptions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreSearchResultsPage {
-        if let maxNumResults = maxNumResults {
+        if let maxNumResults {
             try validateRange("max_num_results", Double(maxNumResults), min: 1, max: 50)
         }
 
@@ -68,10 +68,10 @@ struct SearchVectorStoreRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-        try keyedContainer.encodeIfPresent(self.rewriteQuery, forKey: SdkCodingKey("rewrite_query"))
-        try keyedContainer.encodeIfPresent(self.maxNumResults, forKey: SdkCodingKey("max_num_results"))
-        try keyedContainer.encodeIfPresent(self.filters, forKey: SdkCodingKey("filters"))
-        try keyedContainer.encodeIfPresent(self.rankingOptions, forKey: SdkCodingKey("ranking_options"))
+        try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+        try keyedContainer.encodeIfPresent(rewriteQuery, forKey: SdkCodingKey("rewrite_query"))
+        try keyedContainer.encodeIfPresent(maxNumResults, forKey: SdkCodingKey("max_num_results"))
+        try keyedContainer.encodeIfPresent(filters, forKey: SdkCodingKey("filters"))
+        try keyedContainer.encodeIfPresent(rankingOptions, forKey: SdkCodingKey("ranking_options"))
     }
 }

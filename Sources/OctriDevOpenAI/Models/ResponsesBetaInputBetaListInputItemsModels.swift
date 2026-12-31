@@ -44,19 +44,19 @@ public struct BetaInputMessageResource: Codable {
         self.id = id
         self.agent = agent
         self.status = status
-            try sdkValidateRawEnum("type", self.type, BetaInputMessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaInputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInputMessageResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputMessageResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaInputMessageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeRequired(.id)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaInputMessageType.allCases.map(\.rawValue))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpendAlertsMethods {
+public extension SpendAlertsMethods {
     /// Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval,
     /// and notification channel in the request body.
     ///
@@ -20,7 +20,7 @@ extension SpendAlertsMethods {
     ///   - currency: The currency for the threshold amount.
     ///   - interval: The time interval for evaluating spend against the threshold.
     ///   - notificationChannel: Email notification settings for a spend alert.
-    public static func updateProjectSpendAlert(
+    static func updateProjectSpendAlert(
         config: ClientConfig,
         projectId: String,
         alertId: String,
@@ -45,7 +45,7 @@ extension SpendAlertsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/spend_alerts/",
-                sdkPathParameter("alert_id", alertId)
+                sdkPathParameter("alert_id", alertId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,7 +65,7 @@ extension SpendAlertsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - alertId: The ID of the spend alert to delete.
-    public static func deleteProjectSpendAlert(
+    static func deleteProjectSpendAlert(
         config: ClientConfig,
         projectId: String,
         alertId: String,
@@ -77,7 +77,7 @@ extension SpendAlertsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/spend_alerts/",
-                sdkPathParameter("alert_id", alertId)
+                sdkPathParameter("alert_id", alertId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -97,9 +97,9 @@ struct UpdateProjectSpendAlertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
-        try keyedContainer.encode(self.currency, forKey: SdkCodingKey("currency"))
-        try keyedContainer.encode(self.interval, forKey: SdkCodingKey("interval"))
-        try keyedContainer.encode(self.notificationChannel, forKey: SdkCodingKey("notification_channel"))
+        try keyedContainer.encode(thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
+        try keyedContainer.encode(currency, forKey: SdkCodingKey("currency"))
+        try keyedContainer.encode(interval, forKey: SdkCodingKey("interval"))
+        try keyedContainer.encode(notificationChannel, forKey: SdkCodingKey("notification_channel"))
     }
 }

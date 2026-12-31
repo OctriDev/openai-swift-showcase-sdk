@@ -19,10 +19,10 @@ public struct WebhookSafetyWarningIssuedData: Codable {
     }
 }
 
-extension WebhookSafetyWarningIssuedData {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSafetyWarningIssuedData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -62,14 +62,14 @@ public struct WebhookSafetyWarningIssued: Codable {
     }
 }
 
-extension WebhookSafetyWarningIssued {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSafetyWarningIssued {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.data = try container.sdkDecodeRequired(.data)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeRequired(.type)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

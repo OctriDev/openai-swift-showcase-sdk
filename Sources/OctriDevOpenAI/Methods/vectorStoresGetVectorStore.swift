@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Retrieves a vector store by its ID. Use this operation to inspect the store's status, file counts, usage,
     /// expiration details, and metadata.
     ///
@@ -15,7 +15,7 @@ extension VectorStoresMethods {
     ///
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store to retrieve.
-    public static func getVectorStore(
+    static func getVectorStore(
         config: ClientConfig,
         vectorStoreId: String,
         requestOptions: RequestOptions? = nil

@@ -37,22 +37,22 @@ public struct ToolChoiceMCP: Codable {
         self.serverLabel = serverLabel
         self.name = name
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ToolChoiceMCPType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceMCPType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceMCP {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceMCP {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceMCPType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, ToolChoiceMCPType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceMCP {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolChoiceMCP {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverLabel, forKey: .serverLabel)
@@ -110,25 +110,25 @@ public struct ToolSearchCallItemParam: Codable {
         self.execution = execution
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ToolSearchCallItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolSearchCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchCallItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchCallItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, ToolSearchCallItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeIfPresent(.execution)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, ToolSearchCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchCallItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchCallItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(arguments, forKey: .arguments)
@@ -183,21 +183,21 @@ public struct ToolSearchCall: Codable {
         self.arguments = arguments
         self.status = status
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, ToolSearchCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolSearchCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchCall {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeRequired(.execution)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, ToolSearchCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeRequired(.execution)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        status = try container.sdkDecodeRequired(.status)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, ToolSearchCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -216,16 +216,16 @@ public struct ToolChoiceFunction: Codable {
     public init(type: ToolChoiceFunctionType, name: String) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, ToolChoiceFunctionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceFunctionType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceFunction {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceFunctionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("type", type, ToolChoiceFunctionType.allCases.map(\.rawValue))
     }
 }
 
@@ -272,21 +272,21 @@ public struct ToolSearchOutput: Codable {
         self.tools = tools
         self.status = status
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolSearchOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchOutput {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeRequired(.execution)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeRequired(.execution)
+        tools = try container.sdkDecodeRequired(.tools)
+        status = try container.sdkDecodeRequired(.status)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, ToolSearchOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -318,22 +318,22 @@ public struct ToolSearchOutputNamespaceToolParam: Codable {
         self.name = name
         self.description = description
         self.tools = tools
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, ToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateItems("tools", self.tools, min: 1, max: nil)
     }
 }
 
-extension ToolSearchOutputNamespaceToolParam {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchOutputNamespaceToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum("type", type, ToolSearchOutputNamespaceToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 1, max: nil)
+        try validateItems("tools", tools, min: 1, max: nil)
     }
 }
 

@@ -43,20 +43,20 @@ public struct BetaMCPApprovalResponseResource: Codable {
         self.approve = approve
         self.agent = agent
         self.reason = reason
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPApprovalResponseResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPApprovalResponseResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
-        self.approve = try container.sdkDecodeRequired(.approve)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
+        approve = try container.sdkDecodeRequired(.approve)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, BetaMCPApprovalResponseResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -109,25 +109,25 @@ public struct BetaMCPApprovalResponse: Codable {
         self.id = id
         self.reason = reason
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPApprovalResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPApprovalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
-        self.approve = try container.sdkDecodeRequired(.approve)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
+        approve = try container.sdkDecodeRequired(.approve)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, BetaMCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPApprovalResponse {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPApprovalResponse {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(approvalRequestId, forKey: .approvalRequestId)
@@ -186,25 +186,25 @@ public struct BetaMCPApprovalRequest: Codable {
         self.arguments = arguments
         self.agent = agent
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalRequestType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPApprovalRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPApprovalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaMCPApprovalRequestType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaMCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPApprovalRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPApprovalRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)

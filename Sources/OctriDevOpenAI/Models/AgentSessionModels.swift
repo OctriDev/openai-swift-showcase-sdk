@@ -24,23 +24,23 @@ public struct AgentSessionEnvironmentPayloadResource: Codable {
         self.id = id
         self.environmentType = environmentType
         self.environmentId = environmentId
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("environment_type", self.environmentType, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("environment_type", self.environmentType, min: 0, max: nil)
         if let value = self.environmentId {
             try validateLength("environment_id", value, min: 0, max: nil)
         }
     }
 }
 
-extension AgentSessionEnvironmentPayloadResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentSessionEnvironmentPayloadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.environmentType = try container.sdkDecodeRequired(.environmentType)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("environment_type", self.environmentType, min: 0, max: nil)
-        if let value = self.environmentId {
+        id = try container.sdkDecodeRequired(.id)
+        environmentType = try container.sdkDecodeRequired(.environmentType)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("environment_type", environmentType, min: 0, max: nil)
+        if let value = environmentId {
             try validateLength("environment_id", value, min: 0, max: nil)
         }
     }
@@ -61,16 +61,16 @@ public struct AgentSessionActionRequiredPayloadResource: Codable {
     public init(id: String, requiredAction: AgentSessionRequiredActionPayloadResource) throws {
         self.id = id
         self.requiredAction = requiredAction
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension AgentSessionActionRequiredPayloadResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentSessionActionRequiredPayloadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.requiredAction = try container.sdkDecodeRequired(.requiredAction)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        requiredAction = try container.sdkDecodeRequired(.requiredAction)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 
@@ -102,24 +102,24 @@ public struct AgentSessionCreatedPayloadResource: Codable {
         self.environmentType = environmentType
         self.environmentId = environmentId
         self.connect = connect
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("environment_type", self.environmentType, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("environment_type", self.environmentType, min: 0, max: nil)
         if let value = self.environmentId {
             try validateLength("environment_id", value, min: 0, max: nil)
         }
     }
 }
 
-extension AgentSessionCreatedPayloadResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentSessionCreatedPayloadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.environmentType = try container.sdkDecodeRequired(.environmentType)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-        self.connect = try container.sdkDecodeIfPresent(.connect)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("environment_type", self.environmentType, min: 0, max: nil)
-        if let value = self.environmentId {
+        id = try container.sdkDecodeRequired(.id)
+        environmentType = try container.sdkDecodeRequired(.environmentType)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        connect = try container.sdkDecodeIfPresent(.connect)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("environment_type", environmentType, min: 0, max: nil)
+        if let value = environmentId {
             try validateLength("environment_id", value, min: 0, max: nil)
         }
     }
@@ -136,15 +136,15 @@ public struct AgentSessionConnectPayloadResource: Codable {
 
     public init(remoteUrl: String) throws {
         self.remoteUrl = remoteUrl
-            try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
+        try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
     }
 }
 
-extension AgentSessionConnectPayloadResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentSessionConnectPayloadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.remoteUrl = try container.sdkDecodeRequired(.remoteUrl)
-            try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
+        remoteUrl = try container.sdkDecodeRequired(.remoteUrl)
+        try validateLength("remote_url", remoteUrl, min: 0, max: nil)
     }
 }
 
@@ -162,10 +162,10 @@ public struct AgentSessionRequiredActionPayloadResource: Codable {
     }
 }
 
-extension AgentSessionRequiredActionPayloadResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentSessionRequiredActionPayloadResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

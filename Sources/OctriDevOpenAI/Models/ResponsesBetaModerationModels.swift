@@ -13,7 +13,6 @@ public indirect enum BetaModerationInput {
 }
 
 extension BetaModerationInput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension BetaModerationInput: Codable {
 extension BetaModerationInput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_result": return .betaModerationResultBody(try BetaModerationResultBody(from: decoder))
-        case "error": return .betaModerationErrorBody(try BetaModerationErrorBody(from: decoder))
-        default: return nil
+        case "moderation_result": try .betaModerationResultBody(BetaModerationResultBody(from: decoder))
+        case "error": try .betaModerationErrorBody(BetaModerationErrorBody(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum BetaModerationOutput {
 }
 
 extension BetaModerationOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,9 +82,9 @@ extension BetaModerationOutput: Codable {
 extension BetaModerationOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_result": return .betaModerationResultBody(try BetaModerationResultBody(from: decoder))
-        case "error": return .betaModerationErrorBody(try BetaModerationErrorBody(from: decoder))
-        default: return nil
+        case "moderation_result": try .betaModerationResultBody(BetaModerationResultBody(from: decoder))
+        case "error": try .betaModerationErrorBody(BetaModerationErrorBody(from: decoder))
+        default: nil
         }
     }
 }
@@ -117,16 +115,16 @@ public struct BetaModerationParam: Codable {
     }
 }
 
-extension BetaModerationParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaModerationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
+        model = try container.sdkDecodeRequired(.model)
+        policy = try container.sdkDecodeIfPresent(.policy)
     }
 }
 
-extension BetaModerationParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaModerationParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encodeIfPresent(policy, forKey: .policy)
@@ -152,11 +150,11 @@ public struct BetaModeration: Codable {
     }
 }
 
-extension BetaModeration {
-    public init(from decoder: Decoder) throws {
+public extension BetaModeration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.output = try container.sdkDecodeRequired(.output)
+        input = try container.sdkDecodeRequired(.input)
+        output = try container.sdkDecodeRequired(.output)
     }
 }
 
@@ -191,16 +189,16 @@ public struct BetaModerationPolicyParam: Codable {
     }
 }
 
-extension BetaModerationPolicyParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaModerationPolicyParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
-extension BetaModerationPolicyParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaModerationPolicyParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(input, forKey: .input)
         try container.encodeIfPresent(output, forKey: .output)
@@ -246,20 +244,20 @@ public struct BetaModerationResultBody: Codable {
         self.categories = categories
         self.categoryScores = categoryScores
         self.categoryAppliedInputTypes = categoryAppliedInputTypes
-            try sdkValidateRawEnum("type", self.type, BetaModerationResultBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaModerationResultBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaModerationResultBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaModerationResultBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.flagged = try container.sdkDecodeRequired(.flagged)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.categoryScores = try container.sdkDecodeRequired(.categoryScores)
-        self.categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
-            try sdkValidateRawEnum("type", self.type, BetaModerationResultBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        model = try container.sdkDecodeRequired(.model)
+        flagged = try container.sdkDecodeRequired(.flagged)
+        categories = try container.sdkDecodeRequired(.categories)
+        categoryScores = try container.sdkDecodeRequired(.categoryScores)
+        categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
+        try sdkValidateRawEnum("type", type, BetaModerationResultBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -277,10 +275,10 @@ public struct BetaModerationConfigParam: Codable {
     }
 }
 
-extension BetaModerationConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaModerationConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -303,17 +301,17 @@ public struct BetaModerationErrorBody: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, BetaModerationErrorBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaModerationErrorBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaModerationErrorBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaModerationErrorBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, BetaModerationErrorBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, BetaModerationErrorBodyType.allCases.map(\.rawValue))
     }
 }
 

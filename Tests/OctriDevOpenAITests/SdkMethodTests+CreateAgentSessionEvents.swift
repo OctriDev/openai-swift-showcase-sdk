@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgentSessionEvents")
         _ = try await client.agents.createSessionEvents(
-                    sessionId: "session-1",
-                    events: example.argument("events"),
-                    idempotencyKey: "x"
-                )
+            sessionId: "session-1",
+            events: example.argument("events"),
+            idempotencyKey: "x"
+        )
     }
 
     func testCreateAgentSessionEvents400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAgentSessionEvents", "400")
         await example.expectError(400) {
-        try await client.agents.createSessionEvents(
-                    sessionId: "session-1",
-                    events: example.argument("events"),
-                    idempotencyKey: "x"
-                )
+            try await client.agents.createSessionEvents(
+                sessionId: "session-1",
+                events: example.argument("events"),
+                idempotencyKey: "x"
+            )
         }
     }
 }

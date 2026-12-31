@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Lists status-update events for a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
     /// continue from an event on a previous page. Set `limit` to control the number of events retrieved.
     ///
@@ -17,7 +17,7 @@ extension FineTuningMethods {
     ///   - fineTuningJobId: The ID of the fine-tuning job to get events for.
     ///   - after: Identifier for the last event from the previous pagination request.
     ///   - limit: Number of events to retrieve.
-    public static func listFineTuningEvents(
+    static func listFineTuningEvents(
         config: ClientConfig,
         fineTuningJobId: String,
         after: String? = nil,
@@ -35,7 +35,8 @@ extension FineTuningMethods {
             decoder: .json,
             operationId: "listFineTuningEvents",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension FineTuningMethods {
     ///
     /// - Parameters:
     ///   - fineTuningJobId: The ID of the fine-tuning job to pause.
-    public static func pauseFineTuningJob(
+    static func pauseFineTuningJob(
         config: ClientConfig,
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil

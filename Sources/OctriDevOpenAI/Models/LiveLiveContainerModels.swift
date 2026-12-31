@@ -16,23 +16,23 @@ public struct LiveContainerNetworkPolicyDisabledParam: Codable {
 
     public init(type: LiveContainerNetworkPolicyDisabledParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            LiveContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension LiveContainerNetworkPolicyDisabledParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveContainerNetworkPolicyDisabledParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            LiveContainerNetworkPolicyDisabledParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -51,16 +51,16 @@ public struct LiveContainerReferenceParam: Codable {
     public init(type: LiveContainerReferenceParamType, containerId: String) throws {
         self.type = type
         self.containerId = containerId
-            try sdkValidateRawEnum("type", self.type, LiveContainerReferenceParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveContainerReferenceParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveContainerReferenceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveContainerReferenceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-            try sdkValidateRawEnum("type", self.type, LiveContainerReferenceParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        try sdkValidateRawEnum("type", type, LiveContainerReferenceParamType.allCases.map(\.rawValue))
     }
 }
 

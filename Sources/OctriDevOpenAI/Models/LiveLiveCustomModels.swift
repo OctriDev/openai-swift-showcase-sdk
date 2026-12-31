@@ -16,15 +16,15 @@ public struct LiveCustomVoiceParam: Codable {
 
     public init(id: String) throws {
         self.id = id
-            try validateLength("id", self.id, min: 1, max: 128)
+        try validateLength("id", self.id, min: 1, max: 128)
     }
 }
 
-extension LiveCustomVoiceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveCustomVoiceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-            try validateLength("id", self.id, min: 1, max: 128)
+        id = try container.sdkDecodeRequired(.id)
+        try validateLength("id", id, min: 1, max: 128)
     }
 }
 
@@ -39,15 +39,15 @@ public struct LiveCustomToolInputParam: Codable {
 
     public init(type: LiveCustomToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveCustomToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveCustomToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveCustomToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveCustomToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveCustomToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveCustomToolInputParamType.allCases.map(\.rawValue))
     }
 }
 

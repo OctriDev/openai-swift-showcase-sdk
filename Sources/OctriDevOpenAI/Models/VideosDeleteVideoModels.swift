@@ -28,12 +28,12 @@ public struct DeletedVideoResource: Codable, SdkResource {
     }
 }
 
-extension DeletedVideoResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedVideoResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

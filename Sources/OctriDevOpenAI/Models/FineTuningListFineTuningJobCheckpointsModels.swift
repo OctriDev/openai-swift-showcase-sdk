@@ -52,16 +52,16 @@ public struct FineTuningJobCheckpoint: Codable {
     }
 }
 
-extension FineTuningJobCheckpoint {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobCheckpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.fineTunedModelCheckpoint = try container.sdkDecodeRequired(.fineTunedModelCheckpoint)
-        self.stepNumber = try container.sdkDecodeRequired(.stepNumber)
-        self.metrics = try container.sdkDecodeRequired(.metrics)
-        self.fineTuningJobId = try container.sdkDecodeRequired(.fineTuningJobId)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        fineTunedModelCheckpoint = try container.sdkDecodeRequired(.fineTunedModelCheckpoint)
+        stepNumber = try container.sdkDecodeRequired(.stepNumber)
+        metrics = try container.sdkDecodeRequired(.metrics)
+        fineTuningJobId = try container.sdkDecodeRequired(.fineTuningJobId)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -111,16 +111,16 @@ public struct FineTuningJobCheckpointMetrics: Codable {
     }
 }
 
-extension FineTuningJobCheckpointMetrics {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobCheckpointMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.step = try container.sdkDecodeIfPresent(.step)
-        self.trainLoss = try container.sdkDecodeIfPresent(.trainLoss)
-        self.trainMeanTokenAccuracy = try container.sdkDecodeIfPresent(.trainMeanTokenAccuracy)
-        self.validLoss = try container.sdkDecodeIfPresent(.validLoss)
-        self.validMeanTokenAccuracy = try container.sdkDecodeIfPresent(.validMeanTokenAccuracy)
-        self.fullValidLoss = try container.sdkDecodeIfPresent(.fullValidLoss)
-        self.fullValidMeanTokenAccuracy = try container.sdkDecodeIfPresent(.fullValidMeanTokenAccuracy)
+        step = try container.sdkDecodeIfPresent(.step)
+        trainLoss = try container.sdkDecodeIfPresent(.trainLoss)
+        trainMeanTokenAccuracy = try container.sdkDecodeIfPresent(.trainMeanTokenAccuracy)
+        validLoss = try container.sdkDecodeIfPresent(.validLoss)
+        validMeanTokenAccuracy = try container.sdkDecodeIfPresent(.validMeanTokenAccuracy)
+        fullValidLoss = try container.sdkDecodeIfPresent(.fullValidLoss)
+        fullValidMeanTokenAccuracy = try container.sdkDecodeIfPresent(.fullValidMeanTokenAccuracy)
     }
 }
 
@@ -161,14 +161,14 @@ public struct ListFineTuningJobCheckpointsResponse: Codable, SdkResource {
     }
 }
 
-extension ListFineTuningJobCheckpointsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFineTuningJobCheckpointsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 

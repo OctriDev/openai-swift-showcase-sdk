@@ -17,7 +17,6 @@ public indirect enum ComputerUseApprovalRequestKindResource {
 }
 
 extension ComputerUseApprovalRequestKindResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -46,14 +45,14 @@ extension ComputerUseApprovalRequestKindResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "browser_authentication":
-        return .computerUseApprovalRequestKindResourceBrowserAuthentication(
-            try ComputerUseApprovalRequestKindResourceBrowserAuthentication(from: decoder)
-        )
+            try .computerUseApprovalRequestKindResourceBrowserAuthentication(
+                ComputerUseApprovalRequestKindResourceBrowserAuthentication(from: decoder)
+            )
         case "browser_origin_access":
-        return .computerUseApprovalRequestKindResourceBrowserOriginAccess(
-            try ComputerUseApprovalRequestKindResourceBrowserOriginAccess(from: decoder)
-        )
-        default: return nil
+            try .computerUseApprovalRequestKindResourceBrowserOriginAccess(
+                ComputerUseApprovalRequestKindResourceBrowserOriginAccess(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -70,7 +69,6 @@ public indirect enum ComputerUseApprovalResponseKindResource {
 }
 
 extension ComputerUseApprovalResponseKindResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "action"
     }
@@ -88,8 +86,10 @@ extension ComputerUseApprovalResponseKindResource: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(value): try container.encode(value)
-        case let .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(value): try container.encode(value)
+        case let .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(value): try container
+            .encode(value)
+        case let .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(value): try container
+            .encode(value)
         case let .unknown(_, raw): try container.encode(raw)
         }
     }
@@ -99,14 +99,14 @@ extension ComputerUseApprovalResponseKindResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "submit":
-        return .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
-            try ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(from: decoder)
-        )
+            try .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(from: decoder)
+            )
         case "cancel":
-        return .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-            try ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(from: decoder)
-        )
-        default: return nil
+            try .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
+                ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -150,28 +150,28 @@ public struct ComputerUseCallItemResource: Codable {
         self.title = title
         self.status = status
         self.output = output
-            try sdkValidateRawEnum("type", self.type, ComputerUseCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, ComputerUseCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
         if let value = self.title {
             try validateLength("title", value, min: 0, max: nil)
         }
     }
 }
 
-extension ComputerUseCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.output = try container.sdkDecodeIfPresent(.output)
-            try sdkValidateRawEnum("type", self.type, ComputerUseCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-        if let value = self.title {
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        title = try container.sdkDecodeIfPresent(.title)
+        status = try container.sdkDecodeRequired(.status)
+        output = try container.sdkDecodeIfPresent(.output)
+        try sdkValidateRawEnum("type", type, ComputerUseCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        if let value = title {
             try validateLength("title", value, min: 0, max: nil)
         }
     }
@@ -192,16 +192,16 @@ public struct ComputerScreenshotResource: Codable {
     public init(type: ComputerScreenshotResourceType, imageUrl: String) throws {
         self.type = type
         self.imageUrl = imageUrl
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        try validateLength("image_url", self.imageUrl, min: 0, max: nil)
     }
 }
 
-extension ComputerScreenshotResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerScreenshotResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        try validateLength("image_url", imageUrl, min: 0, max: nil)
     }
 }
 
@@ -238,33 +238,33 @@ public struct ComputerUseApprovalRequestResultItemResource: Codable {
         self.turnId = turnId
         self.requestId = requestId
         self.response = response
-            try validateLength("id", self.id, min: 0, max: nil)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestResultItemResourceType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalRequestResultItemResourceType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("request_id", self.requestId, min: 0, max: nil)
     }
 }
 
-extension ComputerUseApprovalRequestResultItemResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalRequestResultItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.response = try container.sdkDecodeRequired(.response)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestResultItemResourceType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        response = try container.sdkDecodeRequired(.response)
+        try validateLength("id", id, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalRequestResultItemResourceType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("request_id", requestId, min: 0, max: nil)
     }
 }
 
@@ -287,24 +287,24 @@ public struct ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancel
     ) throws {
         self.type = type
         self.action = action
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "action",
+            self.action,
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        try sdkValidateRawEnum(
+            "action",
+            action,
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResourceAction.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -331,33 +331,33 @@ public struct ComputerUseApprovalRequestKindResourceBrowserOriginAccess: Codable
         self.type = type
         self.reason = reason
         self.origin = origin
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.allCases.map(\.rawValue)
+        )
         if let value = self.reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
-            try validateLength("origin", self.origin, min: 0, max: nil)
+        try validateLength("origin", self.origin, min: 0, max: nil)
     }
 }
 
-extension ComputerUseApprovalRequestKindResourceBrowserOriginAccess {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalRequestKindResourceBrowserOriginAccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.origin = try container.sdkDecodeRequired(.origin)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.allCases.map(\.rawValue)
-            )
-        if let value = self.reason {
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        origin = try container.sdkDecodeRequired(.origin)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalRequestKindResourceBrowserOriginAccessType.allCases.map(\.rawValue)
+        )
+        if let value = reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
-            try validateLength("origin", self.origin, min: 0, max: nil)
+        try validateLength("origin", origin, min: 0, max: nil)
     }
 }
 
@@ -394,43 +394,43 @@ public struct ComputerUseApprovalRequestKindResourceBrowserAuthentication: Codab
         self.credentialOrigin = credentialOrigin
         self.fields = fields
         self.options = options
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
+        )
         if let value = self.reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
         if let value = self.credentialOrigin {
             try validateLength("credential_origin", value, min: 0, max: nil)
         }
-            try validateItems("fields", self.fields, min: 0, max: 2000)
-            try validateItems("options", self.options, min: 0, max: 2000)
+        try validateItems("fields", self.fields, min: 0, max: 2000)
+        try validateItems("options", self.options, min: 0, max: 2000)
     }
 }
 
-extension ComputerUseApprovalRequestKindResourceBrowserAuthentication {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalRequestKindResourceBrowserAuthentication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.credentialOrigin = try container.sdkDecodeIfPresent(.credentialOrigin)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.options = try container.sdkDecodeRequired(.options)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
-            )
-        if let value = self.reason {
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        credentialOrigin = try container.sdkDecodeIfPresent(.credentialOrigin)
+        fields = try container.sdkDecodeRequired(.fields)
+        options = try container.sdkDecodeRequired(.options)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ComputerUseApprovalRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
+        )
+        if let value = reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
-        if let value = self.credentialOrigin {
+        if let value = credentialOrigin {
             try validateLength("credential_origin", value, min: 0, max: nil)
         }
-            try validateItems("fields", self.fields, min: 0, max: 2000)
-            try validateItems("options", self.options, min: 0, max: 2000)
+        try validateItems("fields", fields, min: 0, max: 2000)
+        try validateItems("options", options, min: 0, max: 2000)
     }
 }
 
@@ -458,29 +458,29 @@ public struct ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmit
         self.type = type
         self.action = action
         self.selectedOption = selectedOption
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "action",
+            self.action,
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.allCases.map(\.rawValue)
+        )
         if let value = self.selectedOption {
             try validateLength("selected_option", value, min: 0, max: nil)
         }
     }
 }
 
-extension ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource {
-    public init(from decoder: Decoder) throws {
+public extension ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.selectedOption = try container.sdkDecodeIfPresent(.selectedOption)
-            try sdkValidateRawEnum(
-                "action",
-                self.action,
-                ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.allCases.map(\.rawValue)
-            )
-        if let value = self.selectedOption {
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        selectedOption = try container.sdkDecodeIfPresent(.selectedOption)
+        try sdkValidateRawEnum(
+            "action",
+            action,
+            ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResourceAction.allCases.map(\.rawValue)
+        )
+        if let value = selectedOption {
             try validateLength("selected_option", value, min: 0, max: nil)
         }
     }

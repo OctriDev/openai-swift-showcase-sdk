@@ -48,21 +48,21 @@ public struct ResponseTextDoneEvent: Codable {
         self.text = text
         self.sequenceNumber = sequenceNumber
         self.logprobs = logprobs
-            try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseTextDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.logprobs = try container.sdkDecodeRequired(.logprobs)
-            try sdkValidateRawEnum("type", self.type, ResponseTextDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        text = try container.sdkDecodeRequired(.text)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        logprobs = try container.sdkDecodeRequired(.logprobs)
+        try sdkValidateRawEnum("type", type, ResponseTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -109,21 +109,21 @@ public struct ResponseTextDeltaEvent: Codable {
         self.delta = delta
         self.sequenceNumber = sequenceNumber
         self.logprobs = logprobs
-            try sdkValidateRawEnum("type", self.type, ResponseTextDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseTextDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseTextDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.logprobs = try container.sdkDecodeRequired(.logprobs)
-            try sdkValidateRawEnum("type", self.type, ResponseTextDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        delta = try container.sdkDecodeRequired(.delta)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        logprobs = try container.sdkDecodeRequired(.logprobs)
+        try sdkValidateRawEnum("type", type, ResponseTextDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -162,16 +162,16 @@ public struct ResponseTextParam: Codable {
     }
 }
 
-extension ResponseTextParam {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.verbosity = try container.sdkDecodeIfPresent(.verbosity)
+        format = try container.sdkDecodeIfPresent(.format)
+        verbosity = try container.sdkDecodeIfPresent(.verbosity)
     }
 }
 
-extension ResponseTextParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponseTextParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(format, forKey: .format)
         try container.encodeIfPresent(verbosity, forKey: .verbosity)

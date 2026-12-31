@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createGroup")
         let actual = try await client.groups.create(
-                    name: "Example Name"
-                )
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createGroup", "400")
         await example.expectError(400) {
-        try await client.groups.create(
-                    name: "Example Name"
-                )
+            try await client.groups.create(
+                name: "Example Name"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteGroup")
         let actual = try await client.groups.delete(
-                    groupId: "group-1"
-                )
+            groupId: "group-1"
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteGroup", "400")
         await example.expectError(400) {
-        try await client.groups.delete(
-                    groupId: "group-1"
-                )
+            try await client.groups.delete(
+                groupId: "group-1"
+            )
         }
     }
 
@@ -48,10 +48,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listGroups")
         let actual = try await client.groups.list(
-                    limit: 100,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            limit: 100,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -59,11 +59,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listGroups", "400")
         await example.expectError(400) {
-        try await client.groups.list(
-                    limit: 100,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.groups.list(
+                limit: 100,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -71,8 +71,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveGroup")
         let actual = try await client.groups.retrieve(
-                    groupId: "group-1"
-                )
+            groupId: "group-1"
+        )
         try example.expect(actual)
     }
 
@@ -80,9 +80,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveGroup", "400")
         await example.expectError(400) {
-        try await client.groups.retrieve(
-                    groupId: "group-1"
-                )
+            try await client.groups.retrieve(
+                groupId: "group-1"
+            )
         }
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateGroup")
         let actual = try await client.groups.update(
-                    groupId: "group-1",
-                    name: "Example Name"
-                )
+            groupId: "group-1",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -100,10 +100,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateGroup", "400")
         await example.expectError(400) {
-        try await client.groups.update(
-                    groupId: "group-1",
-                    name: "Example Name"
-                )
+            try await client.groups.update(
+                groupId: "group-1",
+                name: "Example Name"
+            )
         }
     }
 }

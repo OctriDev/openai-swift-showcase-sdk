@@ -19,8 +19,8 @@ public struct BetaErrorResponse: Codable {
     }
 }
 
-extension BetaErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -62,13 +62,13 @@ public struct BetaError: Codable {
     }
 }
 
-extension BetaError {
-    public init(from decoder: Decoder) throws {
+public extension BetaError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        type = try container.sdkDecodeRequired(.type)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }

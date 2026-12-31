@@ -52,18 +52,18 @@ public struct ProjectCreateRequest: Codable {
     }
 }
 
-extension ProjectCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.geography = try container.sdkDecodeIfPresent(.geography)
-        self.residency = try container.sdkDecodeIfPresent(.residency)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        name = try container.sdkDecodeRequired(.name)
+        geography = try container.sdkDecodeIfPresent(.geography)
+        residency = try container.sdkDecodeIfPresent(.residency)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
     }
 }
 
-extension ProjectCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(geography, forKey: .geography)

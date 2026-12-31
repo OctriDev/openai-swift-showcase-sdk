@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhookEndpointsMethods {
+public extension WebhookEndpointsMethods {
     /// Rotates the signing secret for a webhook endpoint in the authenticated project.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension WebhookEndpointsMethods {
     ///   - keepOldSecretActiveFor24Hours: Whether to keep the previous signing secret
     ///     valid for 24 hours after rotation. Defaults to false, which invalidates the
     ///     previous secret immediately.
-    public static func rotateWebhookEndpointSigningSecret(
+    static func rotateWebhookEndpointSigningSecret(
         config: ClientConfig,
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Bool? = nil,
@@ -31,7 +31,7 @@ extension WebhookEndpointsMethods {
             [
                 "/webhook_endpoints/",
                 sdkPathParameter("webhook_endpoint_id", webhookEndpointId),
-                "/rotate_secret"
+                "/rotate_secret",
             ].joined(),
             config: config,
             body: requestBody,
@@ -50,7 +50,7 @@ struct RotateWebhookEndpointSigningSecretRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.keepOldSecretActiveFor24Hours,
+            keepOldSecretActiveFor24Hours,
             forKey: SdkCodingKey("keep_old_secret_active_for_24_hours")
         )
     }

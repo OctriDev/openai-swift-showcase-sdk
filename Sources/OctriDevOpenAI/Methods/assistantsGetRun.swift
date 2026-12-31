@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Retrieves a run associated with a thread. Use the thread and run IDs to inspect the run’s current status,
     /// timestamps, and any required action or error.
     ///
@@ -18,7 +18,7 @@ extension AssistantsMethods {
     ///     [thread](https://developers.openai.com/api/docs/assistants/migration) that
     ///     was run.
     ///   - runId: The ID of the run to retrieve.
-    public static func getRun(
+    static func getRun(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -30,7 +30,7 @@ extension AssistantsMethods {
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
                 "/runs/",
-                sdkPathParameter("run_id", runId)
+                sdkPathParameter("run_id", runId),
             ].joined(),
             config: config,
             decoder: .json,

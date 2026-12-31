@@ -139,38 +139,38 @@ public struct UsageCompletionsResult: Codable {
         self.model = model
         self.batch = batch
         self.serviceTier = serviceTier
-            try sdkValidateRawEnum("object", self.object, UsageCompletionsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageCompletionsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageCompletionsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageCompletionsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.apiSource = try container.sdkDecodeIfPresent(.apiSource)
-        self.inputCachedTokens = try container.sdkDecodeIfPresent(.inputCachedTokens)
-        self.inputCacheWriteTokens = try container.sdkDecodeIfPresent(.inputCacheWriteTokens)
-        self.inputCacheWrite12hTokens = try container.sdkDecodeIfPresent(.inputCacheWrite12hTokens)
-        self.inputUncachedTokens = try container.sdkDecodeIfPresent(.inputUncachedTokens)
-        self.inputTextTokens = try container.sdkDecodeIfPresent(.inputTextTokens)
-        self.outputTextTokens = try container.sdkDecodeIfPresent(.outputTextTokens)
-        self.inputCachedTextTokens = try container.sdkDecodeIfPresent(.inputCachedTextTokens)
-        self.inputAudioTokens = try container.sdkDecodeIfPresent(.inputAudioTokens)
-        self.inputCachedAudioTokens = try container.sdkDecodeIfPresent(.inputCachedAudioTokens)
-        self.outputAudioTokens = try container.sdkDecodeIfPresent(.outputAudioTokens)
-        self.inputImageTokens = try container.sdkDecodeIfPresent(.inputImageTokens)
-        self.inputCachedImageTokens = try container.sdkDecodeIfPresent(.inputCachedImageTokens)
-        self.outputImageTokens = try container.sdkDecodeIfPresent(.outputImageTokens)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.batch = try container.sdkDecodeIfPresent(.batch)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-            try sdkValidateRawEnum("object", self.object, UsageCompletionsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        apiSource = try container.sdkDecodeIfPresent(.apiSource)
+        inputCachedTokens = try container.sdkDecodeIfPresent(.inputCachedTokens)
+        inputCacheWriteTokens = try container.sdkDecodeIfPresent(.inputCacheWriteTokens)
+        inputCacheWrite12hTokens = try container.sdkDecodeIfPresent(.inputCacheWrite12hTokens)
+        inputUncachedTokens = try container.sdkDecodeIfPresent(.inputUncachedTokens)
+        inputTextTokens = try container.sdkDecodeIfPresent(.inputTextTokens)
+        outputTextTokens = try container.sdkDecodeIfPresent(.outputTextTokens)
+        inputCachedTextTokens = try container.sdkDecodeIfPresent(.inputCachedTextTokens)
+        inputAudioTokens = try container.sdkDecodeIfPresent(.inputAudioTokens)
+        inputCachedAudioTokens = try container.sdkDecodeIfPresent(.inputCachedAudioTokens)
+        outputAudioTokens = try container.sdkDecodeIfPresent(.outputAudioTokens)
+        inputImageTokens = try container.sdkDecodeIfPresent(.inputImageTokens)
+        inputCachedImageTokens = try container.sdkDecodeIfPresent(.inputCachedImageTokens)
+        outputImageTokens = try container.sdkDecodeIfPresent(.outputImageTokens)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        batch = try container.sdkDecodeIfPresent(.batch)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        try sdkValidateRawEnum("object", object, UsageCompletionsResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -212,20 +212,20 @@ public struct UsageFileSearchCallsResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.vectorStoreId = vectorStoreId
-            try sdkValidateRawEnum("object", self.object, UsageFileSearchCallsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageFileSearchCallsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageFileSearchCallsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageFileSearchCallsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.numRequests = try container.sdkDecodeRequired(.numRequests)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.vectorStoreId = try container.sdkDecodeIfPresent(.vectorStoreId)
-            try sdkValidateRawEnum("object", self.object, UsageFileSearchCallsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        numRequests = try container.sdkDecodeRequired(.numRequests)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        vectorStoreId = try container.sdkDecodeIfPresent(.vectorStoreId)
+        try sdkValidateRawEnum("object", object, UsageFileSearchCallsResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -248,17 +248,17 @@ public struct UsageVectorStoresResult: Codable {
         self.object = object
         self.usageBytes = usageBytes
         self.projectId = projectId
-            try sdkValidateRawEnum("object", self.object, UsageVectorStoresResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageVectorStoresResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageVectorStoresResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageVectorStoresResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usageBytes = try container.sdkDecodeRequired(.usageBytes)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-            try sdkValidateRawEnum("object", self.object, UsageVectorStoresResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        usageBytes = try container.sdkDecodeRequired(.usageBytes)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        try sdkValidateRawEnum("object", object, UsageVectorStoresResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -289,13 +289,13 @@ public struct UsageResponse: Codable, SdkResource {
     }
 }
 
-extension UsageResponse {
-    public init(from decoder: Decoder) throws {
+public extension UsageResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -342,21 +342,21 @@ public struct UsageAudioSpeechesResult: Codable {
         self.userId = userId
         self.apiKeyId = apiKeyId
         self.model = model
-            try sdkValidateRawEnum("object", self.object, UsageAudioSpeechesResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageAudioSpeechesResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageAudioSpeechesResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageAudioSpeechesResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.characters = try container.sdkDecodeRequired(.characters)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("object", self.object, UsageAudioSpeechesResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        characters = try container.sdkDecodeRequired(.characters)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("object", object, UsageAudioSpeechesResultObject.allCases.map(\.rawValue))
     }
 }
 
@@ -415,23 +415,23 @@ public struct UsageWebSearchCallsResult: Codable {
         self.apiKeyId = apiKeyId
         self.model = model
         self.contextLevel = contextLevel
-            try sdkValidateRawEnum("object", self.object, UsageWebSearchCallsResultObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, UsageWebSearchCallsResultObject.allCases.map(\.rawValue))
     }
 }
 
-extension UsageWebSearchCallsResult {
-    public init(from decoder: Decoder) throws {
+public extension UsageWebSearchCallsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
-        self.numRequests = try container.sdkDecodeRequired(.numRequests)
-        self.apiSource = try container.sdkDecodeIfPresent(.apiSource)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.contextLevel = try container.sdkDecodeIfPresent(.contextLevel)
-            try sdkValidateRawEnum("object", self.object, UsageWebSearchCallsResultObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        numModelRequests = try container.sdkDecodeRequired(.numModelRequests)
+        numRequests = try container.sdkDecodeRequired(.numRequests)
+        apiSource = try container.sdkDecodeIfPresent(.apiSource)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        model = try container.sdkDecodeIfPresent(.model)
+        contextLevel = try container.sdkDecodeIfPresent(.contextLevel)
+        try sdkValidateRawEnum("object", object, UsageWebSearchCallsResultObject.allCases.map(\.rawValue))
     }
 }
 

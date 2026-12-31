@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Deletes a container by its unique identifier. Use this operation when the container is no longer needed; the
     /// response confirms whether the container was deleted.
     ///
@@ -15,7 +15,7 @@ extension ContainersMethods {
     ///
     /// - Parameters:
     ///   - containerId: The ID of the container to delete.
-    public static func deleteContainer(
+    static func deleteContainer(
         config: ClientConfig,
         containerId: String,
         requestOptions: RequestOptions? = nil

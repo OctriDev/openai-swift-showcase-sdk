@@ -13,14 +13,15 @@ public class RealtimeNamespace {
         self.config = config
     }
 
-/// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
+    /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
     public func createCall(body: CreateRealtimeCallBody, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await RealtimeMethods.createRealtimeCall(config: config, body: body, requestOptions: requestOptions)
+        try await RealtimeMethods.createRealtimeCall(config: config, body: body, requestOptions: requestOptions)
     }
 
-/// Accepts an incoming SIP call and configures the Realtime session that handles it. Set `type` to `realtime` and
-/// configure session behavior through fields such as `model`, `audio`, and `tools`; `output_modalities` supports text
-/// or audio, but not both. The caller is bridged to the model after the session configuration is applied.
+    /// Accepts an incoming SIP call and configures the Realtime session that handles it. Set `type` to `realtime` and
+    /// configure session behavior through fields such as `model`, `audio`, and `tools`; `output_modalities` supports
+    /// text
+    /// or audio, but not both. The caller is bridged to the model after the session configuration is applied.
     ///
     /// Accept an incoming SIP call and configure the realtime session that will handle it.
     @discardableResult
@@ -28,31 +29,31 @@ public class RealtimeNamespace {
         options: RealtimeMethods.AcceptRealtimeCallOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.acceptRealtimeCall(
+        try await RealtimeMethods.acceptRealtimeCall(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// End an active Realtime API call, whether it was initiated over SIP or WebRTC.
+    /// End an active Realtime API call, whether it was initiated over SIP or WebRTC.
     @discardableResult
     public func hangupCall(callId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.hangupRealtimeCall(
+        try await RealtimeMethods.hangupRealtimeCall(
             config: config,
             callId: callId,
             requestOptions: requestOptions
         )
     }
 
-/// Transfer an active SIP call to a new destination using the SIP REFER verb.
+    /// Transfer an active SIP call to a new destination using the SIP REFER verb.
     @discardableResult
     public func referCall(
         callId: String,
         targetUri: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.referRealtimeCall(
+        try await RealtimeMethods.referRealtimeCall(
             config: config,
             callId: callId,
             targetUri: targetUri,
@@ -60,14 +61,14 @@ public class RealtimeNamespace {
         )
     }
 
-/// Decline an incoming SIP call by returning a SIP status code to the caller.
+    /// Decline an incoming SIP call by returning a SIP status code to the caller.
     @discardableResult
     public func rejectCall(
         callId: String,
         statusCode: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.rejectRealtimeCall(
+        try await RealtimeMethods.rejectRealtimeCall(
             config: config,
             callId: callId,
             statusCode: statusCode,
@@ -75,19 +76,21 @@ public class RealtimeNamespace {
         )
     }
 
-/// Create a Realtime client secret with an associated session configuration. Client secrets are short-lived tokens that
-/// can be passed to a client app, such as a web frontend or mobile client, which grants access to the Realtime API
-/// without leaking your main API key. You can configure a custom TTL for each client secret. You can also attach
-/// session configuration options to the client secret, which will be applied to any sessions created using that client
-/// secret, but these can also be overridden by the client connection. [Learn more about authentication with client
-/// secrets over WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc). Returns the created client
-/// secret and the effective session object. The client secret is a string that looks like `ek_1234`.
+    /// Create a Realtime client secret with an associated session configuration. Client secrets are short-lived tokens
+    /// that
+    /// can be passed to a client app, such as a web frontend or mobile client, which grants access to the Realtime API
+    /// without leaking your main API key. You can configure a custom TTL for each client secret. You can also attach
+    /// session configuration options to the client secret, which will be applied to any sessions created using that
+    /// client
+    /// secret, but these can also be overridden by the client connection. [Learn more about authentication with client
+    /// secrets over WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc). Returns the created client
+    /// secret and the effective session object. The client secret is a string that looks like `ek_1234`.
     public func createClientSecret(
         expiresAfter: RealtimeCreateClientSecretRequestExpiresAfter? = nil,
         session: RealtimeCreateClientSecretRequestSession? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RealtimeCreateClientSecretResponse {
-        return try await RealtimeMethods.createRealtimeClientSecret(
+        try await RealtimeMethods.createRealtimeClientSecret(
             config: config,
             expiresAfter: expiresAfter,
             session: session,
@@ -95,9 +98,9 @@ public class RealtimeNamespace {
         )
     }
 
-/// Creates a Realtime session and an ephemeral API key for authenticating client-side connections. Configure the
-/// session with fields such as `modalities`, `instructions`, and `tools`; the key expires after one minute. Use the
-/// returned `client_secret.value` in client environments instead of a standard API token.
+    /// Creates a Realtime session and an ephemeral API key for authenticating client-side connections. Configure the
+    /// session with fields such as `modalities`, `instructions`, and `tools`; the key expires after one minute. Use the
+    /// returned `client_secret.value` in client environments instead of a standard API token.
     ///
     /// Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured with
     /// the same session parameters as the `session.update` client event. It responds with a session object, plus a
@@ -107,18 +110,20 @@ public class RealtimeNamespace {
         options: RealtimeMethods.CreateRealtimeSessionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RealtimeSessionCreateResponse {
-        return try await RealtimeMethods.createRealtimeSession(
+        try await RealtimeMethods.createRealtimeSession(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime
-/// transcriptions. Can be configured with the same session parameters as the `transcription_session.update` client
-/// event. It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token
-/// that can be used to authenticate browser clients for the Realtime API. Returns the created Realtime transcription
-/// session object, plus an ephemeral key.
+    /// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for
+    /// realtime
+    /// transcriptions. Can be configured with the same session parameters as the `transcription_session.update` client
+    /// event. It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token
+    /// that can be used to authenticate browser clients for the Realtime API. Returns the created Realtime
+    /// transcription
+    /// session object, plus an ephemeral key.
     public func createTranscriptionSession(
         turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = nil,
         inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? = nil,
@@ -127,7 +132,7 @@ public class RealtimeNamespace {
         include: [RealtimeTranscriptionSessionCreateRequestIncludeItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RealtimeTranscriptionSessionCreateResponse {
-        return try await RealtimeMethods.createRealtimeTranscriptionSession(
+        try await RealtimeMethods.createRealtimeTranscriptionSession(
             config: config,
             turnDetection: turnDetection,
             inputAudioNoiseReduction: inputAudioNoiseReduction,
@@ -139,18 +144,21 @@ public class RealtimeNamespace {
     }
 }
 
-extension RealtimeNamespace {
-/// Create a Realtime translation client secret with an associated translation session configuration. Client secrets are
-/// short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants access
-/// to the Realtime Translation API without leaking your main API key. You can configure a custom TTL for each client
-/// secret. Returns the created client secret and the effective translation session object. The client secret is a
-/// string that looks like `ek_1234`.
-    public func createTranslationClientSecret(
+public extension RealtimeNamespace {
+    /// Create a Realtime translation client secret with an associated translation session configuration. Client secrets
+    /// are
+    /// short-lived tokens that can be passed to a client app, such as a web frontend or mobile client, which grants
+    /// access
+    /// to the Realtime Translation API without leaking your main API key. You can configure a custom TTL for each
+    /// client
+    /// secret. Returns the created client secret and the effective translation session object. The client secret is a
+    /// string that looks like `ek_1234`.
+    func createTranslationClientSecret(
         session: RealtimeTranslationSessionCreateRequest,
         expiresAfter: RealtimeTranslationClientSecretCreateRequestExpiresAfter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RealtimeTranslationClientSecretCreateResponse {
-        return try await RealtimeMethods.createRealtimeTranslationClientSecret(
+        try await RealtimeMethods.createRealtimeTranslationClientSecret(
             config: config,
             session: session,
             expiresAfter: expiresAfter,

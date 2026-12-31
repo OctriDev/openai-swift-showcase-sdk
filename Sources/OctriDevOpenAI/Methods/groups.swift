@@ -9,7 +9,7 @@ import Foundation
 
 public enum GroupsMethods {}
 
-extension GroupsMethods {
+public extension GroupsMethods {
     /// Lists groups in the organization, with controls for page size, cursor position, and sort order. Use `after` with
     /// a group ID from the previous page to continue through the results.
     ///
@@ -23,14 +23,14 @@ extension GroupsMethods {
     ///     100 objects, ending with group_abc, your subsequent call can include
     ///     `after=group_abc` in order to fetch the next page of the list.
     ///   - order: Specifies the sort order of the returned groups.
-    public static func listGroups(
+    static func listGroups(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         order: ListGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -50,8 +50,9 @@ extension GroupsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -68,7 +69,7 @@ extension GroupsMethods {
     ///     100 objects, ending with group_abc, your subsequent call can include
     ///     `after=group_abc` in order to fetch the next page of the list.
     ///   - order: Specifies the sort order of the returned groups.
-    public static func listGroupsPaginated(
+    static func listGroupsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -80,20 +81,20 @@ extension GroupsMethods {
         ) { $0.items }
     }
 
-    public struct ListGroupsPage {
+    struct ListGroupsPage {
         public let data: GroupListResource
         public let items: [GroupResponse]
         public let hasMore: Bool
     }
 
-    public static func listGroupsPages(
+    static func listGroupsPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         order: ListGroupsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListGroupsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listGroups(
@@ -104,11 +105,17 @@ extension GroupsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(ListGroupsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

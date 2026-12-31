@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Lists a vault's credentials using ID-based pagination without returning secret values. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -23,7 +23,7 @@ extension VaultsMethods {
     ///     metadata changes may take time to appear.
     ///   - status: Filter by one status or a list, such as `status=active` or
     ///     `status[]=active&status[]=archived`. Both statuses are included by default.
-    public static func listVaultCredentials(
+    static func listVaultCredentials(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -33,14 +33,14 @@ extension VaultsMethods {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultCredentialListResource {
-        try validateLength("vault_id", vaultId, min: 0, max: 1048576)
+        try validateLength("vault_id", vaultId, min: 0, max: 1_048_576)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<VaultCredentialListResource> = try await sdkRequest(
@@ -64,8 +64,9 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -84,7 +85,7 @@ extension VaultsMethods {
     ///     metadata changes may take time to appear.
     ///   - status: Filter by one status or a list, such as `status=active` or
     ///     `status[]=active&status[]=archived`. Both statuses are included by default.
-    public static func listVaultCredentialsPaginated(
+    static func listVaultCredentialsPaginated(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -108,13 +109,13 @@ extension VaultsMethods {
         ) { $0.items }
     }
 
-    public struct ListVaultCredentialsPage {
+    struct ListVaultCredentialsPage {
         public let data: VaultCredentialListResource
         public let items: [VaultCredentialResource]
         public let hasMore: Bool
     }
 
-    public static func listVaultCredentialsPages(
+    static func listVaultCredentialsPages(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -124,7 +125,7 @@ extension VaultsMethods {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVaultCredentialsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVaultCredentials(
@@ -138,11 +139,17 @@ extension VaultsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListVaultCredentialsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

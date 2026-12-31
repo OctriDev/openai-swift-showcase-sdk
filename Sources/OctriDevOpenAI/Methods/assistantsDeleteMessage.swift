@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Deletes a message from a thread. Provide both identifiers to select the thread and the message to remove; the
     /// response confirms the deletion.
     ///
@@ -16,7 +16,7 @@ extension AssistantsMethods {
     /// - Parameters:
     ///   - threadId: The ID of the thread to which this message belongs.
     ///   - messageId: The ID of the message to delete.
-    public static func deleteMessage(
+    static func deleteMessage(
         config: ClientConfig,
         threadId: String,
         messageId: String,
@@ -28,7 +28,7 @@ extension AssistantsMethods {
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
                 "/messages/",
-                sdkPathParameter("message_id", messageId)
+                sdkPathParameter("message_id", messageId),
             ].joined(),
             config: config,
             decoder: .json,

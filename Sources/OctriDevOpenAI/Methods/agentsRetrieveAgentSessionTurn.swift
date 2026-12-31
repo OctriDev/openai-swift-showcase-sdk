@@ -7,22 +7,22 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if the turn does not belong to the
     /// session. See session turns.
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session that owns the turn.
     ///   - turnId: The ID of the turn.
-    public static func retrieveAgentSessionTurn(
+    static func retrieveAgentSessionTurn(
         config: ClientConfig,
         sessionId: String,
         turnId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TurnResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("turn_id", turnId, min: 0, max: 1048576)
+        try validateLength("turn_id", turnId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<TurnResource> = try await sdkRequest(
             "GET",
@@ -30,7 +30,7 @@ extension AgentsMethods {
                 "/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/turns/",
-                sdkPathParameter("turn_id", turnId)
+                sdkPathParameter("turn_id", turnId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -43,7 +43,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

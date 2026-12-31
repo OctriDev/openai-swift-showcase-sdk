@@ -28,12 +28,12 @@ public struct UserRoleAssignment: Codable, SdkResource {
     }
 }
 
-extension UserRoleAssignment {
-    public init(from decoder: Decoder) throws {
+public extension UserRoleAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.role = try container.sdkDecodeRequired(.role)
+        object = try container.sdkDecodeRequired(.object)
+        user = try container.sdkDecodeRequired(.user)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -88,17 +88,17 @@ public struct UserUser: Codable {
     }
 }
 
-extension UserUser {
-    public init(from decoder: Decoder) throws {
+public extension UserUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.picture = try container.sdkDecodeIfPresent(.picture)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.banned = try container.sdkDecodeIfPresent(.banned)
-        self.bannedAt = try container.sdkDecodeIfPresent(.bannedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        picture = try container.sdkDecodeIfPresent(.picture)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        banned = try container.sdkDecodeIfPresent(.banned)
+        bannedAt = try container.sdkDecodeIfPresent(.bannedAt)
     }
 }
 
@@ -120,11 +120,11 @@ public struct UserProjects: Codable {
     }
 }
 
-extension UserProjects {
-    public init(from decoder: Decoder) throws {
+public extension UserProjects {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -150,12 +150,12 @@ public struct UserProjectsDataItem: Codable {
     }
 }
 
-extension UserProjectsDataItem {
-    public init(from decoder: Decoder) throws {
+public extension UserProjectsDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -251,25 +251,25 @@ public struct User: Codable, SdkResource {
     }
 }
 
-extension User {
-    public init(from decoder: Decoder) throws {
+public extension User {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.addedAt = try container.sdkDecodeRequired(.addedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        self.created = try container.sdkDecodeIfPresent(.created)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.isServiceAccount = try container.sdkDecodeIfPresent(.isServiceAccount)
-        self.isScaleTierAuthorizedPurchaser = try container.sdkDecodeIfPresent(.isScaleTierAuthorizedPurchaser)
-        self.isScimManaged = try container.sdkDecodeIfPresent(.isScimManaged)
-        self.apiKeyLastUsedAt = try container.sdkDecodeIfPresent(.apiKeyLastUsedAt)
-        self.technicalLevel = try container.sdkDecodeIfPresent(.technicalLevel)
-        self.developerPersona = try container.sdkDecodeIfPresent(.developerPersona)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        addedAt = try container.sdkDecodeRequired(.addedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        role = try container.sdkDecodeIfPresent(.role)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        created = try container.sdkDecodeIfPresent(.created)
+        user = try container.sdkDecodeIfPresent(.user)
+        isServiceAccount = try container.sdkDecodeIfPresent(.isServiceAccount)
+        isScaleTierAuthorizedPurchaser = try container.sdkDecodeIfPresent(.isScaleTierAuthorizedPurchaser)
+        isScimManaged = try container.sdkDecodeIfPresent(.isScimManaged)
+        apiKeyLastUsedAt = try container.sdkDecodeIfPresent(.apiKeyLastUsedAt)
+        technicalLevel = try container.sdkDecodeIfPresent(.technicalLevel)
+        developerPersona = try container.sdkDecodeIfPresent(.developerPersona)
+        projects = try container.sdkDecodeIfPresent(.projects)
     }
 }
 

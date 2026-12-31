@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSpeech")
         let actual = try await client.audio.createSpeech(
-                    model: "model",
-                    input: "input",
-                    voice: example.argument("voice"),
-                    instructions: "instructions",
-                    responseFormat: example.argument("responseFormat"),
-                    speed: 1,
-                    streamFormat: example.argument("streamFormat")
-                )
+            model: "model",
+            input: "input",
+            voice: example.argument("voice"),
+            instructions: "instructions",
+            responseFormat: example.argument("responseFormat"),
+            speed: 1,
+            streamFormat: example.argument("streamFormat")
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createSpeech", "400")
         await example.expectError(400) {
-        try await client.audio.createSpeech(
-                    model: "model",
-                    input: "input",
-                    voice: example.argument("voice"),
-                    instructions: "instructions",
-                    responseFormat: example.argument("responseFormat"),
-                    speed: 1,
-                    streamFormat: example.argument("streamFormat")
-                )
+            try await client.audio.createSpeech(
+                model: "model",
+                input: "input",
+                voice: example.argument("voice"),
+                instructions: "instructions",
+                responseFormat: example.argument("responseFormat"),
+                speed: 1,
+                streamFormat: example.argument("streamFormat")
+            )
         }
     }
 
@@ -41,14 +41,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSpeech", "createSpeechStream")
         var events = try await client.audio.createSpeechStream(
-                    model: "model",
-                    input: "input",
-                    voice: example.argument("voice"),
-                    instructions: "instructions",
-                    responseFormat: example.argument("responseFormat"),
-                    speed: 1,
-                    streamFormat: example.argument("streamFormat")
-                ).makeAsyncIterator()
+            model: "model",
+            input: "input",
+            voice: example.argument("voice"),
+            instructions: "instructions",
+            responseFormat: example.argument("responseFormat"),
+            speed: 1,
+            streamFormat: example.argument("streamFormat")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -58,23 +58,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTranscription")
         let actual = try await client.audio.createTranscription(
-                    options: AudioMethods.CreateTranscriptionOptions(
-                        file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                        model: "gpt-4o-transcribe",
-                        language: "language",
-                        languages: ["languages"],
-                        keywords: ["keywords"],
-                        prompt: "prompt",
-                        responseFormat: example.argument("responseFormat"),
-                        temperature: 0,
-                        include: example.argument("include"),
-                        timestampGranularities: example.argument("timestampGranularities"),
-                        stream: false,
-                        chunkingStrategy: example.argument("chunkingStrategy"),
-                        knownSpeakerNames: ["Example Name"],
-                        knownSpeakerReferences: ["known_speaker_references"]
-                    )
-                )
+            options: AudioMethods.CreateTranscriptionOptions(
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                model: "gpt-4o-transcribe",
+                language: "language",
+                languages: ["languages"],
+                keywords: ["keywords"],
+                prompt: "prompt",
+                responseFormat: example.argument("responseFormat"),
+                temperature: 0,
+                include: example.argument("include"),
+                timestampGranularities: example.argument("timestampGranularities"),
+                stream: false,
+                chunkingStrategy: example.argument("chunkingStrategy"),
+                knownSpeakerNames: ["Example Name"],
+                knownSpeakerReferences: ["known_speaker_references"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -82,24 +82,24 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createTranscription", "400")
         await example.expectError(400) {
-        try await client.audio.createTranscription(
-                    options: AudioMethods.CreateTranscriptionOptions(
-                        file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                        model: "gpt-4o-transcribe",
-                        language: "language",
-                        languages: ["languages"],
-                        keywords: ["keywords"],
-                        prompt: "prompt",
-                        responseFormat: example.argument("responseFormat"),
-                        temperature: 0,
-                        include: example.argument("include"),
-                        timestampGranularities: example.argument("timestampGranularities"),
-                        stream: false,
-                        chunkingStrategy: example.argument("chunkingStrategy"),
-                        knownSpeakerNames: ["Example Name"],
-                        knownSpeakerReferences: ["known_speaker_references"]
-                    )
+            try await client.audio.createTranscription(
+                options: AudioMethods.CreateTranscriptionOptions(
+                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                    model: "gpt-4o-transcribe",
+                    language: "language",
+                    languages: ["languages"],
+                    keywords: ["keywords"],
+                    prompt: "prompt",
+                    responseFormat: example.argument("responseFormat"),
+                    temperature: 0,
+                    include: example.argument("include"),
+                    timestampGranularities: example.argument("timestampGranularities"),
+                    stream: false,
+                    chunkingStrategy: example.argument("chunkingStrategy"),
+                    knownSpeakerNames: ["Example Name"],
+                    knownSpeakerReferences: ["known_speaker_references"]
                 )
+            )
         }
     }
 
@@ -107,22 +107,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTranscription", "createTranscriptionStream")
         var events = try await client.audio.createTranscriptionStream(
-                    options: AudioMethods.CreateTranscriptionStreamOptions(
-                        file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                        model: "gpt-4o-transcribe",
-                        language: "language",
-                        languages: ["languages"],
-                        keywords: ["keywords"],
-                        prompt: "prompt",
-                        responseFormat: example.argument("responseFormat"),
-                        temperature: 0,
-                        include: example.argument("include"),
-                        timestampGranularities: example.argument("timestampGranularities"),
-                        chunkingStrategy: example.argument("chunkingStrategy"),
-                        knownSpeakerNames: ["Example Name"],
-                        knownSpeakerReferences: ["known_speaker_references"]
-                    )
-                ).makeAsyncIterator()
+            options: AudioMethods.CreateTranscriptionStreamOptions(
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                model: "gpt-4o-transcribe",
+                language: "language",
+                languages: ["languages"],
+                keywords: ["keywords"],
+                prompt: "prompt",
+                responseFormat: example.argument("responseFormat"),
+                temperature: 0,
+                include: example.argument("include"),
+                timestampGranularities: example.argument("timestampGranularities"),
+                chunkingStrategy: example.argument("chunkingStrategy"),
+                knownSpeakerNames: ["Example Name"],
+                knownSpeakerReferences: ["known_speaker_references"]
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -132,12 +132,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTranslation")
         let actual = try await client.audio.createTranslation(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    model: "whisper-1",
-                    prompt: "prompt",
-                    responseFormat: example.argument("responseFormat"),
-                    temperature: 0
-                )
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            model: "whisper-1",
+            prompt: "prompt",
+            responseFormat: example.argument("responseFormat"),
+            temperature: 0
+        )
         try example.expect(actual)
     }
 
@@ -145,13 +145,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createTranslation", "400")
         await example.expectError(400) {
-        try await client.audio.createTranslation(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    model: "whisper-1",
-                    prompt: "prompt",
-                    responseFormat: example.argument("responseFormat"),
-                    temperature: 0
-                )
+            try await client.audio.createTranslation(
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                model: "whisper-1",
+                prompt: "prompt",
+                responseFormat: example.argument("responseFormat"),
+                temperature: 0
+            )
         }
     }
 
@@ -159,8 +159,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVoice")
         let actual = try await client.audio.createVoice(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -168,9 +168,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVoice", "400")
         await example.expectError(400) {
-        try await client.audio.createVoice(
-                    body: example.argument("body")
-                )
+            try await client.audio.createVoice(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -178,10 +178,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVoiceConsent")
         let actual = try await client.audio.createVoiceConsent(
-                    name: "Example Name",
-                    recording: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    language: "language"
-                )
+            name: "Example Name",
+            recording: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            language: "language"
+        )
         try example.expect(actual)
     }
 
@@ -189,11 +189,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVoiceConsent", "400")
         await example.expectError(400) {
-        try await client.audio.createVoiceConsent(
-                    name: "Example Name",
-                    recording: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    language: "language"
-                )
+            try await client.audio.createVoiceConsent(
+                name: "Example Name",
+                recording: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                language: "language"
+            )
         }
     }
 
@@ -201,8 +201,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteVoiceConsent")
         let actual = try await client.audio.deleteVoiceConsent(
-                    consentId: "consent-1"
-                )
+            consentId: "consent-1"
+        )
         try example.expect(actual)
     }
 
@@ -210,9 +210,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteVoiceConsent", "400")
         await example.expectError(400) {
-        try await client.audio.deleteVoiceConsent(
-                    consentId: "consent-1"
-                )
+            try await client.audio.deleteVoiceConsent(
+                consentId: "consent-1"
+            )
         }
     }
 
@@ -220,8 +220,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVoiceConsent")
         let actual = try await client.audio.getVoiceConsent(
-                    consentId: "consent-1"
-                )
+            consentId: "consent-1"
+        )
         try example.expect(actual)
     }
 
@@ -229,9 +229,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getVoiceConsent", "400")
         await example.expectError(400) {
-        try await client.audio.getVoiceConsent(
-                    consentId: "consent-1"
-                )
+            try await client.audio.getVoiceConsent(
+                consentId: "consent-1"
+            )
         }
     }
 
@@ -239,9 +239,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVoiceConsents")
         let actual = try await client.audio.listVoiceConsents(
-                    after: "after",
-                    limit: 20
-                )
+            after: "after",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -249,10 +249,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listVoiceConsents", "400")
         await example.expectError(400) {
-        try await client.audio.listVoiceConsents(
-                    after: "after",
-                    limit: 20
-                )
+            try await client.audio.listVoiceConsents(
+                after: "after",
+                limit: 20
+            )
         }
     }
 
@@ -260,9 +260,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateVoiceConsent")
         let actual = try await client.audio.updateVoiceConsent(
-                    consentId: "consent-1",
-                    name: "Example Name"
-                )
+            consentId: "consent-1",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -270,10 +270,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateVoiceConsent", "400")
         await example.expectError(400) {
-        try await client.audio.updateVoiceConsent(
-                    consentId: "consent-1",
-                    name: "Example Name"
-                )
+            try await client.audio.updateVoiceConsent(
+                consentId: "consent-1",
+                name: "Example Name"
+            )
         }
     }
 }

@@ -12,7 +12,6 @@ public indirect enum InlineCapabilitySourceParam {
 }
 
 extension InlineCapabilitySourceParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,8 +38,8 @@ extension InlineCapabilitySourceParam: Codable {
 extension InlineCapabilitySourceParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .inlineCapabilitySourceParamBase64(try InlineCapabilitySourceParamBase64(from: decoder))
-        default: return nil
+        case "base64": try .inlineCapabilitySourceParamBase64(InlineCapabilitySourceParamBase64(from: decoder))
+        default: nil
         }
     }
 }
@@ -68,19 +67,19 @@ public struct InlineCapabilitySourceParamBase64: Codable {
         self.type = type
         self.mediaType = mediaType
         self.data = data
-            try sdkValidateRawEnum("type", self.type, InlineCapabilitySourceParamBase64Type.allCases.map(\.rawValue))
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        try sdkValidateRawEnum("type", self.type, InlineCapabilitySourceParamBase64Type.allCases.map(\.rawValue))
+        try validateLength("data", self.data, min: 1, max: 70_254_592)
     }
 }
 
-extension InlineCapabilitySourceParamBase64 {
-    public init(from decoder: Decoder) throws {
+public extension InlineCapabilitySourceParamBase64 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, InlineCapabilitySourceParamBase64Type.allCases.map(\.rawValue))
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        type = try container.sdkDecodeRequired(.type)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, InlineCapabilitySourceParamBase64Type.allCases.map(\.rawValue))
+        try validateLength("data", data, min: 1, max: 70_254_592)
     }
 }
 

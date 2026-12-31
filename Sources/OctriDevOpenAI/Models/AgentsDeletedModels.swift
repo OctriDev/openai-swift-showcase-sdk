@@ -26,17 +26,17 @@ public struct DeletedSessionResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedSessionResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSessionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 
@@ -60,17 +60,17 @@ public struct DeletedEnvironmentTemplateResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedEnvironmentTemplateResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedEnvironmentTemplateResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 
@@ -94,17 +94,17 @@ public struct DeletedSessionArtifactResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedSessionArtifactResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSessionArtifactResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 
@@ -128,17 +128,17 @@ public struct DeletedAgentResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedAgentResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedAgentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 

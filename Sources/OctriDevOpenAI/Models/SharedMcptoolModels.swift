@@ -14,7 +14,6 @@ public indirect enum MCPToolCallError {
 }
 
 extension MCPToolCallError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension MCPToolCallError: Codable {
 extension MCPToolCallError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_protocol_error": return .mCpProtocolError(try MCPProtocolError(from: decoder))
-        case "mcp_tool_execution_error": return .mCpToolExecutionError(try MCPToolExecutionError(from: decoder))
-        case "http_error": return .hTtpError(try HTTPError(from: decoder))
-        default: return nil
+        case "mcp_protocol_error": try .mCpProtocolError(MCPProtocolError(from: decoder))
+        case "mcp_tool_execution_error": try .mCpToolExecutionError(MCPToolExecutionError(from: decoder))
+        case "http_error": try .hTtpError(HTTPError(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum MCPToolRequireApproval {
 }
 
 extension MCPToolRequireApproval: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(MCPToolRequireApprovalMCPToolApprovalFilter.self) {
@@ -148,28 +146,28 @@ public struct MCPToolCall: Codable {
         self.status = status
         self.approvalRequestId = approvalRequestId
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, MCPToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPToolCall {
-    public init(from decoder: Decoder) throws {
+public extension MCPToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
-            try sdkValidateRawEnum("type", self.type, MCPToolCallType.allCases.map(\.rawValue))
+        status = try container.sdkDecodeIfPresent(.status)
+        approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
+        try sdkValidateRawEnum("type", type, MCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension MCPToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -203,11 +201,11 @@ public struct MCPToolRequireApprovalMCPToolApprovalFilter: Codable {
     }
 }
 
-extension MCPToolRequireApprovalMCPToolApprovalFilter {
-    public init(from decoder: Decoder) throws {
+public extension MCPToolRequireApprovalMCPToolApprovalFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.always = try container.sdkDecodeIfPresent(.always)
-        self.never = try container.sdkDecodeIfPresent(.never)
+        always = try container.sdkDecodeIfPresent(.always)
+        never = try container.sdkDecodeIfPresent(.never)
     }
 }
 
@@ -297,7 +295,7 @@ public struct MCPTool: Codable {
         self.requireApproval = requireApproval
         self.deferLoading = deferLoading
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, MCPToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPToolType.allCases.map(\.rawValue))
         if let value = self.serverUrl {
             try sdkValidateUri("server_url", value)
         }
@@ -310,36 +308,36 @@ public struct MCPTool: Codable {
     }
 }
 
-extension MCPTool {
-    public init(from decoder: Decoder) throws {
+public extension MCPTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
-        self.connectorId = try container.sdkDecodeIfPresent(.connectorId)
-        self.tunnelId = try container.sdkDecodeIfPresent(.tunnelId)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
-        self.serverDescription = try container.sdkDecodeIfPresent(.serverDescription)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-            try sdkValidateRawEnum("type", self.type, MCPToolType.allCases.map(\.rawValue))
-        if let value = self.serverUrl {
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
+        connectorId = try container.sdkDecodeIfPresent(.connectorId)
+        tunnelId = try container.sdkDecodeIfPresent(.tunnelId)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
+        serverDescription = try container.sdkDecodeIfPresent(.serverDescription)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        try sdkValidateRawEnum("type", type, MCPToolType.allCases.map(\.rawValue))
+        if let value = serverUrl {
             try sdkValidateUri("server_url", value)
         }
-        if let value = self.tunnelId {
+        if let value = tunnelId {
             try sdkValidatePattern("tunnel_id", value, #"^tunnel_[a-z0-9]{32}$"#)
         }
-        if let value = self.allowedCallers {
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension MCPTool {
-    public func encode(to encoder: Encoder) throws {
+public extension MCPTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverLabel, forKey: .serverLabel)
@@ -372,16 +370,16 @@ public struct MCPToolExecutionError: Codable {
     public init(type: MCPToolExecutionErrorType, content: JSONValue) throws {
         self.type = type
         self.content = content
-            try sdkValidateRawEnum("type", self.type, MCPToolExecutionErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPToolExecutionError {
-    public init(from decoder: Decoder) throws {
+public extension MCPToolExecutionError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-            try sdkValidateRawEnum("type", self.type, MCPToolExecutionErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        try sdkValidateRawEnum("type", type, MCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -391,7 +389,6 @@ public indirect enum MCPToolAllowedTools {
 }
 
 extension MCPToolAllowedTools: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -437,11 +434,11 @@ public struct MCPToolFilter: Codable {
     }
 }
 
-extension MCPToolFilter {
-    public init(from decoder: Decoder) throws {
+public extension MCPToolFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolNames = try container.sdkDecodeIfPresent(.toolNames)
-        self.readOnly = try container.sdkDecodeIfPresent(.readOnly)
+        toolNames = try container.sdkDecodeIfPresent(.toolNames)
+        readOnly = try container.sdkDecodeIfPresent(.readOnly)
     }
 }
 

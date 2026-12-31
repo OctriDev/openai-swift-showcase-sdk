@@ -38,19 +38,19 @@ public struct ResponseErrorEvent: Codable {
         self.message = message
         self.param = param
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseErrorEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseErrorEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseErrorEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseErrorEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseErrorEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseErrorEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -90,14 +90,14 @@ public struct ResponseError: Codable {
     }
 }
 
-extension ResponseError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeIfPresent(.type)
+        param = try container.sdkDecodeIfPresent(.param)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }
 

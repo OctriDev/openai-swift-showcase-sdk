@@ -28,21 +28,21 @@ public struct CompactionTriggerItemParam: Codable {
         self.type = type
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CompactionTriggerItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CompactionTriggerItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension CompactionTriggerItemParam {
-    public init(from decoder: Decoder) throws {
+public extension CompactionTriggerItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, CompactionTriggerItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, CompactionTriggerItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension CompactionTriggerItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension CompactionTriggerItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(id, forKey: .id)
@@ -73,18 +73,18 @@ public struct CompactionBody: Codable {
         self.id = id
         self.encryptedContent = encryptedContent
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, CompactionBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CompactionBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension CompactionBody {
-    public init(from decoder: Decoder) throws {
+public extension CompactionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, CompactionBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, CompactionBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -120,24 +120,24 @@ public struct CompactionSummaryItemParam: Codable {
         self.encryptedContent = encryptedContent
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CompactionSummaryItemParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104857600)
+        try sdkValidateRawEnum("type", self.type, CompactionSummaryItemParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104_857_600)
     }
 }
 
-extension CompactionSummaryItemParam {
-    public init(from decoder: Decoder) throws {
+public extension CompactionSummaryItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, CompactionSummaryItemParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104857600)
+        type = try container.sdkDecodeRequired(.type)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, CompactionSummaryItemParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", encryptedContent, min: nil, max: 104_857_600)
     }
 }
 
-extension CompactionSummaryItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension CompactionSummaryItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(encryptedContent, forKey: .encryptedContent)

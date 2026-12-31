@@ -43,28 +43,28 @@ public struct ResumeSubagentCallItemResource: Codable {
         self.status = status
         self.senderAgentId = senderAgentId
         self.recipientAgentId = recipientAgentId
-            try sdkValidateRawEnum("type", self.type, ResumeSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, ResumeSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
     }
 }
 
-extension ResumeSubagentCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension ResumeSubagentCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
-            try sdkValidateRawEnum("type", self.type, ResumeSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
+        try sdkValidateRawEnum("type", type, ResumeSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", recipientAgentId, min: 0, max: nil)
     }
 }
 
@@ -83,16 +83,16 @@ public struct SummaryTextResource: Codable {
     public init(type: SummaryTextResourceType, text: String) throws {
         self.type = type
         self.text = text
-            try validateLength("text", self.text, min: 0, max: nil)
+        try validateLength("text", self.text, min: 0, max: nil)
     }
 }
 
-extension SummaryTextResource {
-    public init(from decoder: Decoder) throws {
+public extension SummaryTextResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try validateLength("text", self.text, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try validateLength("text", text, min: 0, max: nil)
     }
 }
 

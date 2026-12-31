@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves the current state of a managed agent session. See managing sessions.
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session.
-    public static func retrieveAgentSession(
+    static func retrieveAgentSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<SessionResource> = try await sdkRequest(
             "GET",
@@ -33,7 +33,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension AgentsMethods {
     ///   - metadata: Replaces all metadata. Omit to leave unchanged, or pass null or
     ///     {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and
     ///     values up to 512 characters.
-    public static func updateAgentSession(
+    static func updateAgentSession(
         config: ClientConfig,
         sessionId: String,
         spendControl: SessionSpendControlParam? = nil,
@@ -58,7 +58,7 @@ extension AgentsMethods {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
         let requestBody = UpdateAgentSessionRequestBody(spendControl: spendControl, agent: agent, metadata: metadata)
 
@@ -77,7 +77,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -95,9 +95,9 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.spendControl, forKey: SdkCodingKey("spend_control"))
-            try keyedContainer.encodeIfPresent(self.agent, forKey: SdkCodingKey("agent"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(spendControl, forKey: SdkCodingKey("spend_control"))
+            try keyedContainer.encodeIfPresent(agent, forKey: SdkCodingKey("agent"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

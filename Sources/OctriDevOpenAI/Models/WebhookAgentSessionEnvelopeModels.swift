@@ -27,12 +27,12 @@ public struct WebhookAgentSessionEnvelope: Codable {
     }
 }
 
-extension WebhookAgentSessionEnvelope {
-    public init(from decoder: Decoder) throws {
+public extension WebhookAgentSessionEnvelope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 

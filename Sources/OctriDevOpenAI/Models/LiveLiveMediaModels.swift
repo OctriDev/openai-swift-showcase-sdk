@@ -71,7 +71,7 @@ public struct LiveMediaSessionCreateParams: Codable {
         self.input = input
         self.client = client
         self.clear = clear
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
+        try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
         if let value = self.triggers {
             try validateItems("triggers", value, min: nil, max: 2)
         }
@@ -81,29 +81,29 @@ public struct LiveMediaSessionCreateParams: Codable {
     }
 }
 
-extension LiveMediaSessionCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension LiveMediaSessionCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.delegation = try container.sdkDecodeIfPresent(.delegation)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.client = try container.sdkDecodeIfPresent(.client)
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
-        if let value = self.triggers {
+        model = try container.sdkDecodeRequired(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        delegation = try container.sdkDecodeIfPresent(.delegation)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        store = try container.sdkDecodeIfPresent(.store)
+        input = try container.sdkDecodeIfPresent(.input)
+        client = try container.sdkDecodeIfPresent(.client)
+        try validateLength("model", sdkWireString(model), min: 1, max: nil)
+        if let value = triggers {
             try validateItems("triggers", value, min: nil, max: 2)
         }
-        if let value = self.input {
+        if let value = input {
             try validateItems("input", value, min: nil, max: 128)
         }
     }
 }
 
-extension LiveMediaSessionCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveMediaSessionCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encodeIfPresent(instructions, forKey: .instructions)
@@ -132,10 +132,10 @@ public struct LiveMediaSessionAudioParam: Codable {
     }
 }
 
-extension LiveMediaSessionAudioParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveMediaSessionAudioParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -168,11 +168,11 @@ public struct LiveMediaSessionForkParams: Codable {
     }
 }
 
-extension LiveMediaSessionForkParams {
-    public init(from decoder: Decoder) throws {
+public extension LiveMediaSessionForkParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.delegation = try container.sdkDecodeIfPresent(.delegation)
-        self.client = try container.sdkDecodeIfPresent(.client)
+        store = try container.sdkDecodeIfPresent(.store)
+        delegation = try container.sdkDecodeIfPresent(.delegation)
+        client = try container.sdkDecodeIfPresent(.client)
     }
 }

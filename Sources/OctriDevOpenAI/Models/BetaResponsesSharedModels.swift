@@ -14,7 +14,6 @@ public indirect enum BetaResponsesClientEvent {
 }
 
 extension BetaResponsesClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension BetaResponsesClientEvent: Codable {
 extension BetaResponsesClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "response.create": return .betaResponsesClientEventResponseCreate(
-            try BetaResponsesClientEventResponseCreate(from: decoder)
-        )
-        case "response.steer": return .betaResponseSteerEvent(try BetaResponseSteerEvent(from: decoder))
-        case "response.inject": return .betaResponseInjectEvent(try BetaResponseInjectEvent(from: decoder))
-        default: return nil
+        case "response.create": try .betaResponsesClientEventResponseCreate(
+                BetaResponsesClientEventResponseCreate(from: decoder)
+            )
+        case "response.steer": try .betaResponseSteerEvent(BetaResponseSteerEvent(from: decoder))
+        case "response.inject": try .betaResponseInjectEvent(BetaResponseInjectEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -201,18 +200,16 @@ public indirect enum BetaResponsesServerEvent {
 }
 
 extension BetaResponsesServerEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntaggedFromBetaResponsesServerEventBetaResponseAudioWsDelta(from: container) {
@@ -239,35 +236,47 @@ extension BetaResponsesServerEvent: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaResponsesServerEventBetaResponseAudioWsDelta(to: encoder) { return }
-        if try encodeBranchesFromBetaResponsesServerEventBetaResponseContentPartWsDone(to: encoder) { return }
-        if try encodeBranchesFromBetaResponsesServerEventBetaResponseInWsProgress(to: encoder) { return }
-        if try encodeBranchesFromBetaResponsesServerEventBetaResponseRefusalWsDone(to: encoder) { return }
-        if try encodeBranchesFromBetaResponsesServerEventBetaResponseMcpCallWsCompleted(to: encoder) { return }
-        if try encodeBranchesFromBetaResponseSteerPendingEvent(to: encoder) { return }
+        if try encodeBranchesFromBetaResponsesServerEventBetaResponseAudioWsDelta(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponsesServerEventBetaResponseContentPartWsDone(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponsesServerEventBetaResponseInWsProgress(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponsesServerEventBetaResponseRefusalWsDone(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponsesServerEventBetaResponseMcpCallWsCompleted(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponseSteerPendingEvent(to: encoder) {
+            return
+        }
     }
 }
 
 extension BetaResponsesServerEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "error": return .betaResponseWsError(try BetaResponseWsError(from: decoder))
-        case "response.steer.accepted": return .betaResponseSteerAcceptedEvent(
-            try BetaResponseSteerAcceptedEvent(from: decoder)
-        )
-        case "response.steer.pending": return .betaResponseSteerPendingEvent(
-            try BetaResponseSteerPendingEvent(from: decoder)
-        )
-        case "response.steer.failed": return .betaResponseSteerFailedEvent(
-            try BetaResponseSteerFailedEvent(from: decoder)
-        )
-        case "response.inject.created": return .betaResponseInjectCreatedEvent(
-            try BetaResponseInjectCreatedEvent(from: decoder)
-        )
-        case "response.inject.failed": return .betaResponseInjectFailedEvent(
-            try BetaResponseInjectFailedEvent(from: decoder)
-        )
-        default: return nil
+        case "error": try .betaResponseWsError(BetaResponseWsError(from: decoder))
+        case "response.steer.accepted": try .betaResponseSteerAcceptedEvent(
+                BetaResponseSteerAcceptedEvent(from: decoder)
+            )
+        case "response.steer.pending": try .betaResponseSteerPendingEvent(
+                BetaResponseSteerPendingEvent(from: decoder)
+            )
+        case "response.steer.failed": try .betaResponseSteerFailedEvent(
+                BetaResponseSteerFailedEvent(from: decoder)
+            )
+        case "response.inject.created": try .betaResponseInjectCreatedEvent(
+                BetaResponseInjectCreatedEvent(from: decoder)
+            )
+        case "response.inject.failed": try .betaResponseInjectFailedEvent(
+                BetaResponseInjectFailedEvent(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -279,62 +288,62 @@ extension BetaResponsesServerEvent {
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseAudioWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseAudioWsDelta(value)
+            return .betaResponsesServerEventBetaResponseAudioWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseAudioWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseAudioWsDone(value)
+            return .betaResponsesServerEventBetaResponseAudioWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseAudioTranscriptWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseAudioTranscriptWsDelta(value)
+            return .betaResponsesServerEventBetaResponseAudioTranscriptWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseAudioTranscriptWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseAudioTranscriptWsDone(value)
+            return .betaResponsesServerEventBetaResponseAudioTranscriptWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta(value)
+            return .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone(value)
+            return .betaResponsesServerEventBetaResponseCodeInterpreterCallCodeWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseCodeInterpreterCallWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseCodeInterpreterCallInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(value)
+            return .betaResponsesServerEventBetaResponseCodeInterpreterCallWsInterpreting(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseCompactionWsCompacting.self
         ) {
-            return             .betaResponsesServerEventBetaResponseCompactionWsCompacting(value)
+            return .betaResponsesServerEventBetaResponseCompactionWsCompacting(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseContentPartWsAdded.self
         ) {
-            return             .betaResponsesServerEventBetaResponseContentPartWsAdded(value)
+            return .betaResponsesServerEventBetaResponseContentPartWsAdded(value)
         }
         return nil
     }
@@ -347,62 +356,62 @@ extension BetaResponsesServerEvent {
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseContentPartWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseContentPartWsDone(value)
+            return .betaResponsesServerEventBetaResponseContentPartWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWsCreated.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWsCreated(value)
+            return .betaResponsesServerEventBetaResponseWsCreated(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseFileSearchCallWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseFileSearchCallWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseFileSearchCallWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseFileSearchCallInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseFileSearchCallInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseFileSearchCallInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseFileSearchCallWsSearching.self
         ) {
-            return             .betaResponsesServerEventBetaResponseFileSearchCallWsSearching(value)
+            return .betaResponsesServerEventBetaResponseFileSearchCallWsSearching(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta(value)
+            return .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone(value)
+            return .betaResponsesServerEventBetaResponseFunctionCallArgumentsWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseShellCallCommandWsAdded.self
         ) {
-            return             .betaResponsesServerEventBetaResponseShellCallCommandWsAdded(value)
+            return .betaResponsesServerEventBetaResponseShellCallCommandWsAdded(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseShellCallCommandWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseShellCallCommandWsDelta(value)
+            return .betaResponsesServerEventBetaResponseShellCallCommandWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseShellCallCommandWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseShellCallCommandWsDone(value)
+            return .betaResponsesServerEventBetaResponseShellCallCommandWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseShellCallOutputContentWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseShellCallOutputContentWsDelta(value)
+            return .betaResponsesServerEventBetaResponseShellCallOutputContentWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseShellCallOutputContentWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseShellCallOutputContentWsDone(value)
+            return .betaResponsesServerEventBetaResponseShellCallOutputContentWsDone(value)
         }
         return nil
     }
@@ -415,62 +424,62 @@ extension BetaResponsesServerEvent {
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWsFailed.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWsFailed(value)
+            return .betaResponsesServerEventBetaResponseWsFailed(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWsIncomplete.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWsIncomplete(value)
+            return .betaResponsesServerEventBetaResponseWsIncomplete(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseOutputItemWsAdded.self
         ) {
-            return             .betaResponsesServerEventBetaResponseOutputItemWsAdded(value)
+            return .betaResponsesServerEventBetaResponseOutputItemWsAdded(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseOutputItemWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseOutputItemWsDone(value)
+            return .betaResponsesServerEventBetaResponseOutputItemWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded(value)
+            return .betaResponsesServerEventBetaResponseReasoningSummaryPartWsAdded(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningSummaryPartWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningSummaryPartWsDone(value)
+            return .betaResponsesServerEventBetaResponseReasoningSummaryPartWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta(value)
+            return .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningSummaryTextWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDone(value)
+            return .betaResponsesServerEventBetaResponseReasoningSummaryTextWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningTextWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningTextWsDelta(value)
+            return .betaResponsesServerEventBetaResponseReasoningTextWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseReasoningTextWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseReasoningTextWsDone(value)
+            return .betaResponsesServerEventBetaResponseReasoningTextWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseRefusalWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseRefusalWsDelta(value)
+            return .betaResponsesServerEventBetaResponseRefusalWsDelta(value)
         }
         return nil
     }
@@ -483,62 +492,62 @@ extension BetaResponsesServerEvent {
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseRefusalWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseRefusalWsDone(value)
+            return .betaResponsesServerEventBetaResponseRefusalWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseTextWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseTextWsDelta(value)
+            return .betaResponsesServerEventBetaResponseTextWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseTextWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseTextWsDone(value)
+            return .betaResponsesServerEventBetaResponseTextWsDone(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWebSearchCallWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWebSearchCallWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseWebSearchCallWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWebSearchCallInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWebSearchCallInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseWebSearchCallInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseWebSearchCallWsSearching.self
         ) {
-            return             .betaResponsesServerEventBetaResponseWebSearchCallWsSearching(value)
+            return .betaResponsesServerEventBetaResponseWebSearchCallWsSearching(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseImageGenCallWsCompleted.self
         ) {
-            return             .betaResponsesServerEventBetaResponseImageGenCallWsCompleted(value)
+            return .betaResponsesServerEventBetaResponseImageGenCallWsCompleted(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseImageGenCallWsGenerating.self
         ) {
-            return             .betaResponsesServerEventBetaResponseImageGenCallWsGenerating(value)
+            return .betaResponsesServerEventBetaResponseImageGenCallWsGenerating(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseImageGenCallInWsProgress.self
         ) {
-            return             .betaResponsesServerEventBetaResponseImageGenCallInWsProgress(value)
+            return .betaResponsesServerEventBetaResponseImageGenCallInWsProgress(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseImageGenCallPartialWsImage.self
         ) {
-            return             .betaResponsesServerEventBetaResponseImageGenCallPartialWsImage(value)
+            return .betaResponsesServerEventBetaResponseImageGenCallPartialWsImage(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta(value)
+            return .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDelta(value)
         }
         if let value = try? container.decode(
             BetaResponsesServerEventBetaResponseMcpCallArgumentsWsDone.self
         ) {
-            return             .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDone(value)
+            return .betaResponsesServerEventBetaResponseMcpCallArgumentsWsDone(value)
         }
         return nil
     }

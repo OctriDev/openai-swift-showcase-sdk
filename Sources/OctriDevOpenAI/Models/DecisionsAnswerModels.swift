@@ -15,7 +15,6 @@ public indirect enum AnswerResource {
 }
 
 extension AnswerResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,11 +44,11 @@ extension AnswerResource: Codable {
 extension AnswerResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "predicate": return .answerResourcePredicate(try AnswerResourcePredicate(from: decoder))
-        case "choice": return .answerResourceChoice(try AnswerResourceChoice(from: decoder))
-        case "score": return .answerResourceScore(try AnswerResourceScore(from: decoder))
-        case "refusal": return .answerResourceRefusal(try AnswerResourceRefusal(from: decoder))
-        default: return nil
+        case "predicate": try .answerResourcePredicate(AnswerResourcePredicate(from: decoder))
+        case "choice": try .answerResourceChoice(AnswerResourceChoice(from: decoder))
+        case "score": try .answerResourceScore(AnswerResourceScore(from: decoder))
+        case "refusal": try .answerResourceRefusal(AnswerResourceRefusal(from: decoder))
+        default: nil
         }
     }
 }
@@ -87,27 +86,27 @@ public struct AnswerResourceChoice: Codable {
         self.choice = choice
         self.probabilities = probabilities
         self.confidence = confidence
-            try sdkValidateRawEnum("type", self.type, AnswerResourceChoiceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AnswerResourceChoiceType.allCases.map(\.rawValue))
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
+        try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
     }
 }
 
-extension AnswerResourceChoice {
-    public init(from decoder: Decoder) throws {
+public extension AnswerResourceChoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.choice = try container.sdkDecodeRequired(.choice)
-        self.probabilities = try container.sdkDecodeRequired(.probabilities)
-        self.confidence = try container.sdkDecodeRequired(.confidence)
-            try sdkValidateRawEnum("type", self.type, AnswerResourceChoiceType.allCases.map(\.rawValue))
-        if let value = self.name {
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        choice = try container.sdkDecodeRequired(.choice)
+        probabilities = try container.sdkDecodeRequired(.probabilities)
+        confidence = try container.sdkDecodeRequired(.confidence)
+        try sdkValidateRawEnum("type", type, AnswerResourceChoiceType.allCases.map(\.rawValue))
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
+        try validateItems("probabilities", probabilities, min: 0, max: 2000)
     }
 }
 
@@ -144,27 +143,27 @@ public struct AnswerResourceScore: Codable {
         self.score = score
         self.probabilities = probabilities
         self.confidence = confidence
-            try sdkValidateRawEnum("type", self.type, AnswerResourceScoreType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AnswerResourceScoreType.allCases.map(\.rawValue))
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
+        try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
     }
 }
 
-extension AnswerResourceScore {
-    public init(from decoder: Decoder) throws {
+public extension AnswerResourceScore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.score = try container.sdkDecodeRequired(.score)
-        self.probabilities = try container.sdkDecodeRequired(.probabilities)
-        self.confidence = try container.sdkDecodeRequired(.confidence)
-            try sdkValidateRawEnum("type", self.type, AnswerResourceScoreType.allCases.map(\.rawValue))
-        if let value = self.name {
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        score = try container.sdkDecodeRequired(.score)
+        probabilities = try container.sdkDecodeRequired(.probabilities)
+        confidence = try container.sdkDecodeRequired(.confidence)
+        try sdkValidateRawEnum("type", type, AnswerResourceScoreType.allCases.map(\.rawValue))
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("probabilities", self.probabilities, min: 0, max: 2000)
+        try validateItems("probabilities", probabilities, min: 0, max: 2000)
     }
 }
 
@@ -187,21 +186,21 @@ public struct AnswerResourcePredicate: Codable {
         self.type = type
         self.name = name
         self.probability = probability
-            try sdkValidateRawEnum("type", self.type, AnswerResourcePredicateType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AnswerResourcePredicateType.allCases.map(\.rawValue))
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }
 }
 
-extension AnswerResourcePredicate {
-    public init(from decoder: Decoder) throws {
+public extension AnswerResourcePredicate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.probability = try container.sdkDecodeRequired(.probability)
-            try sdkValidateRawEnum("type", self.type, AnswerResourcePredicateType.allCases.map(\.rawValue))
-        if let value = self.name {
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        probability = try container.sdkDecodeRequired(.probability)
+        try sdkValidateRawEnum("type", type, AnswerResourcePredicateType.allCases.map(\.rawValue))
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }
@@ -222,20 +221,20 @@ public struct AnswerResourceRefusal: Codable {
     public init(type: AnswerResourceRefusalType, name: String?) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, AnswerResourceRefusalType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AnswerResourceRefusalType.allCases.map(\.rawValue))
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }
 }
 
-extension AnswerResourceRefusal {
-    public init(from decoder: Decoder) throws {
+public extension AnswerResourceRefusal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, AnswerResourceRefusalType.allCases.map(\.rawValue))
-        if let value = self.name {
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, AnswerResourceRefusalType.allCases.map(\.rawValue))
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }

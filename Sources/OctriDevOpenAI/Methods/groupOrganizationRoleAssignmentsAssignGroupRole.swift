@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GroupOrganizationRoleAssignmentsMethods {
+public extension GroupOrganizationRoleAssignmentsMethods {
     /// Assigns an organization role to a group within the organization.
     ///
     /// - Parameters:
     ///   - groupId: The ID of the group that should receive the organization role.
     ///   - roleId: Identifier of the role to assign.
-    public static func assignGroupRole(
+    static func assignGroupRole(
         config: ClientConfig,
         groupId: String,
         roleId: String,
@@ -33,7 +33,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to inspect.
     ///   - roleId: The ID of the organization role to retrieve for the group.
-    public static func retrieveGroupRole(
+    static func retrieveGroupRole(
         config: ClientConfig,
         groupId: String,
         roleId: String,
@@ -56,7 +56,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "/organization/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -66,7 +66,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -77,7 +77,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
     /// - Parameters:
     ///   - groupId: The ID of the group to modify.
     ///   - roleId: The ID of the organization role to remove from the group.
-    public static func unassignGroupRole(
+    static func unassignGroupRole(
         config: ClientConfig,
         groupId: String,
         roleId: String,
@@ -89,7 +89,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "/organization/groups/",
                 sdkPathParameter("group_id", groupId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -99,7 +99,7 @@ extension GroupOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -111,6 +111,6 @@ struct AssignGroupRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
     }
 }

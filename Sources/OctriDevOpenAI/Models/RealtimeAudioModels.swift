@@ -41,14 +41,14 @@ public struct AudioTranscriptionResponse: Codable {
     }
 }
 
-extension AudioTranscriptionResponse {
-    public init(from decoder: Decoder) throws {
+public extension AudioTranscriptionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        if let value = self.languages {
+        model = try container.sdkDecodeIfPresent(.model)
+        language = try container.sdkDecodeIfPresent(.language)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        if let value = languages {
             try validateItems("languages", value, min: 1, max: nil)
         }
     }
@@ -109,16 +109,16 @@ public struct AudioTranscription: Codable {
     }
 }
 
-extension AudioTranscription {
-    public init(from decoder: Decoder) throws {
+public extension AudioTranscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.keywords = try container.sdkDecodeIfPresent(.keywords)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.delay = try container.sdkDecodeIfPresent(.delay)
-        if let value = self.languages {
+        model = try container.sdkDecodeIfPresent(.model)
+        language = try container.sdkDecodeIfPresent(.language)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        keywords = try container.sdkDecodeIfPresent(.keywords)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        delay = try container.sdkDecodeIfPresent(.delay)
+        if let value = languages {
             try validateItems("languages", value, min: 1, max: nil)
         }
     }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Creates a voice consent recording by uploading its audio file with a label and language tag. Provide `name`,
     /// `recording`, and `language`, and send the recording as multipart form data in a supported audio format. The
     /// response includes the new recording's identifier and creation timestamp.
@@ -21,7 +21,7 @@ extension AudioMethods {
     ///     `audio/aac`, `audio/flac`, `audio/webm`, `audio/mp4`.
     ///   - language: The BCP 47 language tag for the consent phrase (for example,
     ///     `en-US`).
-    public static func createVoiceConsent(
+    static func createVoiceConsent(
         config: ClientConfig,
         name: String,
         recording: SdkUploadFile,

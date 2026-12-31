@@ -25,17 +25,17 @@ public struct DeletedVaultCredentialResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedVaultCredentialResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedVaultCredentialResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 
@@ -59,17 +59,17 @@ public struct DeletedVaultResource: Codable, SdkResource {
         self.id = id
         self.object = object
         self.deleted = deleted
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
     }
 }
 
-extension DeletedVaultResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedVaultResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-            try validateLength("id", self.id, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        try validateLength("id", id, min: 0, max: nil)
     }
 }
 

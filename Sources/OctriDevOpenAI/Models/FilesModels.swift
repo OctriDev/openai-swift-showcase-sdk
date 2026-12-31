@@ -23,11 +23,11 @@ public struct CreateContainerFileBody: Codable {
     }
 }
 
-extension CreateContainerFileBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateContainerFileBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.file = try container.sdkDecodeIfPresent(.file)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        file = try container.sdkDecodeIfPresent(.file)
     }
 }
 
@@ -56,12 +56,12 @@ public struct CreateFileRequest: Codable {
     }
 }
 
-extension CreateFileRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateFileRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.purpose = try container.sdkDecodeRequired(.purpose)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        file = try container.sdkDecodeRequired(.file)
+        purpose = try container.sdkDecodeRequired(.purpose)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
     }
 }
 
@@ -112,16 +112,16 @@ public struct ContainerFileResource: Codable, SdkResource {
     }
 }
 
-extension ContainerFileResource {
-    public init(from decoder: Decoder) throws {
+public extension ContainerFileResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.source = try container.sdkDecodeRequired(.source)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        bytes = try container.sdkDecodeRequired(.bytes)
+        path = try container.sdkDecodeRequired(.path)
+        source = try container.sdkDecodeRequired(.source)
     }
 }
 
@@ -159,14 +159,14 @@ public struct ListFilesResponse: Codable, SdkResource {
     }
 }
 
-extension ListFilesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFilesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -193,12 +193,12 @@ public struct DeleteFileResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteFileResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteFileResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -239,14 +239,14 @@ public struct ContainerFileListResource: Codable, SdkResource {
     }
 }
 
-extension ContainerFileListResource {
-    public init(from decoder: Decoder) throws {
+public extension ContainerFileListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 

@@ -13,8 +13,9 @@ public class SpendAlertsNamespace {
         self.config = config
     }
 
-/// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size, `order`
-/// to choose the sort direction, and `after` or `before` to move through the results.
+    /// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size,
+    /// `order`
+    /// to choose the sort direction, and `after` or `before` to move through the results.
     ///
     /// Lists project spend alerts.
     public func list(
@@ -25,7 +26,7 @@ public class SpendAlertsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlertListResource {
-        return try await SpendAlertsMethods.listProjectSpendAlerts(
+        try await SpendAlertsMethods.listProjectSpendAlerts(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -36,8 +37,9 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size, `order`
-/// to choose the sort direction, and `after` or `before` to move through the results.
+    /// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size,
+    /// `order`
+    /// to choose the sort direction, and `after` or `before` to move through the results.
     ///
     /// Lists project spend alerts.
     public func listPaginated(
@@ -48,7 +50,7 @@ public class SpendAlertsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ProjectSpendAlert, Swift.Error> {
-        return SpendAlertsMethods.listProjectSpendAlertsPaginated(
+        SpendAlertsMethods.listProjectSpendAlertsPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -59,8 +61,9 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Creates a spend alert for a project to notify recipients when spending reaches a threshold. Provide the threshold in
-/// cents, the currency and evaluation interval, and email notification settings.
+    /// Creates a spend alert for a project to notify recipients when spending reaches a threshold. Provide the
+    /// threshold in
+    /// cents, the currency and evaluation interval, and email notification settings.
     ///
     /// Creates a project spend alert.
     public func create(
@@ -71,7 +74,7 @@ public class SpendAlertsNamespace {
         notificationChannel: SpendAlertNotificationChannel,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlert {
-        return try await SpendAlertsMethods.createProjectSpendAlert(
+        try await SpendAlertsMethods.createProjectSpendAlert(
             config: config,
             projectId: projectId,
             thresholdAmount: thresholdAmount,
@@ -82,8 +85,9 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Retrieves a spend alert configured for a project. Use the project and alert identifiers to inspect its threshold,
-/// currency, evaluation interval, and notification channel.
+    /// Retrieves a spend alert configured for a project. Use the project and alert identifiers to inspect its
+    /// threshold,
+    /// currency, evaluation interval, and notification channel.
     ///
     /// Retrieves a project spend alert.
     public func retrieve(
@@ -91,7 +95,7 @@ public class SpendAlertsNamespace {
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlert {
-        return try await SpendAlertsMethods.retrieveProjectSpendAlert(
+        try await SpendAlertsMethods.retrieveProjectSpendAlert(
             config: config,
             projectId: projectId,
             alertId: alertId,
@@ -99,8 +103,9 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval, and
-/// notification channel in the request body.
+    /// Updates a spend alert configured for a project. Provide the alert's threshold, currency, evaluation interval,
+    /// and
+    /// notification channel in the request body.
     ///
     /// Updates a project spend alert.
     public func update(
@@ -112,7 +117,7 @@ public class SpendAlertsNamespace {
         notificationChannel: SpendAlertNotificationChannel,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlert {
-        return try await SpendAlertsMethods.updateProjectSpendAlert(
+        try await SpendAlertsMethods.updateProjectSpendAlert(
             config: config,
             projectId: projectId,
             alertId: alertId,
@@ -124,8 +129,8 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Deletes a spend alert from a project. Use the project and alert identifiers to select the alert to remove, then
-/// check the deletion confirmation in the response.
+    /// Deletes a spend alert from a project. Use the project and alert identifiers to select the alert to remove, then
+    /// check the deletion confirmation in the response.
     ///
     /// Deletes a project spend alert.
     public func delete(
@@ -133,7 +138,7 @@ public class SpendAlertsNamespace {
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlertDeletedResource {
-        return try await SpendAlertsMethods.deleteProjectSpendAlert(
+        try await SpendAlertsMethods.deleteProjectSpendAlert(
             config: config,
             projectId: projectId,
             alertId: alertId,
@@ -141,9 +146,10 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
-/// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and a
-/// `has_more` flag for pagination.
+    /// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
+    /// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and
+    /// a
+    /// `has_more` flag for pagination.
     ///
     /// Lists organization spend alerts.
     public func listOrganization(
@@ -153,7 +159,7 @@ public class SpendAlertsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlertListResource {
-        return try await SpendAlertsMethods.listOrganizationSpendAlerts(
+        try await SpendAlertsMethods.listOrganizationSpendAlerts(
             config: config,
             limit: limit,
             order: order,
@@ -163,9 +169,10 @@ public class SpendAlertsNamespace {
         )
     }
 
-/// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
-/// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and a
-/// `has_more` flag for pagination.
+    /// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
+    /// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and
+    /// a
+    /// `has_more` flag for pagination.
     ///
     /// Lists organization spend alerts.
     public func listOrganizationPaginated(
@@ -175,7 +182,7 @@ public class SpendAlertsNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OrganizationSpendAlert, Swift.Error> {
-        return SpendAlertsMethods.listOrganizationSpendAlertsPaginated(
+        SpendAlertsMethods.listOrganizationSpendAlertsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -186,19 +193,20 @@ public class SpendAlertsNamespace {
     }
 }
 
-extension SpendAlertsNamespace {
-/// Creates a spend alert at the organization level. Set `threshold_amount` in cents and configure the monthly
-/// evaluation interval and email notification recipients. The response includes the created alert and its identifier.
+public extension SpendAlertsNamespace {
+    /// Creates a spend alert at the organization level. Set `threshold_amount` in cents and configure the monthly
+    /// evaluation interval and email notification recipients. The response includes the created alert and its
+    /// identifier.
     ///
     /// Creates an organization spend alert.
-    public func createOrganization(
+    func createOrganization(
         thresholdAmount: Int,
         currency: CreateSpendAlertBodyCurrency,
         interval: CreateSpendAlertBodyInterval,
         notificationChannel: SpendAlertNotificationChannel,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlert {
-        return try await SpendAlertsMethods.createOrganizationSpendAlert(
+        try await SpendAlertsMethods.createOrganizationSpendAlert(
             config: config,
             thresholdAmount: thresholdAmount,
             currency: currency,
@@ -208,26 +216,28 @@ extension SpendAlertsNamespace {
         )
     }
 
-/// Retrieves a spend alert configured at the organization level. Use `alert_id` to identify the alert whose threshold
-/// and notification settings you want to view.
+    /// Retrieves a spend alert configured at the organization level. Use `alert_id` to identify the alert whose
+    /// threshold
+    /// and notification settings you want to view.
     ///
     /// Retrieves an organization spend alert.
-    public func retrieveOrganization(
+    func retrieveOrganization(
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlert {
-        return try await SpendAlertsMethods.retrieveOrganizationSpendAlert(
+        try await SpendAlertsMethods.retrieveOrganizationSpendAlert(
             config: config,
             alertId: alertId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates a spend alert configured at the organization level. Provide the threshold, currency, evaluation interval,
-/// and email notification settings for the alert. The response contains the updated alert configuration.
+    /// Updates a spend alert configured at the organization level. Provide the threshold, currency, evaluation
+    /// interval,
+    /// and email notification settings for the alert. The response contains the updated alert configuration.
     ///
     /// Updates an organization spend alert.
-    public func updateOrganization(
+    func updateOrganization(
         alertId: String,
         thresholdAmount: Int,
         currency: CreateSpendAlertBodyCurrency,
@@ -235,7 +245,7 @@ extension SpendAlertsNamespace {
         notificationChannel: SpendAlertNotificationChannel,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlert {
-        return try await SpendAlertsMethods.updateOrganizationSpendAlert(
+        try await SpendAlertsMethods.updateOrganizationSpendAlert(
             config: config,
             alertId: alertId,
             thresholdAmount: thresholdAmount,
@@ -246,15 +256,15 @@ extension SpendAlertsNamespace {
         )
     }
 
-/// Deletes a spend alert configured at the organization level. Use `alert_id` to identify the alert to remove; the
-/// response confirms whether it was deleted.
+    /// Deletes a spend alert configured at the organization level. Use `alert_id` to identify the alert to remove; the
+    /// response confirms whether it was deleted.
     ///
     /// Deletes an organization spend alert.
-    public func deleteOrganization(
+    func deleteOrganization(
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlertDeletedResource {
-        return try await SpendAlertsMethods.deleteOrganizationSpendAlert(
+        try await SpendAlertsMethods.deleteOrganizationSpendAlert(
             config: config,
             alertId: alertId,
             requestOptions: requestOptions

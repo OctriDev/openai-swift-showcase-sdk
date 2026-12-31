@@ -11,7 +11,6 @@ public indirect enum TranscriptionChunkingStrategy {
 }
 
 extension TranscriptionChunkingStrategy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -60,12 +59,12 @@ public struct DeletedConversation: Codable {
     }
 }
 
-extension DeletedConversation {
-    public init(from decoder: Decoder) throws {
+public extension DeletedConversation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -93,34 +92,34 @@ public struct FileCitationParam: Codable {
         self.index = index
         self.fileId = fileId
         self.filename = filename
-            try validateRange(
-                "index",
-                Double(self.index),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "index",
+            Double(self.index),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension FileCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension FileCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try validateRange(
-                "index",
-                Double(self.index),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        index = try container.sdkDecodeRequired(.index)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        filename = try container.sdkDecodeRequired(.filename)
+        try validateRange(
+            "index",
+            Double(index),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -146,12 +145,12 @@ public struct OutputAudio: Codable {
     }
 }
 
-extension OutputAudio {
-    public init(from decoder: Decoder) throws {
+public extension OutputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.transcript = try container.sdkDecodeRequired(.transcript)
+        type = try container.sdkDecodeRequired(.type)
+        data = try container.sdkDecodeRequired(.data)
+        transcript = try container.sdkDecodeRequired(.transcript)
     }
 }
 
@@ -173,11 +172,11 @@ public struct DragPoint: Codable {
     }
 }
 
-extension DragPoint {
-    public init(from decoder: Decoder) throws {
+public extension DragPoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.x = try container.sdkDecodeRequired(.x)
-        self.y = try container.sdkDecodeRequired(.y)
+        x = try container.sdkDecodeRequired(.x)
+        y = try container.sdkDecodeRequired(.y)
     }
 }
 
@@ -231,30 +230,30 @@ public struct FineTuneChatCompletionRequestAssistantMessage: Codable {
         self.audio = audio
         self.toolCalls = toolCalls
         self.functionCall = functionCall
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "role",
+            self.role,
+            ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FineTuneChatCompletionRequestAssistantMessage {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneChatCompletionRequestAssistantMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.functionCall = try container.sdkDecodeIfPresent(.functionCall)
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
-            )
+        role = try container.sdkDecodeRequired(.role)
+        weight = try container.sdkDecodeIfPresent(.weight)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        name = try container.sdkDecodeIfPresent(.name)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        functionCall = try container.sdkDecodeIfPresent(.functionCall)
+        try sdkValidateRawEnum(
+            "role",
+            role,
+            ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -280,12 +279,12 @@ public struct LogProbProperties: Codable {
     }
 }
 
-extension LogProbProperties {
-    public init(from decoder: Decoder) throws {
+public extension LogProbProperties {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeRequired(.bytes)
     }
 }
 
@@ -330,15 +329,15 @@ public struct ErrorPayload: Codable {
     }
 }
 
-extension ErrorPayload {
-    public init(from decoder: Decoder) throws {
+public extension ErrorPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.misalignment = try container.sdkDecodeIfPresent(.misalignment)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        misalignment = try container.sdkDecodeIfPresent(.misalignment)
     }
 }
 
@@ -369,55 +368,55 @@ public struct UrlCitationParam: Codable {
         self.endIndex = endIndex
         self.url = url
         self.title = title
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateUri("url", self.url)
+        try validateRange(
+            "start_index",
+            Double(self.startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(self.endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension UrlCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension UrlCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.title = try container.sdkDecodeRequired(.title)
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        try validateRange(
+            "start_index",
+            Double(startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -461,54 +460,54 @@ public struct ContainerFileCitationParam: Codable {
         self.containerId = containerId
         self.fileId = fileId
         self.filename = filename
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "start_index",
+            Double(self.startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(self.endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ContainerFileCitationParam {
-    public init(from decoder: Decoder) throws {
+public extension ContainerFileCitationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.containerId = try container.sdkDecodeRequired(.containerId)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.filename = try container.sdkDecodeRequired(.filename)
-            try validateRange(
-                "start_index",
-                Double(self.startIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "end_index",
-                Double(self.endIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        containerId = try container.sdkDecodeRequired(.containerId)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        filename = try container.sdkDecodeRequired(.filename)
+        try validateRange(
+            "start_index",
+            Double(startIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "end_index",
+            Double(endIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

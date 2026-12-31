@@ -13,7 +13,6 @@ public indirect enum ModerationInput {
 }
 
 extension ModerationInput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension ModerationInput: Codable {
 extension ModerationInput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_result": return .moderationResultBody(try ModerationResultBody(from: decoder))
-        case "error": return .moderationErrorBody(try ModerationErrorBody(from: decoder))
-        default: return nil
+        case "moderation_result": try .moderationResultBody(ModerationResultBody(from: decoder))
+        case "error": try .moderationErrorBody(ModerationErrorBody(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum ModerationOutput {
 }
 
 extension ModerationOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,9 +82,9 @@ extension ModerationOutput: Codable {
 extension ModerationOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_result": return .moderationResultBody(try ModerationResultBody(from: decoder))
-        case "error": return .moderationErrorBody(try ModerationErrorBody(from: decoder))
-        default: return nil
+        case "moderation_result": try .moderationResultBody(ModerationResultBody(from: decoder))
+        case "error": try .moderationErrorBody(ModerationErrorBody(from: decoder))
+        default: nil
         }
     }
 }
@@ -110,17 +108,17 @@ public struct ModerationErrorBody: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, ModerationErrorBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ModerationErrorBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension ModerationErrorBody {
-    public init(from decoder: Decoder) throws {
+public extension ModerationErrorBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, ModerationErrorBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, ModerationErrorBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -142,11 +140,11 @@ public struct Moderation: Codable {
     }
 }
 
-extension Moderation {
-    public init(from decoder: Decoder) throws {
+public extension Moderation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.output = try container.sdkDecodeRequired(.output)
+        input = try container.sdkDecodeRequired(.input)
+        output = try container.sdkDecodeRequired(.output)
     }
 }
 

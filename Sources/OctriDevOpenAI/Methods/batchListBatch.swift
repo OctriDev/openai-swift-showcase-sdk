@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BatchMethods {
+public extension BatchMethods {
     /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the
     /// number of results, from 1 to 100.
     ///
@@ -20,7 +20,7 @@ extension BatchMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - limit: A limit on the number of objects to be returned. Limit can range
     ///     between 1 and 100, and the default is 20.
-    public static func listBatch(
+    static func listBatch(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -37,7 +37,8 @@ extension BatchMethods {
             decoder: .json,
             operationId: "listBatch",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension BatchMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - limit: A limit on the number of objects to be returned. Limit can range
     ///     between 1 and 100, and the default is 20.
-    public static func listBatchPaginated(
+    static func listBatchPaginated(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -64,19 +65,19 @@ extension BatchMethods {
         ) { $0.items }
     }
 
-    public struct ListBatchPage {
+    struct ListBatchPage {
         public let data: ListBatchesResponse
         public let items: [Batch]
         public let hasMore: Bool
     }
 
-    public static func listBatchPages(
+    static func listBatchPages(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBatchPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listBatch(
@@ -86,11 +87,17 @@ extension BatchMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListBatchPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

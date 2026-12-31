@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgentSession")
         let actual = try await client.agents.createSession(
-                    options: AgentsMethods.CreateAgentSessionOptions(
-                        environment: example.argument("environment"),
-                        spendControl: example.argument("spendControl"),
-                        metadata: example.argument("metadata"),
-                        agent: example.argument("agent"),
-                        agentId: "agent-1",
-                        vaultIds: ["vault_ids"],
-                        input: example.argument("input"),
-                        stream: false
-                    )
-                )
+            options: AgentsMethods.CreateAgentSessionOptions(
+                environment: example.argument("environment"),
+                spendControl: example.argument("spendControl"),
+                metadata: example.argument("metadata"),
+                agent: example.argument("agent"),
+                agentId: "agent-1",
+                vaultIds: ["vault_ids"],
+                input: example.argument("input"),
+                stream: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAgentSession", "400")
         await example.expectError(400) {
-        try await client.agents.createSession(
-                    options: AgentsMethods.CreateAgentSessionOptions(
-                        environment: example.argument("environment"),
-                        spendControl: example.argument("spendControl"),
-                        metadata: example.argument("metadata"),
-                        agent: example.argument("agent"),
-                        agentId: "agent-1",
-                        vaultIds: ["vault_ids"],
-                        input: example.argument("input"),
-                        stream: false
-                    )
+            try await client.agents.createSession(
+                options: AgentsMethods.CreateAgentSessionOptions(
+                    environment: example.argument("environment"),
+                    spendControl: example.argument("spendControl"),
+                    metadata: example.argument("metadata"),
+                    agent: example.argument("agent"),
+                    agentId: "agent-1",
+                    vaultIds: ["vault_ids"],
+                    input: example.argument("input"),
+                    stream: false
                 )
+            )
         }
     }
 
@@ -47,14 +47,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgentSession", "createAgentSessionStream")
         var events = try await client.agents.createSessionStream(
-                    environment: example.argument("environment"),
-                    spendControl: example.argument("spendControl"),
-                    metadata: example.argument("metadata"),
-                    agent: example.argument("agent"),
-                    agentId: "agent-1",
-                    vaultIds: ["vault_ids"],
-                    input: example.argument("input")
-                ).makeAsyncIterator()
+            environment: example.argument("environment"),
+            spendControl: example.argument("spendControl"),
+            metadata: example.argument("metadata"),
+            agent: example.argument("agent"),
+            agentId: "agent-1",
+            vaultIds: ["vault_ids"],
+            input: example.argument("input")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

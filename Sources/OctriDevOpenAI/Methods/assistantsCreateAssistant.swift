@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
-    public struct CreateAssistantOptions: Codable {
+public extension AssistantsMethods {
+    struct CreateAssistantOptions: Codable {
         public var model: CreateAssistantRequestModel
         public var name: String?
         public var description: String?
@@ -85,7 +85,7 @@ extension AssistantsMethods {
     ///     wire field.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createAssistant(
+    static func createAssistant(
         config: ClientConfig,
         options: CreateAssistantOptions,
         requestOptions: RequestOptions? = nil
@@ -136,31 +136,31 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolResources, forKey: SdkCodingKey("tool_resources"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolResources, forKey: SdkCodingKey("tool_resources"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
         }
 
         init(options: CreateAssistantOptions) {
-            self.model = options.model
-            self.name = options.name
-            self.description = options.description
-            self.instructions = options.instructions
-            self.reasoningEffort = options.reasoningEffort
-            self.tools = options.tools
-            self.toolResources = options.toolResources
-            self.metadata = options.metadata
-            self.temperature = options.temperature
-            self.topP = options.topP
-            self.responseFormat = options.responseFormat
+            model = options.model
+            name = options.name
+            description = options.description
+            instructions = options.instructions
+            reasoningEffort = options.reasoningEffort
+            tools = options.tools
+            toolResources = options.toolResources
+            metadata = options.metadata
+            temperature = options.temperature
+            topP = options.topP
+            responseFormat = options.responseFormat
         }
     }
 }

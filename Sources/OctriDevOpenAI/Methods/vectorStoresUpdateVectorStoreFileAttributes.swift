@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Updates the attributes attached to a file in a vector store. Supply `attributes` to replace the file's attribute
     /// set, or use `null` to clear it.
     ///
@@ -21,7 +21,7 @@ extension VectorStoresMethods {
     ///     structured format, and querying for objects via API or the dashboard. Keys
     ///     are strings with a maximum length of 64 characters. Values are strings with
     ///     a maximum length of 512 characters, booleans, or numbers.
-    public static func updateVectorStoreFileAttributes(
+    static func updateVectorStoreFileAttributes(
         config: ClientConfig,
         vectorStoreId: String,
         fileId: String,
@@ -36,7 +36,7 @@ extension VectorStoresMethods {
                 "/vector_stores/",
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/files/",
-                sdkPathParameter("file_id", fileId)
+                sdkPathParameter("file_id", fileId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension VectorStoresMethods {
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension VectorStoresMethods {
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store.
     ///   - fileId: The ID of the file within the vector store.
-    public static func retrieveVectorStoreFileContent(
+    static func retrieveVectorStoreFileContent(
         config: ClientConfig,
         vectorStoreId: String,
         fileId: String,
@@ -75,7 +75,7 @@ extension VectorStoresMethods {
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/files/",
                 sdkPathParameter("file_id", fileId),
-                "/content"
+                "/content",
             ].joined(),
             config: config,
             decoder: .json,
@@ -85,7 +85,7 @@ extension VectorStoresMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -97,6 +97,6 @@ struct UpdateVectorStoreFileAttributesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.attributes, forKey: SdkCodingKey("attributes"))
+        try keyedContainer.encode(attributes, forKey: SdkCodingKey("attributes"))
     }
 }

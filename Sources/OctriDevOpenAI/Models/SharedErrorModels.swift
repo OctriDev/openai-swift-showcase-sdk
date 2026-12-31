@@ -19,8 +19,8 @@ public struct ErrorResponse: Codable {
     }
 }
 
-extension ErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension ErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -40,8 +40,8 @@ public struct ErrorResponse2: Codable {
     }
 }
 
-extension ErrorResponse2 {
-    public init(from decoder: Decoder) throws {
+public extension ErrorResponse2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -70,26 +70,26 @@ public struct ErrorBodyResource: Codable {
         self.code = code
         self.message = message
         self.param = param
-            try validateLength("type", self.type, min: 0, max: nil)
-            try validateLength("code", self.code, min: 0, max: nil)
-            try validateLength("message", self.message, min: 0, max: nil)
+        try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("code", self.code, min: 0, max: nil)
+        try validateLength("message", self.message, min: 0, max: nil)
         if let value = self.param {
             try validateLength("param", value, min: 0, max: nil)
         }
     }
 }
 
-extension ErrorBodyResource {
-    public init(from decoder: Decoder) throws {
+public extension ErrorBodyResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-            try validateLength("type", self.type, min: 0, max: nil)
-            try validateLength("code", self.code, min: 0, max: nil)
-            try validateLength("message", self.message, min: 0, max: nil)
-        if let value = self.param {
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        try validateLength("type", type, min: 0, max: nil)
+        try validateLength("code", code, min: 0, max: nil)
+        try validateLength("message", message, min: 0, max: nil)
+        if let value = param {
             try validateLength("param", value, min: 0, max: nil)
         }
     }

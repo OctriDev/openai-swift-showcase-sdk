@@ -11,7 +11,6 @@ public indirect enum ConversationParam {
 }
 
 extension ConversationParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -53,9 +52,9 @@ public struct ConversationParam2: Codable {
     }
 }
 
-extension ConversationParam2 {
-    public init(from decoder: Decoder) throws {
+public extension ConversationParam2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

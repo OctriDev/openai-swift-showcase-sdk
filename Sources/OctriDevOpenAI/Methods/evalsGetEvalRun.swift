@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EvalsMethods {
+public extension EvalsMethods {
     /// Retrieves a specific run for an evaluation. Use this endpoint to inspect the run's status, results, report URL,
     /// and usage details after creating or canceling a run.
     ///
@@ -16,7 +16,7 @@ extension EvalsMethods {
     /// - Parameters:
     ///   - evalId: The ID of the evaluation to retrieve runs for.
     ///   - runId: The ID of the run to retrieve.
-    public static func getEvalRun(
+    static func getEvalRun(
         config: ClientConfig,
         evalId: String,
         runId: String,
@@ -42,7 +42,7 @@ extension EvalsMethods {
     /// - Parameters:
     ///   - evalId: The ID of the evaluation to delete the run from.
     ///   - runId: The ID of the run to delete.
-    public static func deleteEvalRun(
+    static func deleteEvalRun(
         config: ClientConfig,
         evalId: String,
         runId: String,

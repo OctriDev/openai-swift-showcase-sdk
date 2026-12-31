@@ -44,20 +44,20 @@ public struct BetaResponseWsError: Codable {
         self.status = status
         self.sequenceNumber = sequenceNumber
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseWsErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseWsErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseWsError {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseWsError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         self.error = try container.sdkDecodeRequired(.error)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sequenceNumber = try container.sdkDecodeIfPresent(.sequenceNumber)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseWsErrorType.allCases.map(\.rawValue))
+        agent = try container.sdkDecodeIfPresent(.agent)
+        status = try container.sdkDecodeIfPresent(.status)
+        sequenceNumber = try container.sdkDecodeIfPresent(.sequenceNumber)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseWsErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -76,24 +76,24 @@ public struct BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutput: Co
     public init(type: BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType, callId: String) throws {
         self.type = type
         self.callId = callId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseSteerRequiredInputRequiredApplyPatchToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -143,22 +143,22 @@ public struct BetaResponseSteerPendingEvent: Codable {
         self.reason = reason
         self.requiredInput = requiredInput
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerPendingEventType.allCases.map(\.rawValue))
-            try validateItems("required_input", self.requiredInput, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaResponseSteerPendingEventType.allCases.map(\.rawValue))
+        try validateItems("required_input", self.requiredInput, min: 1, max: nil)
     }
 }
 
-extension BetaResponseSteerPendingEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerPendingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.steer = try container.sdkDecodeRequired(.steer)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.requiredInput = try container.sdkDecodeRequired(.requiredInput)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerPendingEventType.allCases.map(\.rawValue))
-            try validateItems("required_input", self.requiredInput, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        steer = try container.sdkDecodeRequired(.steer)
+        reason = try container.sdkDecodeRequired(.reason)
+        requiredInput = try container.sdkDecodeRequired(.requiredInput)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseSteerPendingEventType.allCases.map(\.rawValue))
+        try validateItems("required_input", requiredInput, min: 1, max: nil)
     }
 }
 
@@ -180,11 +180,11 @@ public struct BetaResponseSteerPendingEventSteer: Codable {
     }
 }
 
-extension BetaResponseSteerPendingEventSteer {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerPendingEventSteer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
+        id = try container.sdkDecodeRequired(.id)
+        previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
     }
 }
 
@@ -226,19 +226,19 @@ public struct BetaResponseSteerFailedEvent: Codable {
         self.steer = steer
         self.error = error
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerFailedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseSteerFailedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseSteerFailedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerFailedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.steer = try container.sdkDecodeRequired(.steer)
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        steer = try container.sdkDecodeRequired(.steer)
         self.error = try container.sdkDecodeRequired(.error)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerFailedEventType.allCases.map(\.rawValue))
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseSteerFailedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -265,25 +265,25 @@ public struct BetaResponseSteerRequiredInputRequiredToolSearchOutput: Codable {
         self.type = type
         self.callId = callId
         self.execution = execution
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredToolSearchOutputType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseSteerRequiredInputRequiredToolSearchOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseSteerRequiredInputRequiredToolSearchOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerRequiredInputRequiredToolSearchOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.execution = try container.sdkDecodeRequired(.execution)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredToolSearchOutputType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        execution = try container.sdkDecodeRequired(.execution)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseSteerRequiredInputRequiredToolSearchOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -303,24 +303,24 @@ public struct BetaResponseSteerRequiredInputRequiredComputerToolCallOutput: Coda
     public init(type: BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType, callId: String) throws {
         self.type = type
         self.callId = callId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseSteerRequiredInputRequiredComputerToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerRequiredInputRequiredComputerToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseSteerRequiredInputRequiredComputerToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -350,12 +350,12 @@ public struct BetaResponseSteerFailedEventError: Codable {
     }
 }
 
-extension BetaResponseSteerFailedEventError {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerFailedEventError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -392,18 +392,18 @@ public struct BetaResponseSteerAcceptedEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.steer = steer
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerAcceptedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseSteerAcceptedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseSteerAcceptedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerAcceptedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.steer = try container.sdkDecodeRequired(.steer)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, BetaResponseSteerAcceptedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        steer = try container.sdkDecodeRequired(.steer)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, BetaResponseSteerAcceptedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -423,24 +423,24 @@ public struct BetaResponseSteerRequiredInputRequiredShellToolCallOutput: Codable
     public init(type: BetaResponseSteerRequiredInputRequiredShellToolCallOutputType, callId: String) throws {
         self.type = type
         self.callId = callId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseSteerRequiredInputRequiredShellToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseSteerRequiredInputRequiredShellToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseSteerRequiredInputRequiredShellToolCallOutputType.allCases.map(\.rawValue)
+        )
     }
 }
 

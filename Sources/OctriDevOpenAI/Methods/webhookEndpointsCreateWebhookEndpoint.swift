@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhookEndpointsMethods {
+public extension WebhookEndpointsMethods {
     /// Creates a webhook endpoint for the authenticated project.
     ///
     /// - Parameters:
     ///   - name: A human-readable name for the webhook endpoint.
     ///   - url: The HTTPS URL that receives webhook deliveries.
     ///   - eventTypes: The event types that trigger deliveries to this endpoint.
-    public static func createWebhookEndpoint(
+    static func createWebhookEndpoint(
         config: ClientConfig,
         name: String,
         url: String,
@@ -47,7 +47,7 @@ extension WebhookEndpointsMethods {
     ///
     /// - Parameters:
     ///   - webhookEndpointId: The ID of the webhook endpoint to retrieve.
-    public static func retrieveWebhookEndpoint(
+    static func retrieveWebhookEndpoint(
         config: ClientConfig,
         webhookEndpointId: String,
         requestOptions: RequestOptions? = nil
@@ -72,8 +72,8 @@ struct CreateWebhookEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encode(self.eventTypes, forKey: SdkCodingKey("event_types"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encode(eventTypes, forKey: SdkCodingKey("event_types"))
     }
 }

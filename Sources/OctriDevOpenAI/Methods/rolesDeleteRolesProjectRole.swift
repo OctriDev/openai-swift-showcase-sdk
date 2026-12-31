@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project role to remove. A
     /// 200 response confirms deletion and identifies the deleted role.
     ///
@@ -16,7 +16,7 @@ extension RolesMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - roleId: The ID of the role to delete.
-    public static func deleteRolesProjectRole(
+    static func deleteRolesProjectRole(
         config: ClientConfig,
         projectId: String,
         roleId: String,
@@ -28,7 +28,7 @@ extension RolesMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

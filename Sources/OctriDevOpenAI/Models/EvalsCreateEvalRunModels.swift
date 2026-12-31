@@ -14,7 +14,6 @@ public indirect enum CreateEvalRunRequestDataSource {
 }
 
 extension CreateEvalRunRequestDataSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension CreateEvalRunRequestDataSource: Codable {
 extension CreateEvalRunRequestDataSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "jsonl": return .createEvalJsonlRunDataSource(try CreateEvalJsonlRunDataSource(from: decoder))
-        case "completions": return .createEvalCompletionsRunDataSource(
-            try CreateEvalCompletionsRunDataSource(from: decoder)
-        )
-        case "responses": return .createEvalResponsesRunDataSource(try CreateEvalResponsesRunDataSource(from: decoder))
-        default: return nil
+        case "jsonl": try .createEvalJsonlRunDataSource(CreateEvalJsonlRunDataSource(from: decoder))
+        case "completions": try .createEvalCompletionsRunDataSource(
+                CreateEvalCompletionsRunDataSource(from: decoder)
+            )
+        case "responses": try .createEvalResponsesRunDataSource(CreateEvalResponsesRunDataSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -91,17 +90,17 @@ public struct CreateEvalRunRequest: Codable {
     }
 }
 
-extension CreateEvalRunRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalRunRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataSource = try container.sdkDecodeRequired(.dataSource)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        dataSource = try container.sdkDecodeRequired(.dataSource)
+        name = try container.sdkDecodeIfPresent(.name)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension CreateEvalRunRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEvalRunRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(dataSource, forKey: .dataSource)
         try container.encodeIfPresent(name, forKey: .name)

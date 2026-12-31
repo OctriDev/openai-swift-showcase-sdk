@@ -16,15 +16,15 @@ public struct LiveToolSearchToolInputParam: Codable {
 
     public init(type: LiveToolSearchToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveToolSearchToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveToolSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveToolSearchToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveToolSearchToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveToolSearchToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveToolSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 

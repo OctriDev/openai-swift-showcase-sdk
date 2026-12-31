@@ -16,15 +16,15 @@ public struct BetaDirectToolCallCaller: Codable {
 
     public init(type: BetaDirectToolCallCallerType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDirectToolCallCaller {
-    public init(from decoder: Decoder) throws {
+public extension BetaDirectToolCallCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDirectToolCallCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -39,15 +39,15 @@ public struct BetaDirectToolCallCallerParam: Codable {
 
     public init(type: BetaDirectToolCallCallerParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDirectToolCallCallerParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaDirectToolCallCallerParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDirectToolCallCallerParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDirectToolCallCallerParamType.allCases.map(\.rawValue))
     }
 }
 

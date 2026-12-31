@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveAgentSessionSubagentTurn")
         let actual = try await client.agents.retrieveSessionSubagentTurn(
-                    sessionId: "session-1",
-                    subagentId: "subagent-1",
-                    turnId: "turn-1"
-                )
+            sessionId: "session-1",
+            subagentId: "subagent-1",
+            turnId: "turn-1"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveAgentSessionSubagentTurn", "400")
         await example.expectError(400) {
-        try await client.agents.retrieveSessionSubagentTurn(
-                    sessionId: "session-1",
-                    subagentId: "subagent-1",
-                    turnId: "turn-1"
-                )
+            try await client.agents.retrieveSessionSubagentTurn(
+                sessionId: "session-1",
+                subagentId: "subagent-1",
+                turnId: "turn-1"
+            )
         }
     }
 }

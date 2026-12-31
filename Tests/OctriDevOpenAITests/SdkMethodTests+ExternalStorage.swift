@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createExternalStorage")
         let actual = try await client.externalStorage.create(
-                    projectId: "proj_123",
-                    provider: example.argument("provider")
-                )
+            projectId: "proj_123",
+            provider: example.argument("provider")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createExternalStorage", "400")
         await example.expectError(400) {
-        try await client.externalStorage.create(
-                    projectId: "proj_123",
-                    provider: example.argument("provider")
-                )
+            try await client.externalStorage.create(
+                projectId: "proj_123",
+                provider: example.argument("provider")
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteExternalStorage")
         let actual = try await client.externalStorage.delete(
-                    externalStorageId: "extstorage_123"
-                )
+            externalStorageId: "extstorage_123"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteExternalStorage", "400")
         await example.expectError(400) {
-        try await client.externalStorage.delete(
-                    externalStorageId: "extstorage_123"
-                )
+            try await client.externalStorage.delete(
+                externalStorageId: "extstorage_123"
+            )
         }
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listExternalStorage")
         let actual = try await client.externalStorage.list(
-                    projectId: "project-1",
-                    after: "after",
-                    order: example.argument("order"),
-                    limit: 1
-                )
+            projectId: "project-1",
+            after: "after",
+            order: example.argument("order"),
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -62,12 +62,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listExternalStorage", "400")
         await example.expectError(400) {
-        try await client.externalStorage.list(
-                    projectId: "project-1",
-                    after: "after",
-                    order: example.argument("order"),
-                    limit: 1
-                )
+            try await client.externalStorage.list(
+                projectId: "project-1",
+                after: "after",
+                order: example.argument("order"),
+                limit: 1
+            )
         }
     }
 
@@ -75,8 +75,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveExternalStorage")
         let actual = try await client.externalStorage.retrieve(
-                    externalStorageId: "extstorage_123"
-                )
+            externalStorageId: "extstorage_123"
+        )
         try example.expect(actual)
     }
 
@@ -84,9 +84,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveExternalStorage", "400")
         await example.expectError(400) {
-        try await client.externalStorage.retrieve(
-                    externalStorageId: "extstorage_123"
-                )
+            try await client.externalStorage.retrieve(
+                externalStorageId: "extstorage_123"
+            )
         }
     }
 
@@ -94,8 +94,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("validateExternalStorage")
         let actual = try await client.externalStorage.validate(
-                    externalStorageId: "extstorage_123"
-                )
+            externalStorageId: "extstorage_123"
+        )
         try example.expect(actual)
     }
 
@@ -103,9 +103,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("validateExternalStorage", "400")
         await example.expectError(400) {
-        try await client.externalStorage.validate(
-                    externalStorageId: "extstorage_123"
-                )
+            try await client.externalStorage.validate(
+                externalStorageId: "extstorage_123"
+            )
         }
     }
 }

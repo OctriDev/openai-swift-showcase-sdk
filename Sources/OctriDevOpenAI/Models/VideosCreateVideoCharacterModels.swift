@@ -20,15 +20,15 @@ public struct CreateVideoCharacterBody: Codable {
     public init(video: Data, name: String) throws {
         self.video = video
         self.name = name
-            try validateLength("name", self.name, min: 1, max: 80)
+        try validateLength("name", self.name, min: 1, max: 80)
     }
 }
 
-extension CreateVideoCharacterBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoCharacterBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.video = try container.sdkDecodeRequired(.video)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: 1, max: 80)
+        video = try container.sdkDecodeRequired(.video)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: 1, max: 80)
     }
 }

@@ -14,7 +14,6 @@ public indirect enum TextResponseFormatConfiguration {
 }
 
 extension TextResponseFormatConfiguration: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension TextResponseFormatConfiguration: Codable {
 extension TextResponseFormatConfiguration {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseFormatText(try ResponseFormatText(from: decoder))
-        case "json_schema": return .textResponseFormatJsonSchema(try TextResponseFormatJsonSchema(from: decoder))
-        case "json_object": return .responseFormatJsonObject(try ResponseFormatJsonObject(from: decoder))
-        default: return nil
+        case "text": try .responseFormatText(ResponseFormatText(from: decoder))
+        case "json_schema": try .textResponseFormatJsonSchema(TextResponseFormatJsonSchema(from: decoder))
+        case "json_object": try .responseFormatJsonObject(ResponseFormatJsonObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -66,16 +65,16 @@ public struct TextContent: Codable {
     public init(type: TextContentType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, TextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension TextContent {
-    public init(from decoder: Decoder) throws {
+public extension TextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, TextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, TextContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -123,24 +122,24 @@ public struct TextResponseFormatJsonSchema: Codable {
         self.description = description
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, TextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension TextResponseFormatJsonSchema {
-    public init(from decoder: Decoder) throws {
+public extension TextResponseFormatJsonSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("type", self.type, TextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        schema = try container.sdkDecodeRequired(.schema)
+        description = try container.sdkDecodeIfPresent(.description)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("type", type, TextResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension TextResponseFormatJsonSchema {
-    public func encode(to encoder: Encoder) throws {
+public extension TextResponseFormatJsonSchema {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)

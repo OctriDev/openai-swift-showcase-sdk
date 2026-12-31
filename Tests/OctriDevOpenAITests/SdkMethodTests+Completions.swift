@@ -10,27 +10,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCompletion")
         let actual = try await client.completions.create(
-                    options: CompletionsMethods.CreateCompletionOptions(
-                        model: "model",
-                        prompt: example.argument("prompt"),
-                        bestOf: 1,
-                        echo: false,
-                        frequencyPenalty: 0,
-                        logitBias: example.argument("logitBias"),
-                        logprobs: example.argument("logitBias"),
-                        maxTokens: 16,
-                        n: 1,
-                        presencePenalty: 0,
-                        seed: 1,
-                        stop: example.argument("logitBias"),
-                        stream: false,
-                        streamOptions: example.argument("streamOptions"),
-                        suffix: "test.",
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                )
+            options: CompletionsMethods.CreateCompletionOptions(
+                model: "model",
+                prompt: example.argument("prompt"),
+                bestOf: 1,
+                echo: false,
+                frequencyPenalty: 0,
+                logitBias: example.argument("logitBias"),
+                logprobs: example.argument("logitBias"),
+                maxTokens: 16,
+                n: 1,
+                presencePenalty: 0,
+                seed: 1,
+                stop: example.argument("logitBias"),
+                stream: false,
+                streamOptions: example.argument("streamOptions"),
+                suffix: "test.",
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -38,28 +38,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createCompletion", "400")
         await example.expectError(400) {
-        try await client.completions.create(
-                    options: CompletionsMethods.CreateCompletionOptions(
-                        model: "model",
-                        prompt: example.argument("prompt"),
-                        bestOf: 1,
-                        echo: false,
-                        frequencyPenalty: 0,
-                        logitBias: example.argument("logitBias"),
-                        logprobs: example.argument("logitBias"),
-                        maxTokens: 16,
-                        n: 1,
-                        presencePenalty: 0,
-                        seed: 1,
-                        stop: example.argument("logitBias"),
-                        stream: false,
-                        streamOptions: example.argument("streamOptions"),
-                        suffix: "test.",
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
+            try await client.completions.create(
+                options: CompletionsMethods.CreateCompletionOptions(
+                    model: "model",
+                    prompt: example.argument("prompt"),
+                    bestOf: 1,
+                    echo: false,
+                    frequencyPenalty: 0,
+                    logitBias: example.argument("logitBias"),
+                    logprobs: example.argument("logitBias"),
+                    maxTokens: 16,
+                    n: 1,
+                    presencePenalty: 0,
+                    seed: 1,
+                    stop: example.argument("logitBias"),
+                    stream: false,
+                    streamOptions: example.argument("streamOptions"),
+                    suffix: "test.",
+                    temperature: 1,
+                    topP: 1,
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -67,26 +67,26 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCompletion", "createCompletionStream")
         var events = try await client.completions.createStream(
-                    options: CompletionsMethods.CreateCompletionStreamOptions(
-                        model: "model",
-                        prompt: example.argument("prompt"),
-                        bestOf: 1,
-                        echo: false,
-                        frequencyPenalty: 0,
-                        logitBias: example.argument("logitBias"),
-                        logprobs: example.argument("logitBias"),
-                        maxTokens: 16,
-                        n: 1,
-                        presencePenalty: 0,
-                        seed: 1,
-                        stop: example.argument("logitBias"),
-                        streamOptions: example.argument("streamOptions"),
-                        suffix: "test.",
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: CompletionsMethods.CreateCompletionStreamOptions(
+                model: "model",
+                prompt: example.argument("prompt"),
+                bestOf: 1,
+                echo: false,
+                frequencyPenalty: 0,
+                logitBias: example.argument("logitBias"),
+                logprobs: example.argument("logitBias"),
+                maxTokens: 16,
+                n: 1,
+                presencePenalty: 0,
+                seed: 1,
+                stop: example.argument("logitBias"),
+                streamOptions: example.argument("streamOptions"),
+                suffix: "test.",
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

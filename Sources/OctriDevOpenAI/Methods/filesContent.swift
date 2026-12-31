@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Retrieves the contents of a specific uploaded file. Use `file_id` to identify the file, and note that some file
     /// purposes or account permissions do not allow downloads.
     ///
@@ -15,7 +15,7 @@ extension FilesMethods {
     ///
     /// - Parameters:
     ///   - fileId: The ID of the file to use for this request.
-    public static func downloadFile(
+    static func downloadFile(
         config: ClientConfig,
         fileId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension FilesMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.data

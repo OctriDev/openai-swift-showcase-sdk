@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Deletes a file and removes it from all vector stores. Use `file_id` to identify the file to remove.
     ///
     /// Delete a file and remove it from all vector stores.
     ///
     /// - Parameters:
     ///   - fileId: The ID of the file to use for this request.
-    public static func deleteFile(
+    static func deleteFile(
         config: ClientConfig,
         fileId: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension FilesMethods {
     ///
     /// - Parameters:
     ///   - fileId: The ID of the file to use for this request.
-    public static func retrieveFile(
+    static func retrieveFile(
         config: ClientConfig,
         fileId: String,
         requestOptions: RequestOptions? = nil

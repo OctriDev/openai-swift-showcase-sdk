@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpendAlertsMethods {
+public extension SpendAlertsMethods {
     /// Updates a spend alert configured at the organization level. Provide the threshold, currency, evaluation
     /// interval, and email notification settings for the alert. The response contains the updated alert configuration.
     ///
@@ -19,7 +19,7 @@ extension SpendAlertsMethods {
     ///   - currency: The currency for the threshold amount.
     ///   - interval: The time interval for evaluating spend against the threshold.
     ///   - notificationChannel: Email notification settings for a spend alert.
-    public static func updateOrganizationSpendAlert(
+    static func updateOrganizationSpendAlert(
         config: ClientConfig,
         alertId: String,
         thresholdAmount: Int,
@@ -57,7 +57,7 @@ extension SpendAlertsMethods {
     ///
     /// - Parameters:
     ///   - alertId: The ID of the spend alert to delete.
-    public static func deleteOrganizationSpendAlert(
+    static func deleteOrganizationSpendAlert(
         config: ClientConfig,
         alertId: String,
         requestOptions: RequestOptions? = nil
@@ -83,9 +83,9 @@ struct UpdateOrganizationSpendAlertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
-        try keyedContainer.encode(self.currency, forKey: SdkCodingKey("currency"))
-        try keyedContainer.encode(self.interval, forKey: SdkCodingKey("interval"))
-        try keyedContainer.encode(self.notificationChannel, forKey: SdkCodingKey("notification_channel"))
+        try keyedContainer.encode(thresholdAmount, forKey: SdkCodingKey("threshold_amount"))
+        try keyedContainer.encode(currency, forKey: SdkCodingKey("currency"))
+        try keyedContainer.encode(interval, forKey: SdkCodingKey("interval"))
+        try keyedContainer.encode(notificationChannel, forKey: SdkCodingKey("notification_channel"))
     }
 }

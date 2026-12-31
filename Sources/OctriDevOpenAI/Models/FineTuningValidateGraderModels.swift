@@ -16,7 +16,6 @@ public indirect enum ValidateGraderRequestGrader {
 }
 
 extension ValidateGraderRequestGrader: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,12 +46,12 @@ extension ValidateGraderRequestGrader: Codable {
 extension ValidateGraderRequestGrader {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string_check": return .graderStringCheck(try GraderStringCheck(from: decoder))
-        case "text_similarity": return .graderTextSimilarity(try GraderTextSimilarity(from: decoder))
-        case "python": return .graderPython(try GraderPython(from: decoder))
-        case "score_model": return .graderScoreModel(try GraderScoreModel(from: decoder))
-        case "multi": return .graderMulti(try GraderMulti(from: decoder))
-        default: return nil
+        case "string_check": try .graderStringCheck(GraderStringCheck(from: decoder))
+        case "text_similarity": try .graderTextSimilarity(GraderTextSimilarity(from: decoder))
+        case "python": try .graderPython(GraderPython(from: decoder))
+        case "score_model": try .graderScoreModel(GraderScoreModel(from: decoder))
+        case "multi": try .graderMulti(GraderMulti(from: decoder))
+        default: nil
         }
     }
 }
@@ -68,7 +67,6 @@ public indirect enum ValidateGraderResponseGrader {
 }
 
 extension ValidateGraderResponseGrader: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -99,12 +97,12 @@ extension ValidateGraderResponseGrader: Codable {
 extension ValidateGraderResponseGrader {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string_check": return .graderStringCheck(try GraderStringCheck(from: decoder))
-        case "text_similarity": return .graderTextSimilarity(try GraderTextSimilarity(from: decoder))
-        case "python": return .graderPython(try GraderPython(from: decoder))
-        case "score_model": return .graderScoreModel(try GraderScoreModel(from: decoder))
-        case "multi": return .graderMulti(try GraderMulti(from: decoder))
-        default: return nil
+        case "string_check": try .graderStringCheck(GraderStringCheck(from: decoder))
+        case "text_similarity": try .graderTextSimilarity(GraderTextSimilarity(from: decoder))
+        case "python": try .graderPython(GraderPython(from: decoder))
+        case "score_model": try .graderScoreModel(GraderScoreModel(from: decoder))
+        case "multi": try .graderMulti(GraderMulti(from: decoder))
+        default: nil
         }
     }
 }
@@ -123,10 +121,10 @@ public struct ValidateGraderRequest: Codable {
     }
 }
 
-extension ValidateGraderRequest {
-    public init(from decoder: Decoder) throws {
+public extension ValidateGraderRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grader = try container.sdkDecodeRequired(.grader)
+        grader = try container.sdkDecodeRequired(.grader)
     }
 }
 
@@ -145,9 +143,9 @@ public struct ValidateGraderResponse: Codable, SdkResource {
     }
 }
 
-extension ValidateGraderResponse {
-    public init(from decoder: Decoder) throws {
+public extension ValidateGraderResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grader = try container.sdkDecodeIfPresent(.grader)
+        grader = try container.sdkDecodeIfPresent(.grader)
     }
 }

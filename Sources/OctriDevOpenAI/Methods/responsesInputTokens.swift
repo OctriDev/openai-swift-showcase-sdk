@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
-    public struct CountResponsesInputTokensOptions: Codable {
+public extension ResponsesMethods {
+    struct CountResponsesInputTokensOptions: Codable {
         public var model: String?
         public var input: TokenCountsBodyInput?
         public var previousResponseId: String?
@@ -83,7 +83,7 @@ extension ResponsesMethods {
     ///   - toolChoice: Optional API value serialized in the `tool_choice` wire field.
     ///   - parallelToolCalls: Optional `boolean` value serialized in the
     ///     `parallel_tool_calls` wire field.
-    public static func countResponsesInputTokens(
+    static func countResponsesInputTokens(
         config: ClientConfig,
         options: CountResponsesInputTokensOptions,
         requestOptions: RequestOptions? = nil
@@ -132,33 +132,33 @@ extension ResponsesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encodeIfPresent(self.previousResponseId, forKey: SdkCodingKey("previous_response_id"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.text, forKey: SdkCodingKey("text"))
-            try keyedContainer.encodeIfPresent(self.reasoning, forKey: SdkCodingKey("reasoning"))
-            try keyedContainer.encodeIfPresent(self.truncation, forKey: SdkCodingKey("truncation"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.personality, forKey: SdkCodingKey("personality"))
-            try keyedContainer.encodeIfPresent(self.conversation, forKey: SdkCodingKey("conversation"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encodeIfPresent(previousResponseId, forKey: SdkCodingKey("previous_response_id"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(text, forKey: SdkCodingKey("text"))
+            try keyedContainer.encodeIfPresent(reasoning, forKey: SdkCodingKey("reasoning"))
+            try keyedContainer.encodeIfPresent(truncation, forKey: SdkCodingKey("truncation"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(personality, forKey: SdkCodingKey("personality"))
+            try keyedContainer.encodeIfPresent(conversation, forKey: SdkCodingKey("conversation"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
         }
 
         init(options: CountResponsesInputTokensOptions) {
-            self.model = options.model
-            self.input = options.input
-            self.previousResponseId = options.previousResponseId
-            self.tools = options.tools
-            self.text = options.text
-            self.reasoning = options.reasoning
-            self.truncation = options.truncation
-            self.instructions = options.instructions
-            self.personality = options.personality
-            self.conversation = options.conversation
-            self.toolChoice = options.toolChoice
-            self.parallelToolCalls = options.parallelToolCalls
+            model = options.model
+            input = options.input
+            previousResponseId = options.previousResponseId
+            tools = options.tools
+            text = options.text
+            reasoning = options.reasoning
+            truncation = options.truncation
+            instructions = options.instructions
+            personality = options.personality
+            conversation = options.conversation
+            toolChoice = options.toolChoice
+            parallelToolCalls = options.parallelToolCalls
         }
     }
 }

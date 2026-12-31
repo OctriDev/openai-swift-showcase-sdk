@@ -133,31 +133,31 @@ public struct Batch: Codable, SdkResource {
     }
 }
 
-extension Batch {
-    public init(from decoder: Decoder) throws {
+public extension Batch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.inputFileId = try container.sdkDecodeRequired(.inputFileId)
-        self.completionWindow = try container.sdkDecodeRequired(.completionWindow)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.outputFileId = try container.sdkDecodeIfPresent(.outputFileId)
-        self.errorFileId = try container.sdkDecodeIfPresent(.errorFileId)
-        self.inProgressAt = try container.sdkDecodeIfPresent(.inProgressAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.finalizingAt = try container.sdkDecodeIfPresent(.finalizingAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.expiredAt = try container.sdkDecodeIfPresent(.expiredAt)
-        self.cancellingAt = try container.sdkDecodeIfPresent(.cancellingAt)
-        self.cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
-        self.requestCounts = try container.sdkDecodeIfPresent(.requestCounts)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        inputFileId = try container.sdkDecodeRequired(.inputFileId)
+        completionWindow = try container.sdkDecodeRequired(.completionWindow)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        model = try container.sdkDecodeIfPresent(.model)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        outputFileId = try container.sdkDecodeIfPresent(.outputFileId)
+        errorFileId = try container.sdkDecodeIfPresent(.errorFileId)
+        inProgressAt = try container.sdkDecodeIfPresent(.inProgressAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        finalizingAt = try container.sdkDecodeIfPresent(.finalizingAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        expiredAt = try container.sdkDecodeIfPresent(.expiredAt)
+        cancellingAt = try container.sdkDecodeIfPresent(.cancellingAt)
+        cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
+        requestCounts = try container.sdkDecodeIfPresent(.requestCounts)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -178,32 +178,32 @@ public struct BatchFileExpirationAfter: Codable {
     public init(anchor: BatchFileExpirationAfterAnchor, seconds: Int) throws {
         self.anchor = anchor
         self.seconds = seconds
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 3600,
-                max: 2592000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "seconds",
+            Double(self.seconds),
+            min: 3600,
+            max: 2_592_000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BatchFileExpirationAfter {
-    public init(from decoder: Decoder) throws {
+public extension BatchFileExpirationAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try validateRange(
-                "seconds",
-                Double(self.seconds),
-                min: 3600,
-                max: 2592000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        anchor = try container.sdkDecodeRequired(.anchor)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try validateRange(
+            "seconds",
+            Double(seconds),
+            min: 3600,
+            max: 2_592_000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -229,12 +229,12 @@ public struct BatchRequestCounts: Codable {
     }
 }
 
-extension BatchRequestCounts {
-    public init(from decoder: Decoder) throws {
+public extension BatchRequestCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.completed = try container.sdkDecodeRequired(.completed)
-        self.failed = try container.sdkDecodeRequired(.failed)
+        total = try container.sdkDecodeRequired(.total)
+        completed = try container.sdkDecodeRequired(.completed)
+        failed = try container.sdkDecodeRequired(.failed)
     }
 }
 
@@ -291,19 +291,19 @@ public struct CreateBatchRequest: Codable {
     }
 }
 
-extension CreateBatchRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateBatchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputFileId = try container.sdkDecodeRequired(.inputFileId)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.completionWindow = try container.sdkDecodeRequired(.completionWindow)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.outputExpiresAfter = try container.sdkDecodeIfPresent(.outputExpiresAfter)
+        inputFileId = try container.sdkDecodeRequired(.inputFileId)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        completionWindow = try container.sdkDecodeRequired(.completionWindow)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        outputExpiresAfter = try container.sdkDecodeIfPresent(.outputExpiresAfter)
     }
 }
 
-extension CreateBatchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateBatchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(inputFileId, forKey: .inputFileId)
         try container.encode(endpoint, forKey: .endpoint)
@@ -332,11 +332,11 @@ public struct BatchErrors: Codable {
     }
 }
 
-extension BatchErrors {
-    public init(from decoder: Decoder) throws {
+public extension BatchErrors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        object = try container.sdkDecodeIfPresent(.object)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -354,10 +354,10 @@ public struct BatchUsageOutputTokensDetails: Codable {
     }
 }
 
-extension BatchUsageOutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension BatchUsageOutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
+        reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
     }
 }
 
@@ -398,14 +398,14 @@ public struct BatchUsage: Codable {
     }
 }
 
-extension BatchUsage {
-    public init(from decoder: Decoder) throws {
+public extension BatchUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -423,10 +423,10 @@ public struct BatchUsageInputTokensDetails: Codable {
     }
 }
 
-extension BatchUsageInputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension BatchUsageInputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
+        cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
     }
 }
 
@@ -469,14 +469,14 @@ public struct ListBatchesResponse: Codable, SdkResource {
     }
 }
 
-extension ListBatchesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListBatchesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -506,13 +506,13 @@ public struct BatchError: Codable {
     }
 }
 
-extension BatchError {
-    public init(from decoder: Decoder) throws {
+public extension BatchError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.line = try container.sdkDecodeIfPresent(.line)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        line = try container.sdkDecodeIfPresent(.line)
     }
 }
 

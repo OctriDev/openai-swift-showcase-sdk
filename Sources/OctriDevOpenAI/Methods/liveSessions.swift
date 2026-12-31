@@ -9,7 +9,7 @@ import Foundation
 
 public enum LiveMethods {}
 
-extension LiveMethods {
+public extension LiveMethods {
     /// Create a Live WebRTC session or place an outbound SIP call. Start with the [Live prompting
     /// guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration and Telephony and
     /// SIP for trunk setup and call monitoring. Set transport.type to `webrtc` and supply an SDP offer, or set it to
@@ -24,7 +24,7 @@ extension LiveMethods {
     ///   - session: Startup configuration for the Live session.
     ///   - transport: WebRTC transport with an SDP offer, or SIP transport with a
     ///     destination and per-call trunk credentials.
-    public static func createLive(
+    static func createLive(
         config: ClientConfig,
         session: LiveMediaSessionCreateParams,
         transport: LiveSessionCreateRequestTransportRequest,
@@ -45,7 +45,7 @@ extension LiveMethods {
                 "413": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "503": ErrorResponse.self,
-                "504": ErrorResponse.self
+                "504": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension LiveMethods {
     ///     prefix.
     ///   - session: Model and startup configuration for the Live session that answers
     ///     the incoming SIP call.
-    public static func acceptLiveSession(
+    static func acceptLiveSession(
         config: ClientConfig,
         sessionId: String,
         session: LiveCallAcceptSession,
@@ -83,7 +83,7 @@ extension LiveMethods {
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.data
@@ -96,8 +96,8 @@ struct CreateLiveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.session, forKey: SdkCodingKey("session"))
-        try keyedContainer.encode(self.transport, forKey: SdkCodingKey("transport"))
+        try keyedContainer.encode(session, forKey: SdkCodingKey("session"))
+        try keyedContainer.encode(transport, forKey: SdkCodingKey("transport"))
     }
 }
 
@@ -106,6 +106,6 @@ struct AcceptLiveSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.session, forKey: SdkCodingKey("session"))
+        try keyedContainer.encode(session, forKey: SdkCodingKey("session"))
     }
 }

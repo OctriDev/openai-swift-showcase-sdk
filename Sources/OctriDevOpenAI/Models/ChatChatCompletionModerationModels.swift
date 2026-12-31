@@ -13,7 +13,6 @@ public indirect enum ChatCompletionModerationInput {
 }
 
 extension ChatCompletionModerationInput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension ChatCompletionModerationInput: Codable {
 extension ChatCompletionModerationInput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_results": return .chatCompletionModerationResults(
-            try ChatCompletionModerationResults(from: decoder)
-        )
-        case "error": return .chatCompletionModerationError(try ChatCompletionModerationError(from: decoder))
-        default: return nil
+        case "moderation_results": try .chatCompletionModerationResults(
+                ChatCompletionModerationResults(from: decoder)
+            )
+        case "error": try .chatCompletionModerationError(ChatCompletionModerationError(from: decoder))
+        default: nil
         }
     }
 }
@@ -58,7 +57,6 @@ public indirect enum ChatCompletionModerationOutput {
 }
 
 extension ChatCompletionModerationOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -86,11 +84,11 @@ extension ChatCompletionModerationOutput: Codable {
 extension ChatCompletionModerationOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "moderation_results": return .chatCompletionModerationResults(
-            try ChatCompletionModerationResults(from: decoder)
-        )
-        case "error": return .chatCompletionModerationError(try ChatCompletionModerationError(from: decoder))
-        default: return nil
+        case "moderation_results": try .chatCompletionModerationResults(
+                ChatCompletionModerationResults(from: decoder)
+            )
+        case "error": try .chatCompletionModerationError(ChatCompletionModerationError(from: decoder))
+        default: nil
         }
     }
 }
@@ -114,17 +112,17 @@ public struct ChatCompletionModerationResults: Codable {
         self.type = type
         self.model = model
         self.results = results
-            try sdkValidateRawEnum("type", self.type, ChatCompletionModerationResultsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionModerationResultsType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionModerationResults {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionModerationResults {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.results = try container.sdkDecodeRequired(.results)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionModerationResultsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        model = try container.sdkDecodeRequired(.model)
+        results = try container.sdkDecodeRequired(.results)
+        try sdkValidateRawEnum("type", type, ChatCompletionModerationResultsType.allCases.map(\.rawValue))
     }
 }
 
@@ -146,11 +144,11 @@ public struct ChatCompletionModeration: Codable {
     }
 }
 
-extension ChatCompletionModeration {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionModeration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.output = try container.sdkDecodeRequired(.output)
+        input = try container.sdkDecodeRequired(.input)
+        output = try container.sdkDecodeRequired(.output)
     }
 }
 
@@ -173,17 +171,17 @@ public struct ChatCompletionModerationError: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, ChatCompletionModerationErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionModerationErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionModerationError {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionModerationError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionModerationErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, ChatCompletionModerationErrorType.allCases.map(\.rawValue))
     }
 }
 

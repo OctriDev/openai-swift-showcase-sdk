@@ -49,21 +49,21 @@ public struct CustomToolCallOutputResource: Codable {
         self.status = status
         self.caller = caller
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCallOutputResource {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolCallOutputResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        status = try container.sdkDecodeRequired(.status)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, CustomToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -126,23 +126,23 @@ public struct CustomToolCallResource: Codable {
         self.namespace = namespace
         self.async = async
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCallResource {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolCallResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
+        status = try container.sdkDecodeRequired(.status)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        async = try container.sdkDecodeIfPresent(.async)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, CustomToolCallType.allCases.map(\.rawValue))
     }
 }

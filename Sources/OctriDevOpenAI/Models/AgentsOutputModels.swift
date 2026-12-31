@@ -19,10 +19,10 @@ public struct OutputTokensDetailsResource2: Codable {
     }
 }
 
-extension OutputTokensDetailsResource2 {
-    public init(from decoder: Decoder) throws {
+public extension OutputTokensDetailsResource2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
+        reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
     }
 }
 
@@ -41,18 +41,18 @@ public struct OutputTextResource: Codable {
     public init(type: OutputTextResourceType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, OutputTextResourceType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, OutputTextResourceType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: nil)
     }
 }
 
-extension OutputTextResource {
-    public init(from decoder: Decoder) throws {
+public extension OutputTextResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, OutputTextResourceType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, OutputTextResourceType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: 0, max: nil)
     }
 }
 

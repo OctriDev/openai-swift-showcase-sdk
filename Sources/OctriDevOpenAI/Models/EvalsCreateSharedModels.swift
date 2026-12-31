@@ -15,14 +15,11 @@ public indirect enum CreateEvalCompletionsRunDataSourceInputMessages {
 }
 
 extension CreateEvalCompletionsRunDataSourceInputMessages: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -34,8 +31,10 @@ extension CreateEvalCompletionsRunDataSourceInputMessages: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(value): try container.encode(value)
-        case let .createEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(value): try container.encode(value)
+        case let .createEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(value): try container
+            .encode(value)
+        case let .createEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(value): try container
+            .encode(value)
         }
     }
 }
@@ -47,8 +46,8 @@ extension CreateEvalCompletionsRunDataSourceInputMessages {
             return .createEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(value)
         }
         if let value = try? container.decode(
-            CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages.self
-        ),
+               CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .createEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(value)
         }
@@ -61,12 +60,12 @@ extension CreateEvalCompletionsRunDataSourceInputMessages {
         if let value = try? container.decode(
             CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages.self
         ) {
-            return             .createEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(value)
+            return .createEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages(value)
         }
         if let value = try? container.decode(
             CreateEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages.self
         ) {
-            return             .createEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(value)
+            return .createEvalCompletionsRunDataSourceInputMessagesItemReferenceInputMessages(value)
         }
         return nil
     }
@@ -81,7 +80,6 @@ public indirect enum CreateEvalCompletionsRunDataSourceSamplingParamsResponseFor
 }
 
 extension CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -110,10 +108,10 @@ extension CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat: Codabl
 extension CreateEvalCompletionsRunDataSourceSamplingParamsResponseFormat {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseFormatText(try ResponseFormatText(from: decoder))
-        case "json_schema": return .responseFormatJsonSchema(try ResponseFormatJsonSchema(from: decoder))
-        case "json_object": return .responseFormatJsonObject(try ResponseFormatJsonObject(from: decoder))
-        default: return nil
+        case "text": try .responseFormatText(ResponseFormatText(from: decoder))
+        case "json_schema": try .responseFormatJsonSchema(ResponseFormatJsonSchema(from: decoder))
+        case "json_object": try .responseFormatJsonObject(ResponseFormatJsonObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -127,7 +125,6 @@ public indirect enum CreateEvalCompletionsRunDataSourceSource {
 }
 
 extension CreateEvalCompletionsRunDataSourceSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -156,10 +153,10 @@ extension CreateEvalCompletionsRunDataSourceSource: Codable {
 extension CreateEvalCompletionsRunDataSourceSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file_content": return .evalJsonlFileContentSource(try EvalJsonlFileContentSource(from: decoder))
-        case "file_id": return .evalJsonlFileIdSource(try EvalJsonlFileIdSource(from: decoder))
-        case "stored_completions": return .evalStoredCompletionsSource(try EvalStoredCompletionsSource(from: decoder))
-        default: return nil
+        case "file_content": try .evalJsonlFileContentSource(EvalJsonlFileContentSource(from: decoder))
+        case "file_id": try .evalJsonlFileIdSource(EvalJsonlFileIdSource(from: decoder))
+        case "stored_completions": try .evalStoredCompletionsSource(EvalStoredCompletionsSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -172,7 +169,6 @@ public indirect enum CreateEvalJsonlRunDataSourceSource {
 }
 
 extension CreateEvalJsonlRunDataSourceSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -200,9 +196,9 @@ extension CreateEvalJsonlRunDataSourceSource: Codable {
 extension CreateEvalJsonlRunDataSourceSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file_content": return .evalJsonlFileContentSource(try EvalJsonlFileContentSource(from: decoder))
-        case "file_id": return .evalJsonlFileIdSource(try EvalJsonlFileIdSource(from: decoder))
-        default: return nil
+        case "file_content": try .evalJsonlFileContentSource(EvalJsonlFileContentSource(from: decoder))
+        case "file_id": try .evalJsonlFileIdSource(EvalJsonlFileIdSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -217,14 +213,11 @@ public indirect enum CreateEvalResponsesRunDataSourceInputMessages {
 }
 
 extension CreateEvalResponsesRunDataSourceInputMessages: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -237,7 +230,8 @@ extension CreateEvalResponsesRunDataSourceInputMessages: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(value): try container.encode(value)
-        case let .createEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(value): try container.encode(value)
+        case let .createEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(value): try container
+            .encode(value)
         }
     }
 }
@@ -249,8 +243,8 @@ extension CreateEvalResponsesRunDataSourceInputMessages {
             return .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(value)
         }
         if let value = try? container.decode(
-            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.self
-        ),
+               CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .createEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(value)
         }
@@ -263,12 +257,12 @@ extension CreateEvalResponsesRunDataSourceInputMessages {
         if let value = try? container.decode(
             CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate.self
         ) {
-            return             .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(value)
+            return .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplate(value)
         }
         if let value = try? container.decode(
             CreateEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference.self
         ) {
-            return             .createEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(value)
+            return .createEvalResponsesRunDataSourceInputMessagesInputMessagesItemReference(value)
         }
         return nil
     }
@@ -283,7 +277,6 @@ public indirect enum CreateEvalResponsesRunDataSourceSource {
 }
 
 extension CreateEvalResponsesRunDataSourceSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -312,10 +305,10 @@ extension CreateEvalResponsesRunDataSourceSource: Codable {
 extension CreateEvalResponsesRunDataSourceSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file_content": return .evalJsonlFileContentSource(try EvalJsonlFileContentSource(from: decoder))
-        case "file_id": return .evalJsonlFileIdSource(try EvalJsonlFileIdSource(from: decoder))
-        case "responses": return .evalResponsesSource(try EvalResponsesSource(from: decoder))
-        default: return nil
+        case "file_content": try .evalJsonlFileContentSource(EvalJsonlFileContentSource(from: decoder))
+        case "file_id": try .evalJsonlFileIdSource(EvalJsonlFileIdSource(from: decoder))
+        case "responses": try .evalResponsesSource(EvalResponsesSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -380,21 +373,21 @@ public struct CreateEvalResponsesRunDataSourceSamplingParams: Codable {
     }
 }
 
-extension CreateEvalResponsesRunDataSourceSamplingParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalResponsesRunDataSourceSamplingParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
-extension CreateEvalResponsesRunDataSourceSamplingParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEvalResponsesRunDataSourceSamplingParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(reasoningEffort, forKey: .reasoningEffort)
         try container.encodeIfPresent(temperature, forKey: .temperature)
@@ -430,24 +423,24 @@ public struct CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessag
     ) throws {
         self.type = type
         self.template = template
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.template = try container.sdkDecodeRequired(.template)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        template = try container.sdkDecodeRequired(.template)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEvalCompletionsRunDataSourceInputMessagesTemplateInputMessagesType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -459,14 +452,11 @@ public indirect enum CreateEvalResponsesRunDataSourceInputMessagesInputMessagesT
 }
 
 extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -488,8 +478,8 @@ extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemp
 extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItem {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(
-            CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.self
-        ),
+               CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
             return .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(value)
         }
@@ -505,9 +495,11 @@ extension CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemp
         if let value = try? container.decode(
             CreateEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage.self
         ) {
-            return             .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(value)
+            return .createEvalResponsesRunDataSourceInputMessagesInputMessagesTemplateTemplateItemChatMessage(value)
         }
-        if let value = try? container.decode(EvalItem.self) { return .evalItem(value) }
+        if let value = try? container.decode(EvalItem.self) {
+            return .evalItem(value)
+        }
         return nil
     }
 }
@@ -547,19 +539,19 @@ public struct CreateEvalCompletionsRunDataSource: Codable {
         self.inputMessages = inputMessages
         self.samplingParams = samplingParams
         self.model = model
-            try sdkValidateRawEnum("type", self.type, CreateEvalCompletionsRunDataSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalCompletionsRunDataSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalCompletionsRunDataSource {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalCompletionsRunDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.inputMessages = try container.sdkDecodeIfPresent(.inputMessages)
-        self.samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
-        self.model = try container.sdkDecodeIfPresent(.model)
-            try sdkValidateRawEnum("type", self.type, CreateEvalCompletionsRunDataSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        inputMessages = try container.sdkDecodeIfPresent(.inputMessages)
+        samplingParams = try container.sdkDecodeIfPresent(.samplingParams)
+        model = try container.sdkDecodeIfPresent(.model)
+        try sdkValidateRawEnum("type", type, CreateEvalCompletionsRunDataSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -578,15 +570,15 @@ public struct CreateEvalJsonlRunDataSource: Codable {
     public init(type: CreateEvalJsonlRunDataSourceType, source: CreateEvalJsonlRunDataSourceSource) throws {
         self.type = type
         self.source = source
-            try sdkValidateRawEnum("type", self.type, CreateEvalJsonlRunDataSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalJsonlRunDataSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalJsonlRunDataSource {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalJsonlRunDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, CreateEvalJsonlRunDataSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, CreateEvalJsonlRunDataSourceType.allCases.map(\.rawValue))
     }
 }

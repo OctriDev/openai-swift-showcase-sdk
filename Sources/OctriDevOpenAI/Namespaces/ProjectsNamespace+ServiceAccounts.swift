@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
-/// Returns a list of service accounts in the project.
-    public func listServiceAccounts(
+public extension ProjectsNamespace {
+    /// Returns a list of service accounts in the project.
+    func listServiceAccounts(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectServiceAccountListResponse {
-        return try await ProjectsMethods.listProjectServiceAccounts(
+        try await ProjectsMethods.listProjectServiceAccounts(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -24,14 +24,14 @@ extension ProjectsNamespace {
         )
     }
 
-/// Returns a list of service accounts in the project.
-    public func listServiceAccountsPaginated(
+    /// Returns a list of service accounts in the project.
+    func listServiceAccountsPaginated(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ProjectServiceAccount, Swift.Error> {
-        return ProjectsMethods.listProjectServiceAccountsPaginated(
+        ProjectsMethods.listProjectServiceAccountsPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -40,20 +40,21 @@ extension ProjectsNamespace {
         )
     }
 
-/// Creates a service account in a project and, by default, returns an unredacted API key for it. Supply a `name`; set
-/// `create_service_account_only` to create the account without default roles or an API key, and use
-/// `expires_in_seconds` to configure the initial key's lifetime.
+    /// Creates a service account in a project and, by default, returns an unredacted API key for it. Supply a `name`;
+    /// set
+    /// `create_service_account_only` to create the account without default roles or an API key, and use
+    /// `expires_in_seconds` to configure the initial key's lifetime.
     ///
     /// Creates a new service account in the project. By default, this also returns an unredacted API key for the
     /// service account.
-    public func createServiceAccount(
+    func createServiceAccount(
         projectId: String,
         name: String,
         createServiceAccountOnly: Bool? = nil,
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectServiceAccountCreateResponse {
-        return try await ProjectsMethods.createProjectServiceAccount(
+        try await ProjectsMethods.createProjectServiceAccount(
             config: config,
             projectId: projectId,
             name: name,
@@ -63,16 +64,17 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves a service account in a project. Use the project and service account identifiers to inspect the account's
-/// name, role, and creation timestamp.
+    /// Retrieves a service account in a project. Use the project and service account identifiers to inspect the
+    /// account's
+    /// name, role, and creation timestamp.
     ///
     /// Retrieves a service account in the project.
-    public func retrieveServiceAccount(
+    func retrieveServiceAccount(
         projectId: String,
         serviceAccountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectServiceAccount {
-        return try await ProjectsMethods.retrieveProjectServiceAccount(
+        try await ProjectsMethods.retrieveProjectServiceAccount(
             config: config,
             projectId: projectId,
             serviceAccountId: serviceAccountId,
@@ -80,18 +82,19 @@ extension ProjectsNamespace {
         )
     }
 
-/// Updates a service account in a project. Supply `name` or `role` to change the corresponding account property; the
-/// role must be `member` or `owner`.
+    /// Updates a service account in a project. Supply `name` or `role` to change the corresponding account property;
+    /// the
+    /// role must be `member` or `owner`.
     ///
     /// Updates a service account in the project.
-    public func updateServiceAccount(
+    func updateServiceAccount(
         projectId: String,
         serviceAccountId: String,
         name: String? = nil,
         role: UpdateProjectServiceAccountBodyRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectServiceAccount {
-        return try await ProjectsMethods.updateProjectServiceAccount(
+        try await ProjectsMethods.updateProjectServiceAccount(
             config: config,
             projectId: projectId,
             serviceAccountId: serviceAccountId,
@@ -101,14 +104,14 @@ extension ProjectsNamespace {
         )
     }
 
-/// Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
-/// project is archived (archived projects have no service accounts).
-    public func deleteServiceAccount(
+    /// Deletes a service account from the project. Returns confirmation of service account deletion, or an error if the
+    /// project is archived (archived projects have no service accounts).
+    func deleteServiceAccount(
         projectId: String,
         serviceAccountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectServiceAccountDeleteResponse {
-        return try await ProjectsMethods.deleteProjectServiceAccount(
+        try await ProjectsMethods.deleteProjectServiceAccount(
             config: config,
             projectId: projectId,
             serviceAccountId: serviceAccountId,
@@ -116,12 +119,13 @@ extension ProjectsNamespace {
         )
     }
 
-/// Creates an API key for a service account in a project. Use `name` and `scopes` to set the key's label and scopes,
-/// and `expires_in_seconds` to configure its lifetime. The response includes the unredacted key value and its
-/// identifier.
+    /// Creates an API key for a service account in a project. Use `name` and `scopes` to set the key's label and
+    /// scopes,
+    /// and `expires_in_seconds` to configure its lifetime. The response includes the unredacted key value and its
+    /// identifier.
     ///
     /// Creates an API key for a service account in the project.
-    public func createServiceAccountApiKey(
+    func createServiceAccountApiKey(
         projectId: String,
         serviceAccountId: String,
         name: String? = nil,
@@ -129,7 +133,7 @@ extension ProjectsNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ServiceAccountApiKeyBody {
-        return try await ProjectsMethods.createProjectsServiceAccountApiKey(
+        try await ProjectsMethods.createProjectsServiceAccountApiKey(
             config: config,
             projectId: projectId,
             serviceAccountId: serviceAccountId,

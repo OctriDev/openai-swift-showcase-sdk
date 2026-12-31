@@ -14,7 +14,6 @@ public indirect enum ApplyPatchOperationParam {
 }
 
 extension ApplyPatchOperationParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,16 +42,16 @@ extension ApplyPatchOperationParam: Codable {
 extension ApplyPatchOperationParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "create_file": return .applyPatchCreateFileOperationParam(
-            try ApplyPatchCreateFileOperationParam(from: decoder)
-        )
-        case "delete_file": return .applyPatchDeleteFileOperationParam(
-            try ApplyPatchDeleteFileOperationParam(from: decoder)
-        )
-        case "update_file": return .applyPatchUpdateFileOperationParam(
-            try ApplyPatchUpdateFileOperationParam(from: decoder)
-        )
-        default: return nil
+        case "create_file": try .applyPatchCreateFileOperationParam(
+                ApplyPatchCreateFileOperationParam(from: decoder)
+            )
+        case "delete_file": try .applyPatchDeleteFileOperationParam(
+                ApplyPatchDeleteFileOperationParam(from: decoder)
+            )
+        case "update_file": try .applyPatchUpdateFileOperationParam(
+                ApplyPatchUpdateFileOperationParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -66,7 +65,6 @@ public indirect enum ApplyPatchToolCallOperation {
 }
 
 extension ApplyPatchToolCallOperation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -95,10 +93,10 @@ extension ApplyPatchToolCallOperation: Codable {
 extension ApplyPatchToolCallOperation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "create_file": return .applyPatchCreateFileOperation(try ApplyPatchCreateFileOperation(from: decoder))
-        case "delete_file": return .applyPatchDeleteFileOperation(try ApplyPatchDeleteFileOperation(from: decoder))
-        case "update_file": return .applyPatchUpdateFileOperation(try ApplyPatchUpdateFileOperation(from: decoder))
-        default: return nil
+        case "create_file": try .applyPatchCreateFileOperation(ApplyPatchCreateFileOperation(from: decoder))
+        case "delete_file": try .applyPatchDeleteFileOperation(ApplyPatchDeleteFileOperation(from: decoder))
+        case "update_file": try .applyPatchUpdateFileOperation(ApplyPatchUpdateFileOperation(from: decoder))
+        default: nil
         }
     }
 }
@@ -146,21 +144,21 @@ public struct ApplyPatchToolCall: Codable {
         self.operation = operation
         self.caller = caller
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ApplyPatchToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        status = try container.sdkDecodeRequired(.status)
+        operation = try container.sdkDecodeRequired(.operation)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, ApplyPatchToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -183,17 +181,17 @@ public struct ApplyPatchCreateFileOperation: Codable {
         self.type = type
         self.path = path
         self.diff = diff
-            try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationType.allCases.map(\.rawValue))
     }
 }
 
-extension ApplyPatchCreateFileOperation {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchCreateFileOperation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.diff = try container.sdkDecodeRequired(.diff)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        diff = try container.sdkDecodeRequired(.diff)
+        try sdkValidateRawEnum("type", type, ApplyPatchCreateFileOperationType.allCases.map(\.rawValue))
     }
 }
 
@@ -216,17 +214,17 @@ public struct ApplyPatchUpdateFileOperation: Codable {
         self.type = type
         self.path = path
         self.diff = diff
-            try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationType.allCases.map(\.rawValue))
     }
 }
 
-extension ApplyPatchUpdateFileOperation {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchUpdateFileOperation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.diff = try container.sdkDecodeRequired(.diff)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        diff = try container.sdkDecodeRequired(.diff)
+        try sdkValidateRawEnum("type", type, ApplyPatchUpdateFileOperationType.allCases.map(\.rawValue))
     }
 }
 
@@ -273,21 +271,21 @@ public struct ApplyPatchToolCallOutput: Codable {
         self.caller = caller
         self.output = output
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension ApplyPatchToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        status = try container.sdkDecodeRequired(.status)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        output = try container.sdkDecodeIfPresent(.output)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, ApplyPatchToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -310,21 +308,21 @@ public struct ApplyPatchCreateFileOperationParam: Codable {
         self.type = type
         self.path = path
         self.diff = diff
-            try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
-            try validateLength("diff", self.diff, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", self.path, min: 1, max: nil)
+        try validateLength("diff", self.diff, min: nil, max: 10_485_760)
     }
 }
 
-extension ApplyPatchCreateFileOperationParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchCreateFileOperationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.diff = try container.sdkDecodeRequired(.diff)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchCreateFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
-            try validateLength("diff", self.diff, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        diff = try container.sdkDecodeRequired(.diff)
+        try sdkValidateRawEnum("type", type, ApplyPatchCreateFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", path, min: 1, max: nil)
+        try validateLength("diff", diff, min: nil, max: 10_485_760)
     }
 }
 
@@ -355,27 +353,27 @@ public struct ApplyPatchToolParam: Codable {
         self.type = type
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchToolParamType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension ApplyPatchToolParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolParamType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try sdkValidateRawEnum("type", type, ApplyPatchToolParamType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension ApplyPatchToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ApplyPatchToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(allowedCallers, forKey: .allowedCallers)
@@ -398,18 +396,18 @@ public struct ApplyPatchDeleteFileOperationParam: Codable {
     public init(type: ApplyPatchDeleteFileOperationParamType, path: String) throws {
         self.type = type
         self.path = path
-            try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", self.path, min: 1, max: nil)
     }
 }
 
-extension ApplyPatchDeleteFileOperationParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchDeleteFileOperationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        try sdkValidateRawEnum("type", type, ApplyPatchDeleteFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", path, min: 1, max: nil)
     }
 }
 
@@ -432,21 +430,21 @@ public struct ApplyPatchUpdateFileOperationParam: Codable {
         self.type = type
         self.path = path
         self.diff = diff
-            try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
-            try validateLength("diff", self.diff, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", self.path, min: 1, max: nil)
+        try validateLength("diff", self.diff, min: nil, max: 10_485_760)
     }
 }
 
-extension ApplyPatchUpdateFileOperationParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchUpdateFileOperationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.diff = try container.sdkDecodeRequired(.diff)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchUpdateFileOperationParamType.allCases.map(\.rawValue))
-            try validateLength("path", self.path, min: 1, max: nil)
-            try validateLength("diff", self.diff, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        diff = try container.sdkDecodeRequired(.diff)
+        try sdkValidateRawEnum("type", type, ApplyPatchUpdateFileOperationParamType.allCases.map(\.rawValue))
+        try validateLength("path", path, min: 1, max: nil)
+        try validateLength("diff", diff, min: nil, max: 10_485_760)
     }
 }
 
@@ -499,27 +497,27 @@ public struct ApplyPatchToolCallOutputItemParam: Codable {
         self.caller = caller
         self.output = output
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
     }
 }
 
-extension ApplyPatchToolCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchToolCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.output = try container.sdkDecodeIfPresent(.output)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchToolCallOutputItemParamType.allCases.map(\.rawValue))
-            try validateLength("call_id", self.callId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        status = try container.sdkDecodeRequired(.status)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        output = try container.sdkDecodeIfPresent(.output)
+        try sdkValidateRawEnum("type", type, ApplyPatchToolCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", callId, min: 1, max: 64)
     }
 }
 
-extension ApplyPatchToolCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ApplyPatchToolCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)
@@ -546,15 +544,15 @@ public struct ApplyPatchDeleteFileOperation: Codable {
     public init(type: ApplyPatchDeleteFileOperationType, path: String) throws {
         self.type = type
         self.path = path
-            try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationType.allCases.map(\.rawValue))
     }
 }
 
-extension ApplyPatchDeleteFileOperation {
-    public init(from decoder: Decoder) throws {
+public extension ApplyPatchDeleteFileOperation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-            try sdkValidateRawEnum("type", self.type, ApplyPatchDeleteFileOperationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        try sdkValidateRawEnum("type", type, ApplyPatchDeleteFileOperationType.allCases.map(\.rawValue))
     }
 }

@@ -37,7 +37,7 @@ extension AssistantsMethods {
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
                 "/messages/",
-                sdkPathParameter("message_id", messageId)
+                sdkPathParameter("message_id", messageId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

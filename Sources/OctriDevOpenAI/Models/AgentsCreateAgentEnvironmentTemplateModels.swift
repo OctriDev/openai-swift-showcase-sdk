@@ -103,42 +103,42 @@ public struct CreateEnvironmentTemplateParams: Codable {
     }
 }
 
-extension CreateEnvironmentTemplateParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnvironmentTemplateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.desktop = try container.sdkDecodeIfPresent(.desktop)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.plugins = try container.sdkDecodeIfPresent(.plugins)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.setupCommands {
+        packages = try container.sdkDecodeIfPresent(.packages)
+        setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
+        network = try container.sdkDecodeIfPresent(.network)
+        desktop = try container.sdkDecodeIfPresent(.desktop)
+        env = try container.sdkDecodeIfPresent(.env)
+        capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        plugins = try container.sdkDecodeIfPresent(.plugins)
+        files = try container.sdkDecodeIfPresent(.files)
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = setupCommands {
             try validateItems("setup_commands", value, min: 0, max: 16)
         }
-        if let value = self.capabilityDirectories {
+        if let value = capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: 0, max: 200)
         }
-        if let value = self.plugins {
+        if let value = plugins {
             try validateItems("plugins", value, min: 0, max: 32)
         }
-        if let value = self.files {
+        if let value = files {
             try validateItems("files", value, min: 0, max: 50)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
     }
 }
 
-extension CreateEnvironmentTemplateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEnvironmentTemplateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(packages, forKey: .packages)
         try container.encodeIfPresent(setupCommands, forKey: .setupCommands)

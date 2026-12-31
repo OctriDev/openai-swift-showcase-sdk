@@ -9,9 +9,9 @@ import Foundation
 
 public enum RealtimeMethods {}
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection.
-    public static func createRealtimeCall(
+    static func createRealtimeCall(
         config: ClientConfig,
         body: CreateRealtimeCallBody,
         requestOptions: RequestOptions? = nil
@@ -47,9 +47,9 @@ public enum CreateRealtimeCallBody {
     func encoded(contentType: String?) throws -> (data: Data, contentType: String) {
         switch self {
         case let .realtimeCallCreateRequest(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
         case let .bytes(value):
-            return (value, contentType ?? "application/sdp")
+            (value, contentType ?? "application/sdp")
         }
     }
 }

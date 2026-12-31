@@ -54,19 +54,19 @@ public struct ProjectHostedToolPermissionsUpdateRequest: Codable {
     }
 }
 
-extension ProjectHostedToolPermissionsUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectHostedToolPermissionsUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
-        self.webSearch = try container.sdkDecodeIfPresent(.webSearch)
-        self.imageGeneration = try container.sdkDecodeIfPresent(.imageGeneration)
-        self.mcp = try container.sdkDecodeIfPresent(.mcp)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        webSearch = try container.sdkDecodeIfPresent(.webSearch)
+        imageGeneration = try container.sdkDecodeIfPresent(.imageGeneration)
+        mcp = try container.sdkDecodeIfPresent(.mcp)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
     }
 }
 
-extension ProjectHostedToolPermissionsUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectHostedToolPermissionsUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileSearch, forKey: .fileSearch)
         try container.encodeIfPresent(webSearch, forKey: .webSearch)
@@ -91,10 +91,10 @@ public struct HostedToolPermissionUpdate: Codable {
     }
 }
 
-extension HostedToolPermissionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension HostedToolPermissionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -135,14 +135,14 @@ public struct ProjectHostedToolPermissions: Codable, SdkResource {
     }
 }
 
-extension ProjectHostedToolPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ProjectHostedToolPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileSearch = try container.sdkDecodeRequired(.fileSearch)
-        self.webSearch = try container.sdkDecodeRequired(.webSearch)
-        self.imageGeneration = try container.sdkDecodeRequired(.imageGeneration)
-        self.mcp = try container.sdkDecodeRequired(.mcp)
-        self.codeInterpreter = try container.sdkDecodeRequired(.codeInterpreter)
+        fileSearch = try container.sdkDecodeRequired(.fileSearch)
+        webSearch = try container.sdkDecodeRequired(.webSearch)
+        imageGeneration = try container.sdkDecodeRequired(.imageGeneration)
+        mcp = try container.sdkDecodeRequired(.mcp)
+        codeInterpreter = try container.sdkDecodeRequired(.codeInterpreter)
     }
 }
 
@@ -160,9 +160,9 @@ public struct HostedToolPermission: Codable {
     }
 }
 
-extension HostedToolPermission {
-    public init(from decoder: Decoder) throws {
+public extension HostedToolPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }

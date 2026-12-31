@@ -13,7 +13,6 @@ public indirect enum ResponseOutputTextAnnotationsItem {
 }
 
 extension ResponseOutputTextAnnotationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension ResponseOutputTextAnnotationsItem: Codable {
 extension ResponseOutputTextAnnotationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file": return .fileAnnotation(try FileAnnotation(from: decoder))
-        case "url": return .urlAnnotation(try UrlAnnotation(from: decoder))
-        default: return nil
+        case "file": try .fileAnnotation(FileAnnotation(from: decoder))
+        case "url": try .urlAnnotation(UrlAnnotation(from: decoder))
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum ThreadItem {
 }
 
 extension ThreadItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -92,13 +90,13 @@ extension ThreadItem: Codable {
 extension ThreadItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "chatkit.user_message": return .userMessageItem(try UserMessageItem(from: decoder))
-        case "chatkit.assistant_message": return .assistantMessageItem(try AssistantMessageItem(from: decoder))
-        case "chatkit.widget": return .widgetMessageItem(try WidgetMessageItem(from: decoder))
-        case "chatkit.client_tool_call": return .clientToolCallItem(try ClientToolCallItem(from: decoder))
-        case "chatkit.task": return .taskItem(try TaskItem(from: decoder))
-        case "chatkit.task_group": return .taskGroupItem(try TaskGroupItem(from: decoder))
-        default: return nil
+        case "chatkit.user_message": try .userMessageItem(UserMessageItem(from: decoder))
+        case "chatkit.assistant_message": try .assistantMessageItem(AssistantMessageItem(from: decoder))
+        case "chatkit.widget": try .widgetMessageItem(WidgetMessageItem(from: decoder))
+        case "chatkit.client_tool_call": try .clientToolCallItem(ClientToolCallItem(from: decoder))
+        case "chatkit.task": try .taskItem(TaskItem(from: decoder))
+        case "chatkit.task_group": try .taskGroupItem(TaskGroupItem(from: decoder))
+        default: nil
         }
     }
 }
@@ -111,7 +109,6 @@ public indirect enum UserMessageItemContentItem {
 }
 
 extension UserMessageItemContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -139,9 +136,9 @@ extension UserMessageItemContentItem: Codable {
 extension UserMessageItemContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .userMessageInputText(try UserMessageInputText(from: decoder))
-        case "quoted_text": return .userMessageQuotedText(try UserMessageQuotedText(from: decoder))
-        default: return nil
+        case "input_text": try .userMessageInputText(UserMessageInputText(from: decoder))
+        case "quoted_text": try .userMessageQuotedText(UserMessageQuotedText(from: decoder))
+        default: nil
         }
     }
 }
@@ -161,16 +158,16 @@ public struct UserMessageQuotedText: Codable {
     public init(type: UserMessageQuotedTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, UserMessageQuotedTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UserMessageQuotedTextType.allCases.map(\.rawValue))
     }
 }
 
-extension UserMessageQuotedText {
-    public init(from decoder: Decoder) throws {
+public extension UserMessageQuotedText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, UserMessageQuotedTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, UserMessageQuotedTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -192,11 +189,11 @@ public struct InferenceOptions: Codable {
     }
 }
 
-extension InferenceOptions {
-    public init(from decoder: Decoder) throws {
+public extension InferenceOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -238,20 +235,20 @@ public struct WidgetMessageItem: Codable {
         self.threadId = threadId
         self.type = type
         self.widget = widget
-            try sdkValidateRawEnum("type", self.type, WidgetMessageItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WidgetMessageItemType.allCases.map(\.rawValue))
     }
 }
 
-extension WidgetMessageItem {
-    public init(from decoder: Decoder) throws {
+public extension WidgetMessageItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.widget = try container.sdkDecodeRequired(.widget)
-            try sdkValidateRawEnum("type", self.type, WidgetMessageItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        widget = try container.sdkDecodeRequired(.widget)
+        try sdkValidateRawEnum("type", type, WidgetMessageItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -293,20 +290,20 @@ public struct AssistantMessageItem: Codable {
         self.threadId = threadId
         self.type = type
         self.content = content
-            try sdkValidateRawEnum("type", self.type, AssistantMessageItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AssistantMessageItemType.allCases.map(\.rawValue))
     }
 }
 
-extension AssistantMessageItem {
-    public init(from decoder: Decoder) throws {
+public extension AssistantMessageItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-            try sdkValidateRawEnum("type", self.type, AssistantMessageItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        try sdkValidateRawEnum("type", type, AssistantMessageItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -358,22 +355,22 @@ public struct TaskItem: Codable {
         self.taskType = taskType
         self.heading = heading
         self.summary = summary
-            try sdkValidateRawEnum("type", self.type, TaskItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TaskItemType.allCases.map(\.rawValue))
     }
 }
 
-extension TaskItem {
-    public init(from decoder: Decoder) throws {
+public extension TaskItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.taskType = try container.sdkDecodeRequired(.taskType)
-        self.heading = try container.sdkDecodeIfPresent(.heading)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-            try sdkValidateRawEnum("type", self.type, TaskItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        taskType = try container.sdkDecodeRequired(.taskType)
+        heading = try container.sdkDecodeIfPresent(.heading)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        try sdkValidateRawEnum("type", type, TaskItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -425,22 +422,22 @@ public struct UserMessageItem: Codable {
         self.content = content
         self.attachments = attachments
         self.inferenceOptions = inferenceOptions
-            try sdkValidateRawEnum("type", self.type, UserMessageItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UserMessageItemType.allCases.map(\.rawValue))
     }
 }
 
-extension UserMessageItem {
-    public init(from decoder: Decoder) throws {
+public extension UserMessageItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.attachments = try container.sdkDecodeRequired(.attachments)
-        self.inferenceOptions = try container.sdkDecodeIfPresent(.inferenceOptions)
-            try sdkValidateRawEnum("type", self.type, UserMessageItemType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        attachments = try container.sdkDecodeRequired(.attachments)
+        inferenceOptions = try container.sdkDecodeIfPresent(.inferenceOptions)
+        try sdkValidateRawEnum("type", type, UserMessageItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -474,14 +471,14 @@ public struct Attachment: Codable {
     }
 }
 
-extension Attachment {
-    public init(from decoder: Decoder) throws {
+public extension Attachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.mimeType = try container.sdkDecodeRequired(.mimeType)
-        self.previewUrl = try container.sdkDecodeIfPresent(.previewUrl)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        mimeType = try container.sdkDecodeRequired(.mimeType)
+        previewUrl = try container.sdkDecodeIfPresent(.previewUrl)
     }
 }
 
@@ -500,16 +497,16 @@ public struct UrlAnnotationSource: Codable {
     public init(type: UrlAnnotationSourceType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension UrlAnnotationSource {
-    public init(from decoder: Decoder) throws {
+public extension UrlAnnotationSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -528,16 +525,16 @@ public struct UserMessageInputText: Codable {
     public init(type: UserMessageInputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, UserMessageInputTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UserMessageInputTextType.allCases.map(\.rawValue))
     }
 }
 
-extension UserMessageInputText {
-    public init(from decoder: Decoder) throws {
+public extension UserMessageInputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, UserMessageInputTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, UserMessageInputTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -556,16 +553,16 @@ public struct UrlAnnotation: Codable {
     public init(type: UrlAnnotationType, source: UrlAnnotationSource) throws {
         self.type = type
         self.source = source
-            try sdkValidateRawEnum("type", self.type, UrlAnnotationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UrlAnnotationType.allCases.map(\.rawValue))
     }
 }
 
-extension UrlAnnotation {
-    public init(from decoder: Decoder) throws {
+public extension UrlAnnotation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, UrlAnnotationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, UrlAnnotationType.allCases.map(\.rawValue))
     }
 }
 
@@ -587,10 +584,10 @@ public struct FileAnnotationSource: Codable {
     }
 }
 
-extension FileAnnotationSource {
-    public init(from decoder: Decoder) throws {
+public extension FileAnnotationSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.filename = try container.sdkDecodeRequired(.filename)
+        type = try container.sdkDecodeRequired(.type)
+        filename = try container.sdkDecodeRequired(.filename)
     }
 }

@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImage")
         let actual = try await client.images.create(
-                    options: ImagesMethods.CreateImageOptions(
-                        prompt: "A cute baby sea otter",
-                        model: "gpt-image-2.5-flare",
-                        n: 1,
-                        quality: example.argument("quality"),
-                        responseFormat: example.argument("responseFormat"),
-                        outputFormat: example.argument("outputFormat"),
-                        outputCompression: 100,
-                        stream: false,
-                        partialImages: example.argument("n"),
-                        size: "1024x1024",
-                        moderation: example.argument("moderation"),
-                        background: example.argument("background"),
-                        style: example.argument("style"),
-                        safetyIdentifier: "user-1234",
-                        user: "user-1234"
-                    )
-                )
+            options: ImagesMethods.CreateImageOptions(
+                prompt: "A cute baby sea otter",
+                model: "gpt-image-2.5-flare",
+                n: 1,
+                quality: example.argument("quality"),
+                responseFormat: example.argument("responseFormat"),
+                outputFormat: example.argument("outputFormat"),
+                outputCompression: 100,
+                stream: false,
+                partialImages: example.argument("n"),
+                size: "1024x1024",
+                moderation: example.argument("moderation"),
+                background: example.argument("background"),
+                style: example.argument("style"),
+                safetyIdentifier: "user-1234",
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createImage", "400")
         await example.expectError(400) {
-        try await client.images.create(
-                    options: ImagesMethods.CreateImageOptions(
-                        prompt: "A cute baby sea otter",
-                        model: "gpt-image-2.5-flare",
-                        n: 1,
-                        quality: example.argument("quality"),
-                        responseFormat: example.argument("responseFormat"),
-                        outputFormat: example.argument("outputFormat"),
-                        outputCompression: 100,
-                        stream: false,
-                        partialImages: example.argument("n"),
-                        size: "1024x1024",
-                        moderation: example.argument("moderation"),
-                        background: example.argument("background"),
-                        style: example.argument("style"),
-                        safetyIdentifier: "user-1234",
-                        user: "user-1234"
-                    )
+            try await client.images.create(
+                options: ImagesMethods.CreateImageOptions(
+                    prompt: "A cute baby sea otter",
+                    model: "gpt-image-2.5-flare",
+                    n: 1,
+                    quality: example.argument("quality"),
+                    responseFormat: example.argument("responseFormat"),
+                    outputFormat: example.argument("outputFormat"),
+                    outputCompression: 100,
+                    stream: false,
+                    partialImages: example.argument("n"),
+                    size: "1024x1024",
+                    moderation: example.argument("moderation"),
+                    background: example.argument("background"),
+                    style: example.argument("style"),
+                    safetyIdentifier: "user-1234",
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -61,8 +61,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImageEdit")
         let actual = try await client.images.createEdit(
-                    body: .editImageBodyJsonParam(example.argument("body"))
-                )
+            body: .editImageBodyJsonParam(example.argument("body"))
+        )
         try example.expect(actual)
     }
 
@@ -70,9 +70,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createImageEdit", "400")
         await example.expectError(400) {
-        try await client.images.createEdit(
-                    body: .editImageBodyJsonParam(example.argument("body"))
-                )
+            try await client.images.createEdit(
+                body: .editImageBodyJsonParam(example.argument("body"))
+            )
         }
     }
 
@@ -80,9 +80,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImageEdit", "multipart/form-data")
         let actual = try await client.images.createEdit(
-                    body: .createImageEditRequest(example.argument("body")),
-                    contentType: "multipart/form-data"
-                )
+            body: .createImageEditRequest(example.argument("body")),
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -90,8 +90,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImageEdit", "createImageEditStream")
         var events = try await client.images.createEditStream(
-                    body: .editImageBodyJsonParam(example.argument("body"))
-                ).makeAsyncIterator()
+            body: .editImageBodyJsonParam(example.argument("body"))
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -101,23 +101,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImage", "createImageStream")
         var events = try await client.images.createStream(
-                    options: ImagesMethods.CreateImageStreamOptions(
-                        prompt: "A cute baby sea otter",
-                        model: "gpt-image-2.5-flare",
-                        n: 1,
-                        quality: example.argument("quality"),
-                        responseFormat: example.argument("responseFormat"),
-                        outputFormat: example.argument("outputFormat"),
-                        outputCompression: 100,
-                        partialImages: example.argument("n"),
-                        size: "1024x1024",
-                        moderation: example.argument("moderation"),
-                        background: example.argument("background"),
-                        style: example.argument("style"),
-                        safetyIdentifier: "user-1234",
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: ImagesMethods.CreateImageStreamOptions(
+                prompt: "A cute baby sea otter",
+                model: "gpt-image-2.5-flare",
+                n: 1,
+                quality: example.argument("quality"),
+                responseFormat: example.argument("responseFormat"),
+                outputFormat: example.argument("outputFormat"),
+                outputCompression: 100,
+                partialImages: example.argument("n"),
+                size: "1024x1024",
+                moderation: example.argument("moderation"),
+                background: example.argument("background"),
+                style: example.argument("style"),
+                safetyIdentifier: "user-1234",
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -127,13 +127,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createImageVariation")
         let actual = try await client.images.createVariation(
-                    image: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    model: "dall-e-2",
-                    n: 1,
-                    responseFormat: example.argument("responseFormat"),
-                    size: example.argument("size"),
-                    user: "user-1234"
-                )
+            image: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            model: "dall-e-2",
+            n: 1,
+            responseFormat: example.argument("responseFormat"),
+            size: example.argument("size"),
+            user: "user-1234"
+        )
         try example.expect(actual)
     }
 
@@ -141,14 +141,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createImageVariation", "400")
         await example.expectError(400) {
-        try await client.images.createVariation(
-                    image: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    model: "dall-e-2",
-                    n: 1,
-                    responseFormat: example.argument("responseFormat"),
-                    size: example.argument("size"),
-                    user: "user-1234"
-                )
+            try await client.images.createVariation(
+                image: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                model: "dall-e-2",
+                n: 1,
+                responseFormat: example.argument("responseFormat"),
+                size: example.argument("size"),
+                user: "user-1234"
+            )
         }
     }
 }

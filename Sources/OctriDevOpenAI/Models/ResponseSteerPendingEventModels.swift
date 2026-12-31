@@ -51,22 +51,22 @@ public struct ResponseSteerPendingEvent: Codable {
         self.reason = reason
         self.requiredInput = requiredInput
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseSteerPendingEventType.allCases.map(\.rawValue))
-            try validateItems("required_input", self.requiredInput, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, ResponseSteerPendingEventType.allCases.map(\.rawValue))
+        try validateItems("required_input", self.requiredInput, min: 1, max: nil)
     }
 }
 
-extension ResponseSteerPendingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseSteerPendingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.steer = try container.sdkDecodeRequired(.steer)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.requiredInput = try container.sdkDecodeRequired(.requiredInput)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseSteerPendingEventType.allCases.map(\.rawValue))
-            try validateItems("required_input", self.requiredInput, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        steer = try container.sdkDecodeRequired(.steer)
+        reason = try container.sdkDecodeRequired(.reason)
+        requiredInput = try container.sdkDecodeRequired(.requiredInput)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseSteerPendingEventType.allCases.map(\.rawValue))
+        try validateItems("required_input", requiredInput, min: 1, max: nil)
     }
 }
 
@@ -88,11 +88,11 @@ public struct ResponseSteerPendingEventSteer: Codable {
     }
 }
 
-extension ResponseSteerPendingEventSteer {
-    public init(from decoder: Decoder) throws {
+public extension ResponseSteerPendingEventSteer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
+        id = try container.sdkDecodeRequired(.id)
+        previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
     }
 }
 
@@ -134,19 +134,19 @@ public struct ResponseSteerFailedEvent: Codable {
         self.steer = steer
         self.error = error
         self.streamId = streamId
-            try sdkValidateRawEnum("type", self.type, ResponseSteerFailedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseSteerFailedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseSteerFailedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseSteerFailedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.steer = try container.sdkDecodeRequired(.steer)
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        steer = try container.sdkDecodeRequired(.steer)
         self.error = try container.sdkDecodeRequired(.error)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateRawEnum("type", self.type, ResponseSteerFailedEventType.allCases.map(\.rawValue))
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateRawEnum("type", type, ResponseSteerFailedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -176,12 +176,12 @@ public struct ResponseSteerFailedEventError: Codable {
     }
 }
 
-extension ResponseSteerFailedEventError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseSteerFailedEventError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -211,12 +211,12 @@ public struct ResponseSteerFailedEventSteer: Codable {
     }
 }
 
-extension ResponseSteerFailedEventSteer {
-    public init(from decoder: Decoder) throws {
+public extension ResponseSteerFailedEventSteer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        previousResponseId = try container.sdkDecodeRequired(.previousResponseId)
+        input = try container.sdkDecodeRequired(.input)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 

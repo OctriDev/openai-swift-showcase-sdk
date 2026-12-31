@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainersMethods {
+public extension ContainersMethods {
     /// Retrieves a file's metadata from a container. Use `container_id` and `file_id` to identify the container and
     /// file whose details you need.
     ///
     /// Retrieve Container File
-    public static func retrieveContainerFile(
+    static func retrieveContainerFile(
         config: ClientConfig,
         containerId: String,
         fileId: String,
@@ -24,7 +24,7 @@ extension ContainersMethods {
                 "/containers/",
                 sdkPathParameter("container_id", containerId),
                 "/files/",
-                sdkPathParameter("file_id", fileId)
+                sdkPathParameter("file_id", fileId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension ContainersMethods {
     /// Deletes a file from a container. Use `container_id` and `file_id` to identify the file to remove.
     ///
     /// Delete Container File
-    public static func deleteContainerFile(
+    static func deleteContainerFile(
         config: ClientConfig,
         containerId: String,
         fileId: String,
@@ -50,7 +50,7 @@ extension ContainersMethods {
                 "/containers/",
                 sdkPathParameter("container_id", containerId),
                 "/files/",
-                sdkPathParameter("file_id", fileId)
+                sdkPathParameter("file_id", fileId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -65,7 +65,7 @@ extension ContainersMethods {
     /// content you want to download.
     ///
     /// Retrieve Container File Content
-    public static func retrieveContainerFileContent(
+    static func retrieveContainerFileContent(
         config: ClientConfig,
         containerId: String,
         fileId: String,
@@ -78,7 +78,7 @@ extension ContainersMethods {
                 sdkPathParameter("container_id", containerId),
                 "/files/",
                 sdkPathParameter("file_id", fileId),
-                "/content"
+                "/content",
             ].joined(),
             config: config,
             decoder: .bytes,

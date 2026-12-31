@@ -55,18 +55,18 @@ public struct ResponsePromptCacheOptionsParam: Codable {
     }
 }
 
-extension ResponsePromptCacheOptionsParam {
-    public init(from decoder: Decoder) throws {
+public extension ResponsePromptCacheOptionsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.prewarm = try container.sdkDecodeIfPresent(.prewarm)
-        self.comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        prewarm = try container.sdkDecodeIfPresent(.prewarm)
+        comparisonResponseId = try container.sdkDecodeIfPresent(.comparisonResponseId)
     }
 }
 
-extension ResponsePromptCacheOptionsParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponsePromptCacheOptionsParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(ttl, forKey: .ttl)
         try container.encodeIfPresent(mode, forKey: .mode)

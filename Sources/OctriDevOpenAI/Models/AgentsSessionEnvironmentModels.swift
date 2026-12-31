@@ -33,20 +33,20 @@ public struct SessionEnvironmentStateResource: Codable {
         self.type = type
         self.status = status
         self.error = error
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("type", self.type, min: 0, max: nil)
     }
 }
 
-extension SessionEnvironmentStateResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionEnvironmentStateResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("type", type, min: 0, max: nil)
     }
 }
 
@@ -69,21 +69,21 @@ public struct SessionEnvironmentErrorResource: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try validateLength("type", self.type, min: 0, max: nil)
-            try validateLength("code", self.code, min: 0, max: nil)
-            try validateLength("message", self.message, min: 0, max: nil)
+        try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("code", self.code, min: 0, max: nil)
+        try validateLength("message", self.message, min: 0, max: nil)
     }
 }
 
-extension SessionEnvironmentErrorResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionEnvironmentErrorResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try validateLength("type", self.type, min: 0, max: nil)
-            try validateLength("code", self.code, min: 0, max: nil)
-            try validateLength("message", self.message, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try validateLength("type", type, min: 0, max: nil)
+        try validateLength("code", code, min: 0, max: nil)
+        try validateLength("message", message, min: 0, max: nil)
     }
 }
 

@@ -35,16 +35,16 @@ public struct ContextManagementParam: Codable {
     }
 }
 
-extension ContextManagementParam {
-    public init(from decoder: Decoder) throws {
+public extension ContextManagementParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.compactThreshold = try container.sdkDecodeIfPresent(.compactThreshold)
+        type = try container.sdkDecodeRequired(.type)
+        compactThreshold = try container.sdkDecodeIfPresent(.compactThreshold)
     }
 }
 
-extension ContextManagementParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ContextManagementParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(compactThreshold, forKey: .compactThreshold)
@@ -286,42 +286,42 @@ public struct CreateResponse: Codable {
     }
 }
 
-extension CreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
-        self.contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        if let value = self.topLogprobs {
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        model = try container.sdkDecodeIfPresent(.model)
+        background = try container.sdkDecodeIfPresent(.background)
+        maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
+        text = try container.sdkDecodeIfPresent(.text)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        input = try container.sdkDecodeIfPresent(.input)
+        include = try container.sdkDecodeIfPresent(.include)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        store = try container.sdkDecodeIfPresent(.store)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
+        contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        if let value = topLogprobs {
             try validateRange(
                 "top_logprobs",
                 Double(value),
@@ -332,14 +332,14 @@ extension CreateResponse {
                 multipleOf: nil
             )
         }
-        if let value = self.contextManagement {
+        if let value = contextManagement {
             try validateItems("context_management", value, min: 1, max: nil)
         }
     }
 }
 
-extension CreateResponse {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateResponse {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(topLogprobs, forKey: .topLogprobs)
@@ -395,11 +395,11 @@ public struct ShellCallOutputDelta: Codable {
     }
 }
 
-extension ShellCallOutputDelta {
-    public init(from decoder: Decoder) throws {
+public extension ShellCallOutputDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stdout = try container.sdkDecodeIfPresent(.stdout)
-        self.stderr = try container.sdkDecodeIfPresent(.stderr)
+        stdout = try container.sdkDecodeIfPresent(.stdout)
+        stderr = try container.sdkDecodeIfPresent(.stderr)
     }
 }
 

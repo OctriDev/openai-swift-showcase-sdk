@@ -28,17 +28,17 @@ public struct BetaInlineSkillSourceParam: Codable {
         self.type = type
         self.mediaType = mediaType
         self.data = data
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        try validateLength("data", self.data, min: 1, max: 70_254_592)
     }
 }
 
-extension BetaInlineSkillSourceParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaInlineSkillSourceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.data = try container.sdkDecodeRequired(.data)
-            try validateLength("data", self.data, min: 1, max: 70254592)
+        type = try container.sdkDecodeRequired(.type)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        data = try container.sdkDecodeRequired(.data)
+        try validateLength("data", data, min: 1, max: 70_254_592)
     }
 }
 
@@ -70,18 +70,18 @@ public struct BetaInlineSkillParam: Codable {
         self.name = name
         self.description = description
         self.source = source
-            try sdkValidateRawEnum("type", self.type, BetaInlineSkillParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaInlineSkillParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInlineSkillParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaInlineSkillParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.source = try container.sdkDecodeRequired(.source)
-            try sdkValidateRawEnum("type", self.type, BetaInlineSkillParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        source = try container.sdkDecodeRequired(.source)
+        try sdkValidateRawEnum("type", type, BetaInlineSkillParamType.allCases.map(\.rawValue))
     }
 }
 

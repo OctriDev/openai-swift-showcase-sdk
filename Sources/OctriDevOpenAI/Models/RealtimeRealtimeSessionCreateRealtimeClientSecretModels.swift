@@ -14,18 +14,16 @@ public indirect enum RealtimeSessionCreateResponseGAToolChoice {
 }
 
 extension RealtimeSessionCreateResponseGAToolChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,18 +52,24 @@ extension RealtimeSessionCreateResponseGAToolChoice: Codable {
 extension RealtimeSessionCreateResponseGAToolChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .toolChoiceFunction(try ToolChoiceFunction(from: decoder))
-        case "mcp": return .toolChoiceMcp(try ToolChoiceMCP(from: decoder))
-        default: return nil
+        case "function": try .toolChoiceFunction(ToolChoiceFunction(from: decoder))
+        case "mcp": try .toolChoiceMcp(ToolChoiceMCP(from: decoder))
+        default: nil
         }
     }
 }
 
 extension RealtimeSessionCreateResponseGAToolChoice {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ToolChoiceOptions.self) { return .toolChoiceOptions(value) }
-        if let value = try? container.decode(ToolChoiceFunction.self) { return .toolChoiceFunction(value) }
-        if let value = try? container.decode(ToolChoiceMCP.self) { return .toolChoiceMcp(value) }
+        if let value = try? container.decode(ToolChoiceOptions.self) {
+            return .toolChoiceOptions(value)
+        }
+        if let value = try? container.decode(ToolChoiceFunction.self) {
+            return .toolChoiceFunction(value)
+        }
+        if let value = try? container.decode(ToolChoiceMCP.self) {
+            return .toolChoiceMcp(value)
+        }
         return nil
     }
 }
@@ -76,14 +80,11 @@ public indirect enum RealtimeSessionCreateResponseGAToolsItem {
 }
 
 extension RealtimeSessionCreateResponseGAToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -115,8 +116,12 @@ extension RealtimeSessionCreateResponseGAToolsItem {
 
 extension RealtimeSessionCreateResponseGAToolsItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RealtimeFunctionTool.self) { return .realtimeFunctionTool(value) }
-        if let value = try? container.decode(MCPTool.self) { return .mCpTool(value) }
+        if let value = try? container.decode(RealtimeFunctionTool.self) {
+            return .realtimeFunctionTool(value)
+        }
+        if let value = try? container.decode(MCPTool.self) {
+            return .mCpTool(value)
+        }
         return nil
     }
 }
@@ -129,7 +134,6 @@ public indirect enum RealtimeSessionCreateResponseGATracing {
 }
 
 extension RealtimeSessionCreateResponseGATracing: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -177,11 +181,11 @@ public struct RealtimeSessionCreateResponseGAAudio: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseGAAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGAAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -224,13 +228,13 @@ public struct RealtimeSessionCreateResponseGAAudioOutput: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseGAAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGAAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        if let value = self.speed {
+        format = try container.sdkDecodeIfPresent(.format)
+        voice = try container.sdkDecodeIfPresent(.voice)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        if let value = speed {
             try validateRange(
                 "speed",
                 Double(value),
@@ -286,13 +290,13 @@ public struct RealtimeSessionCreateResponseGAAudioInput: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseGAAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGAAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
-        self.turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
+        format = try container.sdkDecodeIfPresent(.format)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
     }
 }
 
@@ -399,30 +403,30 @@ public struct RealtimeSessionCreateResponseGA: Codable {
         self.maxOutputTokens = maxOutputTokens
         self.truncation = truncation
         self.prompt = prompt
-            try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateResponseGAType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateResponseGAType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeSessionCreateResponseGA {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.tracing = try container.sdkDecodeIfPresent(.tracing)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-            try sdkValidateRawEnum("type", self.type, RealtimeSessionCreateResponseGAType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        model = try container.sdkDecodeIfPresent(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        include = try container.sdkDecodeIfPresent(.include)
+        tracing = try container.sdkDecodeIfPresent(.tracing)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        try sdkValidateRawEnum("type", type, RealtimeSessionCreateResponseGAType.allCases.map(\.rawValue))
     }
 }
 
@@ -432,7 +436,6 @@ public indirect enum RealtimeSessionCreateResponseGAMaxOutputTokens {
 }
 
 extension RealtimeSessionCreateResponseGAMaxOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -494,12 +497,12 @@ public struct RealtimeSessionCreateResponseGATracingTracingConfiguration: Codabl
     }
 }
 
-extension RealtimeSessionCreateResponseGATracingTracingConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGATracingTracingConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowName = try container.sdkDecodeIfPresent(.workflowName)
-        self.groupId = try container.sdkDecodeIfPresent(.groupId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        workflowName = try container.sdkDecodeIfPresent(.workflowName)
+        groupId = try container.sdkDecodeIfPresent(.groupId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -521,10 +524,10 @@ public struct RealtimeSessionCreateResponseGAAudioInputNoiseReduction: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseGAAudioInputNoiseReduction {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseGAAudioInputNoiseReduction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

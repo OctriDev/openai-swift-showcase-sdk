@@ -9,12 +9,12 @@ import Foundation
 
 public enum DataRetentionMethods {}
 
-extension DataRetentionMethods {
+public extension DataRetentionMethods {
     /// Retrieves the organization's data retention controls. Use this endpoint to inspect the configured retention
     /// type, such as zero data retention or modified abuse monitoring.
     ///
     /// Retrieves organization data retention controls.
-    public static func retrieveOrganizationDataRetention(
+    static func retrieveOrganizationDataRetention(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDataRetention {
@@ -37,7 +37,7 @@ extension DataRetentionMethods {
     ///
     /// - Parameters:
     ///   - retentionType: The desired organization data retention type.
-    public static func updateOrganizationDataRetention(
+    static func updateOrganizationDataRetention(
         config: ClientConfig,
         retentionType: UpdateOrganizationDataRetentionBodyRetentionType,
         requestOptions: RequestOptions? = nil
@@ -64,7 +64,7 @@ extension DataRetentionMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project to inspect.
-    public static func retrieveProjectDataRetention(
+    static func retrieveProjectDataRetention(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -87,6 +87,6 @@ struct UpdateOrganizationDataRetentionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.retentionType, forKey: SdkCodingKey("retention_type"))
+        try keyedContainer.encode(retentionType, forKey: SdkCodingKey("retention_type"))
     }
 }

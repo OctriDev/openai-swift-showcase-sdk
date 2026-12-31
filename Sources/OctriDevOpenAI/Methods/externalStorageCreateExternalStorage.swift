@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ExternalStorageMethods {
+public extension ExternalStorageMethods {
     /// Creates a customer-managed external storage configuration for a project. Supply `project_id` and a `provider`
     /// object containing the configuration fields required by the selected storage provider. The response includes the
     /// configuration's identifier, geography, and status.
@@ -18,7 +18,7 @@ extension ExternalStorageMethods {
     ///   - projectId: Required `string` value serialized in the `project_id` wire
     ///     field.
     ///   - provider: Required API value serialized in the `provider` wire field.
-    public static func createExternalStorage(
+    static func createExternalStorage(
         config: ClientConfig,
         projectId: String,
         provider: CreateExternalStorageBodyProvider,
@@ -38,7 +38,7 @@ extension ExternalStorageMethods {
                 "400": ErrorResponse.self,
                 "403": ErrorResponse.self,
                 "404": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension ExternalStorageMethods {
     /// configuration you want to inspect.
     ///
     /// Get one customer-managed external storage configuration.
-    public static func retrieveExternalStorage(
+    static func retrieveExternalStorage(
         config: ClientConfig,
         externalStorageId: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension ExternalStorageMethods {
     /// Disconnect a customer-managed external storage configuration. Removing the project's last configuration restores
     /// organization-default retention if customer-managed retention was active. Repeating a deletion also completes any
     /// interrupted retention update. Cloud storage is unchanged.
-    public static func deleteExternalStorage(
+    static func deleteExternalStorage(
         config: ClientConfig,
         externalStorageId: String,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ struct CreateExternalStorageRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
     }
 }

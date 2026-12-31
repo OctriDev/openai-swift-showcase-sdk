@@ -28,11 +28,11 @@ extension AgentsMethods {
         vaultIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicEnvironmentResource {
-        if let idempotencyKey = idempotencyKey {
+        if let idempotencyKey {
             try validateLength("Idempotency-Key", idempotencyKey, min: 1, max: 256)
         }
 
-        if let vaultIds = vaultIds {
+        if let vaultIds {
             try validateItems("vault_ids", vaultIds, min: 0, max: 10)
         }
 
@@ -57,8 +57,9 @@ extension AgentsMethods {
                 "409": ErrorResponse2.self,
                 "429": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,8 +73,8 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.environment, forKey: SdkCodingKey("environment"))
-            try keyedContainer.encodeIfPresent(self.vaultIds, forKey: SdkCodingKey("vault_ids"))
+            try keyedContainer.encode(environment, forKey: SdkCodingKey("environment"))
+            try keyedContainer.encodeIfPresent(vaultIds, forKey: SdkCodingKey("vault_ids"))
         }
     }
 }

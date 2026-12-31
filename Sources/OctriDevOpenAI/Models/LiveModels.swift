@@ -14,7 +14,6 @@ public indirect enum Delegation {
 }
 
 extension Delegation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension Delegation: Codable {
 extension Delegation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "client": return .liveClientDelegationParam(try LiveClientDelegationParam(from: decoder))
-        case "responses": return .liveResponsesDelegationParam(try LiveResponsesDelegationParam(from: decoder))
-        case "decisions": return .liveDecisionsDelegationParam(try LiveDecisionsDelegationParam(from: decoder))
-        default: return nil
+        case "client": try .liveClientDelegationParam(LiveClientDelegationParam(from: decoder))
+        case "responses": try .liveResponsesDelegationParam(LiveResponsesDelegationParam(from: decoder))
+        case "decisions": try .liveDecisionsDelegationParam(LiveDecisionsDelegationParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -79,9 +78,9 @@ public struct Session: Codable {
     }
 }
 
-extension Session {
-    public init(from decoder: Decoder) throws {
+public extension Session {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

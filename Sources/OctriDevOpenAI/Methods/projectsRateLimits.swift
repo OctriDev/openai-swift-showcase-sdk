@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Lists the rate limits configured for a project, with each result describing limits for a model. Use `limit` to
     /// set the number of results and `after` or `before` to navigate the list using cursors.
     ///
@@ -25,7 +25,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, beginning with obj_foo, your subsequent call can
     ///     include before=obj_foo in order to fetch the previous page of the list.
-    public static func listProjectRateLimits(
+    static func listProjectRateLimits(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -45,7 +45,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "listProjectRateLimits",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, beginning with obj_foo, your subsequent call can
     ///     include before=obj_foo in order to fetch the previous page of the list.
-    public static func listProjectRateLimitsPaginated(
+    static func listProjectRateLimitsPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -86,13 +87,13 @@ extension ProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectRateLimitsPage {
+    struct ListProjectRateLimitsPage {
         public let data: ProjectRateLimitListResponse
         public let items: [ProjectRateLimit]
         public let hasMore: Bool
     }
 
-    public static func listProjectRateLimitsPages(
+    static func listProjectRateLimitsPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -100,7 +101,7 @@ extension ProjectsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectRateLimitsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectRateLimits(
@@ -112,13 +113,19 @@ extension ProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListProjectRateLimitsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

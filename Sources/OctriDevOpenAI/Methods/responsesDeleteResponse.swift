@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Deletes a model response by its identifier. Use this operation when you no longer need to retain the response.
     /// The successful result confirms deletion and includes the response identifier.
     ///
@@ -15,7 +15,7 @@ extension ResponsesMethods {
     ///
     /// - Parameters:
     ///   - responseId: The ID of the response to delete.
-    public static func deleteResponse(
+    static func deleteResponse(
         config: ClientConfig,
         responseId: String,
         requestOptions: RequestOptions? = nil
@@ -48,7 +48,7 @@ extension ResponsesMethods {
     ///
     /// - Parameters:
     ///   - openaiBeta: Optional beta features to enable for this request.
-    public static func betaCreateResponse(
+    static func betaCreateResponse(
         config: ClientConfig,
         body: BetaCreateResponse,
         openaiBeta: [BetaCreateResponseOpenaiBeta]? = nil,
@@ -58,7 +58,7 @@ extension ResponsesMethods {
             "POST",
             "/responses?beta=true",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "beta_createResponse",
             extraHeaders: sdkHeaders([
@@ -69,8 +69,9 @@ extension ResponsesMethods {
                 "400": BetaErrorResponse.self,
                 "404": BetaErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
-            ])
+                "503": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

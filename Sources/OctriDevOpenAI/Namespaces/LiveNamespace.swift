@@ -13,21 +13,26 @@ public class LiveNamespace {
         self.config = config
     }
 
-/// Create a Live WebRTC session or place an outbound SIP call. Start with the [Live prompting
-/// guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration and Telephony and SIP
-/// for trunk setup and call monitoring. Set transport.type to `webrtc` and supply an SDP offer, or set it to `sip` and
-/// supply an E.164 destination and trunk credentials. Outbound SIP calling must be enabled for your organization.
-/// Ringing is limited to 3 minutes and connected calls to 2 hours; these limits are not configurable in the request.
-/// Returns `201 Created` after session initialization. WebRTC responses include an SDP answer. SIP responses do not
-/// wait for the callee to answer. Attach a sideband connection using session.id to monitor SIP call progress. Each SIP
-/// request creates a new call. If a request times out or the connection fails, retry with caution: the original request
-/// may have succeeded, and a retry can place another call.
+    /// Create a Live WebRTC session or place an outbound SIP call. Start with the [Live prompting
+    /// guide](https://developers.openai.com/api/docs/guides/live-prompting) for session configuration and Telephony and
+    /// SIP
+    /// for trunk setup and call monitoring. Set transport.type to `webrtc` and supply an SDP offer, or set it to `sip`
+    /// and
+    /// supply an E.164 destination and trunk credentials. Outbound SIP calling must be enabled for your organization.
+    /// Ringing is limited to 3 minutes and connected calls to 2 hours; these limits are not configurable in the
+    /// request.
+    /// Returns `201 Created` after session initialization. WebRTC responses include an SDP answer. SIP responses do not
+    /// wait for the callee to answer. Attach a sideband connection using session.id to monitor SIP call progress. Each
+    /// SIP
+    /// request creates a new call. If a request times out or the connection fails, retry with caution: the original
+    /// request
+    /// may have succeeded, and a retry can place another call.
     public func create(
         session: LiveMediaSessionCreateParams,
         transport: LiveSessionCreateRequestTransportRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> LiveSessionCreateResponse {
-        return try await LiveMethods.createLive(
+        try await LiveMethods.createLive(
             config: config,
             session: session,
             transport: transport,
@@ -35,16 +40,18 @@ public class LiveNamespace {
         )
     }
 
-/// Accept an incoming SIP call. Supply session with type live, the model, and startup configuration. Before accepting
-/// calls, follow the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) to write
-/// frontend conversation instructions and a separate backend prompt. SIP media format is negotiated; omit audio.format.
+    /// Accept an incoming SIP call. Supply session with type live, the model, and startup configuration. Before
+    /// accepting
+    /// calls, follow the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) to write
+    /// frontend conversation instructions and a separate backend prompt. SIP media format is negotiated; omit
+    /// audio.format.
     @discardableResult
     public func acceptSession(
         sessionId: String,
         session: LiveCallAcceptSession,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LiveMethods.acceptLiveSession(
+        try await LiveMethods.acceptLiveSession(
             config: config,
             sessionId: sessionId,
             session: session,
@@ -52,14 +59,14 @@ public class LiveNamespace {
         )
     }
 
-/// Fork a stored Live session onto a new WebRTC connection.
+    /// Fork a stored Live session onto a new WebRTC connection.
     public func forkSession(
         sessionId: String,
         transport: LiveWebRTCTransport,
         session: LiveMediaSessionForkParams? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> LiveCreateResponse {
-        return try await LiveMethods.forkLiveSession(
+        try await LiveMethods.forkLiveSession(
             config: config,
             sessionId: sessionId,
             transport: transport,
@@ -68,9 +75,11 @@ public class LiveNamespace {
         )
     }
 
-/// Ends a SIP call associated with a Live session by submitting a hangup request. Use the opaque `session_id` returned
-/// when the session was created or supplied in an incoming-call webhook, preserving its prefix and value unchanged. A
-/// 200 response confirms that the hangup request was accepted.
+    /// Ends a SIP call associated with a Live session by submitting a hangup request. Use the opaque `session_id`
+    /// returned
+    /// when the session was created or supplied in an incoming-call webhook, preserving its prefix and value unchanged.
+    /// A
+    /// 200 response confirms that the hangup request was accepted.
     ///
     /// End a SIP call identified by session_id.
     @discardableResult
@@ -78,21 +87,21 @@ public class LiveNamespace {
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LiveMethods.hangupLiveSession(
+        try await LiveMethods.hangupLiveSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
+    /// Transfer a SIP call to another destination. Supply a nonblank target_uri for the SIP Refer-To header.
     @discardableResult
     public func referSession(
         sessionId: String,
         targetUri: TargetUri,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LiveMethods.referLiveSession(
+        try await LiveMethods.referLiveSession(
             config: config,
             sessionId: sessionId,
             targetUri: targetUri,
@@ -100,14 +109,14 @@ public class LiveNamespace {
         )
     }
 
-/// Reject an incoming SIP call. Send a required SIP rejection status_code between 300 and 699.
+    /// Reject an incoming SIP call. Send a required SIP rejection status_code between 300 and 699.
     @discardableResult
     public func rejectSession(
         sessionId: String,
         statusCode: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LiveMethods.rejectLiveSession(
+        try await LiveMethods.rejectLiveSession(
             config: config,
             sessionId: sessionId,
             statusCode: statusCode,
@@ -115,13 +124,15 @@ public class LiveNamespace {
         )
     }
 
-/// Downloads the stored audio recording for a Live session. Use the `session_id` returned when the session started with
-/// storage enabled. The recording is a stereo WAV file, with input audio in the left channel and output audio in the
-/// right channel.
+    /// Downloads the stored audio recording for a Live session. Use the `session_id` returned when the session started
+    /// with
+    /// storage enabled. The recording is a stereo WAV file, with input audio in the left channel and output audio in
+    /// the
+    /// right channel.
     ///
     /// Get Live session content
     public func downloadRecording(sessionId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
-        return try await LiveMethods.downloadLiveRecording(
+        try await LiveMethods.downloadLiveRecording(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions

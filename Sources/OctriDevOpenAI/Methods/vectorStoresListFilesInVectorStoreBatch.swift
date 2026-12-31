@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Lists the files in a vector store file batch. Use `filter` to limit results by processing status and the cursor
     /// parameters to navigate through the batch's files.
     ///
@@ -30,7 +30,7 @@ extension VectorStoresMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - filter: Filter by file status. One of `in_progress`, `completed`,
     ///     `failed`, `cancelled`.
-    public static func listFilesInVectorStoreBatch(
+    static func listFilesInVectorStoreBatch(
         config: ClientConfig,
         vectorStoreId: String,
         batchId: String,
@@ -48,7 +48,7 @@ extension VectorStoresMethods {
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/file_batches/",
                 sdkPathParameter("batch_id", batchId),
-                "/files"
+                "/files",
             ].joined(),
             config: config,
             query: [
@@ -61,7 +61,8 @@ extension VectorStoresMethods {
             decoder: .json,
             operationId: "listFilesInVectorStoreBatch",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -87,7 +88,7 @@ extension VectorStoresMethods {
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - filter: Filter by file status. One of `in_progress`, `completed`,
     ///     `failed`, `cancelled`.
-    public static func listFilesInVectorStoreBatchPaginated(
+    static func listFilesInVectorStoreBatchPaginated(
         config: ClientConfig,
         vectorStoreId: String,
         batchId: String,
@@ -113,13 +114,13 @@ extension VectorStoresMethods {
         ) { $0.items }
     }
 
-    public struct ListFilesInVectorStoreBatchPage {
+    struct ListFilesInVectorStoreBatchPage {
         public let data: ListVectorStoreFilesResponse
         public let items: [VectorStoreFileObject]
         public let hasMore: Bool
     }
 
-    public static func listFilesInVectorStoreBatchPages(
+    static func listFilesInVectorStoreBatchPages(
         config: ClientConfig,
         vectorStoreId: String,
         batchId: String,
@@ -130,7 +131,7 @@ extension VectorStoresMethods {
         filter: ListFilesInVectorStoreBatchFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFilesInVectorStoreBatchPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listFilesInVectorStoreBatch(
@@ -145,13 +146,19 @@ extension VectorStoresMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(
                     ListFilesInVectorStoreBatchPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

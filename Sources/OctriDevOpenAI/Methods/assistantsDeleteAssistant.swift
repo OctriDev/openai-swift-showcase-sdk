@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Deletes an assistant configuration identified by `assistant_id`. Use this operation when the assistant is no
     /// longer needed; the response confirms the deletion. This operation is closing down and will be removed on a date
     /// not specified here.
@@ -18,7 +18,7 @@ extension AssistantsMethods {
     ///   - assistantId: The ID of the assistant to delete.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func deleteAssistant(
+    static func deleteAssistant(
         config: ClientConfig,
         assistantId: String,
         requestOptions: RequestOptions? = nil

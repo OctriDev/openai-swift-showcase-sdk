@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectUserRoleAssignmentsMethods {}
 
-extension ProjectUserRoleAssignmentsMethods {
+public extension ProjectUserRoleAssignmentsMethods {
     /// Lists the project roles assigned to a user within a project.
     ///
     /// - Parameters:
@@ -19,7 +19,7 @@ extension ProjectUserRoleAssignmentsMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing project roles.
     ///   - order: Sort order for the returned project roles.
-    public static func listProjectUserRoleAssignments(
+    static func listProjectUserRoleAssignments(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -28,7 +28,7 @@ extension ProjectUserRoleAssignmentsMethods {
         order: ListProjectUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -39,7 +39,7 @@ extension ProjectUserRoleAssignmentsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/users/",
                 sdkPathParameter("user_id", userId),
-                "/roles"
+                "/roles",
             ].joined(),
             config: config,
             query: [
@@ -54,8 +54,9 @@ extension ProjectUserRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -68,7 +69,7 @@ extension ProjectUserRoleAssignmentsMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing project roles.
     ///   - order: Sort order for the returned project roles.
-    public static func listProjectUserRoleAssignmentsPaginated(
+    static func listProjectUserRoleAssignmentsPaginated(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -90,13 +91,13 @@ extension ProjectUserRoleAssignmentsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectUserRoleAssignmentsPage {
+    struct ListProjectUserRoleAssignmentsPage {
         public let data: RoleListResource
         public let items: [AssignedRoleDetails]
         public let hasMore: Bool
     }
 
-    public static func listProjectUserRoleAssignmentsPages(
+    static func listProjectUserRoleAssignmentsPages(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -105,7 +106,7 @@ extension ProjectUserRoleAssignmentsMethods {
         order: ListProjectUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectUserRoleAssignmentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectUserRoleAssignments(
@@ -118,13 +119,19 @@ extension ProjectUserRoleAssignmentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(
                     ListProjectUserRoleAssignmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Cancels a model response that is running in the background. Use this operation when you need to stop background
     /// generation before it completes. Only responses created with `background` set to `true` can be cancelled.
     ///
@@ -16,7 +16,7 @@ extension ResponsesMethods {
     ///
     /// - Parameters:
     ///   - responseId: The ID of the response to cancel.
-    public static func cancelResponse(
+    static func cancelResponse(
         config: ClientConfig,
         responseId: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension ResponsesMethods {
     /// - Parameters:
     ///   - responseId: The ID of the response to cancel.
     ///   - openaiBeta: Optional beta features to enable for this request.
-    public static func betaCancelResponse(
+    static func betaCancelResponse(
         config: ClientConfig,
         responseId: String,
         openaiBeta: [BetaCancelResponseOpenaiBeta]? = nil,
@@ -57,7 +57,8 @@ extension ResponsesMethods {
             operationId: "beta_cancelResponse",
             extraHeaders: sdkHeaders([
                 ("openai-beta", sdkHeaderValue(openaiBeta)),
-            ]), options: requestOptions, errors: ["404": BetaErrorResponse.self, "429": ErrorResponse.self])
+            ]), options: requestOptions, errors: ["404": BetaErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

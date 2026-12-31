@@ -27,19 +27,19 @@ public struct LiveSIPTransportRequest: Codable {
         self.type = type
         self.destination = destination
         self.trunk = trunk
-            try sdkValidateRawEnum("type", self.type, LiveSIPTransportRequestType.allCases.map(\.rawValue))
-            try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
+        try sdkValidateRawEnum("type", self.type, LiveSIPTransportRequestType.allCases.map(\.rawValue))
+        try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
-extension LiveSIPTransportRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTransportRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.destination = try container.sdkDecodeRequired(.destination)
-        self.trunk = try container.sdkDecodeRequired(.trunk)
-            try sdkValidateRawEnum("type", self.type, LiveSIPTransportRequestType.allCases.map(\.rawValue))
-            try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
+        type = try container.sdkDecodeRequired(.type)
+        destination = try container.sdkDecodeRequired(.destination)
+        trunk = try container.sdkDecodeRequired(.trunk)
+        try sdkValidateRawEnum("type", type, LiveSIPTransportRequestType.allCases.map(\.rawValue))
+        try sdkValidatePattern("destination", destination, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
@@ -65,19 +65,19 @@ public struct LiveSIPTransport: Codable {
         self.type = type
         self.destination = destination
         self.trunk = trunk
-            try sdkValidateRawEnum("type", self.type, LiveSIPTransportType.allCases.map(\.rawValue))
-            try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
+        try sdkValidateRawEnum("type", self.type, LiveSIPTransportType.allCases.map(\.rawValue))
+        try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
-extension LiveSIPTransport {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTransport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.destination = try container.sdkDecodeRequired(.destination)
-        self.trunk = try container.sdkDecodeRequired(.trunk)
-            try sdkValidateRawEnum("type", self.type, LiveSIPTransportType.allCases.map(\.rawValue))
-            try sdkValidatePattern("destination", self.destination, #"^\+[1-9][0-9]{1,14}$"#)
+        type = try container.sdkDecodeRequired(.type)
+        destination = try container.sdkDecodeRequired(.destination)
+        trunk = try container.sdkDecodeRequired(.trunk)
+        try sdkValidateRawEnum("type", type, LiveSIPTransportType.allCases.map(\.rawValue))
+        try sdkValidatePattern("destination", destination, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 

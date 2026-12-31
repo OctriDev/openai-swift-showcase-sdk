@@ -9,7 +9,7 @@ import Foundation
 
 public enum UploadsMethods {}
 
-extension UploadsMethods {
+public extension UploadsMethods {
     /// Creates an upload that accepts file parts before they are assembled into a usable file. Provide the filename,
     /// purpose, byte count, and MIME type; uploads can contain up to 8 GB and expire after one hour. Add parts to the
     /// upload, then complete it to create the file.
@@ -34,7 +34,7 @@ extension UploadsMethods {
     ///   - expiresAfter: The expiration policy for a file. By default, files with
     ///     `purpose=batch` expire after 30 days and all other files are persisted until
     ///     they are manually deleted.
-    public static func createUpload(
+    static func createUpload(
         config: ClientConfig,
         filename: String,
         purpose: CreateUploadRequestPurpose,
@@ -74,10 +74,10 @@ struct CreateUploadRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.filename, forKey: SdkCodingKey("filename"))
-        try keyedContainer.encode(self.purpose, forKey: SdkCodingKey("purpose"))
-        try keyedContainer.encode(self.bytes, forKey: SdkCodingKey("bytes"))
-        try keyedContainer.encode(self.mimeType, forKey: SdkCodingKey("mime_type"))
-        try keyedContainer.encodeIfPresent(self.expiresAfter, forKey: SdkCodingKey("expires_after"))
+        try keyedContainer.encode(filename, forKey: SdkCodingKey("filename"))
+        try keyedContainer.encode(purpose, forKey: SdkCodingKey("purpose"))
+        try keyedContainer.encode(bytes, forKey: SdkCodingKey("bytes"))
+        try keyedContainer.encode(mimeType, forKey: SdkCodingKey("mime_type"))
+        try keyedContainer.encodeIfPresent(expiresAfter, forKey: SdkCodingKey("expires_after"))
     }
 }

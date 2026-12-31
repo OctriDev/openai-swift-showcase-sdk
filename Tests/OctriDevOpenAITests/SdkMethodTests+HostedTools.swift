@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveProjectHostedToolPermissions")
         let actual = try await client.hostedTools.retrievePermissions(
-                    projectId: "project-1"
-                )
+            projectId: "project-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveProjectHostedToolPermissions", "400")
         await example.expectError(400) {
-        try await client.hostedTools.retrievePermissions(
-                    projectId: "project-1"
-                )
+            try await client.hostedTools.retrievePermissions(
+                projectId: "project-1"
+            )
         }
     }
 
@@ -29,13 +29,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectHostedToolPermissions")
         let actual = try await client.hostedTools.updatePermissions(
-                    projectId: "project-1",
-                    fileSearch: example.argument("fileSearch"),
-                    webSearch: example.argument("webSearch"),
-                    imageGeneration: example.argument("imageGeneration"),
-                    mcp: example.argument("mcp"),
-                    codeInterpreter: example.argument("codeInterpreter")
-                )
+            projectId: "project-1",
+            fileSearch: example.argument("fileSearch"),
+            webSearch: example.argument("webSearch"),
+            imageGeneration: example.argument("imageGeneration"),
+            mcp: example.argument("mcp"),
+            codeInterpreter: example.argument("codeInterpreter")
+        )
         try example.expect(actual)
     }
 
@@ -43,14 +43,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateProjectHostedToolPermissions", "400")
         await example.expectError(400) {
-        try await client.hostedTools.updatePermissions(
-                    projectId: "project-1",
-                    fileSearch: example.argument("fileSearch"),
-                    webSearch: example.argument("webSearch"),
-                    imageGeneration: example.argument("imageGeneration"),
-                    mcp: example.argument("mcp"),
-                    codeInterpreter: example.argument("codeInterpreter")
-                )
+            try await client.hostedTools.updatePermissions(
+                projectId: "project-1",
+                fileSearch: example.argument("fileSearch"),
+                webSearch: example.argument("webSearch"),
+                imageGeneration: example.argument("imageGeneration"),
+                mcp: example.argument("mcp"),
+                codeInterpreter: example.argument("codeInterpreter")
+            )
         }
     }
 }

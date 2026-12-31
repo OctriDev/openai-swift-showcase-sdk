@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Retrieves a file attachment and its processing details from a vector store. Use `vector_store_id` and `file_id`
     /// to identify the attachment whose status and configuration you need.
     ///
@@ -16,7 +16,7 @@ extension VectorStoresMethods {
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store that the file belongs to.
     ///   - fileId: The ID of the file being retrieved.
-    public static func getVectorStoreFile(
+    static func getVectorStoreFile(
         config: ClientConfig,
         vectorStoreId: String,
         fileId: String,
@@ -28,7 +28,7 @@ extension VectorStoresMethods {
                 "/vector_stores/",
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/files/",
-                sdkPathParameter("file_id", fileId)
+                sdkPathParameter("file_id", fileId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension VectorStoresMethods {
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store that the file belongs to.
     ///   - fileId: The ID of the file to delete.
-    public static func deleteVectorStoreFile(
+    static func deleteVectorStoreFile(
         config: ClientConfig,
         vectorStoreId: String,
         fileId: String,
@@ -60,7 +60,7 @@ extension VectorStoresMethods {
                 "/vector_stores/",
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/files/",
-                sdkPathParameter("file_id", fileId)
+                sdkPathParameter("file_id", fileId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -71,7 +71,7 @@ extension VectorStoresMethods {
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

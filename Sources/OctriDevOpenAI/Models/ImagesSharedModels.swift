@@ -10,7 +10,6 @@ public indirect enum PartialImages {
 }
 
 extension PartialImages: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -94,17 +93,17 @@ public struct ImagesResponse: Codable, SdkResource {
     }
 }
 
-extension ImagesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ImagesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        created = try container.sdkDecodeRequired(.created)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        data = try container.sdkDecodeIfPresent(.data)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        size = try container.sdkDecodeIfPresent(.size)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 
@@ -126,11 +125,11 @@ public struct ImageGenOutputTokensDetails: Codable {
     }
 }
 
-extension ImageGenOutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenOutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.imageTokens = try container.sdkDecodeRequired(.imageTokens)
-        self.textTokens = try container.sdkDecodeRequired(.textTokens)
+        imageTokens = try container.sdkDecodeRequired(.imageTokens)
+        textTokens = try container.sdkDecodeRequired(.textTokens)
     }
 }
 
@@ -162,13 +161,13 @@ public struct Image: Codable {
     }
 }
 
-extension Image {
-    public init(from decoder: Decoder) throws {
+public extension Image {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.b64Json = try container.sdkDecodeIfPresent(.b64Json)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
-        if let value = self.url {
+        b64Json = try container.sdkDecodeIfPresent(.b64Json)
+        url = try container.sdkDecodeIfPresent(.url)
+        revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -192,11 +191,11 @@ public struct ImagesUsageInputTokensDetails: Codable {
     }
 }
 
-extension ImagesUsageInputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ImagesUsageInputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeRequired(.textTokens)
-        self.imageTokens = try container.sdkDecodeRequired(.imageTokens)
+        textTokens = try container.sdkDecodeRequired(.textTokens)
+        imageTokens = try container.sdkDecodeRequired(.imageTokens)
     }
 }
 
@@ -231,13 +230,13 @@ public struct ImagesUsage: Codable {
     }
 }
 
-extension ImagesUsage {
-    public init(from decoder: Decoder) throws {
+public extension ImagesUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
     }
 }
 
@@ -259,11 +258,11 @@ public struct ImageGenInputUsageDetails: Codable {
     }
 }
 
-extension ImageGenInputUsageDetails {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenInputUsageDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeRequired(.textTokens)
-        self.imageTokens = try container.sdkDecodeRequired(.imageTokens)
+        textTokens = try container.sdkDecodeRequired(.textTokens)
+        imageTokens = try container.sdkDecodeRequired(.imageTokens)
     }
 }
 
@@ -303,14 +302,14 @@ public struct ImageGenUsage: Codable {
     }
 }
 
-extension ImageGenUsage {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
     }
 }
 

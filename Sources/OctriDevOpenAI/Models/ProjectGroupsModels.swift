@@ -32,13 +32,13 @@ public struct ProjectGroupListResource: Codable, SdkResource {
     }
 }
 
-extension ProjectGroupListResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectGroupListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -61,11 +61,11 @@ public struct ProjectGroupDeletedResource: Codable, SdkResource {
     }
 }
 
-extension ProjectGroupDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectGroupDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -87,11 +87,11 @@ public struct InviteProjectGroupBody: Codable {
     }
 }
 
-extension InviteProjectGroupBody {
-    public init(from decoder: Decoder) throws {
+public extension InviteProjectGroupBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupId = try container.sdkDecodeRequired(.groupId)
-        self.role = try container.sdkDecodeRequired(.role)
+        groupId = try container.sdkDecodeRequired(.groupId)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -137,15 +137,15 @@ public struct ProjectGroup: Codable, SdkResource {
     }
 }
 
-extension ProjectGroup {
-    public init(from decoder: Decoder) throws {
+public extension ProjectGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.groupId = try container.sdkDecodeRequired(.groupId)
-        self.groupName = try container.sdkDecodeRequired(.groupName)
-        self.groupType = try container.sdkDecodeRequired(.groupType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        groupId = try container.sdkDecodeRequired(.groupId)
+        groupName = try container.sdkDecodeRequired(.groupName)
+        groupType = try container.sdkDecodeRequired(.groupType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 

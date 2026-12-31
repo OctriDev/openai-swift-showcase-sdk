@@ -14,18 +14,16 @@ public indirect enum RealtimeResponseCreateParamsToolChoice {
 }
 
 extension RealtimeResponseCreateParamsToolChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,18 +52,24 @@ extension RealtimeResponseCreateParamsToolChoice: Codable {
 extension RealtimeResponseCreateParamsToolChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .toolChoiceFunction(try ToolChoiceFunction(from: decoder))
-        case "mcp": return .toolChoiceMcp(try ToolChoiceMCP(from: decoder))
-        default: return nil
+        case "function": try .toolChoiceFunction(ToolChoiceFunction(from: decoder))
+        case "mcp": try .toolChoiceMcp(ToolChoiceMCP(from: decoder))
+        default: nil
         }
     }
 }
 
 extension RealtimeResponseCreateParamsToolChoice {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ToolChoiceOptions.self) { return .toolChoiceOptions(value) }
-        if let value = try? container.decode(ToolChoiceFunction.self) { return .toolChoiceFunction(value) }
-        if let value = try? container.decode(ToolChoiceMCP.self) { return .toolChoiceMcp(value) }
+        if let value = try? container.decode(ToolChoiceOptions.self) {
+            return .toolChoiceOptions(value)
+        }
+        if let value = try? container.decode(ToolChoiceFunction.self) {
+            return .toolChoiceFunction(value)
+        }
+        if let value = try? container.decode(ToolChoiceMCP.self) {
+            return .toolChoiceMcp(value)
+        }
         return nil
     }
 }
@@ -76,14 +80,11 @@ public indirect enum RealtimeResponseCreateParamsToolsItem {
 }
 
 extension RealtimeResponseCreateParamsToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -115,8 +116,12 @@ extension RealtimeResponseCreateParamsToolsItem {
 
 extension RealtimeResponseCreateParamsToolsItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RealtimeFunctionTool.self) { return .realtimeFunctionTool(value) }
-        if let value = try? container.decode(MCPTool.self) { return .mCpTool(value) }
+        if let value = try? container.decode(RealtimeFunctionTool.self) {
+            return .realtimeFunctionTool(value)
+        }
+        if let value = try? container.decode(MCPTool.self) {
+            return .mCpTool(value)
+        }
         return nil
     }
 }
@@ -209,21 +214,21 @@ public struct RealtimeResponseCreateParams: Codable {
     }
 }
 
-extension RealtimeResponseCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.input = try container.sdkDecodeIfPresent(.input)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        input = try container.sdkDecodeIfPresent(.input)
     }
 }
 
@@ -248,11 +253,11 @@ public struct RealtimeResponseAudioOutput: Codable {
     }
 }
 
-extension RealtimeResponseAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
+        format = try container.sdkDecodeIfPresent(.format)
+        voice = try container.sdkDecodeIfPresent(.voice)
     }
 }
 
@@ -270,10 +275,10 @@ public struct RealtimeResponseAudio: Codable {
     }
 }
 
-extension RealtimeResponseAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -307,11 +312,11 @@ public struct RealtimeResponseStatusDetails: Codable {
     }
 }
 
-extension RealtimeResponseStatusDetails {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseStatusDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        type = try container.sdkDecodeIfPresent(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
         self.error = try container.sdkDecodeIfPresent(.error)
     }
 }
@@ -322,7 +327,6 @@ public indirect enum RealtimeResponseMaxOutputTokens {
 }
 
 extension RealtimeResponseMaxOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -384,11 +388,11 @@ public struct RealtimeResponseCreateParamsAudioOutput: Codable {
     }
 }
 
-extension RealtimeResponseCreateParamsAudioOutput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseCreateParamsAudioOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
+        format = try container.sdkDecodeIfPresent(.format)
+        voice = try container.sdkDecodeIfPresent(.voice)
     }
 }
 
@@ -414,12 +418,12 @@ public struct RealtimeResponseStatusDetailsError: Codable {
     }
 }
 
-extension RealtimeResponseStatusDetailsError {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseStatusDetailsError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        type = try container.sdkDecodeIfPresent(.type)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -429,7 +433,6 @@ public indirect enum RealtimeResponseCreateParamsMaxOutputTokens {
 }
 
 extension RealtimeResponseCreateParamsMaxOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -547,20 +550,20 @@ public struct RealtimeResponse: Codable {
     }
 }
 
-extension RealtimeResponse {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.statusDetails = try container.sdkDecodeIfPresent(.statusDetails)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        statusDetails = try container.sdkDecodeIfPresent(.statusDetails)
+        output = try container.sdkDecodeIfPresent(.output)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
     }
 }
 
@@ -578,9 +581,9 @@ public struct RealtimeResponseCreateParamsAudio: Codable {
     }
 }
 
-extension RealtimeResponseCreateParamsAudio {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseCreateParamsAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }

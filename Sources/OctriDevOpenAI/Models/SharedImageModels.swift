@@ -23,11 +23,11 @@ public struct ImageGenToolInputImageMask: Codable {
     }
 }
 
-extension ImageGenToolInputImageMask {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenToolInputImageMask {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
     }
 }
 
@@ -108,30 +108,30 @@ public struct ImageGenToolCall: Codable {
         self.outputFormat = outputFormat
         self.revisedPrompt = revisedPrompt
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ImageGenToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageGenToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageGenToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        result = try container.sdkDecodeIfPresent(.result)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
-            try sdkValidateRawEnum("type", self.type, ImageGenToolCallType.allCases.map(\.rawValue))
+        size = try container.sdkDecodeIfPresent(.size)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        action = try container.sdkDecodeIfPresent(.action)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
+        try sdkValidateRawEnum("type", type, ImageGenToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageGenToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension ImageGenToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -184,19 +184,19 @@ public struct ImageGenToolCallError: Codable {
     }
 }
 
-extension ImageGenToolCallError {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenToolCallError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
-        self.moderationDetails = try container.sdkDecodeIfPresent(.moderationDetails)
+        code = try container.sdkDecodeIfPresent(.code)
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
+        moderationDetails = try container.sdkDecodeIfPresent(.moderationDetails)
     }
 }
 
-extension ImageGenToolCallError {
-    public func encode(to encoder: Encoder) throws {
+public extension ImageGenToolCallError {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
         try container.encode(type, forKey: .type)
@@ -293,7 +293,7 @@ public struct ImageGenTool: Codable {
         self.partialImages = partialImages
         self.action = action
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ImageGenToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageGenToolType.allCases.map(\.rawValue))
         if let value = self.outputCompression {
             try validateRange(
                 "output_compression",
@@ -319,23 +319,23 @@ public struct ImageGenTool: Codable {
     }
 }
 
-extension ImageGenTool {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
-        self.inputImageMask = try container.sdkDecodeIfPresent(.inputImageMask)
-        self.partialImages = try container.sdkDecodeIfPresent(.partialImages)
-        self.action = try container.sdkDecodeIfPresent(.action)
-            try sdkValidateRawEnum("type", self.type, ImageGenToolType.allCases.map(\.rawValue))
-        if let value = self.outputCompression {
+        type = try container.sdkDecodeRequired(.type)
+        model = try container.sdkDecodeIfPresent(.model)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        size = try container.sdkDecodeIfPresent(.size)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        background = try container.sdkDecodeIfPresent(.background)
+        inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
+        inputImageMask = try container.sdkDecodeIfPresent(.inputImageMask)
+        partialImages = try container.sdkDecodeIfPresent(.partialImages)
+        action = try container.sdkDecodeIfPresent(.action)
+        try sdkValidateRawEnum("type", type, ImageGenToolType.allCases.map(\.rawValue))
+        if let value = outputCompression {
             try validateRange(
                 "output_compression",
                 Double(value),
@@ -346,7 +346,7 @@ extension ImageGenTool {
                 multipleOf: nil
             )
         }
-        if let value = self.partialImages {
+        if let value = partialImages {
             try validateRange(
                 "partial_images",
                 Double(value),
@@ -360,8 +360,8 @@ extension ImageGenTool {
     }
 }
 
-extension ImageGenTool {
-    public func encode(to encoder: Encoder) throws {
+public extension ImageGenTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(model, forKey: .model)
@@ -397,11 +397,11 @@ public struct ImageGenToolCallModerationDetails: Codable {
     }
 }
 
-extension ImageGenToolCallModerationDetails {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenToolCallModerationDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.moderationStage = try container.sdkDecodeRequired(.moderationStage)
-        self.categories = try container.sdkDecodeRequired(.categories)
+        moderationStage = try container.sdkDecodeRequired(.moderationStage)
+        categories = try container.sdkDecodeRequired(.categories)
     }
 }
 

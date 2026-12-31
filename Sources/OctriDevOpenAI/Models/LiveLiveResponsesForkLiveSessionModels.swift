@@ -14,14 +14,11 @@ public indirect enum LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
 }
 
 extension LiveResponsesDelegationSettingsUpdateInputParamToolChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -58,11 +55,13 @@ extension LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
 
 extension LiveResponsesDelegationSettingsUpdateInputParamToolChoice {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(LiveToolChoiceEnum.self) { return .liveToolChoiceEnum(value) }
+        if let value = try? container.decode(LiveToolChoiceEnum.self) {
+            return .liveToolChoiceEnum(value)
+        }
         if let value = try? container.decode(
             LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice.self
         ) {
-            return             .liveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice(value)
+            return .liveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice(value)
         }
         if let value = try? container.decode(LiveAllowedToolsChoiceParam.self) {
             return .liveAllowedToolsChoiceParam(value)
@@ -90,7 +89,6 @@ public indirect enum LiveResponsesDelegationSettingsUpdateInputParamToolsItem {
 }
 
 extension LiveResponsesDelegationSettingsUpdateInputParamToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -106,8 +104,12 @@ extension LiveResponsesDelegationSettingsUpdateInputParamToolsItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromLiveFunctionToolInputParam(to: encoder) { return }
-        if try encodeBranchesFromLiveApplyPatchToolInputParam(to: encoder) { return }
+        if try encodeBranchesFromLiveFunctionToolInputParam(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromLiveApplyPatchToolInputParam(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -118,26 +120,26 @@ extension LiveResponsesDelegationSettingsUpdateInputParamToolsItem: Codable {
 extension LiveResponsesDelegationSettingsUpdateInputParamToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .liveFunctionToolInputParam(try LiveFunctionToolInputParam(from: decoder))
-        case "web_search": return .liveWebSearchToolInputParam(try LiveWebSearchToolInputParam(from: decoder))
-        case "file_search": return .liveFileSearchToolInputParam(try LiveFileSearchToolInputParam(from: decoder))
-        case "code_interpreter": return .liveCodeInterpreterToolInputParam(
-            try LiveCodeInterpreterToolInputParam(from: decoder)
-        )
-        case "shell": return .liveHostedShellToolInputParam(try LiveHostedShellToolInputParam(from: decoder))
-        case "image_generation": return .liveImageGenerationToolInputParam(
-            try LiveImageGenerationToolInputParam(from: decoder)
-        )
-        case "mcp": return .liveMcpToolInputParam(try LiveMCPToolInputParam(from: decoder))
-        case "custom": return .liveCustomToolInputParam(try LiveCustomToolInputParam(from: decoder))
-        case "namespace": return .liveNamespaceToolInputParam(try LiveNamespaceToolInputParam(from: decoder))
-        case "tool_search": return .liveToolSearchToolInputParam(try LiveToolSearchToolInputParam(from: decoder))
-        case "programmatic_tool_calling": return .liveProgrammaticToolInputParam(
-            try LiveProgrammaticToolInputParam(from: decoder)
-        )
-        case "computer": return .liveComputerToolInputParam(try LiveComputerToolInputParam(from: decoder))
-        case "apply_patch": return .liveApplyPatchToolInputParam(try LiveApplyPatchToolInputParam(from: decoder))
-        default: return nil
+        case "function": try .liveFunctionToolInputParam(LiveFunctionToolInputParam(from: decoder))
+        case "web_search": try .liveWebSearchToolInputParam(LiveWebSearchToolInputParam(from: decoder))
+        case "file_search": try .liveFileSearchToolInputParam(LiveFileSearchToolInputParam(from: decoder))
+        case "code_interpreter": try .liveCodeInterpreterToolInputParam(
+                LiveCodeInterpreterToolInputParam(from: decoder)
+            )
+        case "shell": try .liveHostedShellToolInputParam(LiveHostedShellToolInputParam(from: decoder))
+        case "image_generation": try .liveImageGenerationToolInputParam(
+                LiveImageGenerationToolInputParam(from: decoder)
+            )
+        case "mcp": try .liveMcpToolInputParam(LiveMCPToolInputParam(from: decoder))
+        case "custom": try .liveCustomToolInputParam(LiveCustomToolInputParam(from: decoder))
+        case "namespace": try .liveNamespaceToolInputParam(LiveNamespaceToolInputParam(from: decoder))
+        case "tool_search": try .liveToolSearchToolInputParam(LiveToolSearchToolInputParam(from: decoder))
+        case "programmatic_tool_calling": try .liveProgrammaticToolInputParam(
+                LiveProgrammaticToolInputParam(from: decoder)
+            )
+        case "computer": try .liveComputerToolInputParam(LiveComputerToolInputParam(from: decoder))
+        case "apply_patch": try .liveApplyPatchToolInputParam(LiveApplyPatchToolInputParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -191,16 +193,16 @@ public struct LiveResponsesDelegationUpdateParam: Codable {
     ) throws {
         self.type = type
         self.responses = responses
-            try sdkValidateRawEnum("type", self.type, LiveResponsesDelegationUpdateParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveResponsesDelegationUpdateParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveResponsesDelegationUpdateParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveResponsesDelegationUpdateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responses = try container.sdkDecodeIfPresent(.responses)
-            try sdkValidateRawEnum("type", self.type, LiveResponsesDelegationUpdateParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        responses = try container.sdkDecodeIfPresent(.responses)
+        try sdkValidateRawEnum("type", type, LiveResponsesDelegationUpdateParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -222,7 +224,6 @@ public indirect enum LiveResponsesDelegationSettingsUpdateInputParamToolChoiceCh
 }
 
 extension LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -260,24 +261,24 @@ extension LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice: Codab
 extension LiveResponsesDelegationSettingsUpdateInputParamToolChoiceChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .liveFunctionToolChoiceParam(try LiveFunctionToolChoiceParam(from: decoder))
-        case "mcp": return .liveMcpToolChoiceParam(try LiveMCPToolChoiceParam(from: decoder))
-        case "file_search": return .liveSpecificFileSearchParam(try LiveSpecificFileSearchParam(from: decoder))
-        case "web_search": return .liveSpecificWebSearchParam(try LiveSpecificWebSearchParam(from: decoder))
-        case "web_search_preview": return .liveSpecificWebSearchPreviewParam(
-            try LiveSpecificWebSearchPreviewParam(from: decoder)
-        )
-        case "image_generation": return .liveSpecificImageGenParam(try LiveSpecificImageGenParam(from: decoder))
-        case "computer": return .liveSpecificComputerParam(try LiveSpecificComputerParam(from: decoder))
-        case "code_interpreter": return .liveSpecificCodeInterpreterParam(
-            try LiveSpecificCodeInterpreterParam(from: decoder)
-        )
+        case "function": try .liveFunctionToolChoiceParam(LiveFunctionToolChoiceParam(from: decoder))
+        case "mcp": try .liveMcpToolChoiceParam(LiveMCPToolChoiceParam(from: decoder))
+        case "file_search": try .liveSpecificFileSearchParam(LiveSpecificFileSearchParam(from: decoder))
+        case "web_search": try .liveSpecificWebSearchParam(LiveSpecificWebSearchParam(from: decoder))
+        case "web_search_preview": try .liveSpecificWebSearchPreviewParam(
+                LiveSpecificWebSearchPreviewParam(from: decoder)
+            )
+        case "image_generation": try .liveSpecificImageGenParam(LiveSpecificImageGenParam(from: decoder))
+        case "computer": try .liveSpecificComputerParam(LiveSpecificComputerParam(from: decoder))
+        case "code_interpreter": try .liveSpecificCodeInterpreterParam(
+                LiveSpecificCodeInterpreterParam(from: decoder)
+            )
         case "programmatic_tool_calling":
-        return .liveSpecificProgrammaticToolCallingParam(try LiveSpecificProgrammaticToolCallingParam(from: decoder))
-        case "shell": return .liveSpecificFunctionShellParam(try LiveSpecificFunctionShellParam(from: decoder))
-        case "custom": return .liveSpecificCustomToolParam(try LiveSpecificCustomToolParam(from: decoder))
-        case "apply_patch": return .liveSpecificApplyPatchParam(try LiveSpecificApplyPatchParam(from: decoder))
-        default: return nil
+            try .liveSpecificProgrammaticToolCallingParam(LiveSpecificProgrammaticToolCallingParam(from: decoder))
+        case "shell": try .liveSpecificFunctionShellParam(LiveSpecificFunctionShellParam(from: decoder))
+        case "custom": try .liveSpecificCustomToolParam(LiveSpecificCustomToolParam(from: decoder))
+        case "apply_patch": try .liveSpecificApplyPatchParam(LiveSpecificApplyPatchParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -353,23 +354,23 @@ public struct LiveResponsesDelegationSettingsUpdateInputParam: Codable {
     }
 }
 
-extension LiveResponsesDelegationSettingsUpdateInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveResponsesDelegationSettingsUpdateInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        model = try container.sdkDecodeIfPresent(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        text = try container.sdkDecodeIfPresent(.text)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
     }
 }
 
-extension LiveResponsesDelegationSettingsUpdateInputParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveResponsesDelegationSettingsUpdateInputParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(instructions, forKey: .instructions)

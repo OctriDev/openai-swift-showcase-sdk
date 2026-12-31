@@ -13,7 +13,6 @@ public indirect enum CreateContainerBodyNetworkPolicy {
 }
 
 extension CreateContainerBodyNetworkPolicy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension CreateContainerBodyNetworkPolicy: Codable {
 extension CreateContainerBodyNetworkPolicy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "disabled": return .containerNetworkPolicyDisabledParam(
-            try ContainerNetworkPolicyDisabledParam(from: decoder)
-        )
-        case "allowlist": return .containerNetworkPolicyAllowlistParam(
-            try ContainerNetworkPolicyAllowlistParam(from: decoder)
-        )
-        default: return nil
+        case "disabled": try .containerNetworkPolicyDisabledParam(
+                ContainerNetworkPolicyDisabledParam(from: decoder)
+            )
+        case "allowlist": try .containerNetworkPolicyAllowlistParam(
+                ContainerNetworkPolicyAllowlistParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum CreateContainerBodySkillsItem {
 }
 
 extension CreateContainerBodySkillsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,9 +86,9 @@ extension CreateContainerBodySkillsItem: Codable {
 extension CreateContainerBodySkillsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "skill_reference": return .skillReferenceParam(try SkillReferenceParam(from: decoder))
-        case "inline": return .inlineSkillParam(try InlineSkillParam(from: decoder))
-        default: return nil
+        case "skill_reference": try .skillReferenceParam(SkillReferenceParam(from: decoder))
+        case "inline": try .inlineSkillParam(InlineSkillParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -113,11 +111,11 @@ public struct CreateContainerBodyExpiresAfter: Codable {
     }
 }
 
-extension CreateContainerBodyExpiresAfter {
-    public init(from decoder: Decoder) throws {
+public extension CreateContainerBodyExpiresAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeRequired(.anchor)
-        self.minutes = try container.sdkDecodeRequired(.minutes)
+        anchor = try container.sdkDecodeRequired(.anchor)
+        minutes = try container.sdkDecodeRequired(.minutes)
     }
 }
 
@@ -140,11 +138,11 @@ public struct ContainerResourceExpiresAfter: Codable {
     }
 }
 
-extension ContainerResourceExpiresAfter {
-    public init(from decoder: Decoder) throws {
+public extension ContainerResourceExpiresAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeIfPresent(.anchor)
-        self.minutes = try container.sdkDecodeIfPresent(.minutes)
+        anchor = try container.sdkDecodeIfPresent(.anchor)
+        minutes = try container.sdkDecodeIfPresent(.minutes)
     }
 }
 
@@ -185,14 +183,14 @@ public struct ContainerListResource: Codable, SdkResource {
     }
 }
 
-extension ContainerListResource {
-    public init(from decoder: Decoder) throws {
+public extension ContainerListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -214,11 +212,11 @@ public struct ContainerResourceNetworkPolicy: Codable {
     }
 }
 
-extension ContainerResourceNetworkPolicy {
-    public init(from decoder: Decoder) throws {
+public extension ContainerResourceNetworkPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        type = try container.sdkDecodeRequired(.type)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
     }
 }
 
@@ -263,15 +261,15 @@ public struct CreateContainerBody: Codable {
     }
 }
 
-extension CreateContainerBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateContainerBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        name = try container.sdkDecodeRequired(.name)
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
     }
 }
 
@@ -333,18 +331,18 @@ public struct ContainerResource: Codable, SdkResource {
     }
 }
 
-extension ContainerResource {
-    public init(from decoder: Decoder) throws {
+public extension ContainerResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        status = try container.sdkDecodeRequired(.status)
+        lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
     }
 }
 

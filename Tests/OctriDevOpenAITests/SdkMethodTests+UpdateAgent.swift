@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAgent")
         let actual = try await client.agents.update(
-                    options: AgentsMethods.UpdateAgentOptions(
-                        agentId: "agent-1",
-                        model: "model",
-                        reasoning: example.argument("reasoning"),
-                        text: example.argument("text"),
-                        serviceTier: example.argument("serviceTier"),
-                        instructions: "instructions",
-                        multiAgent: example.argument("multiAgent"),
-                        metadata: example.argument("metadata"),
-                        name: "Example Name",
-                        tools: example.argument("tools")
-                    )
-                )
+            options: AgentsMethods.UpdateAgentOptions(
+                agentId: "agent-1",
+                model: "model",
+                reasoning: example.argument("reasoning"),
+                text: example.argument("text"),
+                serviceTier: example.argument("serviceTier"),
+                instructions: "instructions",
+                multiAgent: example.argument("multiAgent"),
+                metadata: example.argument("metadata"),
+                name: "Example Name",
+                tools: example.argument("tools")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateAgent", "400")
         await example.expectError(400) {
-        try await client.agents.update(
-                    options: AgentsMethods.UpdateAgentOptions(
-                        agentId: "agent-1",
-                        model: "model",
-                        reasoning: example.argument("reasoning"),
-                        text: example.argument("text"),
-                        serviceTier: example.argument("serviceTier"),
-                        instructions: "instructions",
-                        multiAgent: example.argument("multiAgent"),
-                        metadata: example.argument("metadata"),
-                        name: "Example Name",
-                        tools: example.argument("tools")
-                    )
+            try await client.agents.update(
+                options: AgentsMethods.UpdateAgentOptions(
+                    agentId: "agent-1",
+                    model: "model",
+                    reasoning: example.argument("reasoning"),
+                    text: example.argument("text"),
+                    serviceTier: example.argument("serviceTier"),
+                    instructions: "instructions",
+                    multiAgent: example.argument("multiAgent"),
+                    metadata: example.argument("metadata"),
+                    name: "Example Name",
+                    tools: example.argument("tools")
                 )
+            )
         }
     }
 }

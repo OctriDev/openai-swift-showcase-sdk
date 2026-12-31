@@ -23,10 +23,10 @@ public struct AccessProgramsParam: Codable {
     }
 }
 
-extension AccessProgramsParam {
-    public init(from decoder: Decoder) throws {
+public extension AccessProgramsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cyber = try container.sdkDecodeIfPresent(.cyber)
+        cyber = try container.sdkDecodeIfPresent(.cyber)
     }
 }
 
@@ -44,9 +44,9 @@ public struct AccessProgramsBody: Codable {
     }
 }
 
-extension AccessProgramsBody {
-    public init(from decoder: Decoder) throws {
+public extension AccessProgramsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cyber = try container.sdkDecodeRequired(.cyber)
+        cyber = try container.sdkDecodeRequired(.cyber)
     }
 }

@@ -16,15 +16,15 @@ public struct CreateSkillBody: Codable {
 
     public init(files: [Data]) throws {
         self.files = files
-            try validateItems("files", self.files, min: nil, max: 500)
+        try validateItems("files", self.files, min: nil, max: 500)
     }
 }
 
-extension CreateSkillBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateSkillBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
-            try validateItems("files", self.files, min: nil, max: 500)
+        files = try container.sdkDecodeRequired(.files)
+        try validateItems("files", files, min: nil, max: 500)
     }
 }
 
@@ -65,14 +65,14 @@ public struct SkillVersionListResource: Codable, SdkResource {
     }
 }
 
-extension SkillVersionListResource {
-    public init(from decoder: Decoder) throws {
+public extension SkillVersionListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -103,13 +103,13 @@ public struct DeletedSkillVersionResource: Codable, SdkResource {
     }
 }
 
-extension DeletedSkillVersionResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSkillVersionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeRequired(.version)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -125,19 +125,19 @@ public struct CreateSkillVersionBody: Codable {
         case `default`
     }
 
-    public init(files: [Data], `default`: Bool? = nil) throws {
+    public init(files: [Data], default: Bool? = nil) throws {
         self.files = files
-        self.`default` = `default`
-            try validateItems("files", self.files, min: nil, max: 500)
+        self.default = `default`
+        try validateItems("files", self.files, min: nil, max: 500)
     }
 }
 
-extension CreateSkillVersionBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateSkillVersionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-            try validateItems("files", self.files, min: nil, max: 500)
+        files = try container.sdkDecodeRequired(.files)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        try validateItems("files", files, min: nil, max: 500)
     }
 }
 
@@ -188,16 +188,16 @@ public struct SkillResource: Codable, SdkResource {
     }
 }
 
-extension SkillResource {
-    public init(from decoder: Decoder) throws {
+public extension SkillResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.defaultVersion = try container.sdkDecodeRequired(.defaultVersion)
-        self.latestVersion = try container.sdkDecodeRequired(.latestVersion)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        defaultVersion = try container.sdkDecodeRequired(.defaultVersion)
+        latestVersion = try container.sdkDecodeRequired(.latestVersion)
     }
 }
 
@@ -248,16 +248,16 @@ public struct SkillVersionResource: Codable, SdkResource {
     }
 }
 
-extension SkillVersionResource {
-    public init(from decoder: Decoder) throws {
+public extension SkillVersionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        version = try container.sdkDecodeRequired(.version)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
     }
 }
 
@@ -284,12 +284,12 @@ public struct DeletedSkillResource: Codable, SdkResource {
     }
 }
 
-extension DeletedSkillResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSkillResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -330,14 +330,14 @@ public struct SkillListResource: Codable, SdkResource {
     }
 }
 
-extension SkillListResource {
-    public init(from decoder: Decoder) throws {
+public extension SkillListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -355,10 +355,10 @@ public struct SetDefaultSkillVersionBody: Codable {
     }
 }
 
-extension SetDefaultSkillVersionBody {
-    public init(from decoder: Decoder) throws {
+public extension SetDefaultSkillVersionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultVersion = try container.sdkDecodeRequired(.defaultVersion)
+        defaultVersion = try container.sdkDecodeRequired(.defaultVersion)
     }
 }
 

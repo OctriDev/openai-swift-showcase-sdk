@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Retrieves a user from the organization by their identifier. Use this operation to view the user's organization
     /// role, account details, and associated user metadata.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user.
-    public static func retrieveUser(
+    static func retrieveUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -44,7 +44,7 @@ extension UsersMethods {
     ///   - roleId: Role ID to assign to the user.
     ///   - technicalLevel: Technical level metadata.
     ///   - developerPersona: Developer persona metadata.
-    public static func modifyUser(
+    static func modifyUser(
         config: ClientConfig,
         userId: String,
         role: String? = nil,
@@ -72,7 +72,7 @@ extension UsersMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,10 +93,10 @@ extension UsersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
-            try keyedContainer.encodeIfPresent(self.roleId, forKey: SdkCodingKey("role_id"))
-            try keyedContainer.encodeIfPresent(self.technicalLevel, forKey: SdkCodingKey("technical_level"))
-            try keyedContainer.encodeIfPresent(self.developerPersona, forKey: SdkCodingKey("developer_persona"))
+            try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
+            try keyedContainer.encodeIfPresent(roleId, forKey: SdkCodingKey("role_id"))
+            try keyedContainer.encodeIfPresent(technicalLevel, forKey: SdkCodingKey("technical_level"))
+            try keyedContainer.encodeIfPresent(developerPersona, forKey: SdkCodingKey("developer_persona"))
         }
     }
 }

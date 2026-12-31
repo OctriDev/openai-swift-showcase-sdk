@@ -27,7 +27,6 @@ public indirect enum Tool {
 }
 
 extension Tool: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,8 +42,12 @@ extension Tool: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromFunctionTool(to: encoder) { return }
-        if try encodeBranchesFromNamespaceToolParam(to: encoder) { return }
+        if try encodeBranchesFromFunctionTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromNamespaceToolParam(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -55,26 +58,26 @@ extension Tool: Codable {
 extension Tool {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .functionTool(try FunctionTool(from: decoder))
-        case "file_search": return .fileSearchTool(try FileSearchTool(from: decoder))
-        case "computer": return .computerTool(try ComputerTool(from: decoder))
-        case "computer_use_preview": return .computerUsePreviewTool(try ComputerUsePreviewTool(from: decoder))
-        case "web_search", "web_search_2025_08_26": return .webSearchTool(try WebSearchTool(from: decoder))
-        case "mcp": return .mCpTool(try MCPTool(from: decoder))
-        case "code_interpreter": return .codeInterpreterTool(try CodeInterpreterTool(from: decoder))
-        case "programmatic_tool_calling": return .programmaticToolCallingParam(
-            try ProgrammaticToolCallingParam(from: decoder)
-        )
-        case "image_generation": return .imageGenTool(try ImageGenTool(from: decoder))
-        case "local_shell": return .localShellToolParam(try LocalShellToolParam(from: decoder))
-        case "shell": return .functionShellToolParam(try FunctionShellToolParam(from: decoder))
-        case "custom": return .customToolParam(try CustomToolParam(from: decoder))
-        case "namespace": return .namespaceToolParam(try NamespaceToolParam(from: decoder))
-        case "tool_search": return .toolSearchToolParam(try ToolSearchToolParam(from: decoder))
+        case "function": try .functionTool(FunctionTool(from: decoder))
+        case "file_search": try .fileSearchTool(FileSearchTool(from: decoder))
+        case "computer": try .computerTool(ComputerTool(from: decoder))
+        case "computer_use_preview": try .computerUsePreviewTool(ComputerUsePreviewTool(from: decoder))
+        case "web_search", "web_search_2025_08_26": try .webSearchTool(WebSearchTool(from: decoder))
+        case "mcp": try .mCpTool(MCPTool(from: decoder))
+        case "code_interpreter": try .codeInterpreterTool(CodeInterpreterTool(from: decoder))
+        case "programmatic_tool_calling": try .programmaticToolCallingParam(
+                ProgrammaticToolCallingParam(from: decoder)
+            )
+        case "image_generation": try .imageGenTool(ImageGenTool(from: decoder))
+        case "local_shell": try .localShellToolParam(LocalShellToolParam(from: decoder))
+        case "shell": try .functionShellToolParam(FunctionShellToolParam(from: decoder))
+        case "custom": try .customToolParam(CustomToolParam(from: decoder))
+        case "namespace": try .namespaceToolParam(NamespaceToolParam(from: decoder))
+        case "tool_search": try .toolSearchToolParam(ToolSearchToolParam(from: decoder))
         case "web_search_preview",
-            "web_search_preview_2025_03_11": return .webSearchPreviewTool(try WebSearchPreviewTool(from: decoder))
-        case "apply_patch": return .applyPatchToolParam(try ApplyPatchToolParam(from: decoder))
-        default: return nil
+             "web_search_preview_2025_03_11": try .webSearchPreviewTool(WebSearchPreviewTool(from: decoder))
+        case "apply_patch": try .applyPatchToolParam(ApplyPatchToolParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -121,7 +124,6 @@ public indirect enum ToolCallCaller {
 }
 
 extension ToolCallCaller: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -149,9 +151,9 @@ extension ToolCallCaller: Codable {
 extension ToolCallCaller {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .directToolCallCaller(try DirectToolCallCaller(from: decoder))
-        case "program": return .programToolCallCaller(try ProgramToolCallCaller(from: decoder))
-        default: return nil
+        case "direct": try .directToolCallCaller(DirectToolCallCaller(from: decoder))
+        case "program": try .programToolCallCaller(ProgramToolCallCaller(from: decoder))
+        default: nil
         }
     }
 }
@@ -164,7 +166,6 @@ public indirect enum ToolCallCallerParam {
 }
 
 extension ToolCallCallerParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -192,9 +193,9 @@ extension ToolCallCallerParam: Codable {
 extension ToolCallCallerParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .directToolCallCallerParam(try DirectToolCallCallerParam(from: decoder))
-        case "program": return .programToolCallCallerParam(try ProgramToolCallCallerParam(from: decoder))
-        default: return nil
+        case "direct": try .directToolCallCallerParam(DirectToolCallCallerParam(from: decoder))
+        case "program": try .programToolCallCallerParam(ProgramToolCallCallerParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -207,7 +208,6 @@ public indirect enum ToolSearchOutputNamespaceToolParamToolsItem {
 }
 
 extension ToolSearchOutputNamespaceToolParamToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -235,9 +235,9 @@ extension ToolSearchOutputNamespaceToolParamToolsItem: Codable {
 extension ToolSearchOutputNamespaceToolParamToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .toolSearchOutputFunctionToolParam(try ToolSearchOutputFunctionToolParam(from: decoder))
-        case "custom": return .customToolParam(try CustomToolParam(from: decoder))
-        default: return nil
+        case "function": try .toolSearchOutputFunctionToolParam(ToolSearchOutputFunctionToolParam(from: decoder))
+        case "custom": try .customToolParam(CustomToolParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -264,7 +264,6 @@ public indirect enum ToolSearchOutputTool {
 }
 
 extension ToolSearchOutputTool: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -280,8 +279,12 @@ extension ToolSearchOutputTool: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromFunctionTool(to: encoder) { return }
-        if try encodeBranchesFromToolSearchOutputNamespaceToolParam(to: encoder) { return }
+        if try encodeBranchesFromFunctionTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromToolSearchOutputNamespaceToolParam(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -292,28 +295,28 @@ extension ToolSearchOutputTool: Codable {
 extension ToolSearchOutputTool {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .functionTool(try FunctionTool(from: decoder))
-        case "file_search": return .fileSearchTool(try FileSearchTool(from: decoder))
-        case "computer": return .computerTool(try ComputerTool(from: decoder))
-        case "computer_use_preview": return .computerUsePreviewTool(try ComputerUsePreviewTool(from: decoder))
-        case "web_search", "web_search_2025_08_26": return .webSearchTool(try WebSearchTool(from: decoder))
-        case "mcp": return .mCpTool(try MCPTool(from: decoder))
-        case "code_interpreter": return .codeInterpreterTool(try CodeInterpreterTool(from: decoder))
-        case "programmatic_tool_calling": return .programmaticToolCallingParam(
-            try ProgrammaticToolCallingParam(from: decoder)
-        )
-        case "image_generation": return .imageGenTool(try ImageGenTool(from: decoder))
-        case "local_shell": return .localShellToolParam(try LocalShellToolParam(from: decoder))
-        case "shell": return .functionShellToolParam(try FunctionShellToolParam(from: decoder))
-        case "custom": return .customToolParam(try CustomToolParam(from: decoder))
-        case "namespace": return .toolSearchOutputNamespaceToolParam(
-            try ToolSearchOutputNamespaceToolParam(from: decoder)
-        )
-        case "tool_search": return .toolSearchToolParam(try ToolSearchToolParam(from: decoder))
+        case "function": try .functionTool(FunctionTool(from: decoder))
+        case "file_search": try .fileSearchTool(FileSearchTool(from: decoder))
+        case "computer": try .computerTool(ComputerTool(from: decoder))
+        case "computer_use_preview": try .computerUsePreviewTool(ComputerUsePreviewTool(from: decoder))
+        case "web_search", "web_search_2025_08_26": try .webSearchTool(WebSearchTool(from: decoder))
+        case "mcp": try .mCpTool(MCPTool(from: decoder))
+        case "code_interpreter": try .codeInterpreterTool(CodeInterpreterTool(from: decoder))
+        case "programmatic_tool_calling": try .programmaticToolCallingParam(
+                ProgrammaticToolCallingParam(from: decoder)
+            )
+        case "image_generation": try .imageGenTool(ImageGenTool(from: decoder))
+        case "local_shell": try .localShellToolParam(LocalShellToolParam(from: decoder))
+        case "shell": try .functionShellToolParam(FunctionShellToolParam(from: decoder))
+        case "custom": try .customToolParam(CustomToolParam(from: decoder))
+        case "namespace": try .toolSearchOutputNamespaceToolParam(
+                ToolSearchOutputNamespaceToolParam(from: decoder)
+            )
+        case "tool_search": try .toolSearchToolParam(ToolSearchToolParam(from: decoder))
         case "web_search_preview",
-            "web_search_preview_2025_03_11": return .webSearchPreviewTool(try WebSearchPreviewTool(from: decoder))
-        case "apply_patch": return .applyPatchToolParam(try ApplyPatchToolParam(from: decoder))
-        default: return nil
+             "web_search_preview_2025_03_11": try .webSearchPreviewTool(WebSearchPreviewTool(from: decoder))
+        case "apply_patch": try .applyPatchToolParam(ApplyPatchToolParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -401,25 +404,25 @@ public struct ToolSearchOutputItemParam: Codable {
         self.execution = execution
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolSearchOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        tools = try container.sdkDecodeRequired(.tools)
+        id = try container.sdkDecodeIfPresent(.id)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        execution = try container.sdkDecodeIfPresent(.execution)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, ToolSearchOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(tools, forKey: .tools)
@@ -499,38 +502,38 @@ public struct ToolSearchOutputFunctionToolParam: Codable {
         self.deferLoading = deferLoading
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: 128)
+        try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
+        try sdkValidateRawEnum("type", self.type, ToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension ToolSearchOutputFunctionToolParam {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchOutputFunctionToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
-            try sdkValidateRawEnum("type", self.type, ToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        async = try container.sdkDecodeIfPresent(.async)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try validateLength("name", name, min: 1, max: 128)
+        try sdkValidatePattern("name", name, #"^(?![\s\S]*[\r\n])[a-zA-Z0-9_.-]+$"#)
+        try sdkValidateRawEnum("type", type, ToolSearchOutputFunctionToolParamType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension ToolSearchOutputFunctionToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchOutputFunctionToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -583,23 +586,23 @@ public struct ToolSearchToolParam: Codable {
         self.description = description
         self.parameters = parameters
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ToolSearchToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolSearchToolParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolParam {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-            try sdkValidateRawEnum("type", self.type, ToolSearchToolParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        execution = try container.sdkDecodeIfPresent(.execution)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        try sdkValidateRawEnum("type", type, ToolSearchToolParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(execution, forKey: .execution)

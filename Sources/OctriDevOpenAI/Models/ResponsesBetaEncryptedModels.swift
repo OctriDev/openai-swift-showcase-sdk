@@ -20,16 +20,16 @@ public struct BetaEncryptedContent: Codable {
     public init(type: BetaEncryptedContentType, encryptedContent: String) throws {
         self.type = type
         self.encryptedContent = encryptedContent
-            try sdkValidateRawEnum("type", self.type, BetaEncryptedContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaEncryptedContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaEncryptedContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaEncryptedContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-            try sdkValidateRawEnum("type", self.type, BetaEncryptedContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        try sdkValidateRawEnum("type", type, BetaEncryptedContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -48,18 +48,18 @@ public struct BetaEncryptedContentParam: Codable {
     public init(type: BetaEncryptedContentParamType, encryptedContent: String) throws {
         self.type = type
         self.encryptedContent = encryptedContent
-            try sdkValidateRawEnum("type", self.type, BetaEncryptedContentParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, BetaEncryptedContentParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 10_485_760)
     }
 }
 
-extension BetaEncryptedContentParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaEncryptedContentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-            try sdkValidateRawEnum("type", self.type, BetaEncryptedContentParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        try sdkValidateRawEnum("type", type, BetaEncryptedContentParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", encryptedContent, min: nil, max: 10_485_760)
     }
 }
 

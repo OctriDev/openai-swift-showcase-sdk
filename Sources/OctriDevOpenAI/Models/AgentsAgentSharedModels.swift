@@ -13,7 +13,6 @@ public indirect enum AgentContentResource {
 }
 
 extension AgentContentResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension AgentContentResource: Codable {
 extension AgentContentResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "output_text": return .outputTextResource(try OutputTextResource(from: decoder))
-        case "encrypted_content": return .encryptedContentResource(try EncryptedContentResource(from: decoder))
-        default: return nil
+        case "output_text": try .outputTextResource(OutputTextResource(from: decoder))
+        case "encrypted_content": try .encryptedContentResource(EncryptedContentResource(from: decoder))
+        default: nil
         }
     }
 }
@@ -68,7 +67,6 @@ public indirect enum AgentOutputItemResource {
 }
 
 extension AgentOutputItemResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,8 +82,12 @@ extension AgentOutputItemResource: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromAssistantMessageItemResource(to: encoder) { return }
-        if try encodeBranchesFromInterruptSubagentCallItemResource(to: encoder) { return }
+        if try encodeBranchesFromAssistantMessageItemResource(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromInterruptSubagentCallItemResource(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -96,34 +98,34 @@ extension AgentOutputItemResource: Codable {
 extension AgentOutputItemResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .assistantMessageItemResource(try AssistantMessageItemResource(from: decoder))
-        case "reasoning": return .reasoningItemResource(try ReasoningItemResource(from: decoder))
-        case "function_call": return .functionCallItemResource(try FunctionCallItemResource(from: decoder))
-        case "mcp_call": return .mcpCallItemResource(try McpCallItemResource(from: decoder))
-        case "computer_use_call": return .computerUseCallItemResource(try ComputerUseCallItemResource(from: decoder))
+        case "message": try .assistantMessageItemResource(AssistantMessageItemResource(from: decoder))
+        case "reasoning": try .reasoningItemResource(ReasoningItemResource(from: decoder))
+        case "function_call": try .functionCallItemResource(FunctionCallItemResource(from: decoder))
+        case "mcp_call": try .mcpCallItemResource(McpCallItemResource(from: decoder))
+        case "computer_use_call": try .computerUseCallItemResource(ComputerUseCallItemResource(from: decoder))
         case "computer_use_approval_request":
-        return .browserAuthenticationRequestItemResource(try BrowserAuthenticationRequestItemResource(from: decoder))
-        case "web_search_call": return .webSearchCallItemResource(try WebSearchCallItemResource(from: decoder))
-        case "command_execution": return .commandExecutionItemResource(try CommandExecutionItemResource(from: decoder))
-        case "create_subagent_call": return .createSubagentCallItemResource(
-            try CreateSubagentCallItemResource(from: decoder)
-        )
-        case "send_subagent_input_call": return .sendSubagentInputCallItemResource(
-            try SendSubagentInputCallItemResource(from: decoder)
-        )
-        case "resume_subagent_call": return .resumeSubagentCallItemResource(
-            try ResumeSubagentCallItemResource(from: decoder)
-        )
-        case "wait_for_subagents_call": return .waitForSubagentsCallItemResource(
-            try WaitForSubagentsCallItemResource(from: decoder)
-        )
-        case "interrupt_subagent_call": return .interruptSubagentCallItemResource(
-            try InterruptSubagentCallItemResource(from: decoder)
-        )
-        case "close_subagent_call": return .closeSubagentCallItemResource(
-            try CloseSubagentCallItemResource(from: decoder)
-        )
-        default: return nil
+            try .browserAuthenticationRequestItemResource(BrowserAuthenticationRequestItemResource(from: decoder))
+        case "web_search_call": try .webSearchCallItemResource(WebSearchCallItemResource(from: decoder))
+        case "command_execution": try .commandExecutionItemResource(CommandExecutionItemResource(from: decoder))
+        case "create_subagent_call": try .createSubagentCallItemResource(
+                CreateSubagentCallItemResource(from: decoder)
+            )
+        case "send_subagent_input_call": try .sendSubagentInputCallItemResource(
+                SendSubagentInputCallItemResource(from: decoder)
+            )
+        case "resume_subagent_call": try .resumeSubagentCallItemResource(
+                ResumeSubagentCallItemResource(from: decoder)
+            )
+        case "wait_for_subagents_call": try .waitForSubagentsCallItemResource(
+                WaitForSubagentsCallItemResource(from: decoder)
+            )
+        case "interrupt_subagent_call": try .interruptSubagentCallItemResource(
+                InterruptSubagentCallItemResource(from: decoder)
+            )
+        case "close_subagent_call": try .closeSubagentCallItemResource(
+                CloseSubagentCallItemResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -171,7 +173,6 @@ public indirect enum AgentToolResource {
 }
 
 extension AgentToolResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -202,13 +203,13 @@ extension AgentToolResource: Codable {
 extension AgentToolResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .agentToolResourceFunction(try AgentToolResourceFunction(from: decoder))
+        case "function": try .agentToolResourceFunction(AgentToolResourceFunction(from: decoder))
         case "programmatic_tool_calling":
-        return .agentToolResourceProgrammaticToolCalling(try AgentToolResourceProgrammaticToolCalling(from: decoder))
-        case "mcp": return .agentToolResourceMcp(try AgentToolResourceMcp(from: decoder))
-        case "web_search": return .agentToolResourceWebSearch(try AgentToolResourceWebSearch(from: decoder))
-        case "computer_use": return .agentToolResourceComputerUse(try AgentToolResourceComputerUse(from: decoder))
-        default: return nil
+            try .agentToolResourceProgrammaticToolCalling(AgentToolResourceProgrammaticToolCalling(from: decoder))
+        case "mcp": try .agentToolResourceMcp(AgentToolResourceMcp(from: decoder))
+        case "web_search": try .agentToolResourceWebSearch(AgentToolResourceWebSearch(from: decoder))
+        case "computer_use": try .agentToolResourceComputerUse(AgentToolResourceComputerUse(from: decoder))
+        default: nil
         }
     }
 }
@@ -228,24 +229,24 @@ public struct AgentToolResourceProgrammaticToolCalling: Codable {
     public init(type: AgentToolResourceProgrammaticToolCallingType, enabled: Bool) throws {
         self.type = type
         self.enabled = enabled
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            AgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension AgentToolResourceProgrammaticToolCalling {
-    public init(from decoder: Decoder) throws {
+public extension AgentToolResourceProgrammaticToolCalling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                AgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            AgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -323,43 +324,43 @@ public struct AgentResource: Codable, SdkResource {
         self.instructions = instructions
         self.tools = tools
         self.multiAgent = multiAgent
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateLength("model", self.model, min: 0, max: nil)
+        try validateLength("model", self.model, min: 0, max: nil)
         if let value = self.instructions {
             try validateLength("instructions", value, min: 0, max: nil)
         }
-            try validateItems("tools", self.tools, min: 0, max: 2000)
+        try validateItems("tools", self.tools, min: 0, max: 2000)
     }
 }
 
-extension AgentResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.reasoning = try container.sdkDecodeRequired(.reasoning)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.serviceTier = try container.sdkDecodeRequired(.serviceTier)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.multiAgent = try container.sdkDecodeRequired(.multiAgent)
-            try validateLength("id", self.id, min: 0, max: nil)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        model = try container.sdkDecodeRequired(.model)
+        reasoning = try container.sdkDecodeRequired(.reasoning)
+        text = try container.sdkDecodeRequired(.text)
+        serviceTier = try container.sdkDecodeRequired(.serviceTier)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tools = try container.sdkDecodeRequired(.tools)
+        multiAgent = try container.sdkDecodeRequired(.multiAgent)
+        try validateLength("id", id, min: 0, max: nil)
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateLength("model", self.model, min: 0, max: nil)
-        if let value = self.instructions {
+        try validateLength("model", model, min: 0, max: nil)
+        if let value = instructions {
             try validateLength("instructions", value, min: 0, max: nil)
         }
-            try validateItems("tools", self.tools, min: 0, max: 2000)
+        try validateItems("tools", tools, min: 0, max: 2000)
     }
 }
 
@@ -396,23 +397,23 @@ public struct AgentToolResourceWebSearch: Codable {
         self.contextSize = contextSize
         self.allowedDomains = allowedDomains
         self.location = location
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceWebSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AgentToolResourceWebSearchType.allCases.map(\.rawValue))
         if let value = self.allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 2000)
         }
     }
 }
 
-extension AgentToolResourceWebSearch {
-    public init(from decoder: Decoder) throws {
+public extension AgentToolResourceWebSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.contextSize = try container.sdkDecodeRequired(.contextSize)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.location = try container.sdkDecodeIfPresent(.location)
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceWebSearchType.allCases.map(\.rawValue))
-        if let value = self.allowedDomains {
+        type = try container.sdkDecodeRequired(.type)
+        mode = try container.sdkDecodeRequired(.mode)
+        contextSize = try container.sdkDecodeRequired(.contextSize)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        location = try container.sdkDecodeIfPresent(.location)
+        try sdkValidateRawEnum("type", type, AgentToolResourceWebSearchType.allCases.map(\.rawValue))
+        if let value = allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 2000)
         }
     }
@@ -451,23 +452,23 @@ public struct AgentToolResourceFunction: Codable {
         self.description = description
         self.parameters = parameters
         self.deferLoading = deferLoading
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceFunctionType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, AgentToolResourceFunctionType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 0, max: nil)
+        try validateLength("description", self.description, min: 0, max: nil)
     }
 }
 
-extension AgentToolResourceFunction {
-    public init(from decoder: Decoder) throws {
+public extension AgentToolResourceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.parameters = try container.sdkDecodeRequired(.parameters)
-        self.deferLoading = try container.sdkDecodeRequired(.deferLoading)
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceFunctionType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        parameters = try container.sdkDecodeRequired(.parameters)
+        deferLoading = try container.sdkDecodeRequired(.deferLoading)
+        try sdkValidateRawEnum("type", type, AgentToolResourceFunctionType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 0, max: nil)
+        try validateLength("description", description, min: 0, max: nil)
     }
 }
 
@@ -520,8 +521,8 @@ public struct AgentToolResourceMcp: Codable {
         self.allowedTools = allowedTools
         self.required = required
         self.connectionOrigin = connectionOrigin
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceMcpType.allCases.map(\.rawValue))
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, AgentToolResourceMcpType.allCases.map(\.rawValue))
+        try validateLength("server_label", self.serverLabel, min: 0, max: nil)
         if let value = self.credentialId {
             try validateLength("credential_id", value, min: 0, max: nil)
         }
@@ -531,23 +532,23 @@ public struct AgentToolResourceMcp: Codable {
     }
 }
 
-extension AgentToolResourceMcp {
-    public init(from decoder: Decoder) throws {
+public extension AgentToolResourceMcp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.credentialId = try container.sdkDecodeIfPresent(.credentialId)
-        self.transport = try container.sdkDecodeRequired(.transport)
-        self.requestMetadata = try container.sdkDecodeRequired(.requestMetadata)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.connectionOrigin = try container.sdkDecodeRequired(.connectionOrigin)
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceMcpType.allCases.map(\.rawValue))
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
-        if let value = self.credentialId {
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        credentialId = try container.sdkDecodeIfPresent(.credentialId)
+        transport = try container.sdkDecodeRequired(.transport)
+        requestMetadata = try container.sdkDecodeRequired(.requestMetadata)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        required = try container.sdkDecodeRequired(.required)
+        connectionOrigin = try container.sdkDecodeRequired(.connectionOrigin)
+        try sdkValidateRawEnum("type", type, AgentToolResourceMcpType.allCases.map(\.rawValue))
+        try validateLength("server_label", serverLabel, min: 0, max: nil)
+        if let value = credentialId {
             try validateLength("credential_id", value, min: 0, max: nil)
         }
-        if let value = self.allowedTools {
+        if let value = allowedTools {
             try validateItems("allowed_tools", value, min: 0, max: 2000)
         }
     }
@@ -568,15 +569,15 @@ public struct AgentToolResourceComputerUse: Codable {
     public init(type: AgentToolResourceComputerUseType, includeScreenshots: Bool) throws {
         self.type = type
         self.includeScreenshots = includeScreenshots
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceComputerUseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AgentToolResourceComputerUseType.allCases.map(\.rawValue))
     }
 }
 
-extension AgentToolResourceComputerUse {
-    public init(from decoder: Decoder) throws {
+public extension AgentToolResourceComputerUse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.includeScreenshots = try container.sdkDecodeRequired(.includeScreenshots)
-            try sdkValidateRawEnum("type", self.type, AgentToolResourceComputerUseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        includeScreenshots = try container.sdkDecodeRequired(.includeScreenshots)
+        try sdkValidateRawEnum("type", type, AgentToolResourceComputerUseType.allCases.map(\.rawValue))
     }
 }

@@ -31,24 +31,24 @@ public struct UpdateVaultParams: Codable {
         self.name = name
         self.clear = clear
         if let value = self.name {
-            try validateLength("name", value, min: 1, max: 1048576)
+            try validateLength("name", value, min: 1, max: 1_048_576)
         }
     }
 }
 
-extension UpdateVaultParams {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVaultParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.name {
-            try validateLength("name", value, min: 1, max: 1048576)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = name {
+            try validateLength("name", value, min: 1, max: 1_048_576)
         }
     }
 }
 
-extension UpdateVaultParams {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateVaultParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(name, forKey: .name)

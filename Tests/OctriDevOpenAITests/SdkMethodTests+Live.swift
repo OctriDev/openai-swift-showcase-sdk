@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("acceptLiveSession")
         _ = try await client.live.acceptSession(
-                    sessionId: "session-1",
-                    session: example.argument("session")
-                )
+            sessionId: "session-1",
+            session: example.argument("session")
+        )
     }
 
     func testAcceptLiveSession400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("acceptLiveSession", "400")
         await example.expectError(400) {
-        try await client.live.acceptSession(
-                    sessionId: "session-1",
-                    session: example.argument("session")
-                )
+            try await client.live.acceptSession(
+                sessionId: "session-1",
+                session: example.argument("session")
+            )
         }
     }
 
@@ -30,9 +30,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createLive")
         let actual = try await client.live.create(
-                    session: example.argument("session"),
-                    transport: example.argument("transport")
-                )
+            session: example.argument("session"),
+            transport: example.argument("transport")
+        )
         try example.expect(actual)
     }
 
@@ -40,18 +40,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createLive", "400")
         await example.expectError(400) {
-        try await client.live.create(
-                    session: example.argument("session"),
-                    transport: example.argument("transport")
-                )
+            try await client.live.create(
+                session: example.argument("session"),
+                transport: example.argument("transport")
+            )
         }
     }
 
     func testDownloadLiveRecording() async throws {
         let client = try mockClient()
         let actual = try await client.live.downloadRecording(
-                    sessionId: "live_a"
-                )
+            sessionId: "live_a"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -59,9 +59,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("downloadLiveRecording", "400")
         await example.expectError(400) {
-        try await client.live.downloadRecording(
-                    sessionId: "live_a"
-                )
+            try await client.live.downloadRecording(
+                sessionId: "live_a"
+            )
         }
     }
 
@@ -69,10 +69,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("forkLiveSession")
         let actual = try await client.live.forkSession(
-                    sessionId: "session-1",
-                    transport: example.argument("transport"),
-                    session: example.argument("session")
-                )
+            sessionId: "session-1",
+            transport: example.argument("transport"),
+            session: example.argument("session")
+        )
         try example.expect(actual)
     }
 
@@ -80,28 +80,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("forkLiveSession", "400")
         await example.expectError(400) {
-        try await client.live.forkSession(
-                    sessionId: "session-1",
-                    transport: example.argument("transport"),
-                    session: example.argument("session")
-                )
+            try await client.live.forkSession(
+                sessionId: "session-1",
+                transport: example.argument("transport"),
+                session: example.argument("session")
+            )
         }
     }
 
     func testHangupLiveSession() async throws {
         let client = try mockClient()
         _ = try await client.live.hangupSession(
-                    sessionId: "session-1"
-                )
+            sessionId: "session-1"
+        )
     }
 
     func testHangupLiveSession404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("hangupLiveSession", "404")
         await example.expectError(404) {
-        try await client.live.hangupSession(
-                    sessionId: "session-1"
-                )
+            try await client.live.hangupSession(
+                sessionId: "session-1"
+            )
         }
     }
 
@@ -109,38 +109,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("referLiveSession")
         _ = try await client.live.referSession(
-                    sessionId: "session-1",
-                    targetUri: example.argument("targetUri")
-                )
+            sessionId: "session-1",
+            targetUri: example.argument("targetUri")
+        )
     }
 
     func testReferLiveSession400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("referLiveSession", "400")
         await example.expectError(400) {
-        try await client.live.referSession(
-                    sessionId: "session-1",
-                    targetUri: example.argument("targetUri")
-                )
+            try await client.live.referSession(
+                sessionId: "session-1",
+                targetUri: example.argument("targetUri")
+            )
         }
     }
 
     func testRejectLiveSession() async throws {
         let client = try mockClient()
         _ = try await client.live.rejectSession(
-                    sessionId: "session-1",
-                    statusCode: 486
-                )
+            sessionId: "session-1",
+            statusCode: 486
+        )
     }
 
     func testRejectLiveSession400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("rejectLiveSession", "400")
         await example.expectError(400) {
-        try await client.live.rejectSession(
-                    sessionId: "session-1",
-                    statusCode: 486
-                )
+            try await client.live.rejectSession(
+                sessionId: "session-1",
+                statusCode: 486
+            )
         }
     }
 }

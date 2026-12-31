@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Retrieves a thread and its associated details. Use the thread's identifier to fetch its creation timestamp, tool
     /// resources, and metadata.
     ///
@@ -15,7 +15,7 @@ extension AssistantsMethods {
     ///
     /// - Parameters:
     ///   - threadId: The ID of the thread to retrieve.
-    public static func getThread(
+    static func getThread(
         config: ClientConfig,
         threadId: String,
         requestOptions: RequestOptions? = nil

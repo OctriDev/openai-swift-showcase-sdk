@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateWebhookEndpoint")
         let actual = try await client.webhookEndpoints.create(
-                    name: "Example Name",
-                    url: "https://",
-                    eventTypes: example.argument("eventTypes")
-                )
+            name: "Example Name",
+            url: "https://",
+            eventTypes: example.argument("eventTypes")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateWebhookEndpoint", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.create(
-                    name: "Example Name",
-                    url: "https://",
-                    eventTypes: example.argument("eventTypes")
-                )
+            try await client.webhookEndpoints.create(
+                name: "Example Name",
+                url: "https://",
+                eventTypes: example.argument("eventTypes")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteWebhookEndpoint")
         let actual = try await client.webhookEndpoints.delete(
-                    webhookEndpointId: "whe_123"
-                )
+            webhookEndpointId: "whe_123"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteWebhookEndpoint", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.delete(
-                    webhookEndpointId: "whe_123"
-                )
+            try await client.webhookEndpoints.delete(
+                webhookEndpointId: "whe_123"
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListWebhookEndpoints")
         let actual = try await client.webhookEndpoints.list(
-                    limit: 1,
-                    after: "after"
-                )
+            limit: 1,
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListWebhookEndpoints", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.list(
-                    limit: 1,
-                    after: "after"
-                )
+            try await client.webhookEndpoints.list(
+                limit: 1,
+                after: "after"
+            )
         }
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RetrieveWebhookEndpoint")
         let actual = try await client.webhookEndpoints.retrieve(
-                    webhookEndpointId: "whe_123"
-                )
+            webhookEndpointId: "whe_123"
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RetrieveWebhookEndpoint", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.retrieve(
-                    webhookEndpointId: "whe_123"
-                )
+            try await client.webhookEndpoints.retrieve(
+                webhookEndpointId: "whe_123"
+            )
         }
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RotateWebhookEndpointSigningSecret")
         let actual = try await client.webhookEndpoints.rotateSigningSecret(
-                    webhookEndpointId: "whe_123",
-                    keepOldSecretActiveFor24Hours: false
-                )
+            webhookEndpointId: "whe_123",
+            keepOldSecretActiveFor24Hours: false
+        )
         try example.expect(actual)
     }
 
@@ -102,10 +102,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RotateWebhookEndpointSigningSecret", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.rotateSigningSecret(
-                    webhookEndpointId: "whe_123",
-                    keepOldSecretActiveFor24Hours: false
-                )
+            try await client.webhookEndpoints.rotateSigningSecret(
+                webhookEndpointId: "whe_123",
+                keepOldSecretActiveFor24Hours: false
+            )
         }
     }
 
@@ -113,9 +113,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("TestWebhookEndpoint")
         let actual = try await client.webhookEndpoints.test(
-                    webhookEndpointId: "whe_123",
-                    eventType: example.argument("eventType")
-                )
+            webhookEndpointId: "whe_123",
+            eventType: example.argument("eventType")
+        )
         try example.expect(actual)
     }
 
@@ -123,10 +123,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("TestWebhookEndpoint", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.test(
-                    webhookEndpointId: "whe_123",
-                    eventType: example.argument("eventType")
-                )
+            try await client.webhookEndpoints.test(
+                webhookEndpointId: "whe_123",
+                eventType: example.argument("eventType")
+            )
         }
     }
 
@@ -134,11 +134,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateWebhookEndpoint")
         let actual = try await client.webhookEndpoints.update(
-                    webhookEndpointId: "whe_123",
-                    name: "Example Name",
-                    url: "https://",
-                    eventTypes: example.argument("eventTypes")
-                )
+            webhookEndpointId: "whe_123",
+            name: "Example Name",
+            url: "https://",
+            eventTypes: example.argument("eventTypes")
+        )
         try example.expect(actual)
     }
 
@@ -146,12 +146,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateWebhookEndpoint", "400")
         await example.expectError(400) {
-        try await client.webhookEndpoints.update(
-                    webhookEndpointId: "whe_123",
-                    name: "Example Name",
-                    url: "https://",
-                    eventTypes: example.argument("eventTypes")
-                )
+            try await client.webhookEndpoints.update(
+                webhookEndpointId: "whe_123",
+                name: "Example Name",
+                url: "https://",
+                eventTypes: example.argument("eventTypes")
+            )
         }
     }
 }

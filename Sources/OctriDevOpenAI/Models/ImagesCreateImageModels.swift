@@ -13,7 +13,6 @@ public indirect enum ImageGenStreamEvent {
 }
 
 extension ImageGenStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension ImageGenStreamEvent: Codable {
 extension ImageGenStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "image_generation.partial_image": return .imageGenPartialImageEvent(
-            try ImageGenPartialImageEvent(from: decoder)
-        )
-        case "image_generation.completed": return .imageGenCompletedEvent(try ImageGenCompletedEvent(from: decoder))
-        default: return nil
+        case "image_generation.partial_image": try .imageGenPartialImageEvent(
+                ImageGenPartialImageEvent(from: decoder)
+            )
+        case "image_generation.completed": try .imageGenCompletedEvent(ImageGenCompletedEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -98,22 +97,22 @@ public struct ImageGenPartialImageEvent: Codable {
         self.background = background
         self.outputFormat = outputFormat
         self.partialImageIndex = partialImageIndex
-            try sdkValidateRawEnum("type", self.type, ImageGenPartialImageEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageGenPartialImageEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageGenPartialImageEvent {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenPartialImageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.quality = try container.sdkDecodeRequired(.quality)
-        self.background = try container.sdkDecodeRequired(.background)
-        self.outputFormat = try container.sdkDecodeRequired(.outputFormat)
-        self.partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
-            try sdkValidateRawEnum("type", self.type, ImageGenPartialImageEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        size = try container.sdkDecodeRequired(.size)
+        quality = try container.sdkDecodeRequired(.quality)
+        background = try container.sdkDecodeRequired(.background)
+        outputFormat = try container.sdkDecodeRequired(.outputFormat)
+        partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
+        try sdkValidateRawEnum("type", type, ImageGenPartialImageEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -172,23 +171,23 @@ public struct ImageGenCompletedEvent: Codable {
         self.outputFormat = outputFormat
         self.usage = usage
         self.safetyIdentifier = safetyIdentifier
-            try sdkValidateRawEnum("type", self.type, ImageGenCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageGenCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageGenCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.quality = try container.sdkDecodeRequired(.quality)
-        self.background = try container.sdkDecodeRequired(.background)
-        self.outputFormat = try container.sdkDecodeRequired(.outputFormat)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-            try sdkValidateRawEnum("type", self.type, ImageGenCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        size = try container.sdkDecodeRequired(.size)
+        quality = try container.sdkDecodeRequired(.quality)
+        background = try container.sdkDecodeRequired(.background)
+        outputFormat = try container.sdkDecodeRequired(.outputFormat)
+        usage = try container.sdkDecodeRequired(.usage)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        try sdkValidateRawEnum("type", type, ImageGenCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -348,25 +347,25 @@ public struct CreateImageRequest: Codable {
     }
 }
 
-extension CreateImageRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateImageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.partialImages = try container.sdkDecodeIfPresent(.partialImages)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.style = try container.sdkDecodeIfPresent(.style)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        if let value = self.n {
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeRequired(.model)
+        n = try container.sdkDecodeIfPresent(.n)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        partialImages = try container.sdkDecodeIfPresent(.partialImages)
+        size = try container.sdkDecodeIfPresent(.size)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        background = try container.sdkDecodeIfPresent(.background)
+        style = try container.sdkDecodeIfPresent(.style)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        user = try container.sdkDecodeIfPresent(.user)
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -377,14 +376,14 @@ extension CreateImageRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.safetyIdentifier {
+        if let value = safetyIdentifier {
             try validateLength("safety_identifier", value, min: nil, max: 128)
         }
     }
 }
 
-extension CreateImageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateImageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(prompt, forKey: .prompt)
         try container.encode(model, forKey: .model)

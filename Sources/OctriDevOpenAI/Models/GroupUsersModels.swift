@@ -19,10 +19,10 @@ public struct CreateGroupUserBody: Codable {
     }
 }
 
-extension CreateGroupUserBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateGroupUserBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
+        userId = try container.sdkDecodeRequired(.userId)
     }
 }
 
@@ -45,11 +45,11 @@ public struct GroupUserDeletedResource: Codable, SdkResource {
     }
 }
 
-extension GroupUserDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension GroupUserDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -76,12 +76,12 @@ public struct GroupUserAssignment: Codable, SdkResource {
     }
 }
 
-extension GroupUserAssignment {
-    public init(from decoder: Decoder) throws {
+public extension GroupUserAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.groupId = try container.sdkDecodeRequired(.groupId)
+        object = try container.sdkDecodeRequired(.object)
+        userId = try container.sdkDecodeRequired(.userId)
+        groupId = try container.sdkDecodeRequired(.groupId)
     }
 }
 
@@ -107,12 +107,12 @@ public struct GroupUser: Codable {
     }
 }
 
-extension GroupUser {
-    public init(from decoder: Decoder) throws {
+public extension GroupUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -143,13 +143,13 @@ public struct UserListResource: Codable, SdkResource {
     }
 }
 
-extension UserListResource {
-    public init(from decoder: Decoder) throws {
+public extension UserListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -195,15 +195,15 @@ public struct GroupMemberUser: Codable, SdkResource {
     }
 }
 
-extension GroupMemberUser {
-    public init(from decoder: Decoder) throws {
+public extension GroupMemberUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.picture = try container.sdkDecodeIfPresent(.picture)
-        self.isServiceAccount = try container.sdkDecodeIfPresent(.isServiceAccount)
-        self.userType = try container.sdkDecodeRequired(.userType)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        picture = try container.sdkDecodeIfPresent(.picture)
+        isServiceAccount = try container.sdkDecodeIfPresent(.isServiceAccount)
+        userType = try container.sdkDecodeRequired(.userType)
     }
 }
 

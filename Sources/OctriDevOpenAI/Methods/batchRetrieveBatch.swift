@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BatchMethods {
+public extension BatchMethods {
     /// Retrieves a batch by its identifier. Use `batch_id` to inspect the batch configuration, status, and available
     /// output or error file references.
     ///
@@ -15,7 +15,7 @@ extension BatchMethods {
     ///
     /// - Parameters:
     ///   - batchId: The ID of the batch to retrieve.
-    public static func retrieveBatch(
+    static func retrieveBatch(
         config: ClientConfig,
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension BatchMethods {
     ///
     /// - Parameters:
     ///   - batchId: The ID of the batch to cancel.
-    public static func cancelBatch(
+    static func cancelBatch(
         config: ClientConfig,
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -53,7 +53,7 @@ extension BatchMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

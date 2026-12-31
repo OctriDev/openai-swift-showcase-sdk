@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for
     /// realtime transcriptions. Can be configured with the same session parameters as the
     /// `transcription_session.update` client event. It responds with a session object, plus a `client_secret` key which
@@ -31,7 +31,7 @@ extension RealtimeMethods {
     ///     offer additional guidance to the transcription service.
     ///   - include: The set of items to include in the transcription. Current
     ///     available items are: `item.input_audio_transcription.logprobs`
-    public static func createRealtimeTranscriptionSession(
+    static func createRealtimeTranscriptionSession(
         config: ClientConfig,
         turnDetection: RealtimeTranscriptionSessionCreateRequestTurnDetection? = nil,
         inputAudioNoiseReduction: RealtimeTranscriptionSessionCreateRequestInputAudioNoiseReduction? = nil,
@@ -70,16 +70,16 @@ struct CreateRealtimeTranscriptionSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.turnDetection, forKey: SdkCodingKey("turn_detection"))
+        try keyedContainer.encodeIfPresent(turnDetection, forKey: SdkCodingKey("turn_detection"))
         try keyedContainer.encodeIfPresent(
-            self.inputAudioNoiseReduction,
+            inputAudioNoiseReduction,
             forKey: SdkCodingKey("input_audio_noise_reduction")
         )
-        try keyedContainer.encodeIfPresent(self.inputAudioFormat, forKey: SdkCodingKey("input_audio_format"))
+        try keyedContainer.encodeIfPresent(inputAudioFormat, forKey: SdkCodingKey("input_audio_format"))
         try keyedContainer.encodeIfPresent(
-            self.inputAudioTranscription,
+            inputAudioTranscription,
             forKey: SdkCodingKey("input_audio_transcription")
         )
-        try keyedContainer.encodeIfPresent(self.include, forKey: SdkCodingKey("include"))
+        try keyedContainer.encodeIfPresent(include, forKey: SdkCodingKey("include"))
     }
 }

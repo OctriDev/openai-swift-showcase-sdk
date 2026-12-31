@@ -76,16 +76,16 @@ public struct CreateImageVariationRequest: Codable {
     }
 }
 
-extension CreateImageVariationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateImageVariationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        if let value = self.n {
+        image = try container.sdkDecodeRequired(.image)
+        model = try container.sdkDecodeIfPresent(.model)
+        n = try container.sdkDecodeIfPresent(.n)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        size = try container.sdkDecodeIfPresent(.size)
+        user = try container.sdkDecodeIfPresent(.user)
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -99,8 +99,8 @@ extension CreateImageVariationRequest {
     }
 }
 
-extension CreateImageVariationRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateImageVariationRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(image, forKey: .image)
         try container.encodeIfPresent(model, forKey: .model)

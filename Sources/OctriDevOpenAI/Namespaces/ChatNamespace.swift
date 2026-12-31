@@ -13,8 +13,9 @@ public class ChatNamespace {
         self.config = config
     }
 
-/// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true`
-/// will be returned.
+    /// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to
+    /// `true`
+    /// will be returned.
     public func listCompletions(
         model: String? = nil,
         metadata: Metadata? = nil,
@@ -23,7 +24,7 @@ public class ChatNamespace {
         order: ListChatCompletionsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatCompletionList {
-        return try await ChatMethods.listChatCompletions(
+        try await ChatMethods.listChatCompletions(
             config: config,
             model: model,
             metadata: metadata,
@@ -34,8 +35,9 @@ public class ChatNamespace {
         )
     }
 
-/// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true`
-/// will be returned.
+    /// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to
+    /// `true`
+    /// will be returned.
     public func listCompletionsPaginated(
         model: String? = nil,
         metadata: Metadata? = nil,
@@ -44,7 +46,7 @@ public class ChatNamespace {
         order: ListChatCompletionsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<CreateChatCompletionResponse, Swift.Error> {
-        return ChatMethods.listChatCompletionsPaginated(
+        ChatMethods.listChatCompletionsPaginated(
             config: config,
             model: model,
             metadata: metadata,
@@ -55,9 +57,10 @@ public class ChatNamespace {
         )
     }
 
-/// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set `stream`
-/// to receive server-sent events instead of a single response object. The response contains completion choices and
-/// usage information when available.
+    /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set
+    /// `stream`
+    /// to receive server-sent events instead of a single response object. The response contains completion choices and
+    /// usage information when available.
     ///
     /// **Starting a new project?** We recommend trying
     /// [Responses](https://developers.openai.com/api/reference/resources/responses) to take advantage of the latest
@@ -73,12 +76,13 @@ public class ChatNamespace {
         body: CreateChatCompletionRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateChatCompletionResponse {
-        return try await ChatMethods.createChatCompletion(config: config, body: body, requestOptions: requestOptions)
+        try await ChatMethods.createChatCompletion(config: config, body: body, requestOptions: requestOptions)
     }
 
-/// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set `stream`
-/// to receive server-sent events instead of a single response object. The response contains completion choices and
-/// usage information when available.
+    /// Creates a model response for a chat conversation. Supply `model` and at least one item in `messages`; set
+    /// `stream`
+    /// to receive server-sent events instead of a single response object. The response contains completion choices and
+    /// usage information when available.
     ///
     /// **Starting a new project?** We recommend trying
     /// [Responses](https://developers.openai.com/api/reference/resources/responses) to take advantage of the latest
@@ -94,29 +98,31 @@ public class ChatNamespace {
         body: CreateChatCompletionRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateChatCompletionStreamResponse, Swift.Error> {
-        return try await ChatMethods.createChatCompletionStream(
+        try await ChatMethods.createChatCompletionStream(
             config: config,
             body: body,
             requestOptions: requestOptions
         )
     }
 
-/// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true`
-/// will be returned.
+    /// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
+    /// `true`
+    /// will be returned.
     public func getCompletion(
         completionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateChatCompletionResponse {
-        return try await ChatMethods.getChatCompletion(
+        try await ChatMethods.getChatCompletion(
             config: config,
             completionId: completionId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the metadata on a stored chat completion. The completion must have been created with `store` set to `true`,
-/// and metadata is the only supported modification. Use this operation to attach or replace structured key-value
-/// metadata on the completion.
+    /// Updates the metadata on a stored chat completion. The completion must have been created with `store` set to
+    /// `true`,
+    /// and metadata is the only supported modification. Use this operation to attach or replace structured key-value
+    /// metadata on the completion.
     ///
     /// Modify a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
     /// `true` can be modified. Currently, the only supported modification is to update the `metadata` field.
@@ -125,7 +131,7 @@ public class ChatNamespace {
         metadata: Metadata?,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateChatCompletionResponse {
-        return try await ChatMethods.updateChatCompletion(
+        try await ChatMethods.updateChatCompletion(
             config: config,
             completionId: completionId,
             metadata: metadata,
@@ -133,21 +139,21 @@ public class ChatNamespace {
         )
     }
 
-/// Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
-/// `true` can be deleted.
+    /// Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to
+    /// `true` can be deleted.
     public func deleteCompletion(
         completionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatCompletionDeleted {
-        return try await ChatMethods.deleteChatCompletion(
+        try await ChatMethods.deleteChatCompletion(
             config: config,
             completionId: completionId,
             requestOptions: requestOptions
         )
     }
 
-/// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
-/// parameter set to `true` will be returned.
+    /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
+    /// parameter set to `true` will be returned.
     public func getCompletionMessages(
         completionId: String,
         after: String? = nil,
@@ -155,7 +161,7 @@ public class ChatNamespace {
         order: GetChatCompletionMessagesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatCompletionMessageList {
-        return try await ChatMethods.getChatCompletionMessages(
+        try await ChatMethods.getChatCompletionMessages(
             config: config,
             completionId: completionId,
             after: after,
@@ -166,17 +172,17 @@ public class ChatNamespace {
     }
 }
 
-extension ChatNamespace {
-/// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
-/// parameter set to `true` will be returned.
-    public func getCompletionMessagesPaginated(
+public extension ChatNamespace {
+    /// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store`
+    /// parameter set to `true` will be returned.
+    func getCompletionMessagesPaginated(
         completionId: String,
         after: String? = nil,
         limit: Int? = nil,
         order: GetChatCompletionMessagesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ChatCompletionMessageListDataItem, Swift.Error> {
-        return ChatMethods.getChatCompletionMessagesPaginated(
+        ChatMethods.getChatCompletionMessagesPaginated(
             config: config,
             completionId: completionId,
             after: after,

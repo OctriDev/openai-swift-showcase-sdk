@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelRun")
         let actual = try await client.assistants.cancelRun(
-                    threadId: "thread-1",
-                    runId: "run-1"
-                )
+            threadId: "thread-1",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,20 +20,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAssistant")
         let actual = try await client.assistants.create(
-                    options: AssistantsMethods.CreateAssistantOptions(
-                        model: example.argument("model"),
-                        name: "Example Name",
-                        description: "example text",
-                        instructions: "instructions",
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        tools: [],
-                        toolResources: example.argument("toolResources"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        responseFormat: example.argument("responseFormat")
-                    )
-                )
+            options: AssistantsMethods.CreateAssistantOptions(
+                model: example.argument("model"),
+                name: "Example Name",
+                description: "example text",
+                instructions: "instructions",
+                reasoningEffort: example.argument("reasoningEffort"),
+                tools: [],
+                toolResources: example.argument("toolResources"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                responseFormat: example.argument("responseFormat")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessage")
         let actual = try await client.assistants.createMessage(
-                    threadId: "thread-1",
-                    role: example.argument("role"),
-                    content: example.argument("content"),
-                    attachments: example.argument("attachments"),
-                    metadata: example.argument("metadata")
-                )
+            threadId: "thread-1",
+            role: example.argument("role"),
+            content: example.argument("content"),
+            attachments: example.argument("attachments"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -54,28 +54,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRun")
         let actual = try await client.assistants.createRun(
-                    options: AssistantsMethods.CreateRunOptions(
-                        threadId: "thread-1",
-                        assistantId: "assistant-1",
-                        include: example.argument("include"),
-                        model: example.argument("model"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        instructions: "instructions",
-                        additionalInstructions: "additional_instructions",
-                        additionalMessages: example.argument("additionalMessages"),
-                        tools: example.argument("tools"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        stream: false,
-                        maxPromptTokens: 256,
-                        maxCompletionTokens: 256,
-                        truncationStrategy: example.argument("truncationStrategy"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: example.argument("parallelToolCalls"),
-                        responseFormat: example.argument("responseFormat")
-                    )
-                )
+            options: AssistantsMethods.CreateRunOptions(
+                threadId: "thread-1",
+                assistantId: "assistant-1",
+                include: example.argument("include"),
+                model: example.argument("model"),
+                reasoningEffort: example.argument("reasoningEffort"),
+                instructions: "instructions",
+                additionalInstructions: "additional_instructions",
+                additionalMessages: example.argument("additionalMessages"),
+                tools: example.argument("tools"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                stream: false,
+                maxPromptTokens: 256,
+                maxCompletionTokens: 256,
+                truncationStrategy: example.argument("truncationStrategy"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: example.argument("parallelToolCalls"),
+                responseFormat: example.argument("responseFormat")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -83,27 +83,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRun", "createRunStream")
         var events = try await client.assistants.createRunStream(
-                    options: AssistantsMethods.CreateRunStreamOptions(
-                        threadId: "thread-1",
-                        assistantId: "assistant-1",
-                        include: example.argument("include"),
-                        model: example.argument("model"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        instructions: "instructions",
-                        additionalInstructions: "additional_instructions",
-                        additionalMessages: example.argument("additionalMessages"),
-                        tools: example.argument("tools"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        maxPromptTokens: 256,
-                        maxCompletionTokens: 256,
-                        truncationStrategy: example.argument("truncationStrategy"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: example.argument("parallelToolCalls"),
-                        responseFormat: example.argument("responseFormat")
-                    )
-                ).makeAsyncIterator()
+            options: AssistantsMethods.CreateRunStreamOptions(
+                threadId: "thread-1",
+                assistantId: "assistant-1",
+                include: example.argument("include"),
+                model: example.argument("model"),
+                reasoningEffort: example.argument("reasoningEffort"),
+                instructions: "instructions",
+                additionalInstructions: "additional_instructions",
+                additionalMessages: example.argument("additionalMessages"),
+                tools: example.argument("tools"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                maxPromptTokens: 256,
+                maxCompletionTokens: 256,
+                truncationStrategy: example.argument("truncationStrategy"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: example.argument("parallelToolCalls"),
+                responseFormat: example.argument("responseFormat")
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -113,10 +113,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createThread")
         let actual = try await client.assistants.createThread(
-                    messages: example.argument("messages"),
-                    toolResources: example.argument("toolResources"),
-                    metadata: example.argument("metadata")
-                )
+            messages: example.argument("messages"),
+            toolResources: example.argument("toolResources"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -124,25 +124,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createThreadAndRun")
         let actual = try await client.assistants.createThreadAndRun(
-                    options: AssistantsMethods.CreateThreadAndRunOptions(
-                        assistantId: "assistant-1",
-                        thread: example.argument("thread"),
-                        model: "gpt-4.1",
-                        instructions: "instructions",
-                        tools: example.argument("tools"),
-                        toolResources: example.argument("toolResources"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        stream: false,
-                        maxPromptTokens: 256,
-                        maxCompletionTokens: 256,
-                        truncationStrategy: example.argument("truncationStrategy"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: example.argument("parallelToolCalls"),
-                        responseFormat: example.argument("responseFormat")
-                    )
-                )
+            options: AssistantsMethods.CreateThreadAndRunOptions(
+                assistantId: "assistant-1",
+                thread: example.argument("thread"),
+                model: "gpt-4.1",
+                instructions: "instructions",
+                tools: example.argument("tools"),
+                toolResources: example.argument("toolResources"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                stream: false,
+                maxPromptTokens: 256,
+                maxCompletionTokens: 256,
+                truncationStrategy: example.argument("truncationStrategy"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: example.argument("parallelToolCalls"),
+                responseFormat: example.argument("responseFormat")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -150,24 +150,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createThreadAndRun", "createThreadAndRunStream")
         var events = try await client.assistants.createThreadAndRunStream(
-                    options: AssistantsMethods.CreateThreadAndRunStreamOptions(
-                        assistantId: "assistant-1",
-                        thread: example.argument("thread"),
-                        model: "gpt-4.1",
-                        instructions: "instructions",
-                        tools: example.argument("tools"),
-                        toolResources: example.argument("toolResources"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        maxPromptTokens: 256,
-                        maxCompletionTokens: 256,
-                        truncationStrategy: example.argument("truncationStrategy"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: example.argument("parallelToolCalls"),
-                        responseFormat: example.argument("responseFormat")
-                    )
-                ).makeAsyncIterator()
+            options: AssistantsMethods.CreateThreadAndRunStreamOptions(
+                assistantId: "assistant-1",
+                thread: example.argument("thread"),
+                model: "gpt-4.1",
+                instructions: "instructions",
+                tools: example.argument("tools"),
+                toolResources: example.argument("toolResources"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                maxPromptTokens: 256,
+                maxCompletionTokens: 256,
+                truncationStrategy: example.argument("truncationStrategy"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: example.argument("parallelToolCalls"),
+                responseFormat: example.argument("responseFormat")
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -177,8 +177,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAssistant")
         let actual = try await client.assistants.delete(
-                    assistantId: "assistant-1"
-                )
+            assistantId: "assistant-1"
+        )
         try example.expect(actual)
     }
 
@@ -186,9 +186,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteMessage")
         let actual = try await client.assistants.deleteMessage(
-                    threadId: "thread-1",
-                    messageId: "message-1"
-                )
+            threadId: "thread-1",
+            messageId: "message-1"
+        )
         try example.expect(actual)
     }
 
@@ -196,8 +196,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteThread")
         let actual = try await client.assistants.deleteThread(
-                    threadId: "thread-1"
-                )
+            threadId: "thread-1"
+        )
         try example.expect(actual)
     }
 
@@ -205,8 +205,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAssistant")
         let actual = try await client.assistants.get(
-                    assistantId: "assistant-1"
-                )
+            assistantId: "assistant-1"
+        )
         try example.expect(actual)
     }
 
@@ -214,9 +214,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMessage")
         let actual = try await client.assistants.getMessage(
-                    threadId: "thread-1",
-                    messageId: "message-1"
-                )
+            threadId: "thread-1",
+            messageId: "message-1"
+        )
         try example.expect(actual)
     }
 
@@ -224,9 +224,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRun")
         let actual = try await client.assistants.getRun(
-                    threadId: "thread-1",
-                    runId: "run-1"
-                )
+            threadId: "thread-1",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -234,11 +234,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRunStep")
         let actual = try await client.assistants.getRunStep(
-                    threadId: "thread-1",
-                    runId: "run-1",
-                    stepId: "step-1",
-                    include: example.argument("include")
-                )
+            threadId: "thread-1",
+            runId: "run-1",
+            stepId: "step-1",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -246,8 +246,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getThread")
         let actual = try await client.assistants.getThread(
-                    threadId: "thread-1"
-                )
+            threadId: "thread-1"
+        )
         try example.expect(actual)
     }
 
@@ -255,11 +255,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAssistants")
         let actual = try await client.assistants.list(
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -267,13 +267,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listMessages")
         let actual = try await client.assistants.listMessages(
-                    threadId: "thread-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    runId: "run-1"
-                )
+            threadId: "thread-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before",
+            runId: "run-1"
+        )
         try example.expect(actual)
     }
 
@@ -281,12 +281,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRuns")
         let actual = try await client.assistants.listRuns(
-                    threadId: "thread-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before"
-                )
+            threadId: "thread-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before"
+        )
         try example.expect(actual)
     }
 
@@ -294,14 +294,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRunSteps")
         let actual = try await client.assistants.listRunSteps(
-                    threadId: "thread-1",
-                    runId: "run-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    before: "before",
-                    include: example.argument("include")
-                )
+            threadId: "thread-1",
+            runId: "run-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            before: "before",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -309,21 +309,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyAssistant")
         let actual = try await client.assistants.modify(
-                    options: AssistantsMethods.ModifyAssistantOptions(
-                        assistantId: "assistant-1",
-                        model: example.argument("model"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        name: "Example Name",
-                        description: "example text",
-                        instructions: "instructions",
-                        tools: [],
-                        toolResources: example.argument("toolResources"),
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        responseFormat: example.argument("responseFormat")
-                    )
-                )
+            options: AssistantsMethods.ModifyAssistantOptions(
+                assistantId: "assistant-1",
+                model: example.argument("model"),
+                reasoningEffort: example.argument("reasoningEffort"),
+                name: "Example Name",
+                description: "example text",
+                instructions: "instructions",
+                tools: [],
+                toolResources: example.argument("toolResources"),
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                responseFormat: example.argument("responseFormat")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -331,10 +331,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyMessage")
         let actual = try await client.assistants.modifyMessage(
-                    threadId: "thread-1",
-                    messageId: "message-1",
-                    metadata: example.argument("metadata")
-                )
+            threadId: "thread-1",
+            messageId: "message-1",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -342,10 +342,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyRun")
         let actual = try await client.assistants.modifyRun(
-                    threadId: "thread-1",
-                    runId: "run-1",
-                    metadata: example.argument("metadata")
-                )
+            threadId: "thread-1",
+            runId: "run-1",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -353,10 +353,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("modifyThread")
         let actual = try await client.assistants.modifyThread(
-                    threadId: "thread-1",
-                    toolResources: example.argument("toolResources"),
-                    metadata: example.argument("metadata")
-                )
+            threadId: "thread-1",
+            toolResources: example.argument("toolResources"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -364,11 +364,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("submitAssistantsToolOutputsToRun")
         let actual = try await client.assistants.submitToolOutputsToRun(
-                    threadId: "thread-1",
-                    runId: "run-1",
-                    toolOutputs: example.argument("toolOutputs"),
-                    stream: false
-                )
+            threadId: "thread-1",
+            runId: "run-1",
+            toolOutputs: example.argument("toolOutputs"),
+            stream: false
+        )
         try example.expect(actual)
     }
 
@@ -376,10 +376,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("submitAssistantsToolOutputsToRun", "submitAssistantsToolOutputsToRunStream")
         var events = try await client.assistants.submitToolOutputsToRunStream(
-                    threadId: "thread-1",
-                    runId: "run-1",
-                    toolOutputs: example.argument("toolOutputs")
-                ).makeAsyncIterator()
+            threadId: "thread-1",
+            runId: "run-1",
+            toolOutputs: example.argument("toolOutputs")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

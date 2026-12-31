@@ -38,19 +38,19 @@ public struct RealtimeMCPApprovalResponse: Codable {
         self.approvalRequestId = approvalRequestId
         self.approve = approve
         self.reason = reason
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPApprovalResponse {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPApprovalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
-        self.approve = try container.sdkDecodeRequired(.approve)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        approvalRequestId = try container.sdkDecodeRequired(.approvalRequestId)
+        approve = try container.sdkDecodeRequired(.approve)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateRawEnum("type", type, RealtimeMCPApprovalResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -87,19 +87,19 @@ public struct RealtimeMCPApprovalRequest: Codable {
         self.serverLabel = serverLabel
         self.name = name
         self.arguments = arguments
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalRequestType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPApprovalRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPApprovalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPApprovalRequestType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        try sdkValidateRawEnum("type", type, RealtimeMCPApprovalRequestType.allCases.map(\.rawValue))
     }
 }
 

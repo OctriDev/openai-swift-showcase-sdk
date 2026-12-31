@@ -43,20 +43,20 @@ public struct ResponseContentPartDoneEvent: Codable {
         self.contentIndex = contentIndex
         self.sequenceNumber = sequenceNumber
         self.part = part
-            try sdkValidateRawEnum("type", self.type, ResponseContentPartDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseContentPartDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseContentPartDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseContentPartDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.part = try container.sdkDecodeRequired(.part)
-            try sdkValidateRawEnum("type", self.type, ResponseContentPartDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        part = try container.sdkDecodeRequired(.part)
+        try sdkValidateRawEnum("type", type, ResponseContentPartDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -98,20 +98,20 @@ public struct ResponseContentPartAddedEvent: Codable {
         self.contentIndex = contentIndex
         self.part = part
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseContentPartAddedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseContentPartAddedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseContentPartAddedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseContentPartAddedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.part = try container.sdkDecodeRequired(.part)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseContentPartAddedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        part = try container.sdkDecodeRequired(.part)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseContentPartAddedEventType.allCases.map(\.rawValue))
     }
 }
 

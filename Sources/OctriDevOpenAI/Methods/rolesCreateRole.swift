@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Creates a custom role for the organization. Provide `role_name` and `permissions`; you can also include an
     /// optional `description`. The response includes the new role's identifier, permissions, and resource type.
     ///
@@ -17,7 +17,7 @@ extension RolesMethods {
     ///   - roleName: Unique name for the role.
     ///   - permissions: Permissions to grant to the role.
     ///   - description: Optional description of the role.
-    public static func createRole(
+    static func createRole(
         config: ClientConfig,
         roleName: String,
         permissions: [String],
@@ -38,7 +38,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,9 +55,9 @@ extension RolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.roleName, forKey: SdkCodingKey("role_name"))
-            try keyedContainer.encode(self.permissions, forKey: SdkCodingKey("permissions"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encode(roleName, forKey: SdkCodingKey("role_name"))
+            try keyedContainer.encode(permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
         }
     }
 
@@ -68,7 +68,7 @@ extension RolesMethods {
     ///
     /// - Parameters:
     ///   - roleId: The ID of the role to retrieve.
-    public static func retrieveRole(
+    static func retrieveRole(
         config: ClientConfig,
         roleId: String,
         requestOptions: RequestOptions? = nil

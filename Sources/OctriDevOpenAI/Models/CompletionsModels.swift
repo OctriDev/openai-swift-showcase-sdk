@@ -13,7 +13,6 @@ public indirect enum CreateCompletionRequestPrompt {
 }
 
 extension CreateCompletionRequestPrompt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -88,13 +87,13 @@ public struct CreateCompletionResponseChoicesItem: Codable {
     }
 }
 
-extension CreateCompletionResponseChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateCompletionResponseChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.finishReason = try container.sdkDecodeIfPresent(.finishReason)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.text = try container.sdkDecodeRequired(.text)
+        finishReason = try container.sdkDecodeIfPresent(.finishReason)
+        index = try container.sdkDecodeRequired(.index)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        text = try container.sdkDecodeRequired(.text)
     }
 }
 
@@ -129,13 +128,13 @@ public struct CreateCompletionResponseChoicesItemLogprobs: Codable {
     }
 }
 
-extension CreateCompletionResponseChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension CreateCompletionResponseChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textOffset = try container.sdkDecodeIfPresent(.textOffset)
-        self.tokenLogprobs = try container.sdkDecodeIfPresent(.tokenLogprobs)
-        self.tokens = try container.sdkDecodeIfPresent(.tokens)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        textOffset = try container.sdkDecodeIfPresent(.textOffset)
+        tokenLogprobs = try container.sdkDecodeIfPresent(.tokenLogprobs)
+        tokens = try container.sdkDecodeIfPresent(.tokens)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
     }
 }
 
@@ -301,33 +300,33 @@ public struct CreateCompletionRequest: Codable {
     }
 }
 
-extension CreateCompletionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateCompletionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.bestOf = try container.sdkDecodeIfPresent(.bestOf)
-        self.echo = try container.sdkDecodeIfPresent(.echo)
-        self.frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
-        self.logitBias = try container.sdkDecodeIfPresent(.logitBias)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.stop = try container.sdkDecodeIfPresent(.stop)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.suffix = try container.sdkDecodeIfPresent(.suffix)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        model = try container.sdkDecodeRequired(.model)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        bestOf = try container.sdkDecodeIfPresent(.bestOf)
+        echo = try container.sdkDecodeIfPresent(.echo)
+        frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
+        logitBias = try container.sdkDecodeIfPresent(.logitBias)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        n = try container.sdkDecodeIfPresent(.n)
+        presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        stop = try container.sdkDecodeIfPresent(.stop)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        suffix = try container.sdkDecodeIfPresent(.suffix)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
         try sdkValidateConstraints()
     }
 }
 
-extension CreateCompletionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateCompletionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(prompt, forKey: .prompt)
@@ -353,7 +352,7 @@ extension CreateCompletionRequest {
 
 extension CreateCompletionRequest {
     func sdkValidateConstraints() throws {
-        if let value = self.bestOf {
+        if let value = bestOf {
             try validateRange(
                 "best_of",
                 Double(value),
@@ -364,7 +363,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.frequencyPenalty {
+        if let value = frequencyPenalty {
             try validateRange(
                 "frequency_penalty",
                 Double(value),
@@ -375,7 +374,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.logprobs {
+        if let value = logprobs {
             try validateRange(
                 "logprobs",
                 Double(value),
@@ -386,7 +385,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.maxTokens {
+        if let value = maxTokens {
             try validateRange(
                 "max_tokens",
                 Double(value),
@@ -397,7 +396,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.n {
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -408,7 +407,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.presencePenalty {
+        if let value = presencePenalty {
             try validateRange(
                 "presence_penalty",
                 Double(value),
@@ -419,7 +418,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.temperature {
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -430,7 +429,7 @@ extension CreateCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -493,16 +492,16 @@ public struct CreateCompletionResponse: Codable {
     }
 }
 
-extension CreateCompletionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateCompletionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 

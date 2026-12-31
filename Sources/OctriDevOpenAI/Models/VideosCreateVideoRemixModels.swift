@@ -16,14 +16,14 @@ public struct CreateVideoRemixBody: Codable {
 
     public init(prompt: String) throws {
         self.prompt = prompt
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoRemixBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoRemixBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }

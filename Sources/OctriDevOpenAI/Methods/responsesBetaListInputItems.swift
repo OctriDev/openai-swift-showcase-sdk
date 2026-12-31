@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
     /// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the
     /// list.
@@ -25,7 +25,7 @@ extension ResponsesMethods {
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for Response creation above for more information.
     ///   - openaiBeta: Optional beta features to enable for this request.
-    public static func betaListInputItems(
+    static func betaListInputItems(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -46,7 +46,8 @@ extension ResponsesMethods {
                 SdkQueryParameter("include", values: include, style: "form", explode: true),
             ], decoder: .json, operationId: "beta_listInputItems", extraHeaders: sdkHeaders([
                 ("openai-beta", sdkHeaderValue(openaiBeta)),
-            ]), options: requestOptions, errors: ["404": BetaErrorResponse.self, "429": ErrorResponse.self])
+            ]), options: requestOptions, errors: ["404": BetaErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -67,7 +68,7 @@ extension ResponsesMethods {
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for Response creation above for more information.
     ///   - openaiBeta: Optional beta features to enable for this request.
-    public static func betaListInputItemsPaginated(
+    static func betaListInputItemsPaginated(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -91,13 +92,13 @@ extension ResponsesMethods {
         ) { $0.items }
     }
 
-    public struct BetaListInputItemsPage {
+    struct BetaListInputItemsPage {
         public let data: BetaResponseItemList
         public let items: [BetaItemResource]
         public let hasMore: Bool
     }
 
-    public static func betaListInputItemsPages(
+    static func betaListInputItemsPages(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -107,7 +108,7 @@ extension ResponsesMethods {
         openaiBeta: [BetaListInputItemsOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaListInputItemsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await betaListInputItems(
@@ -121,11 +122,17 @@ extension ResponsesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(BetaListInputItemsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

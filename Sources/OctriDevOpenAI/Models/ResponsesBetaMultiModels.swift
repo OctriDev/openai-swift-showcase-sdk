@@ -38,12 +38,12 @@ public struct BetaMultiAgentParam: Codable {
     }
 }
 
-extension BetaMultiAgentParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaMultiAgentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
-        if let value = self.maxConcurrentSubagents {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
+        if let value = maxConcurrentSubagents {
             try validateRange(
                 "max_concurrent_subagents",
                 Double(value),
@@ -105,27 +105,27 @@ public struct BetaMultiAgentCallItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCallItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaMultiAgentCallItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, BetaMultiAgentCallItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCallItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMultiAgentCallItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -175,20 +175,20 @@ public struct BetaMultiAgentCall: Codable {
         self.action = action
         self.arguments = arguments
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaMultiAgentCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaMultiAgentCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -240,27 +240,27 @@ public struct BetaMultiAgentCallOutputItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputItemParamType.allCases.map(\.rawValue))
+        try validateLength("call_id", self.callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCallOutputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaMultiAgentCallOutputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try validateLength("call_id", self.callId, min: 1, max: 64)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputItemParamType.allCases.map(\.rawValue))
+        callId = try container.sdkDecodeRequired(.callId)
+        type = try container.sdkDecodeRequired(.type)
+        action = try container.sdkDecodeRequired(.action)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try validateLength("call_id", callId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", type, BetaMultiAgentCallOutputItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCallOutputItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMultiAgentCallOutputItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(callId, forKey: .callId)
         try container.encode(type, forKey: .type)
@@ -310,20 +310,20 @@ public struct BetaMultiAgentCallOutput: Codable {
         self.action = action
         self.output = output
         self.agent = agent
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMultiAgentCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaMultiAgentCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-            try sdkValidateRawEnum("type", self.type, BetaMultiAgentCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        callId = try container.sdkDecodeRequired(.callId)
+        action = try container.sdkDecodeRequired(.action)
+        output = try container.sdkDecodeRequired(.output)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        try sdkValidateRawEnum("type", type, BetaMultiAgentCallOutputType.allCases.map(\.rawValue))
     }
 }
 

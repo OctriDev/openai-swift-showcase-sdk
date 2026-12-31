@@ -45,14 +45,14 @@ public struct RealtimeResponseUsage: Codable {
     }
 }
 
-extension RealtimeResponseUsage {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
-        self.inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
-        self.outputTokens = try container.sdkDecodeIfPresent(.outputTokens)
-        self.inputTokenDetails = try container.sdkDecodeIfPresent(.inputTokenDetails)
-        self.outputTokenDetails = try container.sdkDecodeIfPresent(.outputTokenDetails)
+        totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
+        inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
+        outputTokens = try container.sdkDecodeIfPresent(.outputTokens)
+        inputTokenDetails = try container.sdkDecodeIfPresent(.inputTokenDetails)
+        outputTokenDetails = try container.sdkDecodeIfPresent(.outputTokenDetails)
     }
 }
 
@@ -74,11 +74,11 @@ public struct RealtimeResponseUsageOutputTokenDetails: Codable {
     }
 }
 
-extension RealtimeResponseUsageOutputTokenDetails {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseUsageOutputTokenDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
     }
 }
 
@@ -120,14 +120,14 @@ public struct RealtimeResponseUsageInputTokenDetails: Codable {
     }
 }
 
-extension RealtimeResponseUsageInputTokenDetails {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseUsageInputTokenDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
-        self.cachedTokensDetails = try container.sdkDecodeIfPresent(.cachedTokensDetails)
+        cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        cachedTokensDetails = try container.sdkDecodeIfPresent(.cachedTokensDetails)
     }
 }
 
@@ -153,12 +153,12 @@ public struct RealtimeResponseUsageInputTokenDetailsCachedTokensDetails: Codable
     }
 }
 
-extension RealtimeResponseUsageInputTokenDetailsCachedTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeResponseUsageInputTokenDetailsCachedTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
     }
 }
 

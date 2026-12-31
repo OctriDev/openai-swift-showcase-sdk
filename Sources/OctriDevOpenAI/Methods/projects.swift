@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectsMethods {}
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Lists projects in the organization. Use `include_archived` to include archived projects and `limit` and `after`
     /// to control and continue through the results. The response includes a `has_more` flag and cursor IDs for
     /// pagination.
@@ -25,7 +25,7 @@ extension ProjectsMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - includeArchived: If `true` returns all projects including those that have
     ///     been `archived`. Archived projects are not included by default.
-    public static func listProjects(
+    static func listProjects(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -48,8 +48,9 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -68,7 +69,7 @@ extension ProjectsMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - includeArchived: If `true` returns all projects including those that have
     ///     been `archived`. Archived projects are not included by default.
-    public static func listProjectsPaginated(
+    static func listProjectsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -86,20 +87,20 @@ extension ProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectsPage {
+    struct ListProjectsPage {
         public let data: ProjectListResponse
         public let items: [Project]
         public let hasMore: Bool
     }
 
-    public static func listProjectsPages(
+    static func listProjectsPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjects(
@@ -110,11 +111,17 @@ extension ProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListProjectsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

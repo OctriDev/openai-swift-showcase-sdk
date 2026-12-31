@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Resumes a paused fine-tuning job that supports resuming. Use `fine_tuning_job_id` to identify the job you want
     /// to resume. The response returns the job object and its current status.
     ///
@@ -15,7 +15,7 @@ extension FineTuningMethods {
     ///
     /// - Parameters:
     ///   - fineTuningJobId: The ID of the fine-tuning job to resume.
-    public static func resumeFineTuningJob(
+    static func resumeFineTuningJob(
         config: ClientConfig,
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil

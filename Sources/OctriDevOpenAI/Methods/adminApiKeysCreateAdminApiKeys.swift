@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AdminApiKeysMethods {
+public extension AdminApiKeysMethods {
     /// Creates an organization admin API key. Provide a `name` and, optionally, `expires_in_seconds` to set the key's
     /// lifetime. The response includes the key value, which is returned only once when the key is created.
     ///
@@ -16,14 +16,14 @@ extension AdminApiKeysMethods {
     /// - Parameters:
     ///   - expiresInSeconds: The number of seconds until the API key expires. Omit
     ///     this field for a key that does not expire.
-    public static func createAdminApiKeys(
+    static func createAdminApiKeys(
         config: ClientConfig,
         name: String,
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AdminApiKeyCreateResponse {
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 31536000)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 31_536_000)
         }
 
         let requestBody = CreateAdminApiKeysRequestBody(name: name, expiresInSeconds: expiresInSeconds)
@@ -45,7 +45,7 @@ extension AdminApiKeysMethods {
     /// response includes the redacted key value, creation and expiration timestamps, last-use time, and owner details.
     ///
     /// Retrieve a single organization API key
-    public static func retrieveAdminApiKeys(
+    static func retrieveAdminApiKeys(
         config: ClientConfig,
         keyId: String,
         requestOptions: RequestOptions? = nil
@@ -66,7 +66,7 @@ extension AdminApiKeysMethods {
     /// deletion with the key identifier and a `deleted` flag.
     ///
     /// Delete an organization admin API key
-    public static func deleteAdminApiKeys(
+    static func deleteAdminApiKeys(
         config: ClientConfig,
         keyId: String,
         requestOptions: RequestOptions? = nil
@@ -90,7 +90,7 @@ struct CreateAdminApiKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
     }
 }

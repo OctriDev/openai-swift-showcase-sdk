@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Retrieves a voice consent recording by its identifier. Use `consent_id` to select the recording whose metadata
     /// you need.
     ///
@@ -15,7 +15,7 @@ extension AudioMethods {
     ///
     /// - Parameters:
     ///   - consentId: The ID of the consent recording to retrieve.
-    public static func getVoiceConsent(
+    static func getVoiceConsent(
         config: ClientConfig,
         consentId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension AudioMethods {
     /// - Parameters:
     ///   - consentId: The ID of the consent recording to update.
     ///   - name: The updated label for this consent recording.
-    public static func updateVoiceConsent(
+    static func updateVoiceConsent(
         config: ClientConfig,
         consentId: String,
         name: String,
@@ -67,6 +67,6 @@ struct UpdateVoiceConsentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

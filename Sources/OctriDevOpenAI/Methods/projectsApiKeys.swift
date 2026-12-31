@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
     /// project access, and `limit` and `after` to control and continue through the results. The response includes
     /// redacted key values, owner details, and a `has_more` flag for pagination.
@@ -27,7 +27,7 @@ extension ProjectsMethods {
     ///     `inactive` for owners without access, or `any` for all enabled project API
     ///     keys. If omitted, the endpoint applies its existing membership-based
     ///     visibility rules, which may exclude some enabled keys.
-    public static func listProjectApiKeys(
+    static func listProjectApiKeys(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -51,8 +51,9 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -75,7 +76,7 @@ extension ProjectsMethods {
     ///     `inactive` for owners without access, or `any` for all enabled project API
     ///     keys. If omitted, the endpoint applies its existing membership-based
     ///     visibility rules, which may exclude some enabled keys.
-    public static func listProjectApiKeysPaginated(
+    static func listProjectApiKeysPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -95,13 +96,13 @@ extension ProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectApiKeysPage {
+    struct ListProjectApiKeysPage {
         public let data: ProjectApiKeyListResponse
         public let items: [ProjectApiKey]
         public let hasMore: Bool
     }
 
-    public static func listProjectApiKeysPages(
+    static func listProjectApiKeysPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -109,7 +110,7 @@ extension ProjectsMethods {
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectApiKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectApiKeys(
@@ -121,11 +122,17 @@ extension ProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListProjectApiKeysPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum UsersMethods {}
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to
     /// control the page of results. The response includes pagination fields to help you retrieve additional users.
     ///
@@ -23,7 +23,7 @@ extension UsersMethods {
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - emails: Filter by the email address of users.
-    public static func listUsers(
+    static func listUsers(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -42,7 +42,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "listUsers",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension UsersMethods {
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - emails: Filter by the email address of users.
-    public static func listUsersPaginated(
+    static func listUsersPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -71,20 +72,20 @@ extension UsersMethods {
         ) { $0.items }
     }
 
-    public struct ListUsersPage {
+    struct ListUsersPage {
         public let data: UserListResponse
         public let items: [User]
         public let hasMore: Bool
     }
 
-    public static func listUsersPages(
+    static func listUsersPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         emails: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListUsersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listUsers(
@@ -95,11 +96,17 @@ extension UsersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListUsersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

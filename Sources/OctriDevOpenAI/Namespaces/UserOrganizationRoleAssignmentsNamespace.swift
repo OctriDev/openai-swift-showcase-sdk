@@ -13,7 +13,7 @@ public class UserOrganizationRoleAssignmentsNamespace {
         self.config = config
     }
 
-/// Lists the organization roles assigned to a user within the organization.
+    /// Lists the organization roles assigned to a user within the organization.
     public func listUserRoleAssignments(
         userId: String,
         limit: Int? = nil,
@@ -21,7 +21,7 @@ public class UserOrganizationRoleAssignmentsNamespace {
         order: ListUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        return try await UserOrganizationRoleAssignmentsMethods.listUserRoleAssignments(
+        try await UserOrganizationRoleAssignmentsMethods.listUserRoleAssignments(
             config: config,
             userId: userId,
             limit: limit,
@@ -31,7 +31,7 @@ public class UserOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Lists the organization roles assigned to a user within the organization.
+    /// Lists the organization roles assigned to a user within the organization.
     public func listUserRoleAssignmentsPaginated(
         userId: String,
         limit: Int? = nil,
@@ -39,7 +39,7 @@ public class UserOrganizationRoleAssignmentsNamespace {
         order: ListUserRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AssignedRoleDetails, Swift.Error> {
-        return UserOrganizationRoleAssignmentsMethods.listUserRoleAssignmentsPaginated(
+        UserOrganizationRoleAssignmentsMethods.listUserRoleAssignmentsPaginated(
             config: config,
             userId: userId,
             limit: limit,
@@ -49,13 +49,13 @@ public class UserOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Assigns an organization role to a user within the organization.
+    /// Assigns an organization role to a user within the organization.
     public func assignUserRole(
         userId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserRoleAssignment {
-        return try await UserOrganizationRoleAssignmentsMethods.assignUserRole(
+        try await UserOrganizationRoleAssignmentsMethods.assignUserRole(
             config: config,
             userId: userId,
             roleId: roleId,
@@ -63,13 +63,13 @@ public class UserOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Retrieves an organization role assigned to a user.
+    /// Retrieves an organization role assigned to a user.
     public func retrieveUserRole(
         userId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedRoleDetails {
-        return try await UserOrganizationRoleAssignmentsMethods.retrieveUserRole(
+        try await UserOrganizationRoleAssignmentsMethods.retrieveUserRole(
             config: config,
             userId: userId,
             roleId: roleId,
@@ -77,13 +77,13 @@ public class UserOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Unassigns an organization role from a user within the organization.
+    /// Unassigns an organization role from a user within the organization.
     public func unassignUserRole(
         userId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedRoleAssignmentResource {
-        return try await UserOrganizationRoleAssignmentsMethods.unassignUserRole(
+        try await UserOrganizationRoleAssignmentsMethods.unassignUserRole(
             config: config,
             userId: userId,
             roleId: roleId,

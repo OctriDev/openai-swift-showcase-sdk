@@ -19,10 +19,10 @@ public struct RealtimeReasoning: Codable {
     }
 }
 
-extension RealtimeReasoning {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 

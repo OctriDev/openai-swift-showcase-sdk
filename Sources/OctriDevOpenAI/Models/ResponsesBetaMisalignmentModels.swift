@@ -21,10 +21,10 @@ public struct BetaMisalignmentSteer: Codable {
     }
 }
 
-extension BetaMisalignmentSteer {
-    public init(from decoder: Decoder) throws {
+public extension BetaMisalignmentSteer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -59,12 +59,12 @@ public struct BetaMisalignmentErrorDetailsResource: Codable {
     }
 }
 
-extension BetaMisalignmentErrorDetailsResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaMisalignmentErrorDetailsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reviewTarget = try container.sdkDecodeIfPresent(.reviewTarget)
-        self.errorType = try container.sdkDecodeIfPresent(.errorType)
-        self.detailedExplanation = try container.sdkDecodeIfPresent(.detailedExplanation)
-        self.steer = try container.sdkDecodeIfPresent(.steer)
+        reviewTarget = try container.sdkDecodeIfPresent(.reviewTarget)
+        errorType = try container.sdkDecodeIfPresent(.errorType)
+        detailedExplanation = try container.sdkDecodeIfPresent(.detailedExplanation)
+        steer = try container.sdkDecodeIfPresent(.steer)
     }
 }

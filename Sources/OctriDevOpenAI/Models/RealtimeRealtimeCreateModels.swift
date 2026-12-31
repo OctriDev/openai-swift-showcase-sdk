@@ -13,7 +13,6 @@ public indirect enum RealtimeCreateClientSecretRequestSession {
 }
 
 extension RealtimeCreateClientSecretRequestSession: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,12 +40,12 @@ extension RealtimeCreateClientSecretRequestSession: Codable {
 extension RealtimeCreateClientSecretRequestSession {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "realtime": return .realtimeSessionCreateRequestGa(try RealtimeSessionCreateRequestGA(from: decoder))
+        case "realtime": try .realtimeSessionCreateRequestGa(RealtimeSessionCreateRequestGA(from: decoder))
         case "transcription":
-        return .realtimeTranscriptionSessionCreateRequestGa(
-            try RealtimeTranscriptionSessionCreateRequestGA(from: decoder)
-        )
-        default: return nil
+            try .realtimeTranscriptionSessionCreateRequestGa(
+                RealtimeTranscriptionSessionCreateRequestGA(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum RealtimeCreateClientSecretResponseSession {
 }
 
 extension RealtimeCreateClientSecretResponseSession: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -87,12 +85,12 @@ extension RealtimeCreateClientSecretResponseSession: Codable {
 extension RealtimeCreateClientSecretResponseSession {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "realtime": return .realtimeSessionCreateResponseGa(try RealtimeSessionCreateResponseGA(from: decoder))
+        case "realtime": try .realtimeSessionCreateResponseGa(RealtimeSessionCreateResponseGA(from: decoder))
         case "transcription":
-        return .realtimeTranscriptionSessionCreateResponseGa(
-            try RealtimeTranscriptionSessionCreateResponseGA(from: decoder)
-        )
-        default: return nil
+            try .realtimeTranscriptionSessionCreateResponseGa(
+                RealtimeTranscriptionSessionCreateResponseGA(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -120,12 +118,12 @@ public struct RealtimeCreateClientSecretResponse: Codable, SdkResource {
     }
 }
 
-extension RealtimeCreateClientSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCreateClientSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.session = try container.sdkDecodeRequired(.session)
+        value = try container.sdkDecodeRequired(.value)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -154,11 +152,11 @@ public struct RealtimeCreateClientSecretRequest: Codable {
     }
 }
 
-extension RealtimeCreateClientSecretRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCreateClientSecretRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.session = try container.sdkDecodeIfPresent(.session)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        session = try container.sdkDecodeIfPresent(.session)
     }
 }
 
@@ -195,12 +193,12 @@ public struct RealtimeCreateClientSecretRequestExpiresAfter: Codable {
     }
 }
 
-extension RealtimeCreateClientSecretRequestExpiresAfter {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCreateClientSecretRequestExpiresAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anchor = try container.sdkDecodeIfPresent(.anchor)
-        self.seconds = try container.sdkDecodeIfPresent(.seconds)
-        if let value = self.seconds {
+        anchor = try container.sdkDecodeIfPresent(.anchor)
+        seconds = try container.sdkDecodeIfPresent(.seconds)
+        if let value = seconds {
             try validateRange(
                 "seconds",
                 Double(value),

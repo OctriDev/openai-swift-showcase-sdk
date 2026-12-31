@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Creates an extension of a completed video and returns a video generation job. Provide the source video, an
     /// updated `prompt`, and `seconds` set to an accepted duration. This operation is closing down and will be removed
     /// on a date not specified in the API definition.
@@ -15,7 +15,7 @@ extension VideosMethods {
     /// Create an extension of a completed video.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createVideoExtend(
+    static func createVideoExtend(
         config: ClientConfig,
         body: CreateVideoExtendBody? = nil,
         contentType: String? = nil,
@@ -37,7 +37,7 @@ extension VideosMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,9 +55,9 @@ public enum CreateVideoExtendBody {
     func encoded(contentType: String?) throws -> (data: Data, contentType: String) {
         switch self {
         case let .createVideoExtendJsonBody(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
         case let .createVideoExtendMultipartBody(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
         }
     }
 }

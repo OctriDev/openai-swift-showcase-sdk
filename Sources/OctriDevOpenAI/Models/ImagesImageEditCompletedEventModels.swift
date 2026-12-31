@@ -60,23 +60,23 @@ public struct ImageEditCompletedEvent: Codable {
         self.outputFormat = outputFormat
         self.usage = usage
         self.safetyIdentifier = safetyIdentifier
-            try sdkValidateRawEnum("type", self.type, ImageEditCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageEditCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageEditCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ImageEditCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.quality = try container.sdkDecodeRequired(.quality)
-        self.background = try container.sdkDecodeRequired(.background)
-        self.outputFormat = try container.sdkDecodeRequired(.outputFormat)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-            try sdkValidateRawEnum("type", self.type, ImageEditCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        size = try container.sdkDecodeRequired(.size)
+        quality = try container.sdkDecodeRequired(.quality)
+        background = try container.sdkDecodeRequired(.background)
+        outputFormat = try container.sdkDecodeRequired(.outputFormat)
+        usage = try container.sdkDecodeRequired(.usage)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        try sdkValidateRawEnum("type", type, ImageEditCompletedEventType.allCases.map(\.rawValue))
     }
 }
 

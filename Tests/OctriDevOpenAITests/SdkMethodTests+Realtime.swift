@@ -10,49 +10,49 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("acceptRealtimeCall")
         _ = try await client.realtime.acceptCall(
-                    options: RealtimeMethods.AcceptRealtimeCallOptions(
-                        callId: "call-1",
-                        type: example.argument("type"),
-                        outputModalities: example.argument("outputModalities"),
-                        model: "model",
-                        instructions: "instructions",
-                        audio: example.argument("audio"),
-                        include: example.argument("include"),
-                        tracing: example.argument("tracing"),
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false,
-                        reasoning: example.argument("reasoning"),
-                        maxOutputTokens: example.argument("maxOutputTokens"),
-                        truncation: example.argument("toolChoice"),
-                        prompt: example.argument("prompt")
-                    )
-                )
+            options: RealtimeMethods.AcceptRealtimeCallOptions(
+                callId: "call-1",
+                type: example.argument("type"),
+                outputModalities: example.argument("outputModalities"),
+                model: "model",
+                instructions: "instructions",
+                audio: example.argument("audio"),
+                include: example.argument("include"),
+                tracing: example.argument("tracing"),
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: false,
+                reasoning: example.argument("reasoning"),
+                maxOutputTokens: example.argument("maxOutputTokens"),
+                truncation: example.argument("toolChoice"),
+                prompt: example.argument("prompt")
+            )
+        )
     }
 
     func testAcceptRealtimeCall404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("acceptRealtimeCall", "404")
         await example.expectError(404) {
-        try await client.realtime.acceptCall(
-                    options: RealtimeMethods.AcceptRealtimeCallOptions(
-                        callId: "call-1",
-                        type: example.argument("type"),
-                        outputModalities: example.argument("outputModalities"),
-                        model: "model",
-                        instructions: "instructions",
-                        audio: example.argument("audio"),
-                        include: example.argument("include"),
-                        tracing: example.argument("tracing"),
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false,
-                        reasoning: example.argument("reasoning"),
-                        maxOutputTokens: example.argument("maxOutputTokens"),
-                        truncation: example.argument("toolChoice"),
-                        prompt: example.argument("prompt")
-                    )
+            try await client.realtime.acceptCall(
+                options: RealtimeMethods.AcceptRealtimeCallOptions(
+                    callId: "call-1",
+                    type: example.argument("type"),
+                    outputModalities: example.argument("outputModalities"),
+                    model: "model",
+                    instructions: "instructions",
+                    audio: example.argument("audio"),
+                    include: example.argument("include"),
+                    tracing: example.argument("tracing"),
+                    tools: example.argument("tools"),
+                    toolChoice: example.argument("toolChoice"),
+                    parallelToolCalls: false,
+                    reasoning: example.argument("reasoning"),
+                    maxOutputTokens: example.argument("maxOutputTokens"),
+                    truncation: example.argument("toolChoice"),
+                    prompt: example.argument("prompt")
                 )
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeCall")
         let actual = try await client.realtime.createCall(
-                    body: .realtimeCallCreateRequest(example.argument("body"))
-                )
+            body: .realtimeCallCreateRequest(example.argument("body"))
+        )
         try example.expect(actual)
     }
 
@@ -69,8 +69,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeCall", "application/sdp")
         let actual = try await client.realtime.createCall(
-                    body: .bytes(Data("string".utf8))
-                )
+            body: .bytes(Data("string".utf8))
+        )
         try example.expect(actual)
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeClientSecret")
         let actual = try await client.realtime.createClientSecret(
-                    expiresAfter: example.argument("expiresAfter"),
-                    session: example.argument("session")
-                )
+            expiresAfter: example.argument("expiresAfter"),
+            session: example.argument("session")
+        )
         try example.expect(actual)
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createRealtimeClientSecret", "400")
         await example.expectError(400) {
-        try await client.realtime.createClientSecret(
-                    expiresAfter: example.argument("expiresAfter"),
-                    session: example.argument("session")
-                )
+            try await client.realtime.createClientSecret(
+                expiresAfter: example.argument("expiresAfter"),
+                session: example.argument("session")
+            )
         }
     }
 
@@ -99,25 +99,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeSession")
         let actual = try await client.realtime.createSession(
-                    options: RealtimeMethods.CreateRealtimeSessionOptions(
-                        clientSecret: example.argument("clientSecret"),
-                        modalities: example.argument("modalities"),
-                        instructions: "instructions",
-                        voice: example.argument("voice"),
-                        inputAudioFormat: "2024-01-01T00:00:00Z",
-                        outputAudioFormat: "2024-01-01T00:00:00Z",
-                        inputAudioTranscription: example.argument("inputAudioTranscription"),
-                        speed: 1,
-                        tracing: example.argument("tracing"),
-                        turnDetection: example.argument("turnDetection"),
-                        tools: example.argument("tools"),
-                        toolChoice: "tool_choice",
-                        temperature: 1,
-                        maxResponseOutputTokens: example.argument("speed"),
-                        truncation: example.argument("tracing"),
-                        prompt: example.argument("prompt")
-                    )
-                )
+            options: RealtimeMethods.CreateRealtimeSessionOptions(
+                clientSecret: example.argument("clientSecret"),
+                modalities: example.argument("modalities"),
+                instructions: "instructions",
+                voice: example.argument("voice"),
+                inputAudioFormat: "2024-01-01T00:00:00Z",
+                outputAudioFormat: "2024-01-01T00:00:00Z",
+                inputAudioTranscription: example.argument("inputAudioTranscription"),
+                speed: 1,
+                tracing: example.argument("tracing"),
+                turnDetection: example.argument("turnDetection"),
+                tools: example.argument("tools"),
+                toolChoice: "tool_choice",
+                temperature: 1,
+                maxResponseOutputTokens: example.argument("speed"),
+                truncation: example.argument("tracing"),
+                prompt: example.argument("prompt")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -125,12 +125,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeTranscriptionSession")
         let actual = try await client.realtime.createTranscriptionSession(
-                    turnDetection: example.argument("turnDetection"),
-                    inputAudioNoiseReduction: example.argument("inputAudioNoiseReduction"),
-                    inputAudioFormat: example.argument("inputAudioFormat"),
-                    inputAudioTranscription: example.argument("inputAudioTranscription"),
-                    include: example.argument("include")
-                )
+            turnDetection: example.argument("turnDetection"),
+            inputAudioNoiseReduction: example.argument("inputAudioNoiseReduction"),
+            inputAudioFormat: example.argument("inputAudioFormat"),
+            inputAudioTranscription: example.argument("inputAudioTranscription"),
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -138,9 +138,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRealtimeTranslationClientSecret")
         let actual = try await client.realtime.createTranslationClientSecret(
-                    session: example.argument("session"),
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            session: example.argument("session"),
+            expiresAfter: example.argument("expiresAfter")
+        )
         try example.expect(actual)
     }
 
@@ -148,65 +148,65 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createRealtimeTranslationClientSecret", "400")
         await example.expectError(400) {
-        try await client.realtime.createTranslationClientSecret(
-                    session: example.argument("session"),
-                    expiresAfter: example.argument("expiresAfter")
-                )
+            try await client.realtime.createTranslationClientSecret(
+                session: example.argument("session"),
+                expiresAfter: example.argument("expiresAfter")
+            )
         }
     }
 
     func testHangupRealtimeCall() async throws {
         let client = try mockClient()
         _ = try await client.realtime.hangupCall(
-                    callId: "call-1"
-                )
+            callId: "call-1"
+        )
     }
 
     func testHangupRealtimeCall404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("hangupRealtimeCall", "404")
         await example.expectError(404) {
-        try await client.realtime.hangupCall(
-                    callId: "call-1"
-                )
+            try await client.realtime.hangupCall(
+                callId: "call-1"
+            )
         }
     }
 
     func testReferRealtimeCall() async throws {
         let client = try mockClient()
         _ = try await client.realtime.referCall(
-                    callId: "call-1",
-                    targetUri: "tel:+14155550123"
-                )
+            callId: "call-1",
+            targetUri: "tel:+14155550123"
+        )
     }
 
     func testReferRealtimeCall404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("referRealtimeCall", "404")
         await example.expectError(404) {
-        try await client.realtime.referCall(
-                    callId: "call-1",
-                    targetUri: "tel:+14155550123"
-                )
+            try await client.realtime.referCall(
+                callId: "call-1",
+                targetUri: "tel:+14155550123"
+            )
         }
     }
 
     func testRejectRealtimeCall() async throws {
         let client = try mockClient()
         _ = try await client.realtime.rejectCall(
-                    callId: "call-1",
-                    statusCode: 486
-                )
+            callId: "call-1",
+            statusCode: 486
+        )
     }
 
     func testRejectRealtimeCall404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("rejectRealtimeCall", "404")
         await example.expectError(404) {
-        try await client.realtime.rejectCall(
-                    callId: "call-1",
-                    statusCode: 486
-                )
+            try await client.realtime.rejectCall(
+                callId: "call-1",
+                statusCode: 486
+            )
         }
     }
 }

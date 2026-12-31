@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
-    public struct CreateAgentEnvironmentTemplateOptions: Codable {
+public extension AgentsMethods {
+    struct CreateAgentEnvironmentTemplateOptions: Codable {
         public var packages: EnvironmentPackagesParam?
         public var setupCommands: [SetupCommandParam]?
         public var network: NetworkPolicyParam?
@@ -66,7 +66,7 @@ extension AgentsMethods {
     ///     list.
     ///   - files: Files available before the agent starts. Defaults to an empty list.
     ///   - name: An optional human-readable display name for the template.
-    public static func createAgentEnvironmentTemplate(
+    static func createAgentEnvironmentTemplate(
         config: ClientConfig,
         options: CreateAgentEnvironmentTemplateOptions,
         requestOptions: RequestOptions? = nil
@@ -111,7 +111,7 @@ extension AgentsMethods {
                 "403": ErrorResponse2.self,
                 "404": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -144,32 +144,32 @@ extension AgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.packages, forKey: SdkCodingKey("packages"))
-            try keyedContainer.encodeIfPresent(self.setupCommands, forKey: SdkCodingKey("setup_commands"))
-            try keyedContainer.encodeIfPresent(self.network, forKey: SdkCodingKey("network"))
-            try keyedContainer.encodeIfPresent(self.desktop, forKey: SdkCodingKey("desktop"))
-            try keyedContainer.encodeIfPresent(self.env, forKey: SdkCodingKey("env"))
+            try keyedContainer.encodeIfPresent(packages, forKey: SdkCodingKey("packages"))
+            try keyedContainer.encodeIfPresent(setupCommands, forKey: SdkCodingKey("setup_commands"))
+            try keyedContainer.encodeIfPresent(network, forKey: SdkCodingKey("network"))
+            try keyedContainer.encodeIfPresent(desktop, forKey: SdkCodingKey("desktop"))
+            try keyedContainer.encodeIfPresent(env, forKey: SdkCodingKey("env"))
             try keyedContainer.encodeIfPresent(
-                self.capabilityDirectories,
+                capabilityDirectories,
                 forKey: SdkCodingKey("capability_directories")
             )
-            try keyedContainer.encodeIfPresent(self.skills, forKey: SdkCodingKey("skills"))
-            try keyedContainer.encodeIfPresent(self.plugins, forKey: SdkCodingKey("plugins"))
-            try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(skills, forKey: SdkCodingKey("skills"))
+            try keyedContainer.encodeIfPresent(plugins, forKey: SdkCodingKey("plugins"))
+            try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
         }
 
         init(options: CreateAgentEnvironmentTemplateOptions) {
-            self.packages = options.packages
-            self.setupCommands = options.setupCommands
-            self.network = options.network
-            self.desktop = options.desktop
-            self.env = options.env
-            self.capabilityDirectories = options.capabilityDirectories
-            self.skills = options.skills
-            self.plugins = options.plugins
-            self.files = options.files
-            self.name = options.name
+            packages = options.packages
+            setupCommands = options.setupCommands
+            network = options.network
+            desktop = options.desktop
+            env = options.env
+            capabilityDirectories = options.capabilityDirectories
+            skills = options.skills
+            plugins = options.plugins
+            files = options.files
+            name = options.name
         }
     }
 }

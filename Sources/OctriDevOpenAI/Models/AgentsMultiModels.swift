@@ -25,7 +25,7 @@ public struct MultiAgentConfigCurrentParam: Codable {
                 "max_concurrent_subagents",
                 Double(value),
                 min: 1,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -34,17 +34,17 @@ public struct MultiAgentConfigCurrentParam: Codable {
     }
 }
 
-extension MultiAgentConfigCurrentParam {
-    public init(from decoder: Decoder) throws {
+public extension MultiAgentConfigCurrentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
-        if let value = self.maxConcurrentSubagents {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
+        if let value = maxConcurrentSubagents {
             try validateRange(
                 "max_concurrent_subagents",
                 Double(value),
                 min: 1,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -73,7 +73,7 @@ public struct MultiAgentConfigResource: Codable {
                 "max_concurrent_subagents",
                 Double(value),
                 min: 1,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -82,17 +82,17 @@ public struct MultiAgentConfigResource: Codable {
     }
 }
 
-extension MultiAgentConfigResource {
-    public init(from decoder: Decoder) throws {
+public extension MultiAgentConfigResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
-        if let value = self.maxConcurrentSubagents {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxConcurrentSubagents = try container.sdkDecodeIfPresent(.maxConcurrentSubagents)
+        if let value = maxConcurrentSubagents {
             try validateRange(
                 "max_concurrent_subagents",
                 Double(value),
                 min: 1,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

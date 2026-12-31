@@ -9,14 +9,14 @@ import Foundation
 
 public enum ImagesMethods {}
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
     /// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the
     /// output format, size, and quality, and optionally stream partial image results.
     ///
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
     /// Image models.
-    public static func createImageEdit(
+    static func createImageEdit(
         config: ClientConfig,
         body: CreateImageEditBody,
         contentType: String? = nil,
@@ -39,7 +39,7 @@ extension ImagesMethods {
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,14 +51,13 @@ extension ImagesMethods {
     ///
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
     /// Image models.
-    public static func createImageEditStream(
+    static func createImageEditStream(
         config: ClientConfig,
         body: CreateImageEditStreamBody,
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageEditStreamEvent, Swift.Error> {
         let encodedBody = try body.encoded(contentType: contentType)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -77,7 +76,7 @@ extension ImagesMethods {
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -97,9 +96,9 @@ public enum CreateImageEditBody {
     func encoded(contentType: String?) throws -> (data: Data, contentType: String) {
         switch self {
         case let .editImageBodyJsonParam(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
         case let .createImageEditRequest(value):
-            return try sdkEncodeStructuredBody(
+            try sdkEncodeStructuredBody(
                 value,
                 contentType: contentType ?? "multipart/form-data",
                 files: ["image", "mask"]
@@ -119,9 +118,9 @@ public enum CreateImageEditStreamBody {
     func encoded(contentType: String?) throws -> (data: Data, contentType: String) {
         switch self {
         case let .editImageBodyJsonParam(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
         case let .createImageEditRequest(value):
-            return try sdkEncodeStructuredBody(
+            try sdkEncodeStructuredBody(
                 value,
                 contentType: contentType ?? "multipart/form-data",
                 files: ["image", "mask"]

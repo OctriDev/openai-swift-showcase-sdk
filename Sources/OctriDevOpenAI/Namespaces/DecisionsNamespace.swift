@@ -13,8 +13,8 @@ public class DecisionsNamespace {
         self.config = config
     }
 
-/// Use this endpoint to quickly answer classification or scoring questions about some input. You can ask multiple
-/// questions in one request.
+    /// Use this endpoint to quickly answer classification or scoring questions about some input. You can ask multiple
+    /// questions in one request.
     public func create(
         model: String,
         input: DecisionInput,
@@ -24,7 +24,7 @@ public class DecisionsNamespace {
         promptCacheOptions: DecisionRequestPromptCacheOptions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DecisionResponse {
-        return try await DecisionsMethods.createDecision(
+        try await DecisionsMethods.createDecision(
             config: config,
             model: model,
             input: input,

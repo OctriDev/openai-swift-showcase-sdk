@@ -61,24 +61,24 @@ public struct CreateVectorStoreFileBatchRequest: Codable {
     }
 }
 
-extension CreateVectorStoreFileBatchRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVectorStoreFileBatchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        files = try container.sdkDecodeIfPresent(.files)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: 1, max: 2000)
         }
-        if let value = self.files {
+        if let value = files {
             try validateItems("files", value, min: 1, max: 2000)
         }
     }
 }
 
-extension CreateVectorStoreFileBatchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateVectorStoreFileBatchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)
         try container.encodeIfPresent(files, forKey: .files)

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelBatch")
         let actual = try await client.batch.cancel(
-                    batchId: "batch-1"
-                )
+            batchId: "batch-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelBatch", "400")
         await example.expectError(400) {
-        try await client.batch.cancel(
-                    batchId: "batch-1"
-                )
+            try await client.batch.cancel(
+                batchId: "batch-1"
+            )
         }
     }
 
@@ -29,12 +29,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBatch")
         let actual = try await client.batch.create(
-                    inputFileId: "input_file-1",
-                    endpoint: example.argument("endpoint"),
-                    completionWindow: example.argument("completionWindow"),
-                    metadata: example.argument("metadata"),
-                    outputExpiresAfter: example.argument("outputExpiresAfter")
-                )
+            inputFileId: "input_file-1",
+            endpoint: example.argument("endpoint"),
+            completionWindow: example.argument("completionWindow"),
+            metadata: example.argument("metadata"),
+            outputExpiresAfter: example.argument("outputExpiresAfter")
+        )
         try example.expect(actual)
     }
 
@@ -42,13 +42,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBatch", "400")
         await example.expectError(400) {
-        try await client.batch.create(
-                    inputFileId: "input_file-1",
-                    endpoint: example.argument("endpoint"),
-                    completionWindow: example.argument("completionWindow"),
-                    metadata: example.argument("metadata"),
-                    outputExpiresAfter: example.argument("outputExpiresAfter")
-                )
+            try await client.batch.create(
+                inputFileId: "input_file-1",
+                endpoint: example.argument("endpoint"),
+                completionWindow: example.argument("completionWindow"),
+                metadata: example.argument("metadata"),
+                outputExpiresAfter: example.argument("outputExpiresAfter")
+            )
         }
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBatch")
         let actual = try await client.batch.list(
-                    after: "after",
-                    limit: 20
-                )
+            after: "after",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBatch", "400")
         await example.expectError(400) {
-        try await client.batch.list(
-                    after: "after",
-                    limit: 20
-                )
+            try await client.batch.list(
+                after: "after",
+                limit: 20
+            )
         }
     }
 
@@ -77,8 +77,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBatch")
         let actual = try await client.batch.retrieve(
-                    batchId: "batch-1"
-                )
+            batchId: "batch-1"
+        )
         try example.expect(actual)
     }
 
@@ -86,9 +86,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBatch", "400")
         await example.expectError(400) {
-        try await client.batch.retrieve(
-                    batchId: "batch-1"
-                )
+            try await client.batch.retrieve(
+                batchId: "batch-1"
+            )
         }
     }
 }

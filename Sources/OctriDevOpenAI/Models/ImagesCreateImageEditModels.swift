@@ -13,7 +13,6 @@ public indirect enum ImageEditStreamEvent {
 }
 
 extension ImageEditStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension ImageEditStreamEvent: Codable {
 extension ImageEditStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "image_edit.partial_image": return .imageEditPartialImageEvent(
-            try ImageEditPartialImageEvent(from: decoder)
-        )
-        case "image_edit.completed": return .imageEditCompletedEvent(try ImageEditCompletedEvent(from: decoder))
-        default: return nil
+        case "image_edit.partial_image": try .imageEditPartialImageEvent(
+                ImageEditPartialImageEvent(from: decoder)
+            )
+        case "image_edit.completed": try .imageEditCompletedEvent(ImageEditCompletedEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -68,19 +67,19 @@ public struct ImageRefParam: Codable {
         self.imageUrl = imageUrl
         self.fileId = fileId
         if let value = self.imageUrl {
-            try validateLength("image_url", value, min: nil, max: 20971520)
+            try validateLength("image_url", value, min: nil, max: 20_971_520)
             try sdkValidateUri("image_url", value)
         }
     }
 }
 
-extension ImageRefParam {
-    public init(from decoder: Decoder) throws {
+public extension ImageRefParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        if let value = self.imageUrl {
-            try validateLength("image_url", value, min: nil, max: 20971520)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        if let value = imageUrl {
+            try validateLength("image_url", value, min: nil, max: 20_971_520)
             try sdkValidateUri("image_url", value)
         }
     }
@@ -224,43 +223,43 @@ public struct EditImageBodyJsonParam: Codable {
         self.stream = stream
         self.partialImages = partialImages
         self.clear = clear
-            try validateItems("images", self.images, min: 1, max: 16)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateItems("images", self.images, min: 1, max: 16)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
         if let value = self.safetyIdentifier {
             try validateLength("safety_identifier", value, min: nil, max: 128)
         }
     }
 }
 
-extension EditImageBodyJsonParam {
-    public init(from decoder: Decoder) throws {
+public extension EditImageBodyJsonParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.images = try container.sdkDecodeRequired(.images)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.mask = try container.sdkDecodeIfPresent(.mask)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.partialImages = try container.sdkDecodeIfPresent(.partialImages)
-            try validateItems("images", self.images, min: 1, max: 16)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
-        if let value = self.safetyIdentifier {
+        images = try container.sdkDecodeRequired(.images)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeIfPresent(.model)
+        mask = try container.sdkDecodeIfPresent(.mask)
+        n = try container.sdkDecodeIfPresent(.n)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
+        size = try container.sdkDecodeIfPresent(.size)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        user = try container.sdkDecodeIfPresent(.user)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        background = try container.sdkDecodeIfPresent(.background)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        partialImages = try container.sdkDecodeIfPresent(.partialImages)
+        try validateItems("images", images, min: 1, max: 16)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
+        if let value = safetyIdentifier {
             try validateLength("safety_identifier", value, min: nil, max: 128)
         }
     }
 }
 
-extension EditImageBodyJsonParam {
-    public func encode(to encoder: Encoder) throws {
+public extension EditImageBodyJsonParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(images, forKey: .images)
         try container.encode(prompt, forKey: .prompt)
@@ -424,7 +423,7 @@ public struct CreateImageEditRequest: Codable {
         self.partialImages = partialImages
         self.quality = quality
         self.clear = clear
-            try validateItems("image", self.image, min: nil, max: 16)
+        try validateItems("image", self.image, min: nil, max: 16)
         if let value = self.n {
             try validateRange(
                 "n",
@@ -442,27 +441,27 @@ public struct CreateImageEditRequest: Codable {
     }
 }
 
-extension CreateImageEditRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateImageEditRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.mask = try container.sdkDecodeIfPresent(.mask)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.partialImages = try container.sdkDecodeIfPresent(.partialImages)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-            try validateItems("image", self.image, min: nil, max: 16)
-        if let value = self.n {
+        image = try container.sdkDecodeRequired(.image)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeRequired(.model)
+        mask = try container.sdkDecodeIfPresent(.mask)
+        background = try container.sdkDecodeIfPresent(.background)
+        n = try container.sdkDecodeIfPresent(.n)
+        size = try container.sdkDecodeIfPresent(.size)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        user = try container.sdkDecodeIfPresent(.user)
+        inputFidelity = try container.sdkDecodeIfPresent(.inputFidelity)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        partialImages = try container.sdkDecodeIfPresent(.partialImages)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        try validateItems("image", image, min: nil, max: 16)
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -473,14 +472,14 @@ extension CreateImageEditRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.safetyIdentifier {
+        if let value = safetyIdentifier {
             try validateLength("safety_identifier", value, min: nil, max: 128)
         }
     }
 }
 
-extension CreateImageEditRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateImageEditRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(image, forKey: .image)
         try container.encode(prompt, forKey: .prompt)
@@ -550,21 +549,21 @@ public struct ImageEditPartialImageEvent: Codable {
         self.background = background
         self.outputFormat = outputFormat
         self.partialImageIndex = partialImageIndex
-            try sdkValidateRawEnum("type", self.type, ImageEditPartialImageEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageEditPartialImageEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageEditPartialImageEvent {
-    public init(from decoder: Decoder) throws {
+public extension ImageEditPartialImageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.quality = try container.sdkDecodeRequired(.quality)
-        self.background = try container.sdkDecodeRequired(.background)
-        self.outputFormat = try container.sdkDecodeRequired(.outputFormat)
-        self.partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
-            try sdkValidateRawEnum("type", self.type, ImageEditPartialImageEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        size = try container.sdkDecodeRequired(.size)
+        quality = try container.sdkDecodeRequired(.quality)
+        background = try container.sdkDecodeRequired(.background)
+        outputFormat = try container.sdkDecodeRequired(.outputFormat)
+        partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
+        try sdkValidateRawEnum("type", type, ImageEditPartialImageEventType.allCases.map(\.rawValue))
     }
 }

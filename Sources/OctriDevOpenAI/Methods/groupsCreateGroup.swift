@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GroupsMethods {
+public extension GroupsMethods {
     /// Creates a new group in the organization. Provide a human-readable `name` between 1 and 255 characters; the
     /// response includes the group's generated ID and management details.
     ///
@@ -15,7 +15,7 @@ extension GroupsMethods {
     ///
     /// - Parameters:
     ///   - name: Human readable name for the group.
-    public static func createGroup(
+    static func createGroup(
         config: ClientConfig,
         name: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension GroupsMethods {
                 "404": ErrorResponse.self,
                 "422": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension GroupsMethods {
     ///
     /// - Parameters:
     ///   - groupId: The ID of the group to retrieve.
-    public static func retrieveGroup(
+    static func retrieveGroup(
         config: ClientConfig,
         groupId: String,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension GroupsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,6 +80,6 @@ struct CreateGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

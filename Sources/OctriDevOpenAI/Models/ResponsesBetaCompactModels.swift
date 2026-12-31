@@ -42,14 +42,14 @@ public struct BetaCompactResource: Codable, SdkResource {
     }
 }
 
-extension BetaCompactResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        output = try container.sdkDecodeRequired(.output)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        usage = try container.sdkDecodeRequired(.usage)
     }
 }
 
@@ -59,7 +59,6 @@ public indirect enum BetaCompactResponseMethodPublicBodyInput {
 }
 
 extension BetaCompactResponseMethodPublicBodyInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -154,22 +153,22 @@ public struct BetaCompactResponseMethodPublicBody: Codable {
     }
 }
 
-extension BetaCompactResponseMethodPublicBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactResponseMethodPublicBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        model = try container.sdkDecodeIfPresent(.model)
+        input = try container.sdkDecodeIfPresent(.input)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
     }
 }
 
-extension BetaCompactResponseMethodPublicBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCompactResponseMethodPublicBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encodeIfPresent(input, forKey: .input)

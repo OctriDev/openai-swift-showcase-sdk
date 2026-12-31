@@ -13,7 +13,6 @@ public indirect enum OutputMessageContent {
 }
 
 extension OutputMessageContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension OutputMessageContent: Codable {
 extension OutputMessageContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "output_text": return .outputTextContent(try OutputTextContent(from: decoder))
-        case "refusal": return .refusalContent(try RefusalContent(from: decoder))
-        default: return nil
+        case "output_text": try .outputTextContent(OutputTextContent(from: decoder))
+        case "refusal": try .refusalContent(RefusalContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -96,25 +95,25 @@ public struct OutputMessage: Codable {
         self.status = status
         self.phase = phase
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, OutputMessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OutputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension OutputMessage {
-    public init(from decoder: Decoder) throws {
+public extension OutputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-            try sdkValidateRawEnum("type", self.type, OutputMessageType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        status = try container.sdkDecodeRequired(.status)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        try sdkValidateRawEnum("type", type, OutputMessageType.allCases.map(\.rawValue))
     }
 }
 
-extension OutputMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension OutputMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(type, forKey: .type)
@@ -149,18 +148,18 @@ public struct OutputTextContent: Codable {
         self.text = text
         self.annotations = annotations
         self.logprobs = logprobs
-            try sdkValidateRawEnum("type", self.type, OutputTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OutputTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension OutputTextContent {
-    public init(from decoder: Decoder) throws {
+public extension OutputTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
-        self.logprobs = try container.sdkDecodeRequired(.logprobs)
-            try sdkValidateRawEnum("type", self.type, OutputTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        annotations = try container.sdkDecodeRequired(.annotations)
+        logprobs = try container.sdkDecodeRequired(.logprobs)
+        try sdkValidateRawEnum("type", type, OutputTextContentType.allCases.map(\.rawValue))
     }
 }
 

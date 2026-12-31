@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhookEndpointsMethods {
+public extension WebhookEndpointsMethods {
     /// Sends a sample event to a webhook endpoint for the authenticated project.
     ///
     /// - Parameters:
     ///   - webhookEndpointId: The ID of the webhook endpoint to test.
     ///   - eventType: The event type to send as a sample delivery.
-    public static func testWebhookEndpoint(
+    static func testWebhookEndpoint(
         config: ClientConfig,
         webhookEndpointId: String,
         eventType: ProjectEventTypeEnum,
@@ -40,6 +40,6 @@ struct TestWebhookEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.eventType, forKey: SdkCodingKey("event_type"))
+        try keyedContainer.encode(eventType, forKey: SdkCodingKey("event_type"))
     }
 }

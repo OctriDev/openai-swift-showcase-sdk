@@ -9,7 +9,7 @@ import Foundation
 
 public enum VaultsMethods {}
 
-extension VaultsMethods {
+public extension VaultsMethods {
     /// Lists vaults using ID-based pagination. See
     /// [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults).
     ///
@@ -24,7 +24,7 @@ extension VaultsMethods {
     ///     metadata changes may take time to appear.
     ///   - status: Filter by one status or a list, such as `status=active` or
     ///     `status[]=active&status[]=archived`. Both statuses are included by default.
-    public static func listVaults(
+    static func listVaults(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -33,12 +33,12 @@ extension VaultsMethods {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VaultListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<VaultListResource> = try await sdkRequest(
@@ -62,8 +62,9 @@ extension VaultsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -81,7 +82,7 @@ extension VaultsMethods {
     ///     metadata changes may take time to appear.
     ///   - status: Filter by one status or a list, such as `status=active` or
     ///     `status[]=active&status[]=archived`. Both statuses are included by default.
-    public static func listVaultsPaginated(
+    static func listVaultsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -103,13 +104,13 @@ extension VaultsMethods {
         ) { $0.items }
     }
 
-    public struct ListVaultsPage {
+    struct ListVaultsPage {
         public let data: VaultListResource
         public let items: [VaultResource]
         public let hasMore: Bool
     }
 
-    public static func listVaultsPages(
+    static func listVaultsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrderParam? = nil,
@@ -118,7 +119,7 @@ extension VaultsMethods {
         status: VaultStatusFilterParam? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVaultsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVaults(
@@ -131,11 +132,17 @@ extension VaultsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListVaultsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -38,31 +38,31 @@ public struct PersistedAgentToolConfigParamFunction: Codable {
         self.description = description
         self.parameters = parameters
         self.deferLoading = deferLoading
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamFunctionType.allCases.map(\.rawValue)
-            )
-            try validateLength("name", self.name, min: 0, max: 1048576)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolConfigParamFunctionType.allCases.map(\.rawValue)
+        )
+        try validateLength("name", self.name, min: 0, max: 1_048_576)
+        try validateLength("description", self.description, min: 0, max: 1_048_576)
     }
 }
 
-extension PersistedAgentToolConfigParamFunction {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolConfigParamFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.parameters = try container.sdkDecodeRequired(.parameters)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamFunctionType.allCases.map(\.rawValue)
-            )
-            try validateLength("name", self.name, min: 0, max: 1048576)
-            try validateLength("description", self.description, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        parameters = try container.sdkDecodeRequired(.parameters)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolConfigParamFunctionType.allCases.map(\.rawValue)
+        )
+        try validateLength("name", name, min: 0, max: 1_048_576)
+        try validateLength("description", description, min: 0, max: 1_048_576)
     }
 }
 
@@ -111,38 +111,38 @@ public struct PersistedAgentToolConfigParamWebSearch: Codable {
         self.allowedDomains = allowedDomains
         self.location = location
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamWebSearchType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolConfigParamWebSearchType.allCases.map(\.rawValue)
+        )
         if let value = self.allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 16384)
         }
     }
 }
 
-extension PersistedAgentToolConfigParamWebSearch {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolConfigParamWebSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.contextSize = try container.sdkDecodeIfPresent(.contextSize)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.location = try container.sdkDecodeIfPresent(.location)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamWebSearchType.allCases.map(\.rawValue)
-            )
-        if let value = self.allowedDomains {
+        type = try container.sdkDecodeRequired(.type)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        contextSize = try container.sdkDecodeIfPresent(.contextSize)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        location = try container.sdkDecodeIfPresent(.location)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolConfigParamWebSearchType.allCases.map(\.rawValue)
+        )
+        if let value = allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 16384)
         }
     }
 }
 
-extension PersistedAgentToolConfigParamWebSearch {
-    public func encode(to encoder: Encoder) throws {
+public extension PersistedAgentToolConfigParamWebSearch {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(mode, forKey: .mode)
@@ -168,24 +168,24 @@ public struct PersistedAgentToolConfigParamComputerUse: Codable {
     public init(type: PersistedAgentToolConfigParamComputerUseType, includeScreenshots: Bool? = nil) throws {
         self.type = type
         self.includeScreenshots = includeScreenshots
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamComputerUseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolConfigParamComputerUseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PersistedAgentToolConfigParamComputerUse {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolConfigParamComputerUse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.includeScreenshots = try container.sdkDecodeIfPresent(.includeScreenshots)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamComputerUseType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        includeScreenshots = try container.sdkDecodeIfPresent(.includeScreenshots)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolConfigParamComputerUseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -200,15 +200,15 @@ public struct PersistedAgentToolResourceToolSearch: Codable {
 
     public init(type: PersistedAgentToolResourceToolSearchType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceToolSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceToolSearchType.allCases.map(\.rawValue))
     }
 }
 
-extension PersistedAgentToolResourceToolSearch {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolResourceToolSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceToolSearchType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, PersistedAgentToolResourceToolSearchType.allCases.map(\.rawValue))
     }
 }
 
@@ -245,27 +245,27 @@ public struct PersistedMcpTransportResourceStdio: Codable {
         self.args = args
         self.cwd = cwd
         self.envVars = envVars
-            try sdkValidateRawEnum("type", self.type, PersistedMcpTransportResourceStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: nil)
-            try validateItems("args", self.args, min: 0, max: 2000)
-            try validateLength("cwd", self.cwd, min: 0, max: nil)
-            try validateItems("env_vars", self.envVars, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, PersistedMcpTransportResourceStdioType.allCases.map(\.rawValue))
+        try validateLength("command", self.command, min: 0, max: nil)
+        try validateItems("args", self.args, min: 0, max: 2000)
+        try validateLength("cwd", self.cwd, min: 0, max: nil)
+        try validateItems("env_vars", self.envVars, min: 0, max: 2000)
     }
 }
 
-extension PersistedMcpTransportResourceStdio {
-    public init(from decoder: Decoder) throws {
+public extension PersistedMcpTransportResourceStdio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.cwd = try container.sdkDecodeRequired(.cwd)
-        self.envVars = try container.sdkDecodeRequired(.envVars)
-            try sdkValidateRawEnum("type", self.type, PersistedMcpTransportResourceStdioType.allCases.map(\.rawValue))
-            try validateLength("command", self.command, min: 0, max: nil)
-            try validateItems("args", self.args, min: 0, max: 2000)
-            try validateLength("cwd", self.cwd, min: 0, max: nil)
-            try validateItems("env_vars", self.envVars, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        command = try container.sdkDecodeRequired(.command)
+        args = try container.sdkDecodeRequired(.args)
+        cwd = try container.sdkDecodeRequired(.cwd)
+        envVars = try container.sdkDecodeRequired(.envVars)
+        try sdkValidateRawEnum("type", type, PersistedMcpTransportResourceStdioType.allCases.map(\.rawValue))
+        try validateLength("command", command, min: 0, max: nil)
+        try validateItems("args", args, min: 0, max: 2000)
+        try validateLength("cwd", cwd, min: 0, max: nil)
+        try validateItems("env_vars", envVars, min: 0, max: 2000)
     }
 }
 
@@ -317,8 +317,8 @@ public struct PersistedAgentToolResourceMcp: Codable {
         self.allowedTools = allowedTools
         self.required = required
         self.connectionOrigin = connectionOrigin
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceMcpType.allCases.map(\.rawValue))
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceMcpType.allCases.map(\.rawValue))
+        try validateLength("server_label", self.serverLabel, min: 0, max: nil)
         if let value = self.credentialId {
             try validateLength("credential_id", value, min: 0, max: nil)
         }
@@ -328,23 +328,23 @@ public struct PersistedAgentToolResourceMcp: Codable {
     }
 }
 
-extension PersistedAgentToolResourceMcp {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolResourceMcp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.credentialId = try container.sdkDecodeIfPresent(.credentialId)
-        self.transport = try container.sdkDecodeRequired(.transport)
-        self.requestMetadata = try container.sdkDecodeRequired(.requestMetadata)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.connectionOrigin = try container.sdkDecodeRequired(.connectionOrigin)
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceMcpType.allCases.map(\.rawValue))
-            try validateLength("server_label", self.serverLabel, min: 0, max: nil)
-        if let value = self.credentialId {
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        credentialId = try container.sdkDecodeIfPresent(.credentialId)
+        transport = try container.sdkDecodeRequired(.transport)
+        requestMetadata = try container.sdkDecodeRequired(.requestMetadata)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        required = try container.sdkDecodeRequired(.required)
+        connectionOrigin = try container.sdkDecodeRequired(.connectionOrigin)
+        try sdkValidateRawEnum("type", type, PersistedAgentToolResourceMcpType.allCases.map(\.rawValue))
+        try validateLength("server_label", serverLabel, min: 0, max: nil)
+        if let value = credentialId {
             try validateLength("credential_id", value, min: 0, max: nil)
         }
-        if let value = self.allowedTools {
+        if let value = allowedTools {
             try validateItems("allowed_tools", value, min: 0, max: 2000)
         }
     }
@@ -383,23 +383,23 @@ public struct PersistedAgentToolResourceFunction: Codable {
         self.description = description
         self.parameters = parameters
         self.deferLoading = deferLoading
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceFunctionType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceFunctionType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 0, max: nil)
+        try validateLength("description", self.description, min: 0, max: nil)
     }
 }
 
-extension PersistedAgentToolResourceFunction {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolResourceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.parameters = try container.sdkDecodeRequired(.parameters)
-        self.deferLoading = try container.sdkDecodeRequired(.deferLoading)
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceFunctionType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 0, max: nil)
-            try validateLength("description", self.description, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        parameters = try container.sdkDecodeRequired(.parameters)
+        deferLoading = try container.sdkDecodeRequired(.deferLoading)
+        try sdkValidateRawEnum("type", type, PersistedAgentToolResourceFunctionType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 0, max: nil)
+        try validateLength("description", description, min: 0, max: nil)
     }
 }
 
@@ -414,23 +414,23 @@ public struct PersistedAgentToolConfigParamToolSearch: Codable {
 
     public init(type: PersistedAgentToolConfigParamToolSearchType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamToolSearchType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolConfigParamToolSearchType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PersistedAgentToolConfigParamToolSearch {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolConfigParamToolSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamToolSearchType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolConfigParamToolSearchType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -467,23 +467,23 @@ public struct PersistedAgentToolResourceWebSearch: Codable {
         self.contextSize = contextSize
         self.allowedDomains = allowedDomains
         self.location = location
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceWebSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceWebSearchType.allCases.map(\.rawValue))
         if let value = self.allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 2000)
         }
     }
 }
 
-extension PersistedAgentToolResourceWebSearch {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolResourceWebSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.contextSize = try container.sdkDecodeRequired(.contextSize)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.location = try container.sdkDecodeIfPresent(.location)
-            try sdkValidateRawEnum("type", self.type, PersistedAgentToolResourceWebSearchType.allCases.map(\.rawValue))
-        if let value = self.allowedDomains {
+        type = try container.sdkDecodeRequired(.type)
+        mode = try container.sdkDecodeRequired(.mode)
+        contextSize = try container.sdkDecodeRequired(.contextSize)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        location = try container.sdkDecodeIfPresent(.location)
+        try sdkValidateRawEnum("type", type, PersistedAgentToolResourceWebSearchType.allCases.map(\.rawValue))
+        if let value = allowedDomains {
             try validateItems("allowed_domains", value, min: 0, max: 2000)
         }
     }
@@ -504,24 +504,24 @@ public struct PersistedAgentToolResourceProgrammaticToolCalling: Codable {
     public init(type: PersistedAgentToolResourceProgrammaticToolCallingType, enabled: Bool) throws {
         self.type = type
         self.enabled = enabled
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PersistedAgentToolResourceProgrammaticToolCalling {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolResourceProgrammaticToolCalling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolResourceProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -540,24 +540,24 @@ public struct PersistedAgentToolConfigParamProgrammaticToolCalling: Codable {
     public init(type: PersistedAgentToolConfigParamProgrammaticToolCallingType, enabled: Bool? = nil) throws {
         self.type = type
         self.enabled = enabled
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            PersistedAgentToolConfigParamProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension PersistedAgentToolConfigParamProgrammaticToolCalling {
-    public init(from decoder: Decoder) throws {
+public extension PersistedAgentToolConfigParamProgrammaticToolCalling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                PersistedAgentToolConfigParamProgrammaticToolCallingType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            PersistedAgentToolConfigParamProgrammaticToolCallingType.allCases.map(\.rawValue)
+        )
     }
 }
 

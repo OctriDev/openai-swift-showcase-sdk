@@ -14,7 +14,6 @@ public indirect enum EnvironmentResource {
 }
 
 extension EnvironmentResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension EnvironmentResource: Codable {
 extension EnvironmentResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "none": return .environmentResourceNone(try EnvironmentResourceNone(from: decoder))
-        case "openai_hosted": return .environmentResourceOpenaiHosted(
-            try EnvironmentResourceOpenaiHosted(from: decoder)
-        )
-        case "self_hosted": return .environmentResourceSelfHosted(try EnvironmentResourceSelfHosted(from: decoder))
-        default: return nil
+        case "none": try .environmentResourceNone(EnvironmentResourceNone(from: decoder))
+        case "openai_hosted": try .environmentResourceOpenaiHosted(
+                EnvironmentResourceOpenaiHosted(from: decoder)
+            )
+        case "self_hosted": try .environmentResourceSelfHosted(EnvironmentResourceSelfHosted(from: decoder))
+        default: nil
         }
     }
 }
@@ -72,21 +71,21 @@ public struct EnvironmentPackagesResource: Codable {
         self.python = python
         self.system = system
         self.npm = npm
-            try validateItems("python", self.python, min: 0, max: 16384)
-            try validateItems("system", self.system, min: 0, max: 16384)
-            try validateItems("npm", self.npm, min: 0, max: 16384)
+        try validateItems("python", self.python, min: 0, max: 16384)
+        try validateItems("system", self.system, min: 0, max: 16384)
+        try validateItems("npm", self.npm, min: 0, max: 16384)
     }
 }
 
-extension EnvironmentPackagesResource {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentPackagesResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.python = try container.sdkDecodeRequired(.python)
-        self.system = try container.sdkDecodeRequired(.system)
-        self.npm = try container.sdkDecodeRequired(.npm)
-            try validateItems("python", self.python, min: 0, max: 16384)
-            try validateItems("system", self.system, min: 0, max: 16384)
-            try validateItems("npm", self.npm, min: 0, max: 16384)
+        python = try container.sdkDecodeRequired(.python)
+        system = try container.sdkDecodeRequired(.system)
+        npm = try container.sdkDecodeRequired(.npm)
+        try validateItems("python", python, min: 0, max: 16384)
+        try validateItems("system", system, min: 0, max: 16384)
+        try validateItems("npm", npm, min: 0, max: 16384)
     }
 }
 
@@ -159,40 +158,40 @@ public struct EnvironmentTemplateResource: Codable, SdkResource {
         self.skills = skills
         self.plugins = plugins
         self.files = files
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 200)
-            try validateItems("plugins", self.plugins, min: 0, max: 32)
-            try validateItems("files", self.files, min: 0, max: 50)
+        try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
+        try validateItems("skills", self.skills, min: 0, max: 200)
+        try validateItems("plugins", self.plugins, min: 0, max: 32)
+        try validateItems("files", self.files, min: 0, max: 50)
     }
 }
 
-extension EnvironmentTemplateResource {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentTemplateResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.packages = try container.sdkDecodeRequired(.packages)
-        self.network = try container.sdkDecodeRequired(.network)
-        self.desktop = try container.sdkDecodeRequired(.desktop)
-        self.capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
-        self.skills = try container.sdkDecodeRequired(.skills)
-        self.plugins = try container.sdkDecodeRequired(.plugins)
-        self.files = try container.sdkDecodeRequired(.files)
-            try validateLength("id", self.id, min: 0, max: nil)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        packages = try container.sdkDecodeRequired(.packages)
+        network = try container.sdkDecodeRequired(.network)
+        desktop = try container.sdkDecodeRequired(.desktop)
+        capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
+        skills = try container.sdkDecodeRequired(.skills)
+        plugins = try container.sdkDecodeRequired(.plugins)
+        files = try container.sdkDecodeRequired(.files)
+        try validateLength("id", id, min: 0, max: nil)
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 200)
-            try validateItems("plugins", self.plugins, min: 0, max: 32)
-            try validateItems("files", self.files, min: 0, max: 50)
+        try validateItems("capability_directories", capabilityDirectories, min: 0, max: 2000)
+        try validateItems("skills", skills, min: 0, max: 200)
+        try validateItems("plugins", plugins, min: 0, max: 32)
+        try validateItems("files", files, min: 0, max: 50)
     }
 }
 
@@ -254,34 +253,34 @@ public struct EnvironmentResourceOpenaiHosted: Codable {
         self.plugins = plugins
         self.files = files
         self.containerSize = containerSize
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceOpenaiHostedType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 2000)
-            try validateItems("plugins", self.plugins, min: 0, max: 2000)
-            try validateItems("files", self.files, min: 0, max: 50)
+        try sdkValidateRawEnum("type", self.type, EnvironmentResourceOpenaiHostedType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
+        try validateItems("skills", self.skills, min: 0, max: 2000)
+        try validateItems("plugins", self.plugins, min: 0, max: 2000)
+        try validateItems("files", self.files, min: 0, max: 50)
     }
 }
 
-extension EnvironmentResourceOpenaiHosted {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentResourceOpenaiHosted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.packages = try container.sdkDecodeRequired(.packages)
-        self.network = try container.sdkDecodeRequired(.network)
-        self.desktop = try container.sdkDecodeRequired(.desktop)
-        self.capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
-        self.skills = try container.sdkDecodeRequired(.skills)
-        self.plugins = try container.sdkDecodeRequired(.plugins)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.containerSize = try container.sdkDecodeIfPresent(.containerSize)
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceOpenaiHostedType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 2000)
-            try validateItems("plugins", self.plugins, min: 0, max: 2000)
-            try validateItems("files", self.files, min: 0, max: 50)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        packages = try container.sdkDecodeRequired(.packages)
+        network = try container.sdkDecodeRequired(.network)
+        desktop = try container.sdkDecodeRequired(.desktop)
+        capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
+        skills = try container.sdkDecodeRequired(.skills)
+        plugins = try container.sdkDecodeRequired(.plugins)
+        files = try container.sdkDecodeRequired(.files)
+        containerSize = try container.sdkDecodeIfPresent(.containerSize)
+        try sdkValidateRawEnum("type", type, EnvironmentResourceOpenaiHostedType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateItems("capability_directories", capabilityDirectories, min: 0, max: 2000)
+        try validateItems("skills", skills, min: 0, max: 2000)
+        try validateItems("plugins", plugins, min: 0, max: 2000)
+        try validateItems("files", files, min: 0, max: 50)
     }
 }
 
@@ -296,15 +295,15 @@ public struct EnvironmentResourceNone: Codable {
 
     public init(type: EnvironmentResourceNoneType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceNoneType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, EnvironmentResourceNoneType.allCases.map(\.rawValue))
     }
 }
 
-extension EnvironmentResourceNone {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentResourceNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceNoneType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, EnvironmentResourceNoneType.allCases.map(\.rawValue))
     }
 }
 
@@ -354,26 +353,26 @@ public struct EnvironmentPackagesParam: Codable {
     }
 }
 
-extension EnvironmentPackagesParam {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentPackagesParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.python = try container.sdkDecodeIfPresent(.python)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.npm = try container.sdkDecodeIfPresent(.npm)
-        if let value = self.python {
+        python = try container.sdkDecodeIfPresent(.python)
+        system = try container.sdkDecodeIfPresent(.system)
+        npm = try container.sdkDecodeIfPresent(.npm)
+        if let value = python {
             try validateItems("python", value, min: 0, max: 16384)
         }
-        if let value = self.system {
+        if let value = system {
             try validateItems("system", value, min: 0, max: 16384)
         }
-        if let value = self.npm {
+        if let value = npm {
             try validateItems("npm", value, min: 0, max: 16384)
         }
     }
 }
 
-extension EnvironmentPackagesParam {
-    public func encode(to encoder: Encoder) throws {
+public extension EnvironmentPackagesParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(python, forKey: .python)
         try container.encodeIfPresent(system, forKey: .system)
@@ -406,38 +405,38 @@ public struct EnvironmentFileResource: Codable, SdkResource {
         self.environmentId = environmentId
         self.path = path
         self.sizeBytes = sizeBytes
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("environment_id", self.environmentId, min: 0, max: nil)
+        try validateLength("path", self.path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension EnvironmentFileResource {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentFileResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-            try validateLength("environment_id", self.environmentId, min: 0, max: nil)
-            try validateLength("path", self.path, min: 0, max: nil)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        object = try container.sdkDecodeRequired(.object)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        path = try container.sdkDecodeRequired(.path)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        try validateLength("environment_id", environmentId, min: 0, max: nil)
+        try validateLength("path", path, min: 0, max: nil)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -474,27 +473,27 @@ public struct EnvironmentResourceSelfHosted: Codable {
         self.id = id
         self.workspaceDirectory = workspaceDirectory
         self.capabilityDirectories = capabilityDirectories
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceSelfHostedType.allCases.map(\.rawValue))
-            try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: nil)
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, EnvironmentResourceSelfHostedType.allCases.map(\.rawValue))
+        try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: nil)
+        try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
     }
 }
 
-extension EnvironmentResourceSelfHosted {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentResourceSelfHosted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.remoteUrl = try container.sdkDecodeRequired(.remoteUrl)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.workspaceDirectory = try container.sdkDecodeRequired(.workspaceDirectory)
-        self.capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
-            try sdkValidateRawEnum("type", self.type, EnvironmentResourceSelfHostedType.allCases.map(\.rawValue))
-            try validateLength("remote_url", self.remoteUrl, min: 0, max: nil)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: nil)
-            try validateItems("capability_directories", self.capabilityDirectories, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        remoteUrl = try container.sdkDecodeRequired(.remoteUrl)
+        id = try container.sdkDecodeRequired(.id)
+        workspaceDirectory = try container.sdkDecodeRequired(.workspaceDirectory)
+        capabilityDirectories = try container.sdkDecodeRequired(.capabilityDirectories)
+        try sdkValidateRawEnum("type", type, EnvironmentResourceSelfHostedType.allCases.map(\.rawValue))
+        try validateLength("remote_url", remoteUrl, min: 0, max: nil)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("workspace_directory", workspaceDirectory, min: 0, max: nil)
+        try validateItems("capability_directories", capabilityDirectories, min: 0, max: 2000)
     }
 }
 

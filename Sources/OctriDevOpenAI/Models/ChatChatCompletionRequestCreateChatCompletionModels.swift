@@ -13,7 +13,6 @@ public indirect enum ChatCompletionRequestAssistantMessageContentPart {
 }
 
 extension ChatCompletionRequestAssistantMessageContentPart: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,14 +40,14 @@ extension ChatCompletionRequestAssistantMessageContentPart: Codable {
 extension ChatCompletionRequestAssistantMessageContentPart {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .chatCompletionRequestMessageContentPartText(
-            try ChatCompletionRequestMessageContentPartText(from: decoder)
-        )
+        case "text": try .chatCompletionRequestMessageContentPartText(
+                ChatCompletionRequestMessageContentPartText(from: decoder)
+            )
         case "refusal":
-        return .chatCompletionRequestMessageContentPartRefusal(
-            try ChatCompletionRequestMessageContentPartRefusal(from: decoder)
-        )
-        default: return nil
+            try .chatCompletionRequestMessageContentPartRefusal(
+                ChatCompletionRequestMessageContentPartRefusal(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -65,7 +64,6 @@ public indirect enum ChatCompletionRequestMessage {
 }
 
 extension ChatCompletionRequestMessage: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "role"
     }
@@ -97,19 +95,19 @@ extension ChatCompletionRequestMessage: Codable {
 extension ChatCompletionRequestMessage {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "developer": return .chatCompletionRequestDeveloperMessage(
-            try ChatCompletionRequestDeveloperMessage(from: decoder)
-        )
-        case "system": return .chatCompletionRequestSystemMessage(try ChatCompletionRequestSystemMessage(from: decoder))
-        case "user": return .chatCompletionRequestUserMessage(try ChatCompletionRequestUserMessage(from: decoder))
-        case "assistant": return .chatCompletionRequestAssistantMessage(
-            try ChatCompletionRequestAssistantMessage(from: decoder)
-        )
-        case "tool": return .chatCompletionRequestToolMessage(try ChatCompletionRequestToolMessage(from: decoder))
-        case "function": return .chatCompletionRequestFunctionMessage(
-            try ChatCompletionRequestFunctionMessage(from: decoder)
-        )
-        default: return nil
+        case "developer": try .chatCompletionRequestDeveloperMessage(
+                ChatCompletionRequestDeveloperMessage(from: decoder)
+            )
+        case "system": try .chatCompletionRequestSystemMessage(ChatCompletionRequestSystemMessage(from: decoder))
+        case "user": try .chatCompletionRequestUserMessage(ChatCompletionRequestUserMessage(from: decoder))
+        case "assistant": try .chatCompletionRequestAssistantMessage(
+                ChatCompletionRequestAssistantMessage(from: decoder)
+            )
+        case "tool": try .chatCompletionRequestToolMessage(ChatCompletionRequestToolMessage(from: decoder))
+        case "function": try .chatCompletionRequestFunctionMessage(
+                ChatCompletionRequestFunctionMessage(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -119,7 +117,6 @@ public indirect enum ChatCompletionRequestSystemMessageContentPart {
 }
 
 extension ChatCompletionRequestSystemMessageContentPart: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ChatCompletionRequestMessageContentPartText.self) {
@@ -142,7 +139,6 @@ public indirect enum ChatCompletionRequestToolMessageContentPart {
 }
 
 extension ChatCompletionRequestToolMessageContentPart: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ChatCompletionRequestMessageContentPartText.self) {
@@ -170,7 +166,6 @@ public indirect enum ChatCompletionRequestUserMessageContentPart {
 }
 
 extension ChatCompletionRequestUserMessageContentPart: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -200,21 +195,21 @@ extension ChatCompletionRequestUserMessageContentPart: Codable {
 extension ChatCompletionRequestUserMessageContentPart {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .chatCompletionRequestMessageContentPartText(
-            try ChatCompletionRequestMessageContentPartText(from: decoder)
-        )
+        case "text": try .chatCompletionRequestMessageContentPartText(
+                ChatCompletionRequestMessageContentPartText(from: decoder)
+            )
         case "image_url":
-        return .chatCompletionRequestMessageContentPartImage(
-            try ChatCompletionRequestMessageContentPartImage(from: decoder)
-        )
+            try .chatCompletionRequestMessageContentPartImage(
+                ChatCompletionRequestMessageContentPartImage(from: decoder)
+            )
         case "input_audio":
-        return .chatCompletionRequestMessageContentPartAudio(
-            try ChatCompletionRequestMessageContentPartAudio(from: decoder)
-        )
-        case "file": return .chatCompletionRequestMessageContentPartFile(
-            try ChatCompletionRequestMessageContentPartFile(from: decoder)
-        )
-        default: return nil
+            try .chatCompletionRequestMessageContentPartAudio(
+                ChatCompletionRequestMessageContentPartAudio(from: decoder)
+            )
+        case "file": try .chatCompletionRequestMessageContentPartFile(
+                ChatCompletionRequestMessageContentPartFile(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -234,24 +229,24 @@ public struct ChatCompletionRequestMessageContentPartRefusal: Codable {
     public init(type: ChatCompletionRequestMessageContentPartRefusalType, refusal: String) throws {
         self.type = type
         self.refusal = refusal
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartRefusalType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ChatCompletionRequestMessageContentPartRefusalType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestMessageContentPartRefusal {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartRefusal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.refusal = try container.sdkDecodeRequired(.refusal)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartRefusalType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        refusal = try container.sdkDecodeRequired(.refusal)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ChatCompletionRequestMessageContentPartRefusalType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -279,25 +274,25 @@ public struct ChatCompletionRequestMessageContentPartFile: Codable {
         self.type = type
         self.file = file
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartFileType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ChatCompletionRequestMessageContentPartFileType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestMessageContentPartFile {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartFileType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        file = try container.sdkDecodeRequired(.file)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ChatCompletionRequestMessageContentPartFileType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -316,16 +311,16 @@ public struct ChatCompletionRequestMessageContentPartImageImageUrl: Codable {
     public init(url: String, detail: ChatCompletionRequestMessageContentPartImageImageUrlDetail? = nil) throws {
         self.url = url
         self.detail = detail
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension ChatCompletionRequestMessageContentPartImageImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartImageImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -335,7 +330,6 @@ public indirect enum ChatCompletionRequestDeveloperMessageContent {
 }
 
 extension ChatCompletionRequestDeveloperMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -383,11 +377,11 @@ public struct ChatCompletionRequestAssistantMessageFunctionCall: Codable {
     }
 }
 
-extension ChatCompletionRequestAssistantMessageFunctionCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestAssistantMessageFunctionCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -415,25 +409,25 @@ public struct ChatCompletionRequestMessageContentPartText: Codable {
         self.type = type
         self.text = text
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartTextType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ChatCompletionRequestMessageContentPartTextType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestMessageContentPartText {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartTextType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ChatCompletionRequestMessageContentPartTextType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -443,7 +437,6 @@ public indirect enum ChatCompletionRequestToolMessageContent {
 }
 
 extension ChatCompletionRequestToolMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -495,17 +488,17 @@ public struct ChatCompletionRequestSystemMessage: Codable {
         self.content = content
         self.role = role
         self.name = name
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestSystemMessageRole.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", self.role, ChatCompletionRequestSystemMessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionRequestSystemMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestSystemMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestSystemMessageRole.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("role", role, ChatCompletionRequestSystemMessageRole.allCases.map(\.rawValue))
     }
 }
 
@@ -533,25 +526,25 @@ public struct ChatCompletionRequestMessageContentPartImage: Codable {
         self.type = type
         self.imageUrl = imageUrl
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartImageType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ChatCompletionRequestMessageContentPartImageType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestMessageContentPartImage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartImageType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ChatCompletionRequestMessageContentPartImageType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -569,9 +562,9 @@ public struct ChatCompletionRequestAssistantMessageAudio: Codable {
     }
 }
 
-extension ChatCompletionRequestAssistantMessageAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestAssistantMessageAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

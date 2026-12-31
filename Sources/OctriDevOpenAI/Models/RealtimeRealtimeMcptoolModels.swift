@@ -14,18 +14,16 @@ public indirect enum RealtimeMCPToolCallError {
 }
 
 extension RealtimeMCPToolCallError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,23 +52,27 @@ extension RealtimeMCPToolCallError: Codable {
 extension RealtimeMCPToolCallError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "protocol_error": return .realtimeMcpProtocolError(try RealtimeMCPProtocolError(from: decoder))
-        case "tool_execution_error": return .realtimeMcpToolExecutionError(
-            try RealtimeMCPToolExecutionError(from: decoder)
-        )
-        case "http_error": return .realtimeMcphttpError(try RealtimeMCPHTTPError(from: decoder))
-        default: return nil
+        case "protocol_error": try .realtimeMcpProtocolError(RealtimeMCPProtocolError(from: decoder))
+        case "tool_execution_error": try .realtimeMcpToolExecutionError(
+                RealtimeMCPToolExecutionError(from: decoder)
+            )
+        case "http_error": try .realtimeMcphttpError(RealtimeMCPHTTPError(from: decoder))
+        default: nil
         }
     }
 }
 
 extension RealtimeMCPToolCallError {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RealtimeMCPProtocolError.self) { return .realtimeMcpProtocolError(value) }
+        if let value = try? container.decode(RealtimeMCPProtocolError.self) {
+            return .realtimeMcpProtocolError(value)
+        }
         if let value = try? container.decode(RealtimeMCPToolExecutionError.self) {
             return .realtimeMcpToolExecutionError(value)
         }
-        if let value = try? container.decode(RealtimeMCPHTTPError.self) { return .realtimeMcphttpError(value) }
+        if let value = try? container.decode(RealtimeMCPHTTPError.self) {
+            return .realtimeMcphttpError(value)
+        }
         return nil
     }
 }
@@ -123,22 +125,22 @@ public struct RealtimeMCPToolCall: Codable {
         self.approvalRequestId = approvalRequestId
         self.output = output
         self.error = error
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPToolCall {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, RealtimeMCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -157,16 +159,16 @@ public struct RealtimeMCPToolExecutionError: Codable {
     public init(type: RealtimeMCPToolExecutionErrorType, message: String) throws {
         self.type = type
         self.message = message
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPToolExecutionErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPToolExecutionError {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPToolExecutionError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPToolExecutionErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, RealtimeMCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 

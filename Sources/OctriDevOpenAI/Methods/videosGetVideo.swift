@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Retrieves the latest metadata for a generated video. Use `video_id` to identify the video job and check its
     /// current status, progress, and other job details.
     ///
@@ -17,7 +17,7 @@ extension VideosMethods {
     ///   - videoId: The identifier of the video to retrieve.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getVideo(
+    static func getVideo(
         config: ClientConfig,
         videoId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension VideosMethods {
     ///   - videoId: The identifier of the video to delete.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func deleteVideo(
+    static func deleteVideo(
         config: ClientConfig,
         videoId: String,
         requestOptions: RequestOptions? = nil

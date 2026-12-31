@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
     /// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
     ///
@@ -18,7 +18,7 @@ extension FineTuningMethods {
     ///   - after: Identifier for the last checkpoint ID from the previous pagination
     ///     request.
     ///   - limit: Number of checkpoints to retrieve.
-    public static func listFineTuningJobCheckpoints(
+    static func listFineTuningJobCheckpoints(
         config: ClientConfig,
         fineTuningJobId: String,
         after: String? = nil,
@@ -36,7 +36,8 @@ extension FineTuningMethods {
             decoder: .json,
             operationId: "listFineTuningJobCheckpoints",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension FineTuningMethods {
     ///   - after: Identifier for the last checkpoint ID from the previous pagination
     ///     request.
     ///   - limit: Number of checkpoints to retrieve.
-    public static func listFineTuningJobCheckpointsPaginated(
+    static func listFineTuningJobCheckpointsPaginated(
         config: ClientConfig,
         fineTuningJobId: String,
         after: String? = nil,
@@ -68,20 +69,20 @@ extension FineTuningMethods {
         ) { $0.items }
     }
 
-    public struct ListFineTuningJobCheckpointsPage {
+    struct ListFineTuningJobCheckpointsPage {
         public let data: ListFineTuningJobCheckpointsResponse
         public let items: [FineTuningJobCheckpoint]
         public let hasMore: Bool
     }
 
-    public static func listFineTuningJobCheckpointsPages(
+    static func listFineTuningJobCheckpointsPages(
         config: ClientConfig,
         fineTuningJobId: String,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFineTuningJobCheckpointsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listFineTuningJobCheckpoints(
@@ -92,13 +93,19 @@ extension FineTuningMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListFineTuningJobCheckpointsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

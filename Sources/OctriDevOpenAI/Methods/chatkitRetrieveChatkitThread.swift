@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChatkitMethods {
+public extension ChatkitMethods {
     /// Retrieves a ChatKit thread by its identifier. Use `thread_id` to select the thread whose status and metadata you
     /// need.
     ///
@@ -15,7 +15,7 @@ extension ChatkitMethods {
     ///
     /// - Parameters:
     ///   - threadId: Identifier of the ChatKit thread to retrieve.
-    public static func retrieveChatkitThread(
+    static func retrieveChatkitThread(
         config: ClientConfig,
         threadId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension ChatkitMethods {
     ///
     /// - Parameters:
     ///   - threadId: Identifier of the ChatKit thread to delete.
-    public static func deleteChatkitThread(
+    static func deleteChatkitThread(
         config: ClientConfig,
         threadId: String,
         requestOptions: RequestOptions? = nil

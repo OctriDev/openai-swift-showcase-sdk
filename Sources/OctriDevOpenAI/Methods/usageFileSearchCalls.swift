@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsageMethods {
-    public struct UsageFileSearchCallsOptions: Codable {
+public extension UsageMethods {
+    struct UsageFileSearchCallsOptions: Codable {
         public var startTime: Int
         public var endTime: Int?
         public var bucketWidth: UsageFileSearchCallsBucketWidth?
@@ -64,7 +64,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageFileSearchCalls(
+    static func usageFileSearchCalls(
         config: ClientConfig,
         options: UsageFileSearchCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,8 @@ extension UsageMethods {
             decoder: .json,
             operationId: "usageFileSearchCalls",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -111,7 +112,7 @@ extension UsageMethods {
     ///     `bucket_width=1m`: default: 60, max: 1440
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageFileSearchCallsPaginated(
+    static func usageFileSearchCallsPaginated(
         config: ClientConfig,
         options: UsageFileSearchCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -121,13 +122,13 @@ extension UsageMethods {
         ) { $0.items }
     }
 
-    public struct UsageFileSearchCallsPage {
+    struct UsageFileSearchCallsPage {
         public let data: UsageResponse
         public let items: [UsageTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func usageFileSearchCallsPages(
+    static func usageFileSearchCallsPages(
         config: ClientConfig,
         options: UsageFileSearchCallsOptions,
         requestOptions: RequestOptions? = nil
@@ -144,11 +145,17 @@ extension UsageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(UsageFileSearchCallsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

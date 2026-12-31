@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Retrieves an assistant configuration by its identifier. Use `assistant_id` to select the assistant whose model,
     /// instructions, tools, and other settings you need to inspect. This operation is closing down and will be removed
     /// on a date not specified here.
@@ -18,7 +18,7 @@ extension AssistantsMethods {
     ///   - assistantId: The ID of the assistant to retrieve.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getAssistant(
+    static func getAssistant(
         config: ClientConfig,
         assistantId: String,
         requestOptions: RequestOptions? = nil

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
-    public struct CompactResponsesOptions: Codable {
+public extension ResponsesMethods {
+    struct CompactResponsesOptions: Codable {
         public var model: ModelIdsCompaction?
         public var input: CompactResponseMethodPublicBodyInput?
         public var previousResponseId: String?
@@ -65,7 +65,7 @@ extension ResponsesMethods {
     ///     `prompt_cache_options` wire field.
     ///   - serviceTier: Optional API value serialized in the `service_tier` wire
     ///     field.
-    public static func compactResponses(
+    static func compactResponses(
         config: ClientConfig,
         options: CompactResponsesOptions,
         requestOptions: RequestOptions? = nil
@@ -107,28 +107,28 @@ extension ResponsesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encodeIfPresent(self.previousResponseId, forKey: SdkCodingKey("previous_response_id"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.promptCacheKey, forKey: SdkCodingKey("prompt_cache_key"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encodeIfPresent(previousResponseId, forKey: SdkCodingKey("previous_response_id"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(promptCacheKey, forKey: SdkCodingKey("prompt_cache_key"))
             try keyedContainer.encodeIfPresent(
-                self.promptCacheRetention,
+                promptCacheRetention,
                 forKey: SdkCodingKey("prompt_cache_retention")
             )
-            try keyedContainer.encodeIfPresent(self.promptCacheOptions, forKey: SdkCodingKey("prompt_cache_options"))
-            try keyedContainer.encodeIfPresent(self.serviceTier, forKey: SdkCodingKey("service_tier"))
+            try keyedContainer.encodeIfPresent(promptCacheOptions, forKey: SdkCodingKey("prompt_cache_options"))
+            try keyedContainer.encodeIfPresent(serviceTier, forKey: SdkCodingKey("service_tier"))
         }
 
         init(options: CompactResponsesOptions) {
-            self.model = options.model
-            self.input = options.input
-            self.previousResponseId = options.previousResponseId
-            self.instructions = options.instructions
-            self.promptCacheKey = options.promptCacheKey
-            self.promptCacheRetention = options.promptCacheRetention
-            self.promptCacheOptions = options.promptCacheOptions
-            self.serviceTier = options.serviceTier
+            model = options.model
+            input = options.input
+            previousResponseId = options.previousResponseId
+            instructions = options.instructions
+            promptCacheKey = options.promptCacheKey
+            promptCacheRetention = options.promptCacheRetention
+            promptCacheOptions = options.promptCacheOptions
+            serviceTier = options.serviceTier
         }
     }
 }

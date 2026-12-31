@@ -18,15 +18,15 @@ public struct BetaResponseFormatText: Codable {
 
     public init(type: BetaResponseFormatTextType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseFormatTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseFormatTextType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseFormatText {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFormatText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseFormatTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseFormatTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -43,15 +43,15 @@ public struct BetaResponseFormatJsonObject: Codable {
 
     public init(type: BetaResponseFormatJsonObjectType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseFormatJsonObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseFormatJsonObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseFormatJsonObject {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFormatJsonObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseFormatJsonObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseFormatJsonObjectType.allCases.map(\.rawValue))
     }
 }
 

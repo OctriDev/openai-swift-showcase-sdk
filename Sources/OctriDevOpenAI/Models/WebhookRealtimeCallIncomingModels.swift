@@ -43,14 +43,14 @@ public struct WebhookRealtimeCallIncoming: Codable {
     }
 }
 
-extension WebhookRealtimeCallIncoming {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRealtimeCallIncoming {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        data = try container.sdkDecodeRequired(.data)
+        type = try container.sdkDecodeRequired(.type)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -72,11 +72,11 @@ public struct WebhookRealtimeCallIncomingDataSipHeadersItem: Codable {
     }
 }
 
-extension WebhookRealtimeCallIncomingDataSipHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRealtimeCallIncomingDataSipHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -110,12 +110,12 @@ public struct WebhookRealtimeCallIncomingData: Codable {
     }
 }
 
-extension WebhookRealtimeCallIncomingData {
-    public init(from decoder: Decoder) throws {
+public extension WebhookRealtimeCallIncomingData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.sipHeaders = try container.sdkDecodeRequired(.sipHeaders)
-        self.sipMediaSecurity = try container.sdkDecodeIfPresent(.sipMediaSecurity)
+        callId = try container.sdkDecodeRequired(.callId)
+        sipHeaders = try container.sdkDecodeRequired(.sipHeaders)
+        sipMediaSecurity = try container.sdkDecodeIfPresent(.sipMediaSecurity)
     }
 }
 

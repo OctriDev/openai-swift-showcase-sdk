@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort
     /// them, and `after` to continue from a previous result.
     ///
@@ -18,14 +18,14 @@ extension SkillsMethods {
     ///   - order: Sort order of results by timestamp. Use `asc` for ascending order
     ///     or `desc` for descending order.
     ///   - after: Identifier for the last item from the previous pagination request
-    public static func listSkills(
+    static func listSkills(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
@@ -41,7 +41,8 @@ extension SkillsMethods {
             decoder: .json,
             operationId: "ListSkills",
             options: requestOptions,
-            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension SkillsMethods {
     ///   - order: Sort order of results by timestamp. Use `asc` for ascending order
     ///     or `desc` for descending order.
     ///   - after: Identifier for the last item from the previous pagination request
-    public static func listSkillsPaginated(
+    static func listSkillsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -67,20 +68,20 @@ extension SkillsMethods {
         ) { $0.items }
     }
 
-    public struct ListSkillsPage {
+    struct ListSkillsPage {
         public let data: SkillListResource
         public let items: [SkillResource]
         public let hasMore: Bool
     }
 
-    public static func listSkillsPages(
+    static func listSkillsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSkillsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listSkills(
@@ -91,11 +92,17 @@ extension SkillsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListSkillsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

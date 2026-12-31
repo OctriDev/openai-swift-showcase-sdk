@@ -9,8 +9,8 @@ import Foundation
 
 public enum CompletionsMethods {}
 
-extension CompletionsMethods {
-    public struct CreateCompletionOptions: Codable {
+public extension CompletionsMethods {
+    struct CreateCompletionOptions: Codable {
         public var model: String
         public var prompt: CreateCompletionRequestPrompt?
         public var bestOf: Int?
@@ -158,7 +158,7 @@ extension CompletionsMethods {
     ///     `temperature` but not both.
     ///   - user: A unique identifier representing your end-user, which can help
     ///     OpenAI to monitor and detect abuse. Learn more.
-    public static func createCompletion(
+    static func createCompletion(
         config: ClientConfig,
         options: CreateCompletionOptions,
         requestOptions: RequestOptions? = nil
@@ -211,7 +211,7 @@ extension CompletionsMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.data
@@ -257,45 +257,45 @@ extension CompletionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-            try keyedContainer.encodeIfPresent(self.bestOf, forKey: SdkCodingKey("best_of"))
-            try keyedContainer.encodeIfPresent(self.echo, forKey: SdkCodingKey("echo"))
-            try keyedContainer.encodeIfPresent(self.frequencyPenalty, forKey: SdkCodingKey("frequency_penalty"))
-            try keyedContainer.encodeIfPresent(self.logitBias, forKey: SdkCodingKey("logit_bias"))
-            try keyedContainer.encodeIfPresent(self.logprobs, forKey: SdkCodingKey("logprobs"))
-            try keyedContainer.encodeIfPresent(self.maxTokens, forKey: SdkCodingKey("max_tokens"))
-            try keyedContainer.encodeIfPresent(self.n, forKey: SdkCodingKey("n"))
-            try keyedContainer.encodeIfPresent(self.presencePenalty, forKey: SdkCodingKey("presence_penalty"))
-            try keyedContainer.encodeIfPresent(self.seed, forKey: SdkCodingKey("seed"))
-            try keyedContainer.encodeIfPresent(self.stop, forKey: SdkCodingKey("stop"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
-            try keyedContainer.encodeIfPresent(self.streamOptions, forKey: SdkCodingKey("stream_options"))
-            try keyedContainer.encodeIfPresent(self.suffix, forKey: SdkCodingKey("suffix"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+            try keyedContainer.encodeIfPresent(bestOf, forKey: SdkCodingKey("best_of"))
+            try keyedContainer.encodeIfPresent(echo, forKey: SdkCodingKey("echo"))
+            try keyedContainer.encodeIfPresent(frequencyPenalty, forKey: SdkCodingKey("frequency_penalty"))
+            try keyedContainer.encodeIfPresent(logitBias, forKey: SdkCodingKey("logit_bias"))
+            try keyedContainer.encodeIfPresent(logprobs, forKey: SdkCodingKey("logprobs"))
+            try keyedContainer.encodeIfPresent(maxTokens, forKey: SdkCodingKey("max_tokens"))
+            try keyedContainer.encodeIfPresent(n, forKey: SdkCodingKey("n"))
+            try keyedContainer.encodeIfPresent(presencePenalty, forKey: SdkCodingKey("presence_penalty"))
+            try keyedContainer.encodeIfPresent(seed, forKey: SdkCodingKey("seed"))
+            try keyedContainer.encodeIfPresent(stop, forKey: SdkCodingKey("stop"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encodeIfPresent(streamOptions, forKey: SdkCodingKey("stream_options"))
+            try keyedContainer.encodeIfPresent(suffix, forKey: SdkCodingKey("suffix"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
         }
 
         init(options: CreateCompletionOptions) {
-            self.model = options.model
-            self.prompt = options.prompt
-            self.bestOf = options.bestOf
-            self.echo = options.echo
-            self.frequencyPenalty = options.frequencyPenalty
-            self.logitBias = options.logitBias
-            self.logprobs = options.logprobs
-            self.maxTokens = options.maxTokens
-            self.n = options.n
-            self.presencePenalty = options.presencePenalty
-            self.seed = options.seed
-            self.stop = options.stop
-            self.stream = options.stream
-            self.streamOptions = options.streamOptions
-            self.suffix = options.suffix
-            self.temperature = options.temperature
-            self.topP = options.topP
-            self.user = options.user
+            model = options.model
+            prompt = options.prompt
+            bestOf = options.bestOf
+            echo = options.echo
+            frequencyPenalty = options.frequencyPenalty
+            logitBias = options.logitBias
+            logprobs = options.logprobs
+            maxTokens = options.maxTokens
+            n = options.n
+            presencePenalty = options.presencePenalty
+            seed = options.seed
+            stop = options.stop
+            stream = options.stream
+            streamOptions = options.streamOptions
+            suffix = options.suffix
+            temperature = options.temperature
+            topP = options.topP
+            user = options.user
         }
     }
 }

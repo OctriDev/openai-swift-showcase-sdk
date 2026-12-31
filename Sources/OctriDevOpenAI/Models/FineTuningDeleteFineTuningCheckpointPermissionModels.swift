@@ -28,12 +28,12 @@ public struct DeleteFineTuningCheckpointPermissionResponse: Codable, SdkResource
     }
 }
 
-extension DeleteFineTuningCheckpointPermissionResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteFineTuningCheckpointPermissionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 

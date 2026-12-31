@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists the items in a conversation. Use `after` to continue from an item ID, `limit` to control the number of
     /// results, and `order` to choose the direction of the results.
     ///
@@ -35,7 +35,7 @@ extension ConversationsMethods {
     ///     using the Responses API statelessly (like when the `store` parameter is set
     ///     to `false`, or when an organization is enrolled in the zero data retention
     ///     program).
-    public static func listConversationItems(
+    static func listConversationItems(
         config: ClientConfig,
         conversationId: String,
         limit: Int? = nil,
@@ -57,7 +57,8 @@ extension ConversationsMethods {
             decoder: .json,
             operationId: "listConversationItems",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -88,7 +89,7 @@ extension ConversationsMethods {
     ///     using the Responses API statelessly (like when the `store` parameter is set
     ///     to `false`, or when an organization is enrolled in the zero data retention
     ///     program).
-    public static func listConversationItemsPaginated(
+    static func listConversationItemsPaginated(
         config: ClientConfig,
         conversationId: String,
         limit: Int? = nil,
@@ -110,13 +111,13 @@ extension ConversationsMethods {
         ) { $0.items }
     }
 
-    public struct ListConversationItemsPage {
+    struct ListConversationItemsPage {
         public let data: ConversationItemList
         public let items: [ConversationItem]
         public let hasMore: Bool
     }
 
-    public static func listConversationItemsPages(
+    static func listConversationItemsPages(
         config: ClientConfig,
         conversationId: String,
         limit: Int? = nil,
@@ -125,7 +126,7 @@ extension ConversationsMethods {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListConversationItemsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listConversationItems(
@@ -138,13 +139,19 @@ extension ConversationsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(
                     ListConversationItemsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

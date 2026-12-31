@@ -49,15 +49,15 @@ extension DecisionsMethods {
         promptCacheOptions: DecisionRequestPromptCacheOptions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DecisionResponse {
-        try validateLength("model", model, min: 0, max: 1048576)
+        try validateLength("model", model, min: 0, max: 1_048_576)
 
         try validateItems("questions", questions, min: 1, max: 200)
 
-        if let safetyIdentifier = safetyIdentifier {
+        if let safetyIdentifier {
             try validateLength("safety_identifier", safetyIdentifier, min: 0, max: 128)
         }
 
-        if let promptCacheKey = promptCacheKey {
+        if let promptCacheKey {
             try validateLength("prompt_cache_key", promptCacheKey, min: 0, max: 64)
         }
 
@@ -98,12 +98,12 @@ extension DecisionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encode(self.questions, forKey: SdkCodingKey("questions"))
-            try keyedContainer.encodeIfPresent(self.safetyIdentifier, forKey: SdkCodingKey("safety_identifier"))
-            try keyedContainer.encodeIfPresent(self.promptCacheKey, forKey: SdkCodingKey("prompt_cache_key"))
-            try keyedContainer.encodeIfPresent(self.promptCacheOptions, forKey: SdkCodingKey("prompt_cache_options"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encode(questions, forKey: SdkCodingKey("questions"))
+            try keyedContainer.encodeIfPresent(safetyIdentifier, forKey: SdkCodingKey("safety_identifier"))
+            try keyedContainer.encodeIfPresent(promptCacheKey, forKey: SdkCodingKey("prompt_cache_key"))
+            try keyedContainer.encodeIfPresent(promptCacheOptions, forKey: SdkCodingKey("prompt_cache_options"))
         }
     }
 }

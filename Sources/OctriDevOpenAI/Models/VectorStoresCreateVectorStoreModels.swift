@@ -13,7 +13,6 @@ public indirect enum CreateVectorStoreRequestChunkingStrategy {
 }
 
 extension CreateVectorStoreRequestChunkingStrategy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension CreateVectorStoreRequestChunkingStrategy: Codable {
 extension CreateVectorStoreRequestChunkingStrategy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "auto": return .autoChunkingStrategyRequestParam(try AutoChunkingStrategyRequestParam(from: decoder))
-        case "static": return .staticChunkingStrategyRequestParam(try StaticChunkingStrategyRequestParam(from: decoder))
-        default: return nil
+        case "auto": try .autoChunkingStrategyRequestParam(AutoChunkingStrategyRequestParam(from: decoder))
+        case "static": try .staticChunkingStrategyRequestParam(StaticChunkingStrategyRequestParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -106,23 +105,23 @@ public struct CreateVectorStoreRequest: Codable {
     }
 }
 
-extension CreateVectorStoreRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVectorStoreRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 500)
         }
     }
 }
 
-extension CreateVectorStoreRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateVectorStoreRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)
         try container.encodeIfPresent(name, forKey: .name)

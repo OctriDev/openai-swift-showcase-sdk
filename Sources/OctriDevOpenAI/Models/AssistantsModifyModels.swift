@@ -14,7 +14,6 @@ public indirect enum ModifyAssistantRequestToolsItem {
 }
 
 extension ModifyAssistantRequestToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension ModifyAssistantRequestToolsItem: Codable {
 extension ModifyAssistantRequestToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearch(try AssistantToolsFileSearch(from: decoder))
-        case "function": return .assistantToolsFunction(try AssistantToolsFunction(from: decoder))
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearch(AssistantToolsFileSearch(from: decoder))
+        case "function": try .assistantToolsFunction(AssistantToolsFunction(from: decoder))
+        default: nil
         }
     }
 }
@@ -76,15 +75,15 @@ public struct ModifyMessageRequest: Codable {
     }
 }
 
-extension ModifyMessageRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModifyMessageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension ModifyMessageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ModifyMessageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -108,11 +107,11 @@ public struct ModifyThreadRequestToolResourcesFileSearch: Codable {
     }
 }
 
-extension ModifyThreadRequestToolResourcesFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension ModifyThreadRequestToolResourcesFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
-        if let value = self.vectorStoreIds {
+        vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
+        if let value = vectorStoreIds {
             try validateItems("vector_store_ids", value, min: nil, max: 1)
         }
     }
@@ -136,11 +135,11 @@ public struct ModifyAssistantRequestToolResourcesFileSearch: Codable {
     }
 }
 
-extension ModifyAssistantRequestToolResourcesFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension ModifyAssistantRequestToolResourcesFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
-        if let value = self.vectorStoreIds {
+        vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
+        if let value = vectorStoreIds {
             try validateItems("vector_store_ids", value, min: nil, max: 1)
         }
     }
@@ -171,15 +170,15 @@ public struct ModifyRunRequest: Codable {
     }
 }
 
-extension ModifyRunRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModifyRunRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension ModifyRunRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ModifyRunRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -279,28 +278,28 @@ public struct ModifyAssistantRequest: Codable {
     }
 }
 
-extension ModifyAssistantRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModifyAssistantRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolResources = try container.sdkDecodeIfPresent(.toolResources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        if let value = self.tools {
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolResources = try container.sdkDecodeIfPresent(.toolResources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        if let value = tools {
             try validateItems("tools", value, min: nil, max: 128)
         }
     }
 }
 
-extension ModifyAssistantRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ModifyAssistantRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(reasoningEffort, forKey: .reasoningEffort)
@@ -335,11 +334,11 @@ public struct ModifyAssistantRequestToolResourcesCodeInterpreter: Codable {
     }
 }
 
-extension ModifyAssistantRequestToolResourcesCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension ModifyAssistantRequestToolResourcesCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 20)
         }
     }
@@ -368,11 +367,11 @@ public struct ModifyThreadRequestToolResources: Codable {
     }
 }
 
-extension ModifyThreadRequestToolResources {
-    public init(from decoder: Decoder) throws {
+public extension ModifyThreadRequestToolResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
     }
 }
 
@@ -394,11 +393,11 @@ public struct ModifyThreadRequestToolResourcesCodeInterpreter: Codable {
     }
 }
 
-extension ModifyThreadRequestToolResourcesCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension ModifyThreadRequestToolResourcesCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 20)
         }
     }
@@ -427,11 +426,11 @@ public struct ModifyAssistantRequestToolResources: Codable {
     }
 }
 
-extension ModifyAssistantRequestToolResources {
-    public init(from decoder: Decoder) throws {
+public extension ModifyAssistantRequestToolResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
     }
 }
 
@@ -471,16 +470,16 @@ public struct ModifyThreadRequest: Codable {
     }
 }
 
-extension ModifyThreadRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModifyThreadRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolResources = try container.sdkDecodeIfPresent(.toolResources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        toolResources = try container.sdkDecodeIfPresent(.toolResources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension ModifyThreadRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ModifyThreadRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(toolResources, forKey: .toolResources)
         try container.encodeIfPresent(metadata, forKey: .metadata)

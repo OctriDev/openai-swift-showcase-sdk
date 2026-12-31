@@ -13,22 +13,24 @@ public class ChatkitNamespace {
         self.config = config
     }
 
-/// Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from using
-/// the issued client secret.
+    /// Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from
+    /// using
+    /// the issued client secret.
     public func cancelSession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatSessionResource {
-        return try await ChatkitMethods.cancelChatkitSession(
+        try await ChatkitMethods.cancelChatkitSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a ChatKit session powered by a specified workflow. Supply `workflow` with its required `id` and a non-empty
-/// `user` identifier; optionally configure expiration, rate limits, tracing, and ChatKit features. The response
-/// includes the session's client secret, expiration time, and resolved configuration.
+    /// Creates a ChatKit session powered by a specified workflow. Supply `workflow` with its required `id` and a
+    /// non-empty
+    /// `user` identifier; optionally configure expiration, rate limits, tracing, and ChatKit features. The response
+    /// includes the session's client secret, expiration time, and resolved configuration.
     ///
     /// Create a ChatKit session.
     public func createSession(
@@ -39,7 +41,7 @@ public class ChatkitNamespace {
         chatkitConfiguration: ChatkitConfigurationParam? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatSessionResource {
-        return try await ChatkitMethods.createChatkitSession(
+        try await ChatkitMethods.createChatkitSession(
             config: config,
             workflow: workflow,
             user: user,
@@ -50,9 +52,10 @@ public class ChatkitNamespace {
         )
     }
 
-/// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID, and
-/// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
-/// flag.
+    /// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID,
+    /// and
+    /// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
+    /// flag.
     ///
     /// List items that belong to a ChatKit thread.
     public func listThreadItems(
@@ -63,7 +66,7 @@ public class ChatkitNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadItemListResource {
-        return try await ChatkitMethods.listChatkitThreadItems(
+        try await ChatkitMethods.listChatkitThreadItems(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -74,9 +77,10 @@ public class ChatkitNamespace {
         )
     }
 
-/// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID, and
-/// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
-/// flag.
+    /// Lists items belonging to a ChatKit thread. Use `after` or `before` to select items relative to a thread item ID,
+    /// and
+    /// use `limit` and `order` to control the result set. The response includes pagination identifiers and a `has_more`
+    /// flag.
     ///
     /// List items that belong to a ChatKit thread.
     public func listThreadItemsPaginated(
@@ -87,7 +91,7 @@ public class ChatkitNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ThreadItem, Swift.Error> {
-        return ChatkitMethods.listChatkitThreadItemsPaginated(
+        ChatkitMethods.listChatkitThreadItemsPaginated(
             config: config,
             threadId: threadId,
             limit: limit,
@@ -98,31 +102,31 @@ public class ChatkitNamespace {
         )
     }
 
-/// Retrieves a ChatKit thread by its identifier. Use `thread_id` to select the thread whose status and metadata you
-/// need.
+    /// Retrieves a ChatKit thread by its identifier. Use `thread_id` to select the thread whose status and metadata you
+    /// need.
     ///
     /// Retrieve a ChatKit thread by its identifier.
     public func retrieveThread(threadId: String, requestOptions: RequestOptions? = nil) async throws -> ThreadResource {
-        return try await ChatkitMethods.retrieveChatkitThread(
+        try await ChatkitMethods.retrieveChatkitThread(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
         )
     }
 
-/// Delete a ChatKit thread along with its items and stored attachments.
+    /// Delete a ChatKit thread along with its items and stored attachments.
     public func deleteThread(
         threadId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedThreadResource {
-        return try await ChatkitMethods.deleteChatkitThread(
+        try await ChatkitMethods.deleteChatkitThread(
             config: config,
             threadId: threadId,
             requestOptions: requestOptions
         )
     }
 
-/// List ChatKit threads with optional pagination and user filters.
+    /// List ChatKit threads with optional pagination and user filters.
     public func listThreads(
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -131,7 +135,7 @@ public class ChatkitNamespace {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ThreadListResource {
-        return try await ChatkitMethods.listChatkitThreads(
+        try await ChatkitMethods.listChatkitThreads(
             config: config,
             limit: limit,
             order: order,
@@ -142,7 +146,7 @@ public class ChatkitNamespace {
         )
     }
 
-/// List ChatKit threads with optional pagination and user filters.
+    /// List ChatKit threads with optional pagination and user filters.
     public func listThreadsPaginated(
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -151,7 +155,7 @@ public class ChatkitNamespace {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ThreadResource, Swift.Error> {
-        return ChatkitMethods.listChatkitThreadsPaginated(
+        ChatkitMethods.listChatkitThreadsPaginated(
             config: config,
             limit: limit,
             order: order,

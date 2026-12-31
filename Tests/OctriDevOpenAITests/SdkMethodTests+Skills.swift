@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSkill")
         let actual = try await client.skills.create(
-                    files: example.argument("files")
-                )
+            files: example.argument("files")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateSkill", "400")
         await example.expectError(400) {
-        try await client.skills.create(
-                    files: example.argument("files")
-                )
+            try await client.skills.create(
+                files: example.argument("files")
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSkill", "multipart/form-data")
         let actual = try await client.skills.create(
-                    files: example.argument("files"),
-                    contentType: "multipart/form-data"
-                )
+            files: example.argument("files"),
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSkillVersion")
         let actual = try await client.skills.createVersion(
-                    skillId: "skill_123",
-                    files: example.argument("files"),
-                    default: false
-                )
+            skillId: "skill_123",
+            files: example.argument("files"),
+            default: false
+        )
         try example.expect(actual)
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateSkillVersion", "400")
         await example.expectError(400) {
-        try await client.skills.createVersion(
-                    skillId: "skill_123",
-                    files: example.argument("files"),
-                    default: false
-                )
+            try await client.skills.createVersion(
+                skillId: "skill_123",
+                files: example.argument("files"),
+                default: false
+            )
         }
     }
 
@@ -62,11 +62,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSkillVersion", "multipart/form-data")
         let actual = try await client.skills.createVersion(
-                    skillId: "skill_123",
-                    files: example.argument("files"),
-                    default: false,
-                    contentType: "multipart/form-data"
-                )
+            skillId: "skill_123",
+            files: example.argument("files"),
+            default: false,
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -74,8 +74,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteSkill")
         let actual = try await client.skills.delete(
-                    skillId: "skill_123"
-                )
+            skillId: "skill_123"
+        )
         try example.expect(actual)
     }
 
@@ -83,9 +83,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteSkill", "404")
         await example.expectError(404) {
-        try await client.skills.delete(
-                    skillId: "skill_123"
-                )
+            try await client.skills.delete(
+                skillId: "skill_123"
+            )
         }
     }
 
@@ -93,9 +93,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteSkillVersion")
         let actual = try await client.skills.deleteVersion(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            skillId: "skill_123",
+            version: "version"
+        )
         try example.expect(actual)
     }
 
@@ -103,10 +103,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteSkillVersion", "400")
         await example.expectError(400) {
-        try await client.skills.deleteVersion(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            try await client.skills.deleteVersion(
+                skillId: "skill_123",
+                version: "version"
+            )
         }
     }
 
@@ -114,8 +114,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetSkill")
         let actual = try await client.skills.get(
-                    skillId: "skill_123"
-                )
+            skillId: "skill_123"
+        )
         try example.expect(actual)
     }
 
@@ -123,17 +123,17 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("GetSkill", "404")
         await example.expectError(404) {
-        try await client.skills.get(
-                    skillId: "skill_123"
-                )
+            try await client.skills.get(
+                skillId: "skill_123"
+            )
         }
     }
 
     func testGetSkillContent() async throws {
         let client = try mockClient()
         let actual = try await client.skills.getContent(
-                    skillId: "skill_123"
-                )
+            skillId: "skill_123"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -141,9 +141,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("GetSkillContent", "404")
         await example.expectError(404) {
-        try await client.skills.getContent(
-                    skillId: "skill_123"
-                )
+            try await client.skills.getContent(
+                skillId: "skill_123"
+            )
         }
     }
 
@@ -151,9 +151,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetSkillVersion")
         let actual = try await client.skills.getVersion(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            skillId: "skill_123",
+            version: "version"
+        )
         try example.expect(actual)
     }
 
@@ -161,19 +161,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetSkillVersion", "400")
         await example.expectError(400) {
-        try await client.skills.getVersion(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            try await client.skills.getVersion(
+                skillId: "skill_123",
+                version: "version"
+            )
         }
     }
 
     func testGetSkillVersionContent() async throws {
         let client = try mockClient()
         let actual = try await client.skills.getVersionContent(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            skillId: "skill_123",
+            version: "version"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -181,10 +181,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetSkillVersionContent", "400")
         await example.expectError(400) {
-        try await client.skills.getVersionContent(
-                    skillId: "skill_123",
-                    version: "version"
-                )
+            try await client.skills.getVersionContent(
+                skillId: "skill_123",
+                version: "version"
+            )
         }
     }
 
@@ -192,10 +192,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListSkills")
         let actual = try await client.skills.list(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            limit: 0,
+            order: example.argument("order"),
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -203,11 +203,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("ListSkills", "404")
         await example.expectError(404) {
-        try await client.skills.list(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            try await client.skills.list(
+                limit: 0,
+                order: example.argument("order"),
+                after: "after"
+            )
         }
     }
 
@@ -215,11 +215,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListSkillVersions")
         let actual = try await client.skills.listVersions(
-                    skillId: "skill_123",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "skillver_123"
-                )
+            skillId: "skill_123",
+            limit: 0,
+            order: example.argument("order"),
+            after: "skillver_123"
+        )
         try example.expect(actual)
     }
 
@@ -227,12 +227,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListSkillVersions", "400")
         await example.expectError(400) {
-        try await client.skills.listVersions(
-                    skillId: "skill_123",
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "skillver_123"
-                )
+            try await client.skills.listVersions(
+                skillId: "skill_123",
+                limit: 0,
+                order: example.argument("order"),
+                after: "skillver_123"
+            )
         }
     }
 
@@ -240,9 +240,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateSkillDefaultVersion")
         let actual = try await client.skills.updateDefaultVersion(
-                    skillId: "skill_123",
-                    defaultVersion: "default_version"
-                )
+            skillId: "skill_123",
+            defaultVersion: "default_version"
+        )
         try example.expect(actual)
     }
 
@@ -250,10 +250,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateSkillDefaultVersion", "400")
         await example.expectError(400) {
-        try await client.skills.updateDefaultVersion(
-                    skillId: "skill_123",
-                    defaultVersion: "default_version"
-                )
+            try await client.skills.updateDefaultVersion(
+                skillId: "skill_123",
+                defaultVersion: "default_version"
+            )
         }
     }
 }

@@ -74,19 +74,19 @@ public struct CreateChatCompletionStreamResponse: Codable {
     }
 }
 
-extension CreateChatCompletionStreamResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionStreamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        obfuscation = try container.sdkDecodeIfPresent(.obfuscation)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        systemFingerprint = try container.sdkDecodeIfPresent(.systemFingerprint)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
     }
 }
 
@@ -108,11 +108,11 @@ public struct CreateChatCompletionRequestWebSearchOptionsUserLocation: Codable {
     }
 }
 
-extension CreateChatCompletionRequestWebSearchOptionsUserLocation {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionRequestWebSearchOptionsUserLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.approximate = try container.sdkDecodeRequired(.approximate)
+        type = try container.sdkDecodeRequired(.type)
+        approximate = try container.sdkDecodeRequired(.approximate)
     }
 }
 
@@ -152,13 +152,13 @@ public struct CreateChatCompletionStreamResponseChoicesItem: Codable {
     }
 }
 
-extension CreateChatCompletionStreamResponseChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionStreamResponseChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.finishReason = try container.sdkDecodeIfPresent(.finishReason)
+        delta = try container.sdkDecodeRequired(.delta)
+        index = try container.sdkDecodeRequired(.index)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        finishReason = try container.sdkDecodeIfPresent(.finishReason)
     }
 }
 
@@ -168,7 +168,6 @@ public indirect enum CreateChatCompletionRequestFunctionCall {
 }
 
 extension CreateChatCompletionRequestFunctionCall: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -216,11 +215,11 @@ public struct CreateChatCompletionRequestAudio: Codable {
     }
 }
 
-extension CreateChatCompletionRequestAudio {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionRequestAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.voice = try container.sdkDecodeRequired(.voice)
-        self.format = try container.sdkDecodeRequired(.format)
+        voice = try container.sdkDecodeRequired(.voice)
+        format = try container.sdkDecodeRequired(.format)
     }
 }
 

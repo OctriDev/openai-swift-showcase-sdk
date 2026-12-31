@@ -14,7 +14,6 @@ public indirect enum BrowserAuthenticationHistoryRequestKindResource {
 }
 
 extension BrowserAuthenticationHistoryRequestKindResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -32,7 +31,8 @@ extension BrowserAuthenticationHistoryRequestKindResource: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .browserAuthenticationHistoryRequestKindResourceBrowserAuthentication(value): try container.encode(value)
+        case let .browserAuthenticationHistoryRequestKindResourceBrowserAuthentication(value): try container
+            .encode(value)
         case let .unknown(_, raw): try container.encode(raw)
         }
     }
@@ -42,10 +42,10 @@ extension BrowserAuthenticationHistoryRequestKindResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "browser_authentication":
-        return .browserAuthenticationHistoryRequestKindResourceBrowserAuthentication(
-            try BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication(from: decoder)
-        )
-        default: return nil
+            try .browserAuthenticationHistoryRequestKindResourceBrowserAuthentication(
+                BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -83,43 +83,43 @@ public struct BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticati
         self.credentialOrigin = credentialOrigin
         self.fields = fields
         self.options = options
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
+        )
         if let value = self.reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
         if let value = self.credentialOrigin {
             try validateLength("credential_origin", value, min: 0, max: nil)
         }
-            try validateItems("fields", self.fields, min: 0, max: 2000)
-            try validateItems("options", self.options, min: 0, max: 2000)
+        try validateItems("fields", self.fields, min: 0, max: 2000)
+        try validateItems("options", self.options, min: 0, max: 2000)
     }
 }
 
-extension BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication {
-    public init(from decoder: Decoder) throws {
+public extension BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.credentialOrigin = try container.sdkDecodeIfPresent(.credentialOrigin)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.options = try container.sdkDecodeRequired(.options)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
-            )
-        if let value = self.reason {
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        credentialOrigin = try container.sdkDecodeIfPresent(.credentialOrigin)
+        fields = try container.sdkDecodeRequired(.fields)
+        options = try container.sdkDecodeRequired(.options)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BrowserAuthenticationHistoryRequestKindResourceBrowserAuthenticationType.allCases.map(\.rawValue)
+        )
+        if let value = reason {
             try validateLength("reason", value, min: 0, max: nil)
         }
-        if let value = self.credentialOrigin {
+        if let value = credentialOrigin {
             try validateLength("credential_origin", value, min: 0, max: nil)
         }
-            try validateItems("fields", self.fields, min: 0, max: 2000)
-            try validateItems("options", self.options, min: 0, max: 2000)
+        try validateItems("fields", fields, min: 0, max: 2000)
+        try validateItems("options", options, min: 0, max: 2000)
     }
 }
 
@@ -146,22 +146,22 @@ public struct BrowserAuthenticationFieldResource: Codable {
         self.label = label
         self.type = type
         self.required = required
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("label", self.label, min: 0, max: nil)
-            try validateLength("type", self.type, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("label", self.label, min: 0, max: nil)
+        try validateLength("type", self.type, min: 0, max: nil)
     }
 }
 
-extension BrowserAuthenticationFieldResource {
-    public init(from decoder: Decoder) throws {
+public extension BrowserAuthenticationFieldResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.required = try container.sdkDecodeRequired(.required)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("label", self.label, min: 0, max: nil)
-            try validateLength("type", self.type, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
+        type = try container.sdkDecodeRequired(.type)
+        required = try container.sdkDecodeRequired(.required)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("label", label, min: 0, max: nil)
+        try validateLength("type", type, min: 0, max: nil)
     }
 }
 
@@ -184,21 +184,21 @@ public struct BrowserAuthenticationOptionResource: Codable {
         self.id = id
         self.label = label
         self.fieldIds = fieldIds
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("label", self.label, min: 0, max: nil)
-            try validateItems("field_ids", self.fieldIds, min: 0, max: 2000)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("label", self.label, min: 0, max: nil)
+        try validateItems("field_ids", self.fieldIds, min: 0, max: 2000)
     }
 }
 
-extension BrowserAuthenticationOptionResource {
-    public init(from decoder: Decoder) throws {
+public extension BrowserAuthenticationOptionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.fieldIds = try container.sdkDecodeRequired(.fieldIds)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("label", self.label, min: 0, max: nil)
-            try validateItems("field_ids", self.fieldIds, min: 0, max: 2000)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
+        fieldIds = try container.sdkDecodeRequired(.fieldIds)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("label", label, min: 0, max: nil)
+        try validateItems("field_ids", fieldIds, min: 0, max: 2000)
     }
 }
 
@@ -235,33 +235,33 @@ public struct BrowserAuthenticationRequestItemResource: Codable {
         self.request = request
         self.id = id
         self.type = type
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BrowserAuthenticationRequestItemResourceType.allCases.map(\.rawValue)
-            )
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("request_id", self.requestId, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BrowserAuthenticationRequestItemResourceType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BrowserAuthenticationRequestItemResource {
-    public init(from decoder: Decoder) throws {
+public extension BrowserAuthenticationRequestItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.request = try container.sdkDecodeRequired(.request)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("request_id", self.requestId, min: 0, max: nil)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BrowserAuthenticationRequestItemResourceType.allCases.map(\.rawValue)
-            )
+        turnId = try container.sdkDecodeRequired(.turnId)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        request = try container.sdkDecodeRequired(.request)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("request_id", requestId, min: 0, max: nil)
+        try validateLength("id", id, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BrowserAuthenticationRequestItemResourceType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -280,18 +280,18 @@ public struct BrowserAuthenticationFieldValueParam: Codable {
     public init(fieldId: String, value: String) throws {
         self.fieldId = fieldId
         self.value = value
-            try validateLength("field_id", self.fieldId, min: 0, max: 1048576)
-            try validateLength("value", self.value, min: 0, max: 16384)
+        try validateLength("field_id", self.fieldId, min: 0, max: 1_048_576)
+        try validateLength("value", self.value, min: 0, max: 16384)
     }
 }
 
-extension BrowserAuthenticationFieldValueParam {
-    public init(from decoder: Decoder) throws {
+public extension BrowserAuthenticationFieldValueParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fieldId = try container.sdkDecodeRequired(.fieldId)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateLength("field_id", self.fieldId, min: 0, max: 1048576)
-            try validateLength("value", self.value, min: 0, max: 16384)
+        fieldId = try container.sdkDecodeRequired(.fieldId)
+        value = try container.sdkDecodeRequired(.value)
+        try validateLength("field_id", fieldId, min: 0, max: 1_048_576)
+        try validateLength("value", value, min: 0, max: 16384)
     }
 }
 

@@ -14,7 +14,6 @@ public indirect enum FunctionAndCustomToolCallOutput {
 }
 
 extension FunctionAndCustomToolCallOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension FunctionAndCustomToolCallOutput: Codable {
 extension FunctionAndCustomToolCallOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContent(try InputTextContent(from: decoder))
-        case "input_image": return .inputImageContent(try InputImageContent(from: decoder))
-        case "input_file": return .inputFileContent(try InputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContent(InputTextContent(from: decoder))
+        case "input_image": try .inputImageContent(InputImageContent(from: decoder))
+        case "input_file": try .inputFileContent(InputFileContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum FunctionCallOutputItemParamOutputItem {
 }
 
 extension FunctionCallOutputItemParamOutputItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -89,10 +87,10 @@ extension FunctionCallOutputItemParamOutputItem: Codable {
 extension FunctionCallOutputItemParamOutputItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContentParam(try InputTextContentParam(from: decoder))
-        case "input_image": return .inputImageContentParamAutoParam(try InputImageContentParamAutoParam(from: decoder))
-        case "input_file": return .inputFileContentParam(try InputFileContentParam(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContentParam(InputTextContentParam(from: decoder))
+        case "input_image": try .inputImageContentParamAutoParam(InputImageContentParamAutoParam(from: decoder))
+        case "input_file": try .inputFileContentParam(InputFileContentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -107,7 +105,6 @@ public indirect enum FunctionShellCallEnvironment {
 }
 
 extension FunctionShellCallEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -135,9 +132,9 @@ extension FunctionShellCallEnvironment: Codable {
 extension FunctionShellCallEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "local": return .localEnvironmentResource(try LocalEnvironmentResource(from: decoder))
-        case "container_reference": return .containerReferenceResource(try ContainerReferenceResource(from: decoder))
-        default: return nil
+        case "local": try .localEnvironmentResource(LocalEnvironmentResource(from: decoder))
+        case "container_reference": try .containerReferenceResource(ContainerReferenceResource(from: decoder))
+        default: nil
         }
     }
 }
@@ -150,7 +147,6 @@ public indirect enum FunctionShellCallItemParamEnvironment {
 }
 
 extension FunctionShellCallItemParamEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -178,9 +174,9 @@ extension FunctionShellCallItemParamEnvironment: Codable {
 extension FunctionShellCallItemParamEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "local": return .localEnvironmentParam(try LocalEnvironmentParam(from: decoder))
-        case "container_reference": return .containerReferenceParam(try ContainerReferenceParam(from: decoder))
-        default: return nil
+        case "local": try .localEnvironmentParam(LocalEnvironmentParam(from: decoder))
+        case "container_reference": try .containerReferenceParam(ContainerReferenceParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -193,7 +189,6 @@ public indirect enum FunctionShellCallOutputContentOutcome {
 }
 
 extension FunctionShellCallOutputContentOutcome: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -221,11 +216,11 @@ extension FunctionShellCallOutputContentOutcome: Codable {
 extension FunctionShellCallOutputContentOutcome {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "timeout": return .functionShellCallOutputTimeoutOutcome(
-            try FunctionShellCallOutputTimeoutOutcome(from: decoder)
-        )
-        case "exit": return .functionShellCallOutputExitOutcome(try FunctionShellCallOutputExitOutcome(from: decoder))
-        default: return nil
+        case "timeout": try .functionShellCallOutputTimeoutOutcome(
+                FunctionShellCallOutputTimeoutOutcome(from: decoder)
+            )
+        case "exit": try .functionShellCallOutputExitOutcome(FunctionShellCallOutputExitOutcome(from: decoder))
+        default: nil
         }
     }
 }
@@ -238,7 +233,6 @@ public indirect enum FunctionShellCallOutputOutcomeParam {
 }
 
 extension FunctionShellCallOutputOutcomeParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -266,13 +260,13 @@ extension FunctionShellCallOutputOutcomeParam: Codable {
 extension FunctionShellCallOutputOutcomeParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "timeout": return .functionShellCallOutputTimeoutOutcomeParam(
-            try FunctionShellCallOutputTimeoutOutcomeParam(from: decoder)
-        )
-        case "exit": return .functionShellCallOutputExitOutcomeParam(
-            try FunctionShellCallOutputExitOutcomeParam(from: decoder)
-        )
-        default: return nil
+        case "timeout": try .functionShellCallOutputTimeoutOutcomeParam(
+                FunctionShellCallOutputTimeoutOutcomeParam(from: decoder)
+            )
+        case "exit": try .functionShellCallOutputExitOutcomeParam(
+                FunctionShellCallOutputExitOutcomeParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -286,7 +280,6 @@ public indirect enum FunctionShellToolParamEnvironment {
 }
 
 extension FunctionShellToolParamEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -315,10 +308,10 @@ extension FunctionShellToolParamEnvironment: Codable {
 extension FunctionShellToolParamEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "container_auto": return .containerAutoParam(try ContainerAutoParam(from: decoder))
-        case "local": return .localEnvironmentParam(try LocalEnvironmentParam(from: decoder))
-        case "container_reference": return .containerReferenceParam(try ContainerReferenceParam(from: decoder))
-        default: return nil
+        case "container_auto": try .containerAutoParam(ContainerAutoParam(from: decoder))
+        case "local": try .localEnvironmentParam(LocalEnvironmentParam(from: decoder))
+        case "container_reference": try .containerReferenceParam(ContainerReferenceParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -356,28 +349,28 @@ public struct FunctionShellToolParam: Codable {
         self.environment = environment
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, FunctionShellToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionShellToolParamType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension FunctionShellToolParam {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try sdkValidateRawEnum("type", self.type, FunctionShellToolParamType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        type = try container.sdkDecodeRequired(.type)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try sdkValidateRawEnum("type", type, FunctionShellToolParamType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension FunctionShellToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension FunctionShellToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(environment, forKey: .environment)
@@ -401,16 +394,16 @@ public struct FunctionShellCallOutputExitOutcome: Codable {
     public init(type: FunctionShellCallOutputExitOutcomeType, exitCode: Int) throws {
         self.type = type
         self.exitCode = exitCode
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionShellCallOutputExitOutcome {
-    public init(from decoder: Decoder) throws {
+public extension FunctionShellCallOutputExitOutcome {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.exitCode = try container.sdkDecodeRequired(.exitCode)
-            try sdkValidateRawEnum("type", self.type, FunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        exitCode = try container.sdkDecodeRequired(.exitCode)
+        try sdkValidateRawEnum("type", type, FunctionShellCallOutputExitOutcomeType.allCases.map(\.rawValue))
     }
 }
 
@@ -457,18 +450,18 @@ public struct FunctionObject: Codable {
     }
 }
 
-extension FunctionObject {
-    public init(from decoder: Decoder) throws {
+public extension FunctionObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
     }
 }
 
-extension FunctionObject {
-    public func encode(to encoder: Encoder) throws {
+public extension FunctionObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -542,28 +535,28 @@ public struct FunctionTool: Codable {
         self.deferLoading = deferLoading
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, FunctionToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FunctionToolType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionTool {
-    public init(from decoder: Decoder) throws {
+public extension FunctionTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try sdkValidateRawEnum("type", self.type, FunctionToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        async = try container.sdkDecodeIfPresent(.async)
+        description = try container.sdkDecodeIfPresent(.description)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try sdkValidateRawEnum("type", type, FunctionToolType.allCases.map(\.rawValue))
     }
 }
 
-extension FunctionTool {
-    public func encode(to encoder: Encoder) throws {
+public extension FunctionTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)

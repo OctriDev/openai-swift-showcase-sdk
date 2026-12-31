@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
+public extension FineTuningMethods {
     /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and
     /// `after` to continue from a permission ID; this endpoint requires an admin API key.
     ///
@@ -22,7 +22,7 @@ extension FineTuningMethods {
     ///     request.
     ///   - limit: Number of permissions to retrieve.
     ///   - order: The order in which to retrieve permissions.
-    public static func listFineTuningCheckpointPermissions(
+    static func listFineTuningCheckpointPermissions(
         config: ClientConfig,
         fineTunedModelCheckpoint: String,
         projectId: String? = nil,
@@ -36,7 +36,7 @@ extension FineTuningMethods {
             [
                 "/fine_tuning/checkpoints/",
                 sdkPathParameter("fine_tuned_model_checkpoint", fineTunedModelCheckpoint),
-                "/permissions"
+                "/permissions",
             ].joined(),
             config: config,
             query: [
@@ -48,7 +48,8 @@ extension FineTuningMethods {
             decoder: .json,
             operationId: "listFineTuningCheckpointPermissions",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension FineTuningMethods {
     ///     request.
     ///   - limit: Number of permissions to retrieve.
     ///   - order: The order in which to retrieve permissions.
-    public static func listFineTuningCheckpointPermissionsPaginated(
+    static func listFineTuningCheckpointPermissionsPaginated(
         config: ClientConfig,
         fineTunedModelCheckpoint: String,
         projectId: String? = nil,
@@ -88,13 +89,13 @@ extension FineTuningMethods {
         ) { $0.items }
     }
 
-    public struct ListFineTuningCheckpointPermissionsPage {
+    struct ListFineTuningCheckpointPermissionsPage {
         public let data: ListFineTuningCheckpointPermissionResponse
         public let items: [FineTuningCheckpointPermission]
         public let hasMore: Bool
     }
 
-    public static func listFineTuningCheckpointPermissionsPages(
+    static func listFineTuningCheckpointPermissionsPages(
         config: ClientConfig,
         fineTunedModelCheckpoint: String,
         projectId: String? = nil,
@@ -103,7 +104,7 @@ extension FineTuningMethods {
         order: ListFineTuningCheckpointPermissionsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFineTuningCheckpointPermissionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listFineTuningCheckpointPermissions(
@@ -116,13 +117,19 @@ extension FineTuningMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListFineTuningCheckpointPermissionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

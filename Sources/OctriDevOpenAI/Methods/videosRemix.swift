@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Create a remix of a completed video using a refreshed prompt.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension VideosMethods {
     ///   - prompt: Updated text prompt that directs the remix generation.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createVideoRemix(
+    static func createVideoRemix(
         config: ClientConfig,
         videoId: String,
         prompt: String,
@@ -42,7 +42,7 @@ extension VideosMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,6 +54,6 @@ struct CreateVideoRemixRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
     }
 }

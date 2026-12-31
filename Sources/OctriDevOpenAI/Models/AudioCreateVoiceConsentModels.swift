@@ -28,11 +28,11 @@ public struct CreateVoiceConsentRequest: Codable {
     }
 }
 
-extension CreateVoiceConsentRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVoiceConsentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.recording = try container.sdkDecodeRequired(.recording)
-        self.language = try container.sdkDecodeRequired(.language)
+        name = try container.sdkDecodeRequired(.name)
+        recording = try container.sdkDecodeRequired(.recording)
+        language = try container.sdkDecodeRequired(.language)
     }
 }

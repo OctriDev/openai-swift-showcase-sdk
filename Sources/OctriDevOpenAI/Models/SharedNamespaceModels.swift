@@ -13,7 +13,6 @@ public indirect enum NamespaceToolParamToolsItem {
 }
 
 extension NamespaceToolParamToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension NamespaceToolParamToolsItem: Codable {
 extension NamespaceToolParamToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .functionToolParam(try FunctionToolParam(from: decoder))
-        case "custom": return .customToolParam(try CustomToolParam(from: decoder))
-        default: return nil
+        case "function": try .functionToolParam(FunctionToolParam(from: decoder))
+        case "custom": try .customToolParam(CustomToolParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -76,22 +75,22 @@ public struct NamespaceToolParam: Codable {
         self.name = name
         self.description = description
         self.tools = tools
-            try sdkValidateRawEnum("type", self.type, NamespaceToolParamType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, NamespaceToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateItems("tools", self.tools, min: 1, max: nil)
     }
 }
 
-extension NamespaceToolParam {
-    public init(from decoder: Decoder) throws {
+public extension NamespaceToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum("type", self.type, NamespaceToolParamType.allCases.map(\.rawValue))
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateItems("tools", self.tools, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum("type", type, NamespaceToolParamType.allCases.map(\.rawValue))
+        try validateLength("name", name, min: 1, max: nil)
+        try validateItems("tools", tools, min: 1, max: nil)
     }
 }
 

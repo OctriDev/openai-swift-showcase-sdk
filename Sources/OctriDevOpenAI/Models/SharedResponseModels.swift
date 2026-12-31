@@ -51,18 +51,18 @@ public struct ResponseFormatJsonSchemaJsonSchema: Codable {
     }
 }
 
-extension ResponseFormatJsonSchemaJsonSchema {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatJsonSchemaJsonSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        schema = try container.sdkDecodeIfPresent(.schema)
+        strict = try container.sdkDecodeIfPresent(.strict)
     }
 }
 
-extension ResponseFormatJsonSchemaJsonSchema {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponseFormatJsonSchemaJsonSchema {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -83,15 +83,15 @@ public struct ResponseFormatText: Codable {
 
     public init(type: ResponseFormatTextType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseFormatTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFormatTextType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFormatText {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseFormatTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseFormatTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -117,15 +117,15 @@ public struct ResponseConfigurationUpdateItemParamReasoning: Codable {
     }
 }
 
-extension ResponseConfigurationUpdateItemParamReasoning {
-    public init(from decoder: Decoder) throws {
+public extension ResponseConfigurationUpdateItemParamReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 
-extension ResponseConfigurationUpdateItemParamReasoning {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponseConfigurationUpdateItemParamReasoning {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -147,16 +147,16 @@ public struct ResponseFormatJsonSchema: Codable {
     public init(type: ResponseFormatJsonSchemaType, jsonSchema: ResponseFormatJsonSchemaJsonSchema) throws {
         self.type = type
         self.jsonSchema = jsonSchema
-            try sdkValidateRawEnum("type", self.type, ResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFormatJsonSchema {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatJsonSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.jsonSchema = try container.sdkDecodeRequired(.jsonSchema)
-            try sdkValidateRawEnum("type", self.type, ResponseFormatJsonSchemaType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        jsonSchema = try container.sdkDecodeRequired(.jsonSchema)
+        try sdkValidateRawEnum("type", type, ResponseFormatJsonSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -174,10 +174,10 @@ public struct ResponseConfigurationUpdateReasoning: Codable {
     }
 }
 
-extension ResponseConfigurationUpdateReasoning {
-    public init(from decoder: Decoder) throws {
+public extension ResponseConfigurationUpdateReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 
@@ -206,17 +206,17 @@ public struct ResponseConfigurationUpdate: Codable {
         self.id = id
         self.type = type
         self.reasoning = reasoning
-            try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseConfigurationUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ResponseConfigurationUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-            try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        try sdkValidateRawEnum("type", type, ResponseConfigurationUpdateType.allCases.map(\.rawValue))
     }
 }
 
@@ -233,15 +233,15 @@ public struct ResponseFormatJsonObject: Codable {
 
     public init(type: ResponseFormatJsonObjectType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseFormatJsonObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFormatJsonObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFormatJsonObject {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFormatJsonObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseFormatJsonObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseFormatJsonObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -278,22 +278,22 @@ public struct ResponseConfigurationUpdateItemParam: Codable {
         self.id = id
         self.reasoning = reasoning
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseConfigurationUpdateItemParam {
-    public init(from decoder: Decoder) throws {
+public extension ResponseConfigurationUpdateItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-            try sdkValidateRawEnum("type", self.type, ResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        try sdkValidateRawEnum("type", type, ResponseConfigurationUpdateItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseConfigurationUpdateItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponseConfigurationUpdateItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(id, forKey: .id)
@@ -312,18 +312,16 @@ public indirect enum ResponsePromptVariablesValue {
 }
 
 extension ResponsePromptVariablesValue: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -353,20 +351,28 @@ extension ResponsePromptVariablesValue: Codable {
 extension ResponsePromptVariablesValue {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContent(try InputTextContent(from: decoder))
-        case "input_image": return .inputImageContent(try InputImageContent(from: decoder))
-        case "input_file": return .inputFileContent(try InputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContent(InputTextContent(from: decoder))
+        case "input_image": try .inputImageContent(InputImageContent(from: decoder))
+        case "input_file": try .inputFileContent(InputFileContent(from: decoder))
+        default: nil
         }
     }
 }
 
 extension ResponsePromptVariablesValue {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(InputTextContent.self) { return .inputTextContent(value) }
-        if let value = try? container.decode(InputImageContent.self) { return .inputImageContent(value) }
-        if let value = try? container.decode(InputFileContent.self) { return .inputFileContent(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(InputTextContent.self) {
+            return .inputTextContent(value)
+        }
+        if let value = try? container.decode(InputImageContent.self) {
+            return .inputImageContent(value)
+        }
+        if let value = try? container.decode(InputFileContent.self) {
+            return .inputFileContent(value)
+        }
         return nil
     }
 }

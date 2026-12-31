@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
-    public struct CreateImageStreamOptions {
+public extension ImagesMethods {
+    struct CreateImageStreamOptions {
         public var prompt: String
         public var model: String
         public var n: Int?
@@ -122,13 +122,12 @@ extension ImagesMethods {
     ///   - user: Deprecated: use `safety_identifier` instead. This parameter remains
     ///     accepted for backward compatibility and is used when `safety_identifier` is
     ///     omitted, null, or empty. Learn more.
-    public static func createImageStream(
+    static func createImageStream(
         config: ClientConfig,
         options: CreateImageStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageGenStreamEvent, Swift.Error> {
         let requestBody = CreateImageStreamStreamRequestBody(options: options)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -146,7 +145,7 @@ extension ImagesMethods {
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -186,37 +185,37 @@ extension ImagesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.n, forKey: SdkCodingKey("n"))
-            try keyedContainer.encodeIfPresent(self.quality, forKey: SdkCodingKey("quality"))
-            try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
-            try keyedContainer.encodeIfPresent(self.outputFormat, forKey: SdkCodingKey("output_format"))
-            try keyedContainer.encodeIfPresent(self.outputCompression, forKey: SdkCodingKey("output_compression"))
-            try keyedContainer.encodeIfPresent(self.partialImages, forKey: SdkCodingKey("partial_images"))
-            try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-            try keyedContainer.encodeIfPresent(self.moderation, forKey: SdkCodingKey("moderation"))
-            try keyedContainer.encodeIfPresent(self.background, forKey: SdkCodingKey("background"))
-            try keyedContainer.encodeIfPresent(self.style, forKey: SdkCodingKey("style"))
-            try keyedContainer.encodeIfPresent(self.safetyIdentifier, forKey: SdkCodingKey("safety_identifier"))
-            try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+            try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(n, forKey: SdkCodingKey("n"))
+            try keyedContainer.encodeIfPresent(quality, forKey: SdkCodingKey("quality"))
+            try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
+            try keyedContainer.encodeIfPresent(outputFormat, forKey: SdkCodingKey("output_format"))
+            try keyedContainer.encodeIfPresent(outputCompression, forKey: SdkCodingKey("output_compression"))
+            try keyedContainer.encodeIfPresent(partialImages, forKey: SdkCodingKey("partial_images"))
+            try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+            try keyedContainer.encodeIfPresent(moderation, forKey: SdkCodingKey("moderation"))
+            try keyedContainer.encodeIfPresent(background, forKey: SdkCodingKey("background"))
+            try keyedContainer.encodeIfPresent(style, forKey: SdkCodingKey("style"))
+            try keyedContainer.encodeIfPresent(safetyIdentifier, forKey: SdkCodingKey("safety_identifier"))
+            try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
         }
 
         init(options: CreateImageStreamOptions) {
-            self.prompt = options.prompt
-            self.model = options.model
-            self.n = options.n
-            self.quality = options.quality
-            self.responseFormat = options.responseFormat
-            self.outputFormat = options.outputFormat
-            self.outputCompression = options.outputCompression
-            self.partialImages = options.partialImages
-            self.size = options.size
-            self.moderation = options.moderation
-            self.background = options.background
-            self.style = options.style
-            self.safetyIdentifier = options.safetyIdentifier
-            self.user = options.user
+            prompt = options.prompt
+            model = options.model
+            n = options.n
+            quality = options.quality
+            responseFormat = options.responseFormat
+            outputFormat = options.outputFormat
+            outputCompression = options.outputCompression
+            partialImages = options.partialImages
+            size = options.size
+            moderation = options.moderation
+            background = options.background
+            style = options.style
+            safetyIdentifier = options.safetyIdentifier
+            user = options.user
         }
     }
 }

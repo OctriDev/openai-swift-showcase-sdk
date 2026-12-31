@@ -26,17 +26,17 @@ public struct BetaComparisonFilter: Codable {
         self.type = type
         self.key = key
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaComparisonFilterType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComparisonFilterType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComparisonFilter {
-    public init(from decoder: Decoder) throws {
+public extension BetaComparisonFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaComparisonFilterType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaComparisonFilterType.allCases.map(\.rawValue))
     }
 }
 
@@ -68,12 +68,12 @@ public struct BetaRankingOptions: Codable {
     }
 }
 
-extension BetaRankingOptions {
-    public init(from decoder: Decoder) throws {
+public extension BetaRankingOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ranker = try container.sdkDecodeIfPresent(.ranker)
-        self.scoreThreshold = try container.sdkDecodeIfPresent(.scoreThreshold)
-        self.hybridSearch = try container.sdkDecodeIfPresent(.hybridSearch)
+        ranker = try container.sdkDecodeIfPresent(.ranker)
+        scoreThreshold = try container.sdkDecodeIfPresent(.scoreThreshold)
+        hybridSearch = try container.sdkDecodeIfPresent(.hybridSearch)
     }
 }
 
@@ -85,7 +85,6 @@ public indirect enum BetaComparisonFilterValue {
 }
 
 extension BetaComparisonFilterValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -178,25 +177,25 @@ public struct BetaScrollParam: Codable {
         self.scrollY = scrollY
         self.keys = keys
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaScrollParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaScrollParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaScrollParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaScrollParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.x = try container.sdkDecodeRequired(.x)
-        self.y = try container.sdkDecodeRequired(.y)
-        self.scrollX = try container.sdkDecodeRequired(.scrollX)
-        self.scrollY = try container.sdkDecodeRequired(.scrollY)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-            try sdkValidateRawEnum("type", self.type, BetaScrollParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        x = try container.sdkDecodeRequired(.x)
+        y = try container.sdkDecodeRequired(.y)
+        scrollX = try container.sdkDecodeRequired(.scrollX)
+        scrollY = try container.sdkDecodeRequired(.scrollY)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        try sdkValidateRawEnum("type", type, BetaScrollParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaScrollParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaScrollParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(x, forKey: .x)
@@ -219,15 +218,15 @@ public struct BetaWaitParam: Codable {
 
     public init(type: BetaWaitParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaWaitParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWaitParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWaitParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaWaitParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaWaitParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaWaitParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -249,11 +248,11 @@ public struct BetaHybridSearchOptions: Codable {
     }
 }
 
-extension BetaHybridSearchOptions {
-    public init(from decoder: Decoder) throws {
+public extension BetaHybridSearchOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.embeddingWeight = try container.sdkDecodeRequired(.embeddingWeight)
-        self.textWeight = try container.sdkDecodeRequired(.textWeight)
+        embeddingWeight = try container.sdkDecodeRequired(.embeddingWeight)
+        textWeight = try container.sdkDecodeRequired(.textWeight)
     }
 }
 
@@ -263,7 +262,6 @@ public indirect enum BetaComparisonFilterValueItem {
 }
 
 extension BetaComparisonFilterValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -310,15 +308,15 @@ public struct BetaScreenshotParam: Codable {
 
     public init(type: BetaScreenshotParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaScreenshotParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaScreenshotParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaScreenshotParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaScreenshotParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaScreenshotParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaScreenshotParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -337,16 +335,16 @@ public struct BetaRefusalContent: Codable {
     public init(type: BetaRefusalContentType, refusal: String) throws {
         self.type = type
         self.refusal = refusal
-            try sdkValidateRawEnum("type", self.type, BetaRefusalContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRefusalContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRefusalContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaRefusalContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.refusal = try container.sdkDecodeRequired(.refusal)
-            try sdkValidateRawEnum("type", self.type, BetaRefusalContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        refusal = try container.sdkDecodeRequired(.refusal)
+        try sdkValidateRawEnum("type", type, BetaRefusalContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -383,22 +381,22 @@ public struct BetaDragParam: Codable {
         self.path = path
         self.keys = keys
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaDragParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDragParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDragParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaDragParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-            try sdkValidateRawEnum("type", self.type, BetaDragParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        try sdkValidateRawEnum("type", type, BetaDragParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDragParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaDragParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(path, forKey: .path)
@@ -413,7 +411,6 @@ public indirect enum BetaEasyInputMessageContent {
 }
 
 extension BetaEasyInputMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -455,16 +452,16 @@ public struct BetaTypeParam: Codable {
     public init(type: BetaTypeParamType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, BetaTypeParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaTypeParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaTypeParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaTypeParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, BetaTypeParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, BetaTypeParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -479,15 +476,15 @@ public struct BetaProgrammaticToolCallingParam: Codable {
 
     public init(type: BetaProgrammaticToolCallingParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaProgrammaticToolCallingParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaProgrammaticToolCallingParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaProgrammaticToolCallingParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaProgrammaticToolCallingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaProgrammaticToolCallingParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaProgrammaticToolCallingParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -513,12 +510,12 @@ public struct BetaTopLogProb: Codable {
     }
 }
 
-extension BetaTopLogProb {
-    public init(from decoder: Decoder) throws {
+public extension BetaTopLogProb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeRequired(.bytes)
     }
 }
 
@@ -568,21 +565,21 @@ public struct BetaEasyInputMessage: Codable {
     }
 }
 
-extension BetaEasyInputMessage {
-    public init(from decoder: Decoder) throws {
+public extension BetaEasyInputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, BetaEasyInputMessageType.allCases.map(\.rawValue))
         }
     }
 }
 
-extension BetaEasyInputMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaEasyInputMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encode(content, forKey: .content)
@@ -607,15 +604,15 @@ public struct BetaSummaryTextContent: Codable {
     public init(type: BetaSummaryTextContentType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, BetaSummaryTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSummaryTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSummaryTextContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaSummaryTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, BetaSummaryTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, BetaSummaryTextContentType.allCases.map(\.rawValue))
     }
 }

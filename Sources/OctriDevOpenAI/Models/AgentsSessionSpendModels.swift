@@ -21,7 +21,7 @@ public struct SessionSpendControlParam: Codable {
                 "limit",
                 Double(value),
                 min: 1,
-                max: 4503599627370495,
+                max: 4_503_599_627_370_495,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -30,16 +30,16 @@ public struct SessionSpendControlParam: Codable {
     }
 }
 
-extension SessionSpendControlParam {
-    public init(from decoder: Decoder) throws {
+public extension SessionSpendControlParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        if let value = self.limit {
+        limit = try container.sdkDecodeIfPresent(.limit)
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),
                 min: 1,
-                max: 4503599627370495,
+                max: 4_503_599_627_370_495,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -48,8 +48,8 @@ extension SessionSpendControlParam {
     }
 }
 
-extension SessionSpendControlParam {
-    public func encode(to encoder: Encoder) throws {
+public extension SessionSpendControlParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(limit, forKey: .limit)
     }
@@ -70,15 +70,15 @@ public struct SessionSpendControlResource: Codable {
     public init(limit: Int, consumed: Int?) throws {
         self.limit = limit
         self.consumed = consumed
-            try validateRange(
-                "limit",
-                Double(self.limit),
-                min: 1,
-                max: 4503599627370495,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "limit",
+            Double(self.limit),
+            min: 1,
+            max: 4_503_599_627_370_495,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.consumed {
             try validateRange(
                 "consumed",
@@ -93,21 +93,21 @@ public struct SessionSpendControlResource: Codable {
     }
 }
 
-extension SessionSpendControlResource {
-    public init(from decoder: Decoder) throws {
+public extension SessionSpendControlResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.consumed = try container.sdkDecodeIfPresent(.consumed)
-            try validateRange(
-                "limit",
-                Double(self.limit),
-                min: 1,
-                max: 4503599627370495,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.consumed {
+        limit = try container.sdkDecodeRequired(.limit)
+        consumed = try container.sdkDecodeIfPresent(.consumed)
+        try validateRange(
+            "limit",
+            Double(limit),
+            min: 1,
+            max: 4_503_599_627_370_495,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = consumed {
             try validateRange(
                 "consumed",
                 Double(value),

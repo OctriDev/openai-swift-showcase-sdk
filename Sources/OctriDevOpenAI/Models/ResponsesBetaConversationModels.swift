@@ -11,7 +11,6 @@ public indirect enum BetaConversationParam {
 }
 
 extension BetaConversationParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -53,9 +52,9 @@ public struct BetaConversationParam2: Codable {
     }
 }
 
-extension BetaConversationParam2 {
-    public init(from decoder: Decoder) throws {
+public extension BetaConversationParam2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

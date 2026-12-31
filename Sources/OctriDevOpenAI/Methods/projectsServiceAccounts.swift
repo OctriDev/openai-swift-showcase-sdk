@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Returns a list of service accounts in the project.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listProjectServiceAccounts(
+    static func listProjectServiceAccounts(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -40,8 +40,9 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension ProjectsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, ending with obj_foo, your subsequent call can include
     ///     after=obj_foo in order to fetch the next page of the list.
-    public static func listProjectServiceAccountsPaginated(
+    static func listProjectServiceAccountsPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -73,20 +74,20 @@ extension ProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectServiceAccountsPage {
+    struct ListProjectServiceAccountsPage {
         public let data: ProjectServiceAccountListResponse
         public let items: [ProjectServiceAccount]
         public let hasMore: Bool
     }
 
-    public static func listProjectServiceAccountsPages(
+    static func listProjectServiceAccountsPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectServiceAccountsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectServiceAccounts(
@@ -97,13 +98,19 @@ extension ProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListProjectServiceAccountsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

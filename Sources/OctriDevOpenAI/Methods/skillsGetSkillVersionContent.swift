@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Retrieves the ZIP bundle for a specific skill version. Use `skill_id` and `version` to identify the skill and
     /// version whose content you need. The response provides the bundle as a downloadable binary file.
     ///
@@ -16,7 +16,7 @@ extension SkillsMethods {
     /// - Parameters:
     ///   - skillId: The identifier of the skill.
     ///   - version: The skill version number.
-    public static func getSkillVersionContent(
+    static func getSkillVersionContent(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -29,7 +29,7 @@ extension SkillsMethods {
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
                 sdkPathParameter("version", version),
-                "/content"
+                "/content",
             ].joined(),
             config: config,
             decoder: .bytes,

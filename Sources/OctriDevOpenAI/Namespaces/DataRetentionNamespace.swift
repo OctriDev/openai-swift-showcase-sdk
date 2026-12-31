@@ -13,49 +13,53 @@ public class DataRetentionNamespace {
         self.config = config
     }
 
-/// Retrieves the organization's data retention controls. Use this endpoint to inspect the configured retention type,
-/// such as zero data retention or modified abuse monitoring.
+    /// Retrieves the organization's data retention controls. Use this endpoint to inspect the configured retention
+    /// type,
+    /// such as zero data retention or modified abuse monitoring.
     ///
     /// Retrieves organization data retention controls.
     public func retrieveOrganization(requestOptions: RequestOptions? = nil) async throws -> OrganizationDataRetention {
-        return try await DataRetentionMethods.retrieveOrganizationDataRetention(
+        try await DataRetentionMethods.retrieveOrganizationDataRetention(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the organization's data retention controls. Set `retention_type` to one of the supported retention modes;
-/// the requested setting or transition must be valid for the organization.
+    /// Updates the organization's data retention controls. Set `retention_type` to one of the supported retention
+    /// modes;
+    /// the requested setting or transition must be valid for the organization.
     ///
     /// Updates organization data retention controls.
     public func updateOrganization(
         retentionType: UpdateOrganizationDataRetentionBodyRetentionType,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDataRetention {
-        return try await DataRetentionMethods.updateOrganizationDataRetention(
+        try await DataRetentionMethods.updateOrganizationDataRetention(
             config: config,
             retentionType: retentionType,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the data retention controls configured for a project. Use this operation to inspect the project's current
-/// retention type before changing its settings.
+    /// Retrieves the data retention controls configured for a project. Use this operation to inspect the project's
+    /// current
+    /// retention type before changing its settings.
     ///
     /// Retrieves project data retention controls.
     public func retrieve(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectDataRetention {
-        return try await DataRetentionMethods.retrieveProjectDataRetention(
+        try await DataRetentionMethods.retrieveProjectDataRetention(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the data retention controls for a project. Set `retention_type` to one of the supported retention settings
-/// to configure the project.
+    /// Updates the data retention controls for a project. Set `retention_type` to one of the supported retention
+    /// settings
+    /// to configure the project.
     ///
     /// Updates project data retention controls.
     public func update(
@@ -63,7 +67,7 @@ public class DataRetentionNamespace {
         retentionType: UpdateProjectDataRetentionBodyRetentionType,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectDataRetention {
-        return try await DataRetentionMethods.updateProjectDataRetention(
+        try await DataRetentionMethods.updateProjectDataRetention(
             config: config,
             projectId: projectId,
             retentionType: retentionType,

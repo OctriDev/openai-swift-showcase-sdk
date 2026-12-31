@@ -13,26 +13,26 @@ public class SpendLimitsNamespace {
         self.config = config
     }
 
-/// Retrieves the hard spend limit configured for the organization. Use this operation to check the limit amount,
-/// currency, evaluation interval, and enforcement state.
+    /// Retrieves the hard spend limit configured for the organization. Use this operation to check the limit amount,
+    /// currency, evaluation interval, and enforcement state.
     ///
     /// Get the organization's hard spend limit.
     public func retrieveOrganization(requestOptions: RequestOptions? = nil) async
         throws -> OrganizationSpendLimitResource {
-        return try await SpendLimitsMethods.retrieveSpendLimitsOrganization(
+        try await SpendLimitsMethods.retrieveSpendLimitsOrganization(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Create or replace the organization's hard spend limit.
+    /// Create or replace the organization's hard spend limit.
     public func updateOrganization(
         thresholdAmount: Int,
         currency: UpdateOrganizationSpendLimitBodyCurrency,
         interval: UpdateOrganizationSpendLimitBodyInterval,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendLimitResource {
-        return try await SpendLimitsMethods.updateSpendLimitsOrganization(
+        try await SpendLimitsMethods.updateSpendLimitsOrganization(
             config: config,
             thresholdAmount: thresholdAmount,
             currency: currency,
@@ -41,51 +41,55 @@ public class SpendLimitsNamespace {
         )
     }
 
-/// Deletes the hard spend limit configured for the organization. Use this operation when the organization should no
-/// longer enforce its configured spending threshold. The response confirms whether the limit was deleted.
+    /// Deletes the hard spend limit configured for the organization. Use this operation when the organization should no
+    /// longer enforce its configured spending threshold. The response confirms whether the limit was deleted.
     ///
     /// Delete the organization's hard spend limit.
     public func deleteOrganization(requestOptions: RequestOptions? = nil) async
         throws -> OrganizationSpendLimitDeletedResource {
-        return try await SpendLimitsMethods.deleteSpendLimitsOrganization(
+        try await SpendLimitsMethods.deleteSpendLimitsOrganization(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the hard spend limit configured for a project. Use `project_id` to identify the project whose limit and
-/// enforcement state you want to inspect.
+    /// Retrieves the hard spend limit configured for a project. Use `project_id` to identify the project whose limit
+    /// and
+    /// enforcement state you want to inspect.
     ///
     /// Get a project's hard spend limit.
     public func retrieveProject(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendLimitResource {
-        return try await SpendLimitsMethods.retrieveSpendLimitsProject(
+        try await SpendLimitsMethods.retrieveSpendLimitsProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a project's hard spend limit. Use `project_id` to identify the project whose configured spending threshold
-/// you want to remove. The response confirms whether the limit was deleted.
+    /// Deletes a project's hard spend limit. Use `project_id` to identify the project whose configured spending
+    /// threshold
+    /// you want to remove. The response confirms whether the limit was deleted.
     ///
     /// Delete a project's hard spend limit.
     public func deleteProject(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendLimitDeletedResource {
-        return try await SpendLimitsMethods.deleteSpendLimitsProject(
+        try await SpendLimitsMethods.deleteSpendLimitsProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates or replaces a project's hard spend limit. Supply `threshold_amount`, `currency`, and `interval` to set the
-/// spending threshold and the period used to evaluate it. The response includes the resulting limit and its enforcement
-/// state.
+    /// Creates or replaces a project's hard spend limit. Supply `threshold_amount`, `currency`, and `interval` to set
+    /// the
+    /// spending threshold and the period used to evaluate it. The response includes the resulting limit and its
+    /// enforcement
+    /// state.
     ///
     /// Create or replace a project's hard spend limit.
     public func update(
@@ -95,7 +99,7 @@ public class SpendLimitsNamespace {
         interval: UpdateProjectSpendLimitBodyInterval,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendLimitResource {
-        return try await SpendLimitsMethods.updateProjectSpendLimit(
+        try await SpendLimitsMethods.updateProjectSpendLimit(
             config: config,
             projectId: projectId,
             thresholdAmount: thresholdAmount,

@@ -20,10 +20,10 @@ public struct RealtimeCallRejectRequest: Codable {
     }
 }
 
-extension RealtimeCallRejectRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCallRejectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
     }
 }
 
@@ -43,10 +43,10 @@ public struct RealtimeCallReferRequest: Codable {
     }
 }
 
-extension RealtimeCallReferRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCallReferRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetUri = try container.sdkDecodeRequired(.targetUri)
+        targetUri = try container.sdkDecodeRequired(.targetUri)
     }
 }
 
@@ -71,10 +71,10 @@ public struct RealtimeCallCreateRequest: Codable {
     }
 }
 
-extension RealtimeCallCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeCallCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sdp = try container.sdkDecodeRequired(.sdp)
-        self.session = try container.sdkDecodeIfPresent(.session)
+        sdp = try container.sdkDecodeRequired(.sdp)
+        session = try container.sdkDecodeIfPresent(.session)
     }
 }

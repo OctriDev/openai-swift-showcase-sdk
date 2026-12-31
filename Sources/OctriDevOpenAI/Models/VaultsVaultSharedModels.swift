@@ -14,7 +14,6 @@ public indirect enum VaultCredentialAuthResource {
 }
 
 extension VaultCredentialAuthResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,17 +42,17 @@ extension VaultCredentialAuthResource: Codable {
 extension VaultCredentialAuthResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_oauth": return .vaultCredentialAuthResourceMcpOauth(
-            try VaultCredentialAuthResourceMcpOauth(from: decoder)
-        )
-        case "static_bearer": return .vaultCredentialAuthResourceStaticBearer(
-            try VaultCredentialAuthResourceStaticBearer(from: decoder)
-        )
+        case "mcp_oauth": try .vaultCredentialAuthResourceMcpOauth(
+                VaultCredentialAuthResourceMcpOauth(from: decoder)
+            )
+        case "static_bearer": try .vaultCredentialAuthResourceStaticBearer(
+                VaultCredentialAuthResourceStaticBearer(from: decoder)
+            )
         case "environment_variable":
-        return .vaultCredentialAuthResourceEnvironmentVariable(
-            try VaultCredentialAuthResourceEnvironmentVariable(from: decoder)
-        )
-        default: return nil
+            try .vaultCredentialAuthResourceEnvironmentVariable(
+                VaultCredentialAuthResourceEnvironmentVariable(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -66,7 +65,6 @@ public indirect enum VaultCredentialNetworkingResource {
 }
 
 extension VaultCredentialNetworkingResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -95,13 +93,13 @@ extension VaultCredentialNetworkingResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "unrestricted":
-        return .vaultCredentialNetworkingResourceUnrestricted(
-            try VaultCredentialNetworkingResourceUnrestricted(from: decoder)
-        )
-        case "limited": return .vaultCredentialNetworkingResourceLimited(
-            try VaultCredentialNetworkingResourceLimited(from: decoder)
-        )
-        default: return nil
+            try .vaultCredentialNetworkingResourceUnrestricted(
+                VaultCredentialNetworkingResourceUnrestricted(from: decoder)
+            )
+        case "limited": try .vaultCredentialNetworkingResourceLimited(
+                VaultCredentialNetworkingResourceLimited(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -112,7 +110,6 @@ public indirect enum VaultStatusFilterParam {
 }
 
 extension VaultStatusFilterParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(VaultStatusParam.self) {
@@ -184,26 +181,26 @@ public struct VaultCredentialResource: Codable, SdkResource {
         self.metadata = metadata
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("vault_id", self.vaultId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("vault_id", self.vaultId, min: 0, max: nil)
+        try validateLength("name", self.name, min: 0, max: nil)
     }
 }
 
-extension VaultCredentialResource {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.auth = try container.sdkDecodeRequired(.auth)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("vault_id", self.vaultId, min: 0, max: nil)
-            try validateLength("name", self.name, min: 0, max: nil)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        name = try container.sdkDecodeRequired(.name)
+        auth = try container.sdkDecodeRequired(.auth)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("vault_id", vaultId, min: 0, max: nil)
+        try validateLength("name", name, min: 0, max: nil)
     }
 }
 
@@ -235,24 +232,24 @@ public struct VaultCredentialAuthResourceMcpOauth: Codable {
         self.mcpServerUrl = mcpServerUrl
         self.expiresAt = expiresAt
         self.refresh = refresh
-            try sdkValidateRawEnum("type", self.type, VaultCredentialAuthResourceMcpOauthType.allCases.map(\.rawValue))
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, VaultCredentialAuthResourceMcpOauthType.allCases.map(\.rawValue))
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
         if let value = self.expiresAt {
             try validateLength("expires_at", value, min: 0, max: nil)
         }
     }
 }
 
-extension VaultCredentialAuthResourceMcpOauth {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialAuthResourceMcpOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
-            try sdkValidateRawEnum("type", self.type, VaultCredentialAuthResourceMcpOauthType.allCases.map(\.rawValue))
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
-        if let value = self.expiresAt {
+        type = try container.sdkDecodeRequired(.type)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
+        try sdkValidateRawEnum("type", type, VaultCredentialAuthResourceMcpOauthType.allCases.map(\.rawValue))
+        try validateLength("mcp_server_url", mcpServerUrl, min: 0, max: nil)
+        if let value = expiresAt {
             try validateLength("expires_at", value, min: 0, max: nil)
         }
     }
@@ -273,26 +270,26 @@ public struct VaultCredentialAuthResourceStaticBearer: Codable {
     public init(type: VaultCredentialAuthResourceStaticBearerType, mcpServerUrl: String) throws {
         self.type = type
         self.mcpServerUrl = mcpServerUrl
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialAuthResourceStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialAuthResourceStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
     }
 }
 
-extension VaultCredentialAuthResourceStaticBearer {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialAuthResourceStaticBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialAuthResourceStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialAuthResourceStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", mcpServerUrl, min: 0, max: nil)
     }
 }
 
@@ -308,23 +305,23 @@ public struct VaultCredentialNetworkingResourceUnrestricted: Codable {
 
     public init(type: VaultCredentialNetworkingResourceUnrestrictedType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingResourceUnrestrictedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialNetworkingResourceUnrestrictedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension VaultCredentialNetworkingResourceUnrestricted {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialNetworkingResourceUnrestricted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingResourceUnrestrictedType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialNetworkingResourceUnrestrictedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -344,26 +341,26 @@ public struct VaultCredentialNetworkingResourceLimited: Codable {
     public init(type: VaultCredentialNetworkingResourceLimitedType, allowedHosts: [String]) throws {
         self.type = type
         self.allowedHosts = allowedHosts
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingResourceLimitedType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialNetworkingResourceLimitedType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
     }
 }
 
-extension VaultCredentialNetworkingResourceLimited {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialNetworkingResourceLimited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingResourceLimitedType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
+        type = try container.sdkDecodeRequired(.type)
+        allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialNetworkingResourceLimitedType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_hosts", allowedHosts, min: 1, max: 16)
     }
 }
 
@@ -392,27 +389,27 @@ public struct VaultCredentialAuthResourceEnvironmentVariable: Codable {
         self.type = type
         self.secretName = secretName
         self.networking = networking
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialAuthResourceEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialAuthResourceEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", self.secretName, min: 0, max: nil)
     }
 }
 
-extension VaultCredentialAuthResourceEnvironmentVariable {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialAuthResourceEnvironmentVariable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secretName = try container.sdkDecodeRequired(.secretName)
-        self.networking = try container.sdkDecodeRequired(.networking)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialAuthResourceEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        secretName = try container.sdkDecodeRequired(.secretName)
+        networking = try container.sdkDecodeRequired(.networking)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialAuthResourceEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", secretName, min: 0, max: nil)
     }
 }
 
@@ -450,23 +447,23 @@ public struct VaultResource: Codable, SdkResource {
         self.name = name
         self.metadata = metadata
         self.createdAt = createdAt
-            try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("id", self.id, min: 0, max: nil)
         if let value = self.name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }
 }
 
-extension VaultResource {
-    public init(from decoder: Decoder) throws {
+public extension VaultResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try validateLength("id", self.id, min: 0, max: nil)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        name = try container.sdkDecodeIfPresent(.name)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try validateLength("id", id, min: 0, max: nil)
+        if let value = name {
             try validateLength("name", value, min: 0, max: nil)
         }
     }

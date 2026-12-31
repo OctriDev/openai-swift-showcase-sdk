@@ -39,7 +39,7 @@ extension AssistantsMethods {
                 sdkPathParameter("thread_id", threadId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/submit_tool_outputs"
+                "/submit_tool_outputs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,8 +61,8 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.toolOutputs, forKey: SdkCodingKey("tool_outputs"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encode(toolOutputs, forKey: SdkCodingKey("tool_outputs"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
         }
     }
 }

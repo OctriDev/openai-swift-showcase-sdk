@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// Modify a certificate. Note that only the name can be modified.
     ///
     /// - Parameters:
     ///   - certificateId: Unique ID of the certificate to modify.
     ///   - name: The updated name for the certificate
-    public static func modifyCertificate(
+    static func modifyCertificate(
         config: ClientConfig,
         certificateId: String,
         name: String? = nil,
@@ -34,7 +34,7 @@ extension CertificatesMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -45,7 +45,7 @@ extension CertificatesMethods {
     ///
     /// - Parameters:
     ///   - certificateId: Unique ID of the certificate to delete.
-    public static func deleteCertificate(
+    static func deleteCertificate(
         config: ClientConfig,
         certificateId: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension CertificatesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -73,6 +73,6 @@ struct ModifyCertificateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

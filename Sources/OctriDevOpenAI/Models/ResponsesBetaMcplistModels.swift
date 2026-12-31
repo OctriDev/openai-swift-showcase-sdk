@@ -46,18 +46,18 @@ public struct BetaMCPListToolsTool: Codable {
     }
 }
 
-extension BetaMCPListToolsTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPListToolsTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.inputSchema = try container.sdkDecodeRequired(.inputSchema)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
+        name = try container.sdkDecodeRequired(.name)
+        inputSchema = try container.sdkDecodeRequired(.inputSchema)
+        description = try container.sdkDecodeIfPresent(.description)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
     }
 }
 
-extension BetaMCPListToolsTool {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPListToolsTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(inputSchema, forKey: .inputSchema)
@@ -115,25 +115,25 @@ public struct BetaMCPListTools: Codable {
         self.agent = agent
         self.error = error
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaMCPListToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPListToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPListTools {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPListTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        tools = try container.sdkDecodeRequired(.tools)
+        agent = try container.sdkDecodeIfPresent(.agent)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum("type", self.type, BetaMCPListToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaMCPListToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPListTools {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPListTools {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)

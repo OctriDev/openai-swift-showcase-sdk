@@ -11,14 +11,11 @@ public indirect enum CustomToolChatCompletionsCustomFormat {
 }
 
 extension CustomToolChatCompletionsCustomFormat: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -39,11 +36,11 @@ extension CustomToolChatCompletionsCustomFormat: Codable {
 extension CustomToolChatCompletionsCustomFormat {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(CustomToolChatCompletionsCustomFormatTextFormat.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .customToolChatCompletionsCustomFormatTextFormat(value)
         }
         if let value = try? container.decode(CustomToolChatCompletionsCustomFormatGrammarFormat.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .customToolChatCompletionsCustomFormatGrammarFormat(value)
         }
         return nil
@@ -55,12 +52,12 @@ extension CustomToolChatCompletionsCustomFormat {
         if let value = try? container.decode(
             CustomToolChatCompletionsCustomFormatTextFormat.self
         ) {
-            return             .customToolChatCompletionsCustomFormatTextFormat(value)
+            return .customToolChatCompletionsCustomFormatTextFormat(value)
         }
         if let value = try? container.decode(
             CustomToolChatCompletionsCustomFormatGrammarFormat.self
         ) {
-            return             .customToolChatCompletionsCustomFormatGrammarFormat(value)
+            return .customToolChatCompletionsCustomFormatGrammarFormat(value)
         }
         return nil
     }
@@ -84,24 +81,24 @@ public struct CustomToolChatCompletionsCustomFormatGrammarFormat: Codable {
     ) throws {
         self.type = type
         self.grammar = grammar
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CustomToolChatCompletionsCustomFormatGrammarFormatType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CustomToolChatCompletionsCustomFormatGrammarFormatType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CustomToolChatCompletionsCustomFormatGrammarFormat {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolChatCompletionsCustomFormatGrammarFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.grammar = try container.sdkDecodeRequired(.grammar)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CustomToolChatCompletionsCustomFormatGrammarFormatType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        grammar = try container.sdkDecodeRequired(.grammar)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CustomToolChatCompletionsCustomFormatGrammarFormatType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -127,12 +124,12 @@ public struct CustomToolChatCompletionsCustom: Codable {
     }
 }
 
-extension CustomToolChatCompletionsCustom {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolChatCompletionsCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.format = try container.sdkDecodeIfPresent(.format)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        format = try container.sdkDecodeIfPresent(.format)
     }
 }
 
@@ -147,23 +144,23 @@ public struct CustomToolChatCompletionsCustomFormatTextFormat: Codable {
 
     public init(type: CustomToolChatCompletionsCustomFormatTextFormatType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CustomToolChatCompletionsCustomFormatTextFormatType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CustomToolChatCompletionsCustomFormatTextFormatType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CustomToolChatCompletionsCustomFormatTextFormat {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolChatCompletionsCustomFormatTextFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CustomToolChatCompletionsCustomFormatTextFormatType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CustomToolChatCompletionsCustomFormatTextFormatType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -182,16 +179,16 @@ public struct CustomToolChatCompletions: Codable {
     public init(type: CustomToolChatCompletionsType, custom: CustomToolChatCompletionsCustom) throws {
         self.type = type
         self.custom = custom
-            try sdkValidateRawEnum("type", self.type, CustomToolChatCompletionsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolChatCompletionsType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolChatCompletions {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolChatCompletions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.custom = try container.sdkDecodeRequired(.custom)
-            try sdkValidateRawEnum("type", self.type, CustomToolChatCompletionsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        custom = try container.sdkDecodeRequired(.custom)
+        try sdkValidateRawEnum("type", type, CustomToolChatCompletionsType.allCases.map(\.rawValue))
     }
 }
 
@@ -213,11 +210,11 @@ public struct CustomToolChatCompletionsCustomFormatGrammarFormatGrammar: Codable
     }
 }
 
-extension CustomToolChatCompletionsCustomFormatGrammarFormatGrammar {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolChatCompletionsCustomFormatGrammarFormatGrammar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.definition = try container.sdkDecodeRequired(.definition)
-        self.syntax = try container.sdkDecodeRequired(.syntax)
+        definition = try container.sdkDecodeRequired(.definition)
+        syntax = try container.sdkDecodeRequired(.syntax)
     }
 }
 

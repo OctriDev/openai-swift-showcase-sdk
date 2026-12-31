@@ -28,12 +28,12 @@ public struct UserDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension UserDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension UserDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -74,14 +74,14 @@ public struct UserListResponse: Codable, SdkResource {
     }
 }
 
-extension UserListResponse {
-    public init(from decoder: Decoder) throws {
+public extension UserListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -128,18 +128,18 @@ public struct UserRoleUpdateRequest: Codable {
     }
 }
 
-extension UserRoleUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension UserRoleUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.roleId = try container.sdkDecodeIfPresent(.roleId)
-        self.technicalLevel = try container.sdkDecodeIfPresent(.technicalLevel)
-        self.developerPersona = try container.sdkDecodeIfPresent(.developerPersona)
+        role = try container.sdkDecodeIfPresent(.role)
+        roleId = try container.sdkDecodeIfPresent(.roleId)
+        technicalLevel = try container.sdkDecodeIfPresent(.technicalLevel)
+        developerPersona = try container.sdkDecodeIfPresent(.developerPersona)
     }
 }
 
-extension UserRoleUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UserRoleUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(role, forKey: .role)
         try container.encodeIfPresent(roleId, forKey: .roleId)

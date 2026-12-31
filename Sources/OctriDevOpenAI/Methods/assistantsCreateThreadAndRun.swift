@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
-    public struct CreateThreadAndRunOptions: Codable {
+public extension AssistantsMethods {
+    struct CreateThreadAndRunOptions: Codable {
         public var assistantId: String
         public var thread: CreateThreadRequest?
         public var model: String?
@@ -137,7 +137,7 @@ extension AssistantsMethods {
     ///     content may be partially cut off if `finish_reason="length"`, which
     ///     indicates the generation exceeded `max_tokens` or the conversation exceeded
     ///     the max context length.
-    public static func createThreadAndRun(
+    static func createThreadAndRun(
         config: ClientConfig,
         options: CreateThreadAndRunOptions,
         requestOptions: RequestOptions? = nil
@@ -211,41 +211,41 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.assistantId, forKey: SdkCodingKey("assistant_id"))
-            try keyedContainer.encodeIfPresent(self.thread, forKey: SdkCodingKey("thread"))
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolResources, forKey: SdkCodingKey("tool_resources"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
-            try keyedContainer.encodeIfPresent(self.maxPromptTokens, forKey: SdkCodingKey("max_prompt_tokens"))
-            try keyedContainer.encodeIfPresent(self.maxCompletionTokens, forKey: SdkCodingKey("max_completion_tokens"))
-            try keyedContainer.encodeIfPresent(self.truncationStrategy, forKey: SdkCodingKey("truncation_strategy"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
-            try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
+            try keyedContainer.encode(assistantId, forKey: SdkCodingKey("assistant_id"))
+            try keyedContainer.encodeIfPresent(thread, forKey: SdkCodingKey("thread"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolResources, forKey: SdkCodingKey("tool_resources"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encodeIfPresent(maxPromptTokens, forKey: SdkCodingKey("max_prompt_tokens"))
+            try keyedContainer.encodeIfPresent(maxCompletionTokens, forKey: SdkCodingKey("max_completion_tokens"))
+            try keyedContainer.encodeIfPresent(truncationStrategy, forKey: SdkCodingKey("truncation_strategy"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
+            try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
         }
 
         init(options: CreateThreadAndRunOptions) {
-            self.assistantId = options.assistantId
-            self.thread = options.thread
-            self.model = options.model
-            self.instructions = options.instructions
-            self.tools = options.tools
-            self.toolResources = options.toolResources
-            self.metadata = options.metadata
-            self.temperature = options.temperature
-            self.topP = options.topP
-            self.stream = options.stream
-            self.maxPromptTokens = options.maxPromptTokens
-            self.maxCompletionTokens = options.maxCompletionTokens
-            self.truncationStrategy = options.truncationStrategy
-            self.toolChoice = options.toolChoice
-            self.parallelToolCalls = options.parallelToolCalls
-            self.responseFormat = options.responseFormat
+            assistantId = options.assistantId
+            thread = options.thread
+            model = options.model
+            instructions = options.instructions
+            tools = options.tools
+            toolResources = options.toolResources
+            metadata = options.metadata
+            temperature = options.temperature
+            topP = options.topP
+            stream = options.stream
+            maxPromptTokens = options.maxPromptTokens
+            maxCompletionTokens = options.maxCompletionTokens
+            truncationStrategy = options.truncationStrategy
+            toolChoice = options.toolChoice
+            parallelToolCalls = options.parallelToolCalls
+            responseFormat = options.responseFormat
         }
     }
 }

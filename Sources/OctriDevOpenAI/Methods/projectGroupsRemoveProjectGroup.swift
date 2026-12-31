@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectGroupsMethods {
+public extension ProjectGroupsMethods {
     /// Removes a group's access to a project. Use `project_id` and `group_id` to identify the project membership to
     /// revoke. The response confirms whether the membership was removed.
     ///
@@ -16,7 +16,7 @@ extension ProjectGroupsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - groupId: The ID of the group to remove from the project.
-    public static func removeProjectGroup(
+    static func removeProjectGroup(
         config: ClientConfig,
         projectId: String,
         groupId: String,
@@ -28,7 +28,7 @@ extension ProjectGroupsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/groups/",
-                sdkPathParameter("group_id", groupId)
+                sdkPathParameter("group_id", groupId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension ProjectGroupsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

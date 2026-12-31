@@ -19,10 +19,10 @@ public struct PublicTestEndpointBody: Codable {
     }
 }
 
-extension PublicTestEndpointBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicTestEndpointBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventType = try container.sdkDecodeRequired(.eventType)
+        eventType = try container.sdkDecodeRequired(.eventType)
     }
 }
 
@@ -64,14 +64,14 @@ public struct WebhookEndpointTestResultResource: Codable, SdkResource {
     }
 }
 
-extension WebhookEndpointTestResultResource {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEndpointTestResultResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.webhookEndpointId = try container.sdkDecodeRequired(.webhookEndpointId)
-        self.eventType = try container.sdkDecodeRequired(.eventType)
-        self.statusCode = try container.sdkDecodeRequired(.statusCode)
-        self.success = try container.sdkDecodeRequired(.success)
+        object = try container.sdkDecodeRequired(.object)
+        webhookEndpointId = try container.sdkDecodeRequired(.webhookEndpointId)
+        eventType = try container.sdkDecodeRequired(.eventType)
+        statusCode = try container.sdkDecodeRequired(.statusCode)
+        success = try container.sdkDecodeRequired(.success)
     }
 }
 

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAgentEnvironmentFiles")
         let actual = try await client.agents.listEnvironmentFiles(
-                    environmentId: "environment-1",
-                    path: "path",
-                    limit: 1,
-                    order: example.argument("order"),
-                    page: "page"
-                )
+            environmentId: "environment-1",
+            path: "path",
+            limit: 1,
+            order: example.argument("order"),
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listAgentEnvironmentFiles", "400")
         await example.expectError(400) {
-        try await client.agents.listEnvironmentFiles(
-                    environmentId: "environment-1",
-                    path: "path",
-                    limit: 1,
-                    order: example.argument("order"),
-                    page: "page"
-                )
+            try await client.agents.listEnvironmentFiles(
+                environmentId: "environment-1",
+                path: "path",
+                limit: 1,
+                order: example.argument("order"),
+                page: "page"
+            )
         }
     }
 }

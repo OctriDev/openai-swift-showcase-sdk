@@ -27,15 +27,15 @@ public struct LiveDelegationTextInputParam: Codable {
     }
 }
 
-extension LiveDelegationTextInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDelegationTextInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verbosity = try container.sdkDecodeIfPresent(.verbosity)
+        verbosity = try container.sdkDecodeIfPresent(.verbosity)
     }
 }
 
-extension LiveDelegationTextInputParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveDelegationTextInputParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(verbosity, forKey: .verbosity)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -77,19 +77,19 @@ public struct LiveDelegationCreated: Codable {
         self.offsetMs = offsetMs
         self.delegation = delegation
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveDelegationCreatedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveDelegationCreatedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveDelegationCreated {
-    public init(from decoder: Decoder) throws {
+public extension LiveDelegationCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.offsetMs = try container.sdkDecodeRequired(.offsetMs)
-        self.delegation = try container.sdkDecodeRequired(.delegation)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveDelegationCreatedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        offsetMs = try container.sdkDecodeRequired(.offsetMs)
+        delegation = try container.sdkDecodeRequired(.delegation)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveDelegationCreatedType.allCases.map(\.rawValue))
     }
 }
 
@@ -120,13 +120,13 @@ public struct LiveDelegationItem: Codable {
     }
 }
 
-extension LiveDelegationItem {
-    public init(from decoder: Decoder) throws {
+public extension LiveDelegationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.responseId = try container.sdkDecodeIfPresent(.responseId)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        target = try container.sdkDecodeRequired(.target)
+        responseId = try container.sdkDecodeIfPresent(.responseId)
     }
 }
 
@@ -161,16 +161,16 @@ public struct LiveDelegationReasoningInputParam: Codable {
     }
 }
 
-extension LiveDelegationReasoningInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDelegationReasoningInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        summary = try container.sdkDecodeIfPresent(.summary)
     }
 }
 
-extension LiveDelegationReasoningInputParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveDelegationReasoningInputParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try container.encodeIfPresent(summary, forKey: .summary)

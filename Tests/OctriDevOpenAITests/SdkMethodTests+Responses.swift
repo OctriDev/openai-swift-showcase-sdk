@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_cancelResponse")
         let actual = try await client.responses.betaCancel(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            openaiBeta: example.argument("openaiBeta")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("beta_cancelResponse", "404")
         await example.expectError(404) {
-        try await client.responses.betaCancel(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            try await client.responses.betaCancel(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+                openaiBeta: example.argument("openaiBeta")
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_createResponse")
         let actual = try await client.responses.betaCreate(
-                    body: example.argument("body"),
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            body: example.argument("body"),
+            openaiBeta: example.argument("openaiBeta")
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("beta_createResponse", "400")
         await example.expectError(400) {
-        try await client.responses.betaCreate(
-                    body: example.argument("body"),
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            try await client.responses.betaCreate(
+                body: example.argument("body"),
+                openaiBeta: example.argument("openaiBeta")
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_createResponse", "betaCreateResponseStream")
         var events = try await client.responses.betaCreateStream(
-                    body: example.argument("body"),
-                    openaiBeta: example.argument("openaiBeta")
-                ).makeAsyncIterator()
+            body: example.argument("body"),
+            openaiBeta: example.argument("openaiBeta")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -64,9 +64,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_deleteResponse")
         let actual = try await client.responses.betaDelete(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            openaiBeta: example.argument("openaiBeta")
+        )
         try example.expect(actual)
     }
 
@@ -74,10 +74,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("beta_deleteResponse", "404")
         await example.expectError(404) {
-        try await client.responses.betaDelete(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            try await client.responses.betaDelete(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+                openaiBeta: example.argument("openaiBeta")
+            )
         }
     }
 
@@ -85,13 +85,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_getResponse")
         let actual = try await client.responses.betaGet(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false,
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            include: example.argument("include"),
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false,
+            openaiBeta: example.argument("openaiBeta")
+        )
         try example.expect(actual)
     }
 
@@ -99,14 +99,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("beta_getResponse", "404")
         await example.expectError(404) {
-        try await client.responses.betaGet(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false,
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            try await client.responses.betaGet(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+                include: example.argument("include"),
+                stream: false,
+                startingAfter: 1,
+                includeObfuscation: false,
+                openaiBeta: example.argument("openaiBeta")
+            )
         }
     }
 
@@ -114,13 +114,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_getResponse", "betaGetResponseStream")
         var events = try await client.responses.betaGetStream(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false,
-                    openaiBeta: example.argument("openaiBeta")
-                ).makeAsyncIterator()
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            include: example.argument("include"),
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false,
+            openaiBeta: example.argument("openaiBeta")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -130,13 +130,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("beta_listInputItems")
         let actual = try await client.responses.betaListInputItems(
-                    responseId: "response-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include"),
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            responseId: "response-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            include: example.argument("include"),
+            openaiBeta: example.argument("openaiBeta")
+        )
         try example.expect(actual)
     }
 
@@ -144,14 +144,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("beta_listInputItems", "404")
         await example.expectError(404) {
-        try await client.responses.betaListInputItems(
-                    responseId: "response-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include"),
-                    openaiBeta: example.argument("openaiBeta")
-                )
+            try await client.responses.betaListInputItems(
+                responseId: "response-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                include: example.argument("include"),
+                openaiBeta: example.argument("openaiBeta")
+            )
         }
     }
 
@@ -159,18 +159,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("betaResponsesCompact")
         let actual = try await client.responses.betaCompact(
-                    options: ResponsesMethods.BetaResponsesCompactOptions(
-                        model: example.argument("model"),
-                        openaiBeta: example.argument("openaiBeta"),
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        instructions: "instructions",
-                        promptCacheKey: "prompt_cache_key",
-                        promptCacheRetention: example.argument("promptCacheRetention"),
-                        promptCacheOptions: example.argument("promptCacheOptions"),
-                        serviceTier: example.argument("serviceTier")
-                    )
-                )
+            options: ResponsesMethods.BetaResponsesCompactOptions(
+                model: example.argument("model"),
+                openaiBeta: example.argument("openaiBeta"),
+                input: example.argument("input"),
+                previousResponseId: "previous_response-1",
+                instructions: "instructions",
+                promptCacheKey: "prompt_cache_key",
+                promptCacheRetention: example.argument("promptCacheRetention"),
+                promptCacheOptions: example.argument("promptCacheOptions"),
+                serviceTier: example.argument("serviceTier")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -178,19 +178,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("betaResponsesCompact", "400")
         await example.expectError(400) {
-        try await client.responses.betaCompact(
-                    options: ResponsesMethods.BetaResponsesCompactOptions(
-                        model: example.argument("model"),
-                        openaiBeta: example.argument("openaiBeta"),
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        instructions: "instructions",
-                        promptCacheKey: "prompt_cache_key",
-                        promptCacheRetention: example.argument("promptCacheRetention"),
-                        promptCacheOptions: example.argument("promptCacheOptions"),
-                        serviceTier: example.argument("serviceTier")
-                    )
+            try await client.responses.betaCompact(
+                options: ResponsesMethods.BetaResponsesCompactOptions(
+                    model: example.argument("model"),
+                    openaiBeta: example.argument("openaiBeta"),
+                    input: example.argument("input"),
+                    previousResponseId: "previous_response-1",
+                    instructions: "instructions",
+                    promptCacheKey: "prompt_cache_key",
+                    promptCacheRetention: example.argument("promptCacheRetention"),
+                    promptCacheOptions: example.argument("promptCacheOptions"),
+                    serviceTier: example.argument("serviceTier")
                 )
+            )
         }
     }
 
@@ -198,22 +198,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("betaResponsesCountInputTokens")
         let actual = try await client.responses.betaCountInputTokens(
-                    options: ResponsesMethods.BetaResponsesCountInputTokensOptions(
-                        openaiBeta: example.argument("openaiBeta"),
-                        model: "model",
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        tools: example.argument("tools"),
-                        text: example.argument("text"),
-                        reasoning: example.argument("reasoning"),
-                        truncation: example.argument("truncation"),
-                        instructions: "instructions",
-                        personality: example.argument("personality"),
-                        conversation: example.argument("conversation"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false
-                    )
-                )
+            options: ResponsesMethods.BetaResponsesCountInputTokensOptions(
+                openaiBeta: example.argument("openaiBeta"),
+                model: "model",
+                input: example.argument("input"),
+                previousResponseId: "previous_response-1",
+                tools: example.argument("tools"),
+                text: example.argument("text"),
+                reasoning: example.argument("reasoning"),
+                truncation: example.argument("truncation"),
+                instructions: "instructions",
+                personality: example.argument("personality"),
+                conversation: example.argument("conversation"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -221,23 +221,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("betaResponsesCountInputTokens", "400")
         await example.expectError(400) {
-        try await client.responses.betaCountInputTokens(
-                    options: ResponsesMethods.BetaResponsesCountInputTokensOptions(
-                        openaiBeta: example.argument("openaiBeta"),
-                        model: "model",
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        tools: example.argument("tools"),
-                        text: example.argument("text"),
-                        reasoning: example.argument("reasoning"),
-                        truncation: example.argument("truncation"),
-                        instructions: "instructions",
-                        personality: example.argument("personality"),
-                        conversation: example.argument("conversation"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false
-                    )
+            try await client.responses.betaCountInputTokens(
+                options: ResponsesMethods.BetaResponsesCountInputTokensOptions(
+                    openaiBeta: example.argument("openaiBeta"),
+                    model: "model",
+                    input: example.argument("input"),
+                    previousResponseId: "previous_response-1",
+                    tools: example.argument("tools"),
+                    text: example.argument("text"),
+                    reasoning: example.argument("reasoning"),
+                    truncation: example.argument("truncation"),
+                    instructions: "instructions",
+                    personality: example.argument("personality"),
+                    conversation: example.argument("conversation"),
+                    toolChoice: example.argument("toolChoice"),
+                    parallelToolCalls: false
                 )
+            )
         }
     }
 
@@ -245,8 +245,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelResponse")
         let actual = try await client.responses.cancel(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d"
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d"
+        )
         try example.expect(actual)
     }
 
@@ -254,9 +254,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("cancelResponse", "404")
         await example.expectError(404) {
-        try await client.responses.cancel(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d"
-                )
+            try await client.responses.cancel(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d"
+            )
         }
     }
 
@@ -264,17 +264,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("compactResponses")
         let actual = try await client.responses.compact(
-                    options: ResponsesMethods.CompactResponsesOptions(
-                        model: example.argument("model"),
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        instructions: "instructions",
-                        promptCacheKey: "prompt_cache_key",
-                        promptCacheRetention: example.argument("promptCacheRetention"),
-                        promptCacheOptions: example.argument("promptCacheOptions"),
-                        serviceTier: example.argument("serviceTier")
-                    )
-                )
+            options: ResponsesMethods.CompactResponsesOptions(
+                model: example.argument("model"),
+                input: example.argument("input"),
+                previousResponseId: "previous_response-1",
+                instructions: "instructions",
+                promptCacheKey: "prompt_cache_key",
+                promptCacheRetention: example.argument("promptCacheRetention"),
+                promptCacheOptions: example.argument("promptCacheOptions"),
+                serviceTier: example.argument("serviceTier")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -282,18 +282,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("compactResponses", "400")
         await example.expectError(400) {
-        try await client.responses.compact(
-                    options: ResponsesMethods.CompactResponsesOptions(
-                        model: example.argument("model"),
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        instructions: "instructions",
-                        promptCacheKey: "prompt_cache_key",
-                        promptCacheRetention: example.argument("promptCacheRetention"),
-                        promptCacheOptions: example.argument("promptCacheOptions"),
-                        serviceTier: example.argument("serviceTier")
-                    )
+            try await client.responses.compact(
+                options: ResponsesMethods.CompactResponsesOptions(
+                    model: example.argument("model"),
+                    input: example.argument("input"),
+                    previousResponseId: "previous_response-1",
+                    instructions: "instructions",
+                    promptCacheKey: "prompt_cache_key",
+                    promptCacheRetention: example.argument("promptCacheRetention"),
+                    promptCacheOptions: example.argument("promptCacheOptions"),
+                    serviceTier: example.argument("serviceTier")
                 )
+            )
         }
     }
 
@@ -301,21 +301,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countResponsesInputTokens")
         let actual = try await client.responses.countInputTokens(
-                    options: ResponsesMethods.CountResponsesInputTokensOptions(
-                        model: "model",
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        tools: example.argument("tools"),
-                        text: example.argument("text"),
-                        reasoning: example.argument("reasoning"),
-                        truncation: example.argument("truncation"),
-                        instructions: "instructions",
-                        personality: example.argument("personality"),
-                        conversation: example.argument("conversation"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false
-                    )
-                )
+            options: ResponsesMethods.CountResponsesInputTokensOptions(
+                model: "model",
+                input: example.argument("input"),
+                previousResponseId: "previous_response-1",
+                tools: example.argument("tools"),
+                text: example.argument("text"),
+                reasoning: example.argument("reasoning"),
+                truncation: example.argument("truncation"),
+                instructions: "instructions",
+                personality: example.argument("personality"),
+                conversation: example.argument("conversation"),
+                toolChoice: example.argument("toolChoice"),
+                parallelToolCalls: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -323,22 +323,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("countResponsesInputTokens", "400")
         await example.expectError(400) {
-        try await client.responses.countInputTokens(
-                    options: ResponsesMethods.CountResponsesInputTokensOptions(
-                        model: "model",
-                        input: example.argument("input"),
-                        previousResponseId: "previous_response-1",
-                        tools: example.argument("tools"),
-                        text: example.argument("text"),
-                        reasoning: example.argument("reasoning"),
-                        truncation: example.argument("truncation"),
-                        instructions: "instructions",
-                        personality: example.argument("personality"),
-                        conversation: example.argument("conversation"),
-                        toolChoice: example.argument("toolChoice"),
-                        parallelToolCalls: false
-                    )
+            try await client.responses.countInputTokens(
+                options: ResponsesMethods.CountResponsesInputTokensOptions(
+                    model: "model",
+                    input: example.argument("input"),
+                    previousResponseId: "previous_response-1",
+                    tools: example.argument("tools"),
+                    text: example.argument("text"),
+                    reasoning: example.argument("reasoning"),
+                    truncation: example.argument("truncation"),
+                    instructions: "instructions",
+                    personality: example.argument("personality"),
+                    conversation: example.argument("conversation"),
+                    toolChoice: example.argument("toolChoice"),
+                    parallelToolCalls: false
                 )
+            )
         }
     }
 
@@ -346,8 +346,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createResponse")
         let actual = try await client.responses.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -355,9 +355,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createResponse", "400")
         await example.expectError(400) {
-        try await client.responses.create(
-                    body: example.argument("body")
-                )
+            try await client.responses.create(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -365,8 +365,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createResponse", "createResponseStream")
         var events = try await client.responses.createStream(
-                    body: example.argument("body")
-                ).makeAsyncIterator()
+            body: example.argument("body")
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -376,8 +376,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteResponse")
         let actual = try await client.responses.delete(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d"
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d"
+        )
         try example.expect(actual)
     }
 
@@ -385,9 +385,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteResponse", "404")
         await example.expectError(404) {
-        try await client.responses.delete(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d"
-                )
+            try await client.responses.delete(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d"
+            )
         }
     }
 
@@ -395,12 +395,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getResponse")
         let actual = try await client.responses.get(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false
-                )
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            include: example.argument("include"),
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false
+        )
         try example.expect(actual)
     }
 
@@ -408,13 +408,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getResponse", "404")
         await example.expectError(404) {
-        try await client.responses.get(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false
-                )
+            try await client.responses.get(
+                responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+                include: example.argument("include"),
+                stream: false,
+                startingAfter: 1,
+                includeObfuscation: false
+            )
         }
     }
 
@@ -422,12 +422,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getResponse", "getResponseStream")
         var events = try await client.responses.getStream(
-                    responseId: "resp_677efb5139a88190b512bc3fef8e535d",
-                    include: example.argument("include"),
-                    stream: false,
-                    startingAfter: 1,
-                    includeObfuscation: false
-                ).makeAsyncIterator()
+            responseId: "resp_677efb5139a88190b512bc3fef8e535d",
+            include: example.argument("include"),
+            stream: false,
+            startingAfter: 1,
+            includeObfuscation: false
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -437,12 +437,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listInputItems")
         let actual = try await client.responses.listInputItems(
-                    responseId: "response-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include")
-                )
+            responseId: "response-1",
+            limit: 20,
+            order: example.argument("order"),
+            after: "after",
+            include: example.argument("include")
+        )
         try example.expect(actual)
     }
 
@@ -450,13 +450,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("listInputItems", "404")
         await example.expectError(404) {
-        try await client.responses.listInputItems(
-                    responseId: "response-1",
-                    limit: 20,
-                    order: example.argument("order"),
-                    after: "after",
-                    include: example.argument("include")
-                )
+            try await client.responses.listInputItems(
+                responseId: "response-1",
+                limit: 20,
+                order: example.argument("order"),
+                after: "after",
+                include: example.argument("include")
+            )
         }
     }
 }

@@ -11,7 +11,6 @@ public indirect enum ComparisonFilterValueItem {
 }
 
 extension ComparisonFilterValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -69,12 +68,12 @@ public struct TopLogProb: Codable {
     }
 }
 
-extension TopLogProb {
-    public init(from decoder: Decoder) throws {
+public extension TopLogProb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeRequired(.bytes)
     }
 }
 
@@ -106,18 +105,18 @@ public struct OciExternalStorageProviderResponse: Codable {
         self.tenancyOcid = tenancyOcid
         self.region = region
         self.bucket = bucket
-            try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension OciExternalStorageProviderResponse {
-    public init(from decoder: Decoder) throws {
+public extension OciExternalStorageProviderResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tenancyOcid = try container.sdkDecodeRequired(.tenancyOcid)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-            try sdkValidateRawEnum("type", self.type, OciExternalStorageProviderResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        tenancyOcid = try container.sdkDecodeRequired(.tenancyOcid)
+        region = try container.sdkDecodeRequired(.region)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        try sdkValidateRawEnum("type", type, OciExternalStorageProviderResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -127,7 +126,6 @@ public indirect enum EasyInputMessageContent {
 }
 
 extension EasyInputMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -226,21 +224,21 @@ public struct AssignedRoleDetails: Codable, SdkResource {
     }
 }
 
-extension AssignedRoleDetails {
-    public init(from decoder: Decoder) throws {
+public extension AssignedRoleDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.resourceType = try container.sdkDecodeRequired(.resourceType)
-        self.predefinedRole = try container.sdkDecodeRequired(.predefinedRole)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.createdByUserObj = try container.sdkDecodeIfPresent(.createdByUserObj)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.assignmentSources = try container.sdkDecodeIfPresent(.assignmentSources)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        resourceType = try container.sdkDecodeRequired(.resourceType)
+        predefinedRole = try container.sdkDecodeRequired(.predefinedRole)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        createdByUserObj = try container.sdkDecodeIfPresent(.createdByUserObj)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        assignmentSources = try container.sdkDecodeIfPresent(.assignmentSources)
     }
 }
 
@@ -262,11 +260,11 @@ public struct AssignedRoleDetailsAssignmentSourcesItem: Codable {
     }
 }
 
-extension AssignedRoleDetailsAssignmentSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension AssignedRoleDetailsAssignmentSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.principalId = try container.sdkDecodeRequired(.principalId)
-        self.principalType = try container.sdkDecodeRequired(.principalType)
+        principalId = try container.sdkDecodeRequired(.principalId)
+        principalType = try container.sdkDecodeRequired(.principalType)
     }
 }
 
@@ -281,15 +279,15 @@ public struct ProgrammaticToolCallingParam: Codable {
 
     public init(type: ProgrammaticToolCallingParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ProgrammaticToolCallingParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ProgrammaticToolCallingParamType.allCases.map(\.rawValue))
     }
 }
 
-extension ProgrammaticToolCallingParam {
-    public init(from decoder: Decoder) throws {
+public extension ProgrammaticToolCallingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ProgrammaticToolCallingParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ProgrammaticToolCallingParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -336,21 +334,21 @@ public struct GcpExternalStorageProviderResponse: Codable {
         self.workloadIdentityProviderId = workloadIdentityProviderId
         self.region = region
         self.audience = audience
-            try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension GcpExternalStorageProviderResponse {
-    public init(from decoder: Decoder) throws {
+public extension GcpExternalStorageProviderResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.workloadIdentityProjectNumber = try container.sdkDecodeRequired(.workloadIdentityProjectNumber)
-        self.workloadIdentityPoolId = try container.sdkDecodeRequired(.workloadIdentityPoolId)
-        self.workloadIdentityProviderId = try container.sdkDecodeRequired(.workloadIdentityProviderId)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.audience = try container.sdkDecodeRequired(.audience)
-            try sdkValidateRawEnum("type", self.type, GcpExternalStorageProviderResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        workloadIdentityProjectNumber = try container.sdkDecodeRequired(.workloadIdentityProjectNumber)
+        workloadIdentityPoolId = try container.sdkDecodeRequired(.workloadIdentityPoolId)
+        workloadIdentityProviderId = try container.sdkDecodeRequired(.workloadIdentityProviderId)
+        region = try container.sdkDecodeRequired(.region)
+        audience = try container.sdkDecodeRequired(.audience)
+        try sdkValidateRawEnum("type", type, GcpExternalStorageProviderResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -368,10 +366,10 @@ public struct PublicAssignOrganizationGroupRoleBody: Codable {
     }
 }
 
-extension PublicAssignOrganizationGroupRoleBody {
-    public init(from decoder: Decoder) throws {
+public extension PublicAssignOrganizationGroupRoleBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roleId = try container.sdkDecodeRequired(.roleId)
+        roleId = try container.sdkDecodeRequired(.roleId)
     }
 }
 
@@ -402,21 +400,21 @@ public struct UrlCitationBody: Codable {
         self.startIndex = startIndex
         self.endIndex = endIndex
         self.title = title
-            try sdkValidateRawEnum("type", self.type, UrlCitationBodyType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        try sdkValidateRawEnum("type", self.type, UrlCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension UrlCitationBody {
-    public init(from decoder: Decoder) throws {
+public extension UrlCitationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.startIndex = try container.sdkDecodeRequired(.startIndex)
-        self.endIndex = try container.sdkDecodeRequired(.endIndex)
-        self.title = try container.sdkDecodeRequired(.title)
-            try sdkValidateRawEnum("type", self.type, UrlCitationBodyType.allCases.map(\.rawValue))
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        startIndex = try container.sdkDecodeRequired(.startIndex)
+        endIndex = try container.sdkDecodeRequired(.endIndex)
+        title = try container.sdkDecodeRequired(.title)
+        try sdkValidateRawEnum("type", type, UrlCitationBodyType.allCases.map(\.rawValue))
+        try sdkValidateUri("url", url)
     }
 }
 

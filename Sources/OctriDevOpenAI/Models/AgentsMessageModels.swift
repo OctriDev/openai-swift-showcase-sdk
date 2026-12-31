@@ -14,7 +14,6 @@ public indirect enum MessageContentResource {
 }
 
 extension MessageContentResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,14 +42,14 @@ extension MessageContentResource: Codable {
 extension MessageContentResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .messageContentResourceInputText(try MessageContentResourceInputText(from: decoder))
-        case "input_image": return .messageContentResourceInputImage(
-            try MessageContentResourceInputImage(from: decoder)
-        )
-        case "output_text": return .messageContentResourceOutputText(
-            try MessageContentResourceOutputText(from: decoder)
-        )
-        default: return nil
+        case "input_text": try .messageContentResourceInputText(MessageContentResourceInputText(from: decoder))
+        case "input_image": try .messageContentResourceInputImage(
+                MessageContentResourceInputImage(from: decoder)
+            )
+        case "output_text": try .messageContentResourceOutputText(
+                MessageContentResourceOutputText(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -70,18 +69,18 @@ public struct MessageContentResourceInputText: Codable {
     public init(type: MessageContentResourceInputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, MessageContentResourceInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: nil)
     }
 }
 
-extension MessageContentResourceInputText {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentResourceInputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, MessageContentResourceInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: 0, max: nil)
     }
 }
 
@@ -100,18 +99,18 @@ public struct MessageContentResourceInputImage: Codable {
     public init(type: MessageContentResourceInputImageType, imageUrl: String) throws {
         self.type = type
         self.imageUrl = imageUrl
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, MessageContentResourceInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", self.imageUrl, min: 0, max: nil)
     }
 }
 
-extension MessageContentResourceInputImage {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentResourceInputImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        try sdkValidateRawEnum("type", type, MessageContentResourceInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", imageUrl, min: 0, max: nil)
     }
 }
 
@@ -130,18 +129,18 @@ public struct MessageContentResourceOutputText: Codable {
     public init(type: MessageContentResourceOutputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceOutputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, MessageContentResourceOutputTextType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: nil)
     }
 }
 
-extension MessageContentResourceOutputText {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentResourceOutputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, MessageContentResourceOutputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, MessageContentResourceOutputTextType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: 0, max: nil)
     }
 }
 
@@ -189,31 +188,31 @@ public struct MessageItemResource: Codable {
         self.content = content
         self.status = status
         self.phase = phase
-            try sdkValidateRawEnum("type", self.type, MessageItemResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageItemResourceType.allCases.map(\.rawValue))
         if let value = self.id {
             try validateLength("id", value, min: 0, max: nil)
         }
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateItems("content", self.content, min: 0, max: 2000)
     }
 }
 
-extension MessageItemResource {
-    public init(from decoder: Decoder) throws {
+public extension MessageItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-            try sdkValidateRawEnum("type", self.type, MessageItemResourceType.allCases.map(\.rawValue))
-        if let value = self.id {
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        status = try container.sdkDecodeRequired(.status)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        try sdkValidateRawEnum("type", type, MessageItemResourceType.allCases.map(\.rawValue))
+        if let value = id {
             try validateLength("id", value, min: 0, max: nil)
         }
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateItems("content", content, min: 0, max: 2000)
     }
 }
 

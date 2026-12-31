@@ -19,9 +19,9 @@ public struct UpdateVoiceConsentRequest: Codable {
     }
 }
 
-extension UpdateVoiceConsentRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVoiceConsentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }

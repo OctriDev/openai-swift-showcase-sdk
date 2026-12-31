@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Deletes a thread. Use the thread's identifier to select the thread to remove; the response confirms the
     /// deletion.
     ///
@@ -15,7 +15,7 @@ extension AssistantsMethods {
     ///
     /// - Parameters:
     ///   - threadId: The ID of the thread to delete.
-    public static func deleteThread(
+    static func deleteThread(
         config: ClientConfig,
         threadId: String,
         requestOptions: RequestOptions? = nil

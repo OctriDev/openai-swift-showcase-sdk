@@ -40,19 +40,19 @@ public struct LiveThinkingAppended: Codable {
         self.endMs = endMs
         self.type = type
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveThinkingAppendedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveThinkingAppendedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveThinkingAppended {
-    public init(from decoder: Decoder) throws {
+public extension LiveThinkingAppended {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.startMs = try container.sdkDecodeRequired(.startMs)
-        self.endMs = try container.sdkDecodeRequired(.endMs)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveThinkingAppendedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        startMs = try container.sdkDecodeRequired(.startMs)
+        endMs = try container.sdkDecodeRequired(.endMs)
+        type = try container.sdkDecodeRequired(.type)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveThinkingAppendedType.allCases.map(\.rawValue))
     }
 }
 
@@ -86,18 +86,18 @@ public struct LiveThinkingAppendParam: Codable {
         self.delegationId = delegationId
         self.content = content
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveThinkingAppendParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveThinkingAppendParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveThinkingAppendParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveThinkingAppendParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.delegationId = try container.sdkDecodeIfPresent(.delegationId)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveThinkingAppendParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        delegationId = try container.sdkDecodeIfPresent(.delegationId)
+        content = try container.sdkDecodeRequired(.content)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveThinkingAppendParamType.allCases.map(\.rawValue))
     }
 }
 

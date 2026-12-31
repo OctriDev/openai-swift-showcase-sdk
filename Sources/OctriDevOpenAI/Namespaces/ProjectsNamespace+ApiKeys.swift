@@ -7,20 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
-/// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
-/// project access, and `limit` and `after` to control and continue through the results. The response includes redacted
-/// key values, owner details, and a `has_more` flag for pagination.
+public extension ProjectsNamespace {
+    /// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
+    /// project access, and `limit` and `after` to control and continue through the results. The response includes
+    /// redacted
+    /// key values, owner details, and a `has_more` flag for pagination.
     ///
     /// Returns a list of API keys in the project.
-    public func listApiKeys(
+    func listApiKeys(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectApiKeyListResponse {
-        return try await ProjectsMethods.listProjectApiKeys(
+        try await ProjectsMethods.listProjectApiKeys(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -30,19 +31,20 @@ extension ProjectsNamespace {
         )
     }
 
-/// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
-/// project access, and `limit` and `after` to control and continue through the results. The response includes redacted
-/// key values, owner details, and a `has_more` flag for pagination.
+    /// Lists API keys in an organization project. Use `owner_project_access` to filter keys by their owner's effective
+    /// project access, and `limit` and `after` to control and continue through the results. The response includes
+    /// redacted
+    /// key values, owner details, and a `has_more` flag for pagination.
     ///
     /// Returns a list of API keys in the project.
-    public func listApiKeysPaginated(
+    func listApiKeysPaginated(
         projectId: String,
         limit: Int? = nil,
         after: String? = nil,
         ownerProjectAccess: ListProjectApiKeysOwnerProjectAccess? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ProjectApiKey, Swift.Error> {
-        return ProjectsMethods.listProjectApiKeysPaginated(
+        ProjectsMethods.listProjectApiKeysPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -52,16 +54,17 @@ extension ProjectsNamespace {
         )
     }
 
-/// Retrieves an API key in an organization project by its identifier. Use `project_id` and `api_key_id` to select the
-/// project and key whose redacted value, owner access, and usage timestamps you need to inspect.
+    /// Retrieves an API key in an organization project by its identifier. Use `project_id` and `api_key_id` to select
+    /// the
+    /// project and key whose redacted value, owner access, and usage timestamps you need to inspect.
     ///
     /// Retrieves an API key in the project.
-    public func retrieveApiKey(
+    func retrieveApiKey(
         projectId: String,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectApiKey {
-        return try await ProjectsMethods.retrieveProjectApiKey(
+        try await ProjectsMethods.retrieveProjectApiKey(
             config: config,
             projectId: projectId,
             apiKeyId: apiKeyId,
@@ -69,14 +72,15 @@ extension ProjectsNamespace {
         )
     }
 
-/// Deletes an API key from the project. Returns confirmation of the key deletion, or an error if the key belonged to a
-/// service account.
-    public func deleteApiKey(
+    /// Deletes an API key from the project. Returns confirmation of the key deletion, or an error if the key belonged
+    /// to a
+    /// service account.
+    func deleteApiKey(
         projectId: String,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectApiKeyDeleteResponse {
-        return try await ProjectsMethods.deleteProjectApiKey(
+        try await ProjectsMethods.deleteProjectApiKey(
             config: config,
             projectId: projectId,
             apiKeyId: apiKeyId,
@@ -84,24 +88,30 @@ extension ProjectsNamespace {
         )
     }
 
-/// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key.
-/// Requires permission to write project API keys. Provide at least one of `scopes` or `expires_in_seconds`. Omitted
-/// fields stay unchanged; neither field accepts `null`. Both changes are saved together. `scopes` replaces the key's
-/// scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject
-/// to the owner's effective access; it does not mean no access. Use `["api.all.read"]` for read-only access or specific
-/// scopes such as `["api.files.read"]` for restricted access. This does not change user or service-account roles or
-/// grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits. Provide
-/// `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and
-/// project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new
-/// request. The response contains only the redacted key, not its secret.
-    public func updateApiKey(
+    /// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned
+    /// key.
+    /// Requires permission to write project API keys. Provide at least one of `scopes` or `expires_in_seconds`. Omitted
+    /// fields stay unchanged; neither field accepts `null`. Both changes are saved together. `scopes` replaces the
+    /// key's
+    /// scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions,
+    /// subject
+    /// to the owner's effective access; it does not mean no access. Use `["api.all.read"]` for read-only access or
+    /// specific
+    /// scopes such as `["api.files.read"]` for restricted access. This does not change user or service-account roles or
+    /// grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.
+    /// Provide
+    /// `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's
+    /// and
+    /// project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new
+    /// request. The response contains only the redacted key, not its secret.
+    func updateApiKey(
         projectId: String,
         apiKeyId: String,
         expiresInSeconds: Int? = nil,
         scopes: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectApiKey {
-        return try await ProjectsMethods.updateProjectApiKey(
+        try await ProjectsMethods.updateProjectApiKey(
             config: config,
             projectId: projectId,
             apiKeyId: apiKeyId,

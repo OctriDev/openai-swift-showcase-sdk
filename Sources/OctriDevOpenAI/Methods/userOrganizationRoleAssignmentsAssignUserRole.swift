@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UserOrganizationRoleAssignmentsMethods {
+public extension UserOrganizationRoleAssignmentsMethods {
     /// Assigns an organization role to a user within the organization.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user that should receive the organization role.
     ///   - roleId: Identifier of the role to assign.
-    public static func assignUserRole(
+    static func assignUserRole(
         config: ClientConfig,
         userId: String,
         roleId: String,
@@ -33,7 +33,7 @@ extension UserOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension UserOrganizationRoleAssignmentsMethods {
     /// - Parameters:
     ///   - userId: The ID of the user to inspect.
     ///   - roleId: The ID of the organization role to retrieve for the user.
-    public static func retrieveUserRole(
+    static func retrieveUserRole(
         config: ClientConfig,
         userId: String,
         roleId: String,
@@ -56,7 +56,7 @@ extension UserOrganizationRoleAssignmentsMethods {
                 "/organization/users/",
                 sdkPathParameter("user_id", userId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -66,7 +66,7 @@ extension UserOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -77,7 +77,7 @@ extension UserOrganizationRoleAssignmentsMethods {
     /// - Parameters:
     ///   - userId: The ID of the user to modify.
     ///   - roleId: The ID of the organization role to remove from the user.
-    public static func unassignUserRole(
+    static func unassignUserRole(
         config: ClientConfig,
         userId: String,
         roleId: String,
@@ -89,7 +89,7 @@ extension UserOrganizationRoleAssignmentsMethods {
                 "/organization/users/",
                 sdkPathParameter("user_id", userId),
                 "/roles/",
-                sdkPathParameter("role_id", roleId)
+                sdkPathParameter("role_id", roleId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -99,7 +99,7 @@ extension UserOrganizationRoleAssignmentsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -111,6 +111,6 @@ struct AssignUserRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
     }
 }

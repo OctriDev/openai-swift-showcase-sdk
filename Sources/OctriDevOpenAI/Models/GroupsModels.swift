@@ -28,12 +28,12 @@ public struct GroupDeletedResource: Codable, SdkResource {
     }
 }
 
-extension GroupDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension GroupDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -64,13 +64,13 @@ public struct GroupResourceWithSuccess: Codable, SdkResource {
     }
 }
 
-extension GroupResourceWithSuccess {
-    public init(from decoder: Decoder) throws {
+public extension GroupResourceWithSuccess {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.isScimManaged = try container.sdkDecodeRequired(.isScimManaged)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        isScimManaged = try container.sdkDecodeRequired(.isScimManaged)
     }
 }
 
@@ -85,15 +85,15 @@ public struct UpdateGroupBody: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension UpdateGroupBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateGroupBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: 1, max: 255)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }
 
@@ -124,13 +124,13 @@ public struct GroupListResource: Codable, SdkResource {
     }
 }
 
-extension GroupListResource {
-    public init(from decoder: Decoder) throws {
+public extension GroupListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -145,15 +145,15 @@ public struct CreateGroupBody: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension CreateGroupBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateGroupBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: 1, max: 255)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }
 
@@ -188,14 +188,14 @@ public struct GroupResponse: Codable, SdkResource {
     }
 }
 
-extension GroupResponse {
-    public init(from decoder: Decoder) throws {
+public extension GroupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.isScimManaged = try container.sdkDecodeRequired(.isScimManaged)
-        self.groupType = try container.sdkDecodeRequired(.groupType)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        isScimManaged = try container.sdkDecodeRequired(.isScimManaged)
+        groupType = try container.sdkDecodeRequired(.groupType)
     }
 }
 

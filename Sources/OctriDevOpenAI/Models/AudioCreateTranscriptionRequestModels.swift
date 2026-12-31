@@ -131,37 +131,37 @@ public struct CreateTranscriptionRequest: Codable {
     }
 }
 
-extension CreateTranscriptionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranscriptionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.language = try container.sdkDecodeIfPresent(.language)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.keywords = try container.sdkDecodeIfPresent(.keywords)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.include = try container.sdkDecodeIfPresent(.include)
-        self.timestampGranularities = try container.sdkDecodeIfPresent(.timestampGranularities)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.knownSpeakerNames = try container.sdkDecodeIfPresent(.knownSpeakerNames)
-        self.knownSpeakerReferences = try container.sdkDecodeIfPresent(.knownSpeakerReferences)
-        if let value = self.languages {
+        file = try container.sdkDecodeRequired(.file)
+        model = try container.sdkDecodeRequired(.model)
+        language = try container.sdkDecodeIfPresent(.language)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        keywords = try container.sdkDecodeIfPresent(.keywords)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        include = try container.sdkDecodeIfPresent(.include)
+        timestampGranularities = try container.sdkDecodeIfPresent(.timestampGranularities)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        knownSpeakerNames = try container.sdkDecodeIfPresent(.knownSpeakerNames)
+        knownSpeakerReferences = try container.sdkDecodeIfPresent(.knownSpeakerReferences)
+        if let value = languages {
             try validateItems("languages", value, min: 1, max: nil)
         }
-        if let value = self.knownSpeakerNames {
+        if let value = knownSpeakerNames {
             try validateItems("known_speaker_names", value, min: nil, max: 4)
         }
-        if let value = self.knownSpeakerReferences {
+        if let value = knownSpeakerReferences {
             try validateItems("known_speaker_references", value, min: nil, max: 4)
         }
     }
 }
 
-extension CreateTranscriptionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateTranscriptionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(file, forKey: .file)
         try container.encode(model, forKey: .model)
@@ -196,16 +196,16 @@ public struct TranscriptTextUsageDuration: Codable {
     public init(type: TranscriptTextUsageDurationType, seconds: Double) throws {
         self.type = type
         self.seconds = seconds
-            try sdkValidateRawEnum("type", self.type, TranscriptTextUsageDurationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TranscriptTextUsageDurationType.allCases.map(\.rawValue))
     }
 }
 
-extension TranscriptTextUsageDuration {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextUsageDuration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
-            try sdkValidateRawEnum("type", self.type, TranscriptTextUsageDurationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        seconds = try container.sdkDecodeRequired(.seconds)
+        try sdkValidateRawEnum("type", type, TranscriptTextUsageDurationType.allCases.map(\.rawValue))
     }
 }
 
@@ -242,19 +242,19 @@ public struct TranscriptTextUsageTokens: Codable {
         self.outputTokens = outputTokens
         self.totalTokens = totalTokens
         self.inputTokenDetails = inputTokenDetails
-            try sdkValidateRawEnum("type", self.type, TranscriptTextUsageTokensType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TranscriptTextUsageTokensType.allCases.map(\.rawValue))
     }
 }
 
-extension TranscriptTextUsageTokens {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextUsageTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.inputTokenDetails = try container.sdkDecodeIfPresent(.inputTokenDetails)
-            try sdkValidateRawEnum("type", self.type, TranscriptTextUsageTokensType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokenDetails = try container.sdkDecodeIfPresent(.inputTokenDetails)
+        try sdkValidateRawEnum("type", type, TranscriptTextUsageTokensType.allCases.map(\.rawValue))
     }
 }
 
@@ -294,19 +294,19 @@ public struct TranscriptTextDoneEvent: Codable {
         self.languages = languages
         self.logprobs = logprobs
         self.usage = usage
-            try sdkValidateRawEnum("type", self.type, TranscriptTextDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TranscriptTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension TranscriptTextDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptTextDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-            try sdkValidateRawEnum("type", self.type, TranscriptTextDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        try sdkValidateRawEnum("type", type, TranscriptTextDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -352,15 +352,15 @@ public struct TranscriptionDiarizedSegment: Codable {
     }
 }
 
-extension TranscriptionDiarizedSegment {
-    public init(from decoder: Decoder) throws {
+public extension TranscriptionDiarizedSegment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.start = try container.sdkDecodeRequired(.start)
-        self.end = try container.sdkDecodeRequired(.end)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.speaker = try container.sdkDecodeRequired(.speaker)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        start = try container.sdkDecodeRequired(.start)
+        end = try container.sdkDecodeRequired(.end)
+        text = try container.sdkDecodeRequired(.text)
+        speaker = try container.sdkDecodeRequired(.speaker)
     }
 }
 
@@ -397,13 +397,13 @@ public struct CreateTranscriptionResponseJson: Codable {
     }
 }
 
-extension CreateTranscriptionResponseJson {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranscriptionResponseJson {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.languages = try container.sdkDecodeIfPresent(.languages)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        text = try container.sdkDecodeRequired(.text)
+        languages = try container.sdkDecodeIfPresent(.languages)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 
@@ -444,14 +444,14 @@ public struct CreateTranscriptionResponseDiarizedJson: Codable {
     }
 }
 
-extension CreateTranscriptionResponseDiarizedJson {
-    public init(from decoder: Decoder) throws {
+public extension CreateTranscriptionResponseDiarizedJson {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.task = try container.sdkDecodeRequired(.task)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.segments = try container.sdkDecodeRequired(.segments)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        task = try container.sdkDecodeRequired(.task)
+        duration = try container.sdkDecodeRequired(.duration)
+        text = try container.sdkDecodeRequired(.text)
+        segments = try container.sdkDecodeRequired(.segments)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 

@@ -52,7 +52,7 @@ extension HostedToolsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -75,11 +75,11 @@ extension HostedToolsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.fileSearch, forKey: SdkCodingKey("file_search"))
-            try keyedContainer.encodeIfPresent(self.webSearch, forKey: SdkCodingKey("web_search"))
-            try keyedContainer.encodeIfPresent(self.imageGeneration, forKey: SdkCodingKey("image_generation"))
-            try keyedContainer.encodeIfPresent(self.mcp, forKey: SdkCodingKey("mcp"))
-            try keyedContainer.encodeIfPresent(self.codeInterpreter, forKey: SdkCodingKey("code_interpreter"))
+            try keyedContainer.encodeIfPresent(fileSearch, forKey: SdkCodingKey("file_search"))
+            try keyedContainer.encodeIfPresent(webSearch, forKey: SdkCodingKey("web_search"))
+            try keyedContainer.encodeIfPresent(imageGeneration, forKey: SdkCodingKey("image_generation"))
+            try keyedContainer.encodeIfPresent(mcp, forKey: SdkCodingKey("mcp"))
+            try keyedContainer.encodeIfPresent(codeInterpreter, forKey: SdkCodingKey("code_interpreter"))
         }
     }
 }

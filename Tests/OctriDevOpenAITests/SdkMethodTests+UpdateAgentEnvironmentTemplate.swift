@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAgentEnvironmentTemplate")
         let actual = try await client.agents.updateEnvironmentTemplate(
-                    options: AgentsMethods.UpdateAgentEnvironmentTemplateOptions(
-                        environmentTemplateId: "environment_template-1",
-                        name: "Example Name",
-                        packages: example.argument("packages"),
-                        setupCommands: example.argument("setupCommands"),
-                        network: example.argument("network"),
-                        desktop: example.argument("desktop"),
-                        env: example.argument("env"),
-                        capabilityDirectories: ["capability_directories"],
-                        skills: example.argument("skills"),
-                        plugins: example.argument("plugins"),
-                        files: example.argument("files")
-                    )
-                )
+            options: AgentsMethods.UpdateAgentEnvironmentTemplateOptions(
+                environmentTemplateId: "environment_template-1",
+                name: "Example Name",
+                packages: example.argument("packages"),
+                setupCommands: example.argument("setupCommands"),
+                network: example.argument("network"),
+                desktop: example.argument("desktop"),
+                env: example.argument("env"),
+                capabilityDirectories: ["capability_directories"],
+                skills: example.argument("skills"),
+                plugins: example.argument("plugins"),
+                files: example.argument("files")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateAgentEnvironmentTemplate", "400")
         await example.expectError(400) {
-        try await client.agents.updateEnvironmentTemplate(
-                    options: AgentsMethods.UpdateAgentEnvironmentTemplateOptions(
-                        environmentTemplateId: "environment_template-1",
-                        name: "Example Name",
-                        packages: example.argument("packages"),
-                        setupCommands: example.argument("setupCommands"),
-                        network: example.argument("network"),
-                        desktop: example.argument("desktop"),
-                        env: example.argument("env"),
-                        capabilityDirectories: ["capability_directories"],
-                        skills: example.argument("skills"),
-                        plugins: example.argument("plugins"),
-                        files: example.argument("files")
-                    )
+            try await client.agents.updateEnvironmentTemplate(
+                options: AgentsMethods.UpdateAgentEnvironmentTemplateOptions(
+                    environmentTemplateId: "environment_template-1",
+                    name: "Example Name",
+                    packages: example.argument("packages"),
+                    setupCommands: example.argument("setupCommands"),
+                    network: example.argument("network"),
+                    desktop: example.argument("desktop"),
+                    env: example.argument("env"),
+                    capabilityDirectories: ["capability_directories"],
+                    skills: example.argument("skills"),
+                    plugins: example.argument("plugins"),
+                    files: example.argument("files")
                 )
+            )
         }
     }
 }

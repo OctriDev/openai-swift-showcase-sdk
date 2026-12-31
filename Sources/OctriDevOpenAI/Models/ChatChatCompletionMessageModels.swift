@@ -15,7 +15,6 @@ public indirect enum ChatCompletionMessageToolCallsItem {
 }
 
 extension ChatCompletionMessageToolCallsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,11 +42,11 @@ extension ChatCompletionMessageToolCallsItem: Codable {
 extension ChatCompletionMessageToolCallsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .chatCompletionMessageToolCall(try ChatCompletionMessageToolCall(from: decoder))
-        case "custom": return .chatCompletionMessageCustomToolCall(
-            try ChatCompletionMessageCustomToolCall(from: decoder)
-        )
-        default: return nil
+        case "function": try .chatCompletionMessageToolCall(ChatCompletionMessageToolCall(from: decoder))
+        case "custom": try .chatCompletionMessageCustomToolCall(
+                ChatCompletionMessageCustomToolCall(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -83,13 +82,13 @@ public struct ChatCompletionMessageToolCallChunk: Codable {
     }
 }
 
-extension ChatCompletionMessageToolCallChunk {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageToolCallChunk {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.function = try container.sdkDecodeIfPresent(.function)
+        index = try container.sdkDecodeRequired(.index)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        function = try container.sdkDecodeIfPresent(.function)
     }
 }
 
@@ -115,12 +114,12 @@ public struct ChatCompletionMessageListDataItemContentPartsItemFile: Codable {
     }
 }
 
-extension ChatCompletionMessageListDataItemContentPartsItemFile {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageListDataItemContentPartsItemFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileData = try container.sdkDecodeIfPresent(.fileData)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
+        fileData = try container.sdkDecodeIfPresent(.fileData)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
     }
 }
 
@@ -147,17 +146,17 @@ public struct ChatCompletionMessageToolCall: Codable {
         self.id = id
         self.type = type
         self.function = function
-            try sdkValidateRawEnum("type", self.type, ChatCompletionMessageToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionMessageToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionMessageToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionMessageToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
+        try sdkValidateRawEnum("type", type, ChatCompletionMessageToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -179,11 +178,11 @@ public struct ChatCompletionMessageCustomToolCallCustom: Codable {
     }
 }
 
-extension ChatCompletionMessageCustomToolCallCustom {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageCustomToolCallCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
     }
 }
 
@@ -207,11 +206,11 @@ public struct ChatCompletionMessageToolCallChunkFunction: Codable {
     }
 }
 
-extension ChatCompletionMessageToolCallChunkFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageToolCallChunkFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
+        name = try container.sdkDecodeIfPresent(.name)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
     }
 }
 
@@ -233,11 +232,11 @@ public struct ChatCompletionMessageListDataItemContentPartsItemImageUrl: Codable
     }
 }
 
-extension ChatCompletionMessageListDataItemContentPartsItemImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageListDataItemContentPartsItemImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
+        url = try container.sdkDecodeRequired(.url)
+        detail = try container.sdkDecodeIfPresent(.detail)
     }
 }
 
@@ -259,11 +258,11 @@ public struct ChatCompletionMessageListDataItemContentPartsItemInputAudio: Codab
     }
 }
 
-extension ChatCompletionMessageListDataItemContentPartsItemInputAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageListDataItemContentPartsItemInputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.format = try container.sdkDecodeRequired(.format)
+        data = try container.sdkDecodeRequired(.data)
+        format = try container.sdkDecodeRequired(.format)
     }
 }
 
@@ -304,14 +303,14 @@ public struct ChatCompletionMessageList: Codable, SdkResource {
     }
 }
 
-extension ChatCompletionMessageList {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -351,14 +350,14 @@ public struct ChatCompletionMessageListDataItem: Codable {
     }
 }
 
-extension ChatCompletionMessageListDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageListDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.contentParts = try container.sdkDecodeIfPresent(.contentParts)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        contentParts = try container.sdkDecodeIfPresent(.contentParts)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -385,17 +384,17 @@ public struct ChatCompletionMessageCustomToolCall: Codable {
         self.id = id
         self.type = type
         self.custom = custom
-            try sdkValidateRawEnum("type", self.type, ChatCompletionMessageCustomToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionMessageCustomToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionMessageCustomToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageCustomToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.custom = try container.sdkDecodeRequired(.custom)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionMessageCustomToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        custom = try container.sdkDecodeRequired(.custom)
+        try sdkValidateRawEnum("type", type, ChatCompletionMessageCustomToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -419,11 +418,11 @@ public struct ChatCompletionMessageToolCallFunction: Codable {
     }
 }
 
-extension ChatCompletionMessageToolCallFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageToolCallFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }
 
@@ -463,14 +462,14 @@ public struct ChatCompletionMessageListDataItemContentPartsItem: Codable {
     }
 }
 
-extension ChatCompletionMessageListDataItemContentPartsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionMessageListDataItemContentPartsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.inputAudio = try container.sdkDecodeIfPresent(.inputAudio)
-        self.file = try container.sdkDecodeIfPresent(.file)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeIfPresent(.text)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        inputAudio = try container.sdkDecodeIfPresent(.inputAudio)
+        file = try container.sdkDecodeIfPresent(.file)
     }
 }
 

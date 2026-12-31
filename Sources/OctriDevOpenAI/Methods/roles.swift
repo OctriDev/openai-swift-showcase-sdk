@@ -9,7 +9,7 @@ import Foundation
 
 public enum RolesMethods {}
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
     /// choose the sort direction. Continue through the results with the `after` cursor from the previous response's
     /// `next` field.
@@ -21,14 +21,14 @@ extension RolesMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing roles.
     ///   - order: Sort order for the returned roles.
-    public static func listRoles(
+    static func listRoles(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         order: ListRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicRoleListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -48,8 +48,9 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -64,7 +65,7 @@ extension RolesMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing roles.
     ///   - order: Sort order for the returned roles.
-    public static func listRolesPaginated(
+    static func listRolesPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -76,20 +77,20 @@ extension RolesMethods {
         ) { $0.items }
     }
 
-    public struct ListRolesPage {
+    struct ListRolesPage {
         public let data: PublicRoleListResource
         public let items: [Role]
         public let hasMore: Bool
     }
 
-    public static func listRolesPages(
+    static func listRolesPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         order: ListRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRolesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listRoles(
@@ -100,11 +101,17 @@ extension RolesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(ListRolesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

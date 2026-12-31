@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// Upload a certificate to the organization. This does **not** automatically activate the certificate.
     /// Organizations can upload up to 50 certificates.
     ///
     /// - Parameters:
     ///   - certificate: The certificate content in PEM format
     ///   - name: An optional name for the certificate
-    public static func uploadCertificate(
+    static func uploadCertificate(
         config: ClientConfig,
         certificate: String,
         name: String? = nil,
@@ -43,7 +43,7 @@ extension CertificatesMethods {
     ///   - include: A list of additional fields to include in the response. Currently
     ///     the only supported value is `content` to fetch the PEM content of the
     ///     certificate.
-    public static func getCertificate(
+    static func getCertificate(
         config: ClientConfig,
         certificateId: String,
         include: [GetCertificateInclude]? = nil,
@@ -63,8 +63,9 @@ extension CertificatesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -75,7 +76,7 @@ struct UploadCertificateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.certificate, forKey: SdkCodingKey("certificate"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(certificate, forKey: SdkCodingKey("certificate"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

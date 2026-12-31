@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves an execution environment's connection status and safe installed metadata. See environment lifecycle.
     ///
     /// - Parameters:
     ///   - environmentId: The ID of the environment.
-    public static func retrieveAgentEnvironment(
+    static func retrieveAgentEnvironment(
         config: ClientConfig,
         environmentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicEnvironmentResource {
-        try validateLength("environment_id", environmentId, min: 0, max: 1048576)
+        try validateLength("environment_id", environmentId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<PublicEnvironmentResource> = try await sdkRequest(
             "GET",
@@ -33,7 +33,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension AgentsMethods {
     ///   - order: Sort by case-sensitive path components. Defaults to descending.
     ///   - page: The opaque token from the previous page. Keep the same path, order,
     ///     and limit.
-    public static func listAgentEnvironmentFiles(
+    static func listAgentEnvironmentFiles(
         config: ClientConfig,
         environmentId: String,
         path: String? = nil,
@@ -58,18 +58,18 @@ extension AgentsMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnvironmentFileListResource {
-        try validateLength("environment_id", environmentId, min: 0, max: 1048576)
+        try validateLength("environment_id", environmentId, min: 0, max: 1_048_576)
 
-        if let path = path {
-            try validateLength("path", path, min: 0, max: 1048576)
+        if let path {
+            try validateLength("path", path, min: 0, max: 1_048_576)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let page = page {
-            try validateLength("page", page, min: 0, max: 1048576)
+        if let page {
+            try validateLength("page", page, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<EnvironmentFileListResource> = try await sdkRequest(
@@ -92,8 +92,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

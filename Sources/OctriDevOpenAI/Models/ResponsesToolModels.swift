@@ -20,18 +20,16 @@ public indirect enum ToolChoiceParam {
 }
 
 extension ToolChoiceParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -66,49 +64,63 @@ extension ToolChoiceParam: Codable {
 extension ToolChoiceParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "allowed_tools": return .toolChoiceAllowed(try ToolChoiceAllowed(from: decoder))
+        case "allowed_tools": try .toolChoiceAllowed(ToolChoiceAllowed(from: decoder))
         case "file_search":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "web_search_preview":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "computer":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "computer_use_preview":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "computer_use":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "web_search_preview_2025_03_11":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "image_generation":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
         case "code_interpreter":
-        return .toolChoiceTypes(try ToolChoiceTypes(from: decoder))
-        case "function": return .toolChoiceFunction(try ToolChoiceFunction(from: decoder))
-        case "mcp": return .toolChoiceMcp(try ToolChoiceMCP(from: decoder))
-        case "custom": return .toolChoiceCustom(try ToolChoiceCustom(from: decoder))
+            try .toolChoiceTypes(ToolChoiceTypes(from: decoder))
+        case "function": try .toolChoiceFunction(ToolChoiceFunction(from: decoder))
+        case "mcp": try .toolChoiceMcp(ToolChoiceMCP(from: decoder))
+        case "custom": try .toolChoiceCustom(ToolChoiceCustom(from: decoder))
         case "programmatic_tool_calling":
-        return .specificProgrammaticToolCallingParam(try SpecificProgrammaticToolCallingParam(from: decoder))
-        case "apply_patch": return .specificApplyPatchParam(try SpecificApplyPatchParam(from: decoder))
-        case "shell": return .specificFunctionShellParam(try SpecificFunctionShellParam(from: decoder))
-        default: return nil
+            try .specificProgrammaticToolCallingParam(SpecificProgrammaticToolCallingParam(from: decoder))
+        case "apply_patch": try .specificApplyPatchParam(SpecificApplyPatchParam(from: decoder))
+        case "shell": try .specificFunctionShellParam(SpecificFunctionShellParam(from: decoder))
+        default: nil
         }
     }
 }
 
 extension ToolChoiceParam {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ToolChoiceOptions.self) { return .toolChoiceOptions(value) }
-        if let value = try? container.decode(ToolChoiceAllowed.self) { return .toolChoiceAllowed(value) }
-        if let value = try? container.decode(ToolChoiceTypes.self) { return .toolChoiceTypes(value) }
-        if let value = try? container.decode(ToolChoiceFunction.self) { return .toolChoiceFunction(value) }
-        if let value = try? container.decode(ToolChoiceMCP.self) { return .toolChoiceMcp(value) }
-        if let value = try? container.decode(ToolChoiceCustom.self) { return .toolChoiceCustom(value) }
+        if let value = try? container.decode(ToolChoiceOptions.self) {
+            return .toolChoiceOptions(value)
+        }
+        if let value = try? container.decode(ToolChoiceAllowed.self) {
+            return .toolChoiceAllowed(value)
+        }
+        if let value = try? container.decode(ToolChoiceTypes.self) {
+            return .toolChoiceTypes(value)
+        }
+        if let value = try? container.decode(ToolChoiceFunction.self) {
+            return .toolChoiceFunction(value)
+        }
+        if let value = try? container.decode(ToolChoiceMCP.self) {
+            return .toolChoiceMcp(value)
+        }
+        if let value = try? container.decode(ToolChoiceCustom.self) {
+            return .toolChoiceCustom(value)
+        }
         if let value = try? container.decode(
             SpecificProgrammaticToolCallingParam.self
         ) {
-            return             .specificProgrammaticToolCallingParam(value)
+            return .specificProgrammaticToolCallingParam(value)
         }
-        if let value = try? container.decode(SpecificApplyPatchParam.self) { return .specificApplyPatchParam(value) }
+        if let value = try? container.decode(SpecificApplyPatchParam.self) {
+            return .specificApplyPatchParam(value)
+        }
         if let value = try? container.decode(SpecificFunctionShellParam.self) {
             return .specificFunctionShellParam(value)
         }
@@ -129,15 +141,15 @@ public struct ToolChoiceTypes: Codable {
 
     public init(type: ToolChoiceTypesType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ToolChoiceTypesType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceTypesType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceTypes {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceTypesType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ToolChoiceTypesType.allCases.map(\.rawValue))
     }
 }
 
@@ -156,16 +168,16 @@ public struct ToolChoiceCustom: Codable {
     public init(type: ToolChoiceCustomType, name: String) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, ToolChoiceCustomType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceCustomType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceCustom {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceCustomType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("type", type, ToolChoiceCustomType.allCases.map(\.rawValue))
     }
 }
 
@@ -192,17 +204,17 @@ public struct ToolChoiceAllowed: Codable {
         self.type = type
         self.mode = mode
         self.tools = tools
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAllowedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceAllowedType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceAllowed {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceAllowed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAllowedType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        mode = try container.sdkDecodeRequired(.mode)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum("type", type, ToolChoiceAllowedType.allCases.map(\.rawValue))
     }
 }
 

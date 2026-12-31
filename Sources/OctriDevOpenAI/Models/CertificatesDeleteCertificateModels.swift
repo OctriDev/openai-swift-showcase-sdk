@@ -24,11 +24,11 @@ public struct DeleteCertificateResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteCertificateResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteCertificateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

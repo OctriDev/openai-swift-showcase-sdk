@@ -13,7 +13,6 @@ public indirect enum LiveDecisionInputItemParamContentItem {
 }
 
 extension LiveDecisionInputItemParamContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension LiveDecisionInputItemParamContentItem: Codable {
 extension LiveDecisionInputItemParamContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .liveDecisionInputTextParam(try LiveDecisionInputTextParam(from: decoder))
-        case "input_image": return .liveDecisionInputImageParam(try LiveDecisionInputImageParam(from: decoder))
-        default: return nil
+        case "input_text": try .liveDecisionInputTextParam(LiveDecisionInputTextParam(from: decoder))
+        case "input_image": try .liveDecisionInputImageParam(LiveDecisionInputImageParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum LiveDecisionQuestion {
 }
 
 extension LiveDecisionQuestion: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -86,12 +84,12 @@ extension LiveDecisionQuestion: Codable {
 extension LiveDecisionQuestion {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "choice": return .liveDecisionChoiceQuestionParam(try LiveDecisionChoiceQuestionParam(from: decoder))
-        case "predicate": return .liveDecisionPredicateQuestionParam(
-            try LiveDecisionPredicateQuestionParam(from: decoder)
-        )
-        case "score": return .liveDecisionScoreQuestionParam(try LiveDecisionScoreQuestionParam(from: decoder))
-        default: return nil
+        case "choice": try .liveDecisionChoiceQuestionParam(LiveDecisionChoiceQuestionParam(from: decoder))
+        case "predicate": try .liveDecisionPredicateQuestionParam(
+                LiveDecisionPredicateQuestionParam(from: decoder)
+            )
+        case "score": try .liveDecisionScoreQuestionParam(LiveDecisionScoreQuestionParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -104,7 +102,6 @@ public indirect enum LiveDecisionStoredInputItemParamContentItem {
 }
 
 extension LiveDecisionStoredInputItemParamContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -132,9 +129,9 @@ extension LiveDecisionStoredInputItemParamContentItem: Codable {
 extension LiveDecisionStoredInputItemParamContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .liveDecisionInputTextParam(try LiveDecisionInputTextParam(from: decoder))
-        case "input_image": return .liveDecisionInputImageParam(try LiveDecisionInputImageParam(from: decoder))
-        default: return nil
+        case "input_text": try .liveDecisionInputTextParam(LiveDecisionInputTextParam(from: decoder))
+        case "input_image": try .liveDecisionInputImageParam(LiveDecisionInputImageParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -162,17 +159,17 @@ public struct LiveDecisionItemCreateParam: Codable {
         self.type = type
         self.item = item
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreateParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreateParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveDecisionItemCreateParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionItemCreateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreateParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveDecisionItemCreateParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -202,12 +199,12 @@ public struct LiveDecisionTriggerInputParam2: Codable {
     }
 }
 
-extension LiveDecisionTriggerInputParam2 {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionTriggerInputParam2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventType = try container.sdkDecodeRequired(.eventType)
-        self.decisions = try container.sdkDecodeRequired(.decisions)
+        type = try container.sdkDecodeRequired(.type)
+        eventType = try container.sdkDecodeRequired(.eventType)
+        decisions = try container.sdkDecodeRequired(.decisions)
     }
 }
 
@@ -230,19 +227,19 @@ public struct LiveDecisionItemDeleteParam: Codable {
         self.type = type
         self.itemId = itemId
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemDeleteParamType.allCases.map(\.rawValue))
-            try validateLength("item_id", self.itemId, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, LiveDecisionItemDeleteParamType.allCases.map(\.rawValue))
+        try validateLength("item_id", self.itemId, min: 1, max: nil)
     }
 }
 
-extension LiveDecisionItemDeleteParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionItemDeleteParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemDeleteParamType.allCases.map(\.rawValue))
-            try validateLength("item_id", self.itemId, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveDecisionItemDeleteParamType.allCases.map(\.rawValue))
+        try validateLength("item_id", itemId, min: 1, max: nil)
     }
 }
 
@@ -252,7 +249,6 @@ public indirect enum LiveDecisionInputItemParamContent {
 }
 
 extension LiveDecisionInputItemParamContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -285,7 +281,6 @@ public indirect enum LiveDecisionChoiceParamValue {
 }
 
 extension LiveDecisionChoiceParamValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -327,18 +322,18 @@ public struct LiveDecisionInputTextParam: Codable {
     public init(type: LiveDecisionInputTextParamType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, LiveDecisionInputTextParamType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        try sdkValidateRawEnum("type", self.type, LiveDecisionInputTextParamType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: nil, max: 10_485_760)
     }
 }
 
-extension LiveDecisionInputTextParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionInputTextParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionInputTextParamType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: nil, max: 10485760)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, LiveDecisionInputTextParamType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: nil, max: 10_485_760)
     }
 }
 
@@ -353,15 +348,15 @@ public struct LiveDecisionQuestionsInputParam2: Codable {
 
     public init(questions: [QuestionParam]) throws {
         self.questions = questions
-            try validateItems("questions", self.questions, min: 1, max: 64)
+        try validateItems("questions", self.questions, min: 1, max: 64)
     }
 }
 
-extension LiveDecisionQuestionsInputParam2 {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionQuestionsInputParam2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.questions = try container.sdkDecodeRequired(.questions)
-            try validateItems("questions", self.questions, min: 1, max: 64)
+        questions = try container.sdkDecodeRequired(.questions)
+        try validateItems("questions", questions, min: 1, max: 64)
     }
 }
 
@@ -383,11 +378,11 @@ public struct LiveDecisionCompleted: Codable {
     }
 }
 
-extension LiveDecisionCompleted {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.decision = try container.sdkDecodeRequired(.decision)
+        type = try container.sdkDecodeRequired(.type)
+        decision = try container.sdkDecodeRequired(.decision)
     }
 }
 
@@ -410,21 +405,21 @@ public struct LiveDecisionInputImageParam: Codable {
         self.type = type
         self.imageUrl = imageUrl
         self.detail = detail
-            try sdkValidateRawEnum("type", self.type, LiveDecisionInputImageParamType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: nil, max: 20971520)
-            try sdkValidatePattern("image_url", self.imageUrl, #"^data:"#)
+        try sdkValidateRawEnum("type", self.type, LiveDecisionInputImageParamType.allCases.map(\.rawValue))
+        try validateLength("image_url", self.imageUrl, min: nil, max: 20_971_520)
+        try sdkValidatePattern("image_url", self.imageUrl, #"^data:"#)
     }
 }
 
-extension LiveDecisionInputImageParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionInputImageParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionInputImageParamType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: nil, max: 20971520)
-            try sdkValidatePattern("image_url", self.imageUrl, #"^data:"#)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        try sdkValidateRawEnum("type", type, LiveDecisionInputImageParamType.allCases.map(\.rawValue))
+        try validateLength("image_url", imageUrl, min: nil, max: 20_971_520)
+        try sdkValidatePattern("image_url", imageUrl, #"^data:"#)
     }
 }
 
@@ -456,18 +451,18 @@ public struct LiveDecisionItemCreated: Codable {
         self.type = type
         self.item = item
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreatedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreatedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveDecisionItemCreated {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionItemCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionItemCreatedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveDecisionItemCreatedType.allCases.map(\.rawValue))
     }
 }
 
@@ -515,21 +510,21 @@ public struct LiveDecisionEvent: Codable {
         self.sourceEventType = sourceEventType
         self.sourceEventId = sourceEventId
         self.event = event
-            try sdkValidateRawEnum("type", self.type, LiveDecisionEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveDecisionEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveDecisionEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.delegationId = try container.sdkDecodeIfPresent(.delegationId)
-        self.triggerId = try container.sdkDecodeIfPresent(.triggerId)
-        self.sourceEventType = try container.sdkDecodeIfPresent(.sourceEventType)
-        self.sourceEventId = try container.sdkDecodeIfPresent(.sourceEventId)
-        self.event = try container.sdkDecodeRequired(.event)
-            try sdkValidateRawEnum("type", self.type, LiveDecisionEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        delegationId = try container.sdkDecodeIfPresent(.delegationId)
+        triggerId = try container.sdkDecodeIfPresent(.triggerId)
+        sourceEventType = try container.sdkDecodeIfPresent(.sourceEventType)
+        sourceEventId = try container.sdkDecodeIfPresent(.sourceEventId)
+        event = try container.sdkDecodeRequired(.event)
+        try sdkValidateRawEnum("type", type, LiveDecisionEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -564,13 +559,13 @@ public struct LiveDecisionStoredInputItemParam: Codable {
     }
 }
 
-extension LiveDecisionStoredInputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionStoredInputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -605,12 +600,12 @@ public struct LiveDecisionInputItemParam: Codable {
     }
 }
 
-extension LiveDecisionInputItemParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveDecisionInputItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }

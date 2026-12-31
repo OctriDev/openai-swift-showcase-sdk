@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Updates an existing organization role. Use `role_id` to identify the role and provide any of `permissions`,
     /// `description`, or `role_name` to change those values. The response contains the updated role details.
     ///
@@ -18,7 +18,7 @@ extension RolesMethods {
     ///   - permissions: Updated set of permissions for the role.
     ///   - description: New description for the role.
     ///   - roleName: New name for the role.
-    public static func updateRole(
+    static func updateRole(
         config: ClientConfig,
         roleId: String,
         permissions: [String]? = nil,
@@ -40,7 +40,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,9 +59,9 @@ extension RolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.roleName, forKey: SdkCodingKey("role_name"))
+            try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(roleName, forKey: SdkCodingKey("role_name"))
         }
     }
 
@@ -72,7 +72,7 @@ extension RolesMethods {
     ///
     /// - Parameters:
     ///   - roleId: The ID of the role to delete.
-    public static func deleteRole(
+    static func deleteRole(
         config: ClientConfig,
         roleId: String,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,7 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

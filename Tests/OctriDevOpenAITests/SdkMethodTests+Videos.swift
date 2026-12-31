@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVideo")
         let actual = try await client.videos.create(
-                    body: .createVideoJsonBody(example.argument("body"))
-                )
+            body: .createVideoJsonBody(example.argument("body"))
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createVideo", "400")
         await example.expectError(400) {
-        try await client.videos.create(
-                    body: .createVideoJsonBody(example.argument("body"))
-                )
+            try await client.videos.create(
+                body: .createVideoJsonBody(example.argument("body"))
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createVideo", "multipart/form-data")
         let actual = try await client.videos.create(
-                    body: .createVideoMultipartBody(example.argument("body")),
-                    contentType: "multipart/form-data"
-                )
+            body: .createVideoMultipartBody(example.argument("body")),
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -39,9 +39,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoCharacter")
         let actual = try await client.videos.createCharacter(
-                    video: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    name: "Example Name"
-                )
+            video: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -49,10 +49,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateVideoCharacter", "400")
         await example.expectError(400) {
-        try await client.videos.createCharacter(
-                    video: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    name: "Example Name"
-                )
+            try await client.videos.createCharacter(
+                video: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                name: "Example Name"
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoEdit")
         let actual = try await client.videos.createEdit(
-                    body: .createVideoEditJsonBody(example.argument("body"))
-                )
+            body: .createVideoEditJsonBody(example.argument("body"))
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateVideoEdit", "400")
         await example.expectError(400) {
-        try await client.videos.createEdit(
-                    body: .createVideoEditJsonBody(example.argument("body"))
-                )
+            try await client.videos.createEdit(
+                body: .createVideoEditJsonBody(example.argument("body"))
+            )
         }
     }
 
@@ -79,9 +79,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoEdit", "multipart/form-data")
         let actual = try await client.videos.createEdit(
-                    body: .createVideoEditMultipartBody(example.argument("body")),
-                    contentType: "multipart/form-data"
-                )
+            body: .createVideoEditMultipartBody(example.argument("body")),
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -89,8 +89,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoExtend")
         let actual = try await client.videos.createExtend(
-                    body: .createVideoExtendJsonBody(example.argument("body"))
-                )
+            body: .createVideoExtendJsonBody(example.argument("body"))
+        )
         try example.expect(actual)
     }
 
@@ -98,9 +98,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateVideoExtend", "400")
         await example.expectError(400) {
-        try await client.videos.createExtend(
-                    body: .createVideoExtendJsonBody(example.argument("body"))
-                )
+            try await client.videos.createExtend(
+                body: .createVideoExtendJsonBody(example.argument("body"))
+            )
         }
     }
 
@@ -108,9 +108,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoExtend", "multipart/form-data")
         let actual = try await client.videos.createExtend(
-                    body: .createVideoExtendMultipartBody(example.argument("body")),
-                    contentType: "multipart/form-data"
-                )
+            body: .createVideoExtendMultipartBody(example.argument("body")),
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -118,9 +118,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoRemix")
         let actual = try await client.videos.createRemix(
-                    videoId: "video_123",
-                    prompt: "x"
-                )
+            videoId: "video_123",
+            prompt: "x"
+        )
         try example.expect(actual)
     }
 
@@ -128,10 +128,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateVideoRemix", "400")
         await example.expectError(400) {
-        try await client.videos.createRemix(
-                    videoId: "video_123",
-                    prompt: "x"
-                )
+            try await client.videos.createRemix(
+                videoId: "video_123",
+                prompt: "x"
+            )
         }
     }
 
@@ -139,10 +139,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateVideoRemix", "multipart/form-data")
         let actual = try await client.videos.createRemix(
-                    videoId: "video_123",
-                    prompt: "x",
-                    contentType: "multipart/form-data"
-                )
+            videoId: "video_123",
+            prompt: "x",
+            contentType: "multipart/form-data"
+        )
         try example.expect(actual)
     }
 
@@ -150,8 +150,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteVideo")
         let actual = try await client.videos.delete(
-                    videoId: "video_123"
-                )
+            videoId: "video_123"
+        )
         try example.expect(actual)
     }
 
@@ -159,9 +159,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteVideo", "400")
         await example.expectError(400) {
-        try await client.videos.delete(
-                    videoId: "video_123"
-                )
+            try await client.videos.delete(
+                videoId: "video_123"
+            )
         }
     }
 
@@ -169,8 +169,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetVideo")
         let actual = try await client.videos.get(
-                    videoId: "video_123"
-                )
+            videoId: "video_123"
+        )
         try example.expect(actual)
     }
 
@@ -178,9 +178,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetVideo", "400")
         await example.expectError(400) {
-        try await client.videos.get(
-                    videoId: "video_123"
-                )
+            try await client.videos.get(
+                videoId: "video_123"
+            )
         }
     }
 
@@ -188,8 +188,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetVideoCharacter")
         let actual = try await client.videos.getCharacter(
-                    characterId: "char_123"
-                )
+            characterId: "char_123"
+        )
         try example.expect(actual)
     }
 
@@ -197,9 +197,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetVideoCharacter", "400")
         await example.expectError(400) {
-        try await client.videos.getCharacter(
-                    characterId: "char_123"
-                )
+            try await client.videos.getCharacter(
+                characterId: "char_123"
+            )
         }
     }
 
@@ -207,10 +207,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListVideos")
         let actual = try await client.videos.list(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            limit: 0,
+            order: example.argument("order"),
+            after: "after"
+        )
         try example.expect(actual)
     }
 
@@ -218,11 +218,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListVideos", "400")
         await example.expectError(400) {
-        try await client.videos.list(
-                    limit: 0,
-                    order: example.argument("order"),
-                    after: "after"
-                )
+            try await client.videos.list(
+                limit: 0,
+                order: example.argument("order"),
+                after: "after"
+            )
         }
     }
 
@@ -230,9 +230,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RetrieveVideoContent")
         let actual = try await client.videos.retrieveContent(
-                    videoId: "video_123",
-                    variant: example.argument("variant")
-                )
+            videoId: "video_123",
+            variant: example.argument("variant")
+        )
         XCTAssertEqual(actual.count, 26)
     }
 
@@ -240,10 +240,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RetrieveVideoContent", "400")
         await example.expectError(400) {
-        try await client.videos.retrieveContent(
-                    videoId: "video_123",
-                    variant: example.argument("variant")
-                )
+            try await client.videos.retrieveContent(
+                videoId: "video_123",
+                variant: example.argument("variant")
+            )
         }
     }
 }

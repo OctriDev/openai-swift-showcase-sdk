@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataRetentionMethods {
+public extension DataRetentionMethods {
     /// Updates the data retention controls for a project. Set `retention_type` to one of the supported retention
     /// settings to configure the project.
     ///
@@ -16,7 +16,7 @@ extension DataRetentionMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project to update.
     ///   - retentionType: The desired project data retention type.
-    public static func updateProjectDataRetention(
+    static func updateProjectDataRetention(
         config: ClientConfig,
         projectId: String,
         retentionType: UpdateProjectDataRetentionBodyRetentionType,
@@ -43,6 +43,6 @@ struct UpdateProjectDataRetentionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.retentionType, forKey: SdkCodingKey("retention_type"))
+        try keyedContainer.encode(retentionType, forKey: SdkCodingKey("retention_type"))
     }
 }

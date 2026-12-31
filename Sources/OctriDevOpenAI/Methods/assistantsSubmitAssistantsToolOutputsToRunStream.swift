@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Submits tool outputs for a run that is waiting for tool results. Provide the outputs for all completed tool
     /// calls in one request so the run can continue. Set `stream` to receive run events as server-sent events.
     ///
@@ -21,7 +21,7 @@ extension AssistantsMethods {
     ///     which this run belongs.
     ///   - runId: The ID of the run that requires the tool output submission.
     ///   - toolOutputs: A list of tools for which the outputs are being submitted.
-    public static func submitAssistantsToolOutputsToRunStream(
+    static func submitAssistantsToolOutputsToRunStream(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -30,7 +30,6 @@ extension AssistantsMethods {
     ) async throws -> AsyncThrowingStream<AssistantStreamEvent, Swift.Error> {
         let requestBody = SubmitAssistantsToolOutputsToRunStreamStreamRequestBody(toolOutputs: toolOutputs)
 
-
         let upstream = try await sdkStream(
             "POST",
             [
@@ -38,7 +37,7 @@ extension AssistantsMethods {
                 sdkPathParameter("thread_id", threadId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/submit_tool_outputs"
+                "/submit_tool_outputs",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,6 +59,6 @@ struct SubmitAssistantsToolOutputsToRunStreamStreamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.toolOutputs, forKey: SdkCodingKey("tool_outputs"))
+        try keyedContainer.encode(toolOutputs, forKey: SdkCodingKey("tool_outputs"))
     }
 }

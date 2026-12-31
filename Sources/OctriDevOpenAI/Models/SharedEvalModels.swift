@@ -11,14 +11,11 @@ public indirect enum EvalItemContent {
 }
 
 extension EvalItemContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension EvalItemContent {
 
 extension EvalItemContent {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(EvalItemContentItem.self) { return .evalItemContentItem(value) }
-        if let value = try? container.decode(EvalItemContentArray.self) { return .evalItemContentArray(value) }
+        if let value = try? container.decode(EvalItemContentItem.self) {
+            return .evalItemContentItem(value)
+        }
+        if let value = try? container.decode(EvalItemContentArray.self) {
+            return .evalItemContentArray(value)
+        }
         return nil
     }
 }
@@ -69,18 +70,16 @@ public indirect enum EvalItemContentItem {
 }
 
 extension EvalItemContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -111,24 +110,32 @@ extension EvalItemContentItem: Codable {
 extension EvalItemContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContent(try InputTextContent(from: decoder))
-        case "output_text": return .evalItemContentOutputText(try EvalItemContentOutputText(from: decoder))
-        case "input_image": return .evalItemInputImage(try EvalItemInputImage(from: decoder))
-        case "input_audio": return .inputAudio(try InputAudio(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContent(InputTextContent(from: decoder))
+        case "output_text": try .evalItemContentOutputText(EvalItemContentOutputText(from: decoder))
+        case "input_image": try .evalItemInputImage(EvalItemInputImage(from: decoder))
+        case "input_audio": try .inputAudio(InputAudio(from: decoder))
+        default: nil
         }
     }
 }
 
 extension EvalItemContentItem {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(EvalItemContentText.self) { return .evalItemContentText(value) }
-        if let value = try? container.decode(InputTextContent.self) { return .inputTextContent(value) }
+        if let value = try? container.decode(EvalItemContentText.self) {
+            return .evalItemContentText(value)
+        }
+        if let value = try? container.decode(InputTextContent.self) {
+            return .inputTextContent(value)
+        }
         if let value = try? container.decode(EvalItemContentOutputText.self) {
             return .evalItemContentOutputText(value)
         }
-        if let value = try? container.decode(EvalItemInputImage.self) { return .evalItemInputImage(value) }
-        if let value = try? container.decode(InputAudio.self) { return .inputAudio(value) }
+        if let value = try? container.decode(EvalItemInputImage.self) {
+            return .evalItemInputImage(value)
+        }
+        if let value = try? container.decode(InputAudio.self) {
+            return .inputAudio(value)
+        }
         return nil
     }
 }
@@ -150,16 +157,16 @@ public struct EvalItemContentOutputText: Codable {
     public init(type: EvalItemContentOutputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, EvalItemContentOutputTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, EvalItemContentOutputTextType.allCases.map(\.rawValue))
     }
 }
 
-extension EvalItemContentOutputText {
-    public init(from decoder: Decoder) throws {
+public extension EvalItemContentOutputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, EvalItemContentOutputTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, EvalItemContentOutputTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -188,12 +195,12 @@ public struct EvalItem: Codable {
     }
 }
 
-extension EvalItem {
-    public init(from decoder: Decoder) throws {
+public extension EvalItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -216,19 +223,19 @@ public struct EvalItemInputImage: Codable {
         self.type = type
         self.imageUrl = imageUrl
         self.detail = detail
-            try sdkValidateRawEnum("type", self.type, EvalItemInputImageType.allCases.map(\.rawValue))
-            try sdkValidateUri("image_url", self.imageUrl)
+        try sdkValidateRawEnum("type", self.type, EvalItemInputImageType.allCases.map(\.rawValue))
+        try sdkValidateUri("image_url", self.imageUrl)
     }
 }
 
-extension EvalItemInputImage {
-    public init(from decoder: Decoder) throws {
+public extension EvalItemInputImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-            try sdkValidateRawEnum("type", self.type, EvalItemInputImageType.allCases.map(\.rawValue))
-            try sdkValidateUri("image_url", self.imageUrl)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        try sdkValidateRawEnum("type", type, EvalItemInputImageType.allCases.map(\.rawValue))
+        try sdkValidateUri("image_url", imageUrl)
     }
 }
 

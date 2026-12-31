@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChatMethods {
+public extension ChatMethods {
     /// Updates the metadata on a stored chat completion. The completion must have been created with `store` set to
     /// `true`, and metadata is the only supported modification. Use this operation to attach or replace structured
     /// key-value metadata on the completion.
@@ -22,7 +22,7 @@ extension ChatMethods {
     ///     structured format, and querying for objects via API or the dashboard. Keys
     ///     are strings with a maximum length of 64 characters. Values are strings with
     ///     a maximum length of 512 characters.
-    public static func updateChatCompletion(
+    static func updateChatCompletion(
         config: ClientConfig,
         completionId: String,
         metadata: Metadata?,
@@ -42,7 +42,7 @@ extension ChatMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension ChatMethods {
     ///
     /// - Parameters:
     ///   - completionId: The ID of the chat completion to delete.
-    public static func deleteChatCompletion(
+    static func deleteChatCompletion(
         config: ClientConfig,
         completionId: String,
         requestOptions: RequestOptions? = nil
@@ -76,6 +76,6 @@ struct UpdateChatCompletionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

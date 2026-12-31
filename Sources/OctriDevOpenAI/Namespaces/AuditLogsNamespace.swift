@@ -13,23 +13,23 @@ public class AuditLogsNamespace {
         self.config = config
     }
 
-/// List user actions and configuration changes within this organization.
+    /// List user actions and configuration changes within this organization.
     public func list(
         options: AuditLogsMethods.ListAuditLogsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAuditLogsResponse {
-        return try await AuditLogsMethods.listAuditLogs(
+        try await AuditLogsMethods.listAuditLogs(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// List user actions and configuration changes within this organization.
+    /// List user actions and configuration changes within this organization.
     public func listPaginated(
         options: AuditLogsMethods.ListAuditLogsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AuditLog, Swift.Error> {
-        return AuditLogsMethods.listAuditLogsPaginated(config: config, options: options, requestOptions: requestOptions)
+        AuditLogsMethods.listAuditLogsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 }

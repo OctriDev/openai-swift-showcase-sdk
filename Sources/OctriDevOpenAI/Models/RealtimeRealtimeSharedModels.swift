@@ -12,14 +12,11 @@ public indirect enum RealtimeAudioFormats {
 }
 
 extension RealtimeAudioFormats: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -41,15 +38,15 @@ extension RealtimeAudioFormats: Codable {
 extension RealtimeAudioFormats {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(RealtimeAudioFormatsPCMAudioFormat.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .realtimeAudioFormatsPcmAudioFormat(value)
         }
         if let value = try? container.decode(RealtimeAudioFormatsPCMUAudioFormat.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .realtimeAudioFormatsPcmuAudioFormat(value)
         }
         if let value = try? container.decode(RealtimeAudioFormatsPCMAAudioFormat.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .realtimeAudioFormatsPcmaAudioFormat(value)
         }
         return nil
@@ -64,12 +61,12 @@ extension RealtimeAudioFormats {
         if let value = try? container.decode(
             RealtimeAudioFormatsPCMUAudioFormat.self
         ) {
-            return             .realtimeAudioFormatsPcmuAudioFormat(value)
+            return .realtimeAudioFormatsPcmuAudioFormat(value)
         }
         if let value = try? container.decode(
             RealtimeAudioFormatsPCMAAudioFormat.self
         ) {
-            return             .realtimeAudioFormatsPcmaAudioFormat(value)
+            return .realtimeAudioFormatsPcmaAudioFormat(value)
         }
         return nil
     }
@@ -81,7 +78,6 @@ public indirect enum RealtimeTruncation {
 }
 
 extension RealtimeTruncation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -114,14 +110,11 @@ public indirect enum RealtimeTurnDetection {
 }
 
 extension RealtimeTurnDetection: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -180,11 +173,11 @@ public struct RealtimeAudioFormatsPCMAAudioFormat: Codable {
     }
 }
 
-extension RealtimeAudioFormatsPCMAAudioFormat {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeAudioFormatsPCMAAudioFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, RealtimeAudioFormatsPCMAAudioFormatType.allCases.map(\.rawValue))
         }
     }
@@ -207,11 +200,11 @@ public struct RealtimeAudioFormatsPCMUAudioFormat: Codable {
     }
 }
 
-extension RealtimeAudioFormatsPCMUAudioFormat {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeAudioFormatsPCMUAudioFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, RealtimeAudioFormatsPCMUAudioFormatType.allCases.map(\.rawValue))
         }
     }
@@ -248,18 +241,18 @@ public struct RealtimeTurnDetectionSemanticVAD: Codable {
         self.eagerness = eagerness
         self.createResponse = createResponse
         self.interruptResponse = interruptResponse
-            try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionSemanticVADType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionSemanticVADType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeTurnDetectionSemanticVAD {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTurnDetectionSemanticVAD {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eagerness = try container.sdkDecodeIfPresent(.eagerness)
-        self.createResponse = try container.sdkDecodeIfPresent(.createResponse)
-        self.interruptResponse = try container.sdkDecodeIfPresent(.interruptResponse)
-            try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionSemanticVADType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eagerness = try container.sdkDecodeIfPresent(.eagerness)
+        createResponse = try container.sdkDecodeIfPresent(.createResponse)
+        interruptResponse = try container.sdkDecodeIfPresent(.interruptResponse)
+        try sdkValidateRawEnum("type", type, RealtimeTurnDetectionSemanticVADType.allCases.map(\.rawValue))
     }
 }
 
@@ -298,14 +291,14 @@ public struct RealtimeFunctionTool: Codable {
     }
 }
 
-extension RealtimeFunctionTool {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeFunctionTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        if let value = type {
             try sdkValidateRawEnum("type", value, RealtimeFunctionToolType.allCases.map(\.rawValue))
         }
     }
@@ -375,26 +368,26 @@ public struct RealtimeTurnDetectionServerVAD: Codable {
         self.interruptResponse = interruptResponse
         self.idleTimeoutMs = idleTimeoutMs
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionServerVADType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionServerVADType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeTurnDetectionServerVAD {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTurnDetectionServerVAD {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
-        self.silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
-        self.createResponse = try container.sdkDecodeIfPresent(.createResponse)
-        self.interruptResponse = try container.sdkDecodeIfPresent(.interruptResponse)
-        self.idleTimeoutMs = try container.sdkDecodeIfPresent(.idleTimeoutMs)
-            try sdkValidateRawEnum("type", self.type, RealtimeTurnDetectionServerVADType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
+        silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
+        createResponse = try container.sdkDecodeIfPresent(.createResponse)
+        interruptResponse = try container.sdkDecodeIfPresent(.interruptResponse)
+        idleTimeoutMs = try container.sdkDecodeIfPresent(.idleTimeoutMs)
+        try sdkValidateRawEnum("type", type, RealtimeTurnDetectionServerVADType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeTurnDetectionServerVAD {
-    public func encode(to encoder: Encoder) throws {
+public extension RealtimeTurnDetectionServerVAD {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(threshold, forKey: .threshold)
@@ -436,11 +429,11 @@ public struct RealtimeTruncationRetentionRatioTruncationTokenLimits: Codable {
     }
 }
 
-extension RealtimeTruncationRetentionRatioTruncationTokenLimits {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTruncationRetentionRatioTruncationTokenLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.postInstructions = try container.sdkDecodeIfPresent(.postInstructions)
-        if let value = self.postInstructions {
+        postInstructions = try container.sdkDecodeIfPresent(.postInstructions)
+        if let value = postInstructions {
             try validateRange(
                 "post_instructions",
                 Double(value),
@@ -473,17 +466,17 @@ public struct RealtimeMCPHTTPError: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPHTTPErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeMCPHTTPErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension RealtimeMCPHTTPError {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeMCPHTTPError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, RealtimeMCPHTTPErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, RealtimeMCPHTTPErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -508,12 +501,12 @@ public struct RealtimeAudioFormatsPCMAudioFormat: Codable {
     }
 }
 
-extension RealtimeAudioFormatsPCMAudioFormat {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeAudioFormatsPCMAudioFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.rate = try container.sdkDecodeIfPresent(.rate)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        rate = try container.sdkDecodeIfPresent(.rate)
+        if let value = type {
             try sdkValidateRawEnum("type", value, RealtimeAudioFormatsPCMAudioFormatType.allCases.map(\.rawValue))
         }
     }
@@ -546,32 +539,32 @@ public struct RealtimeTruncationRetentionRatioTruncation: Codable {
         self.type = type
         self.retentionRatio = retentionRatio
         self.tokenLimits = tokenLimits
-            try validateRange(
-                "retention_ratio",
-                Double(self.retentionRatio),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "retention_ratio",
+            Double(self.retentionRatio),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RealtimeTruncationRetentionRatioTruncation {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeTruncationRetentionRatioTruncation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.retentionRatio = try container.sdkDecodeRequired(.retentionRatio)
-        self.tokenLimits = try container.sdkDecodeIfPresent(.tokenLimits)
-            try validateRange(
-                "retention_ratio",
-                Double(self.retentionRatio),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        retentionRatio = try container.sdkDecodeRequired(.retentionRatio)
+        tokenLimits = try container.sdkDecodeIfPresent(.tokenLimits)
+        try validateRange(
+            "retention_ratio",
+            Double(retentionRatio),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

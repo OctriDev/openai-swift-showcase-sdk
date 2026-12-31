@@ -11,7 +11,6 @@ public indirect enum PermissionErrorResponseError {
 }
 
 extension PermissionErrorResponseError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ApiError.self) {
@@ -52,8 +51,8 @@ public struct PermissionErrorResponse: Codable {
     }
 }
 
-extension PermissionErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension PermissionErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

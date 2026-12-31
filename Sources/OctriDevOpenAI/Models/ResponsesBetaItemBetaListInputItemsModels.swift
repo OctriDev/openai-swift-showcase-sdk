@@ -44,7 +44,6 @@ public indirect enum BetaItemResource {
 }
 
 extension BetaItemResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -75,9 +74,15 @@ extension BetaItemResource: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaInputMessageResource(to: encoder) { return }
-        if try encodeBranchesFromBetaToolSearchOutput(to: encoder) { return }
-        if try encodeBranchesFromBetaFunctionShellCallOutput(to: encoder) { return }
+        if try encodeBranchesFromBetaInputMessageResource(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaToolSearchOutput(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaFunctionShellCallOutput(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -91,35 +96,35 @@ extension BetaItemResource {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "file_search_call": return .betaFileSearchToolCall(try BetaFileSearchToolCall(from: decoder))
-        case "computer_call": return .betaComputerToolCall(try BetaComputerToolCall(from: decoder))
-        case "computer_call_output": return .betaComputerToolCallOutputResource(
-            try BetaComputerToolCallOutputResource(from: decoder)
-        )
-        case "web_search_call": return .betaWebSearchToolCall(try BetaWebSearchToolCall(from: decoder))
-        case "function_call": return .betaFunctionToolCallResource(try BetaFunctionToolCallResource(from: decoder))
-        case "function_call_output": return .betaFunctionToolCallOutputResource(
-            try BetaFunctionToolCallOutputResource(from: decoder)
-        )
-        case "agent_message": return .betaAgentMessage(try BetaAgentMessage(from: decoder))
-        case "multi_agent_call": return .betaMultiAgentCall(try BetaMultiAgentCall(from: decoder))
-        case "multi_agent_call_output": return .betaMultiAgentCallOutput(try BetaMultiAgentCallOutput(from: decoder))
-        case "tool_search_call": return .betaToolSearchCall(try BetaToolSearchCall(from: decoder))
-        case "tool_search_output": return .betaToolSearchOutput(try BetaToolSearchOutput(from: decoder))
-        case "additional_tools": return .betaAdditionalTools(try BetaAdditionalTools(from: decoder))
-        case "configuration_update": return .betaResponseConfigurationUpdate(
-            try BetaResponseConfigurationUpdate(from: decoder)
-        )
-        case "reasoning": return .betaReasoningItem(try BetaReasoningItem(from: decoder))
-        case "program": return .betaProgram(try BetaProgram(from: decoder))
-        case "program_output": return .betaProgramOutput(try BetaProgramOutput(from: decoder))
-        case "compaction": return .betaCompactionBody(try BetaCompactionBody(from: decoder))
-        case "image_generation_call": return .betaImageGenToolCall(try BetaImageGenToolCall(from: decoder))
-        case "code_interpreter_call": return .betaCodeInterpreterToolCall(
-            try BetaCodeInterpreterToolCall(from: decoder)
-        )
-        case "local_shell_call": return .betaLocalShellToolCall(try BetaLocalShellToolCall(from: decoder))
-        default: return nil
+        case "file_search_call": try .betaFileSearchToolCall(BetaFileSearchToolCall(from: decoder))
+        case "computer_call": try .betaComputerToolCall(BetaComputerToolCall(from: decoder))
+        case "computer_call_output": try .betaComputerToolCallOutputResource(
+                BetaComputerToolCallOutputResource(from: decoder)
+            )
+        case "web_search_call": try .betaWebSearchToolCall(BetaWebSearchToolCall(from: decoder))
+        case "function_call": try .betaFunctionToolCallResource(BetaFunctionToolCallResource(from: decoder))
+        case "function_call_output": try .betaFunctionToolCallOutputResource(
+                BetaFunctionToolCallOutputResource(from: decoder)
+            )
+        case "agent_message": try .betaAgentMessage(BetaAgentMessage(from: decoder))
+        case "multi_agent_call": try .betaMultiAgentCall(BetaMultiAgentCall(from: decoder))
+        case "multi_agent_call_output": try .betaMultiAgentCallOutput(BetaMultiAgentCallOutput(from: decoder))
+        case "tool_search_call": try .betaToolSearchCall(BetaToolSearchCall(from: decoder))
+        case "tool_search_output": try .betaToolSearchOutput(BetaToolSearchOutput(from: decoder))
+        case "additional_tools": try .betaAdditionalTools(BetaAdditionalTools(from: decoder))
+        case "configuration_update": try .betaResponseConfigurationUpdate(
+                BetaResponseConfigurationUpdate(from: decoder)
+            )
+        case "reasoning": try .betaReasoningItem(BetaReasoningItem(from: decoder))
+        case "program": try .betaProgram(BetaProgram(from: decoder))
+        case "program_output": try .betaProgramOutput(BetaProgramOutput(from: decoder))
+        case "compaction": try .betaCompactionBody(BetaCompactionBody(from: decoder))
+        case "image_generation_call": try .betaImageGenToolCall(BetaImageGenToolCall(from: decoder))
+        case "code_interpreter_call": try .betaCodeInterpreterToolCall(
+                BetaCodeInterpreterToolCall(from: decoder)
+            )
+        case "local_shell_call": try .betaLocalShellToolCall(BetaLocalShellToolCall(from: decoder))
+        default: nil
         }
     }
 }
@@ -130,34 +135,38 @@ extension BetaItemResource {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "local_shell_call_output": return .betaLocalShellToolCallOutput(
-            try BetaLocalShellToolCallOutput(from: decoder)
-        )
-        case "shell_call": return .betaFunctionShellCall(try BetaFunctionShellCall(from: decoder))
-        case "shell_call_output": return .betaFunctionShellCallOutput(try BetaFunctionShellCallOutput(from: decoder))
-        case "apply_patch_call": return .betaApplyPatchToolCall(try BetaApplyPatchToolCall(from: decoder))
-        case "apply_patch_call_output": return .betaApplyPatchToolCallOutput(
-            try BetaApplyPatchToolCallOutput(from: decoder)
-        )
-        case "mcp_list_tools": return .betaMcpListTools(try BetaMCPListTools(from: decoder))
-        case "mcp_approval_request": return .betaMcpApprovalRequest(try BetaMCPApprovalRequest(from: decoder))
-        case "mcp_approval_response": return .betaMcpApprovalResponseResource(
-            try BetaMCPApprovalResponseResource(from: decoder)
-        )
-        case "mcp_call": return .betaMcpToolCall(try BetaMCPToolCall(from: decoder))
-        case "custom_tool_call": return .betaCustomToolCallResource(try BetaCustomToolCallResource(from: decoder))
-        case "custom_tool_call_output": return .betaCustomToolCallOutputResource(
-            try BetaCustomToolCallOutputResource(from: decoder)
-        )
-        default: return nil
+        case "local_shell_call_output": try .betaLocalShellToolCallOutput(
+                BetaLocalShellToolCallOutput(from: decoder)
+            )
+        case "shell_call": try .betaFunctionShellCall(BetaFunctionShellCall(from: decoder))
+        case "shell_call_output": try .betaFunctionShellCallOutput(BetaFunctionShellCallOutput(from: decoder))
+        case "apply_patch_call": try .betaApplyPatchToolCall(BetaApplyPatchToolCall(from: decoder))
+        case "apply_patch_call_output": try .betaApplyPatchToolCallOutput(
+                BetaApplyPatchToolCallOutput(from: decoder)
+            )
+        case "mcp_list_tools": try .betaMcpListTools(BetaMCPListTools(from: decoder))
+        case "mcp_approval_request": try .betaMcpApprovalRequest(BetaMCPApprovalRequest(from: decoder))
+        case "mcp_approval_response": try .betaMcpApprovalResponseResource(
+                BetaMCPApprovalResponseResource(from: decoder)
+            )
+        case "mcp_call": try .betaMcpToolCall(BetaMCPToolCall(from: decoder))
+        case "custom_tool_call": try .betaCustomToolCallResource(BetaCustomToolCallResource(from: decoder))
+        case "custom_tool_call_output": try .betaCustomToolCallOutputResource(
+                BetaCustomToolCallOutputResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
 
 extension BetaItemResource {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaInputMessageResource.self) { return .betaInputMessageResource(value) }
-        if let value = try? container.decode(BetaOutputMessage.self) { return .betaOutputMessage(value) }
+        if let value = try? container.decode(BetaInputMessageResource.self) {
+            return .betaInputMessageResource(value)
+        }
+        if let value = try? container.decode(BetaOutputMessage.self) {
+            return .betaOutputMessage(value)
+        }
         return nil
     }
 }

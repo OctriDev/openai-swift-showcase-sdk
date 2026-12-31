@@ -9,7 +9,7 @@ import Foundation
 
 public enum SpendAlertsMethods {}
 
-extension SpendAlertsMethods {
+public extension SpendAlertsMethods {
     /// Lists spend alerts configured for a project, with cursor-based pagination. Use `limit` to set the page size,
     /// `order` to choose the sort direction, and `after` or `before` to move through the results.
     ///
@@ -23,7 +23,7 @@ extension SpendAlertsMethods {
     ///     the previous response to fetch the next page.
     ///   - before: Cursor for pagination. Provide the ID of the first spend alert
     ///     from the previous response to fetch the previous page.
-    public static func listProjectSpendAlerts(
+    static func listProjectSpendAlerts(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -32,7 +32,7 @@ extension SpendAlertsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectSpendAlertListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
@@ -49,7 +49,8 @@ extension SpendAlertsMethods {
             decoder: .json,
             operationId: "listProjectSpendAlerts",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension SpendAlertsMethods {
     ///     the previous response to fetch the next page.
     ///   - before: Cursor for pagination. Provide the ID of the first spend alert
     ///     from the previous response to fetch the previous page.
-    public static func listProjectSpendAlertsPaginated(
+    static func listProjectSpendAlertsPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -88,13 +89,13 @@ extension SpendAlertsMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectSpendAlertsPage {
+    struct ListProjectSpendAlertsPage {
         public let data: ProjectSpendAlertListResource
         public let items: [ProjectSpendAlert]
         public let hasMore: Bool
     }
 
-    public static func listProjectSpendAlertsPages(
+    static func listProjectSpendAlertsPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -103,7 +104,7 @@ extension SpendAlertsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectSpendAlertsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listProjectSpendAlerts(
@@ -116,13 +117,19 @@ extension SpendAlertsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListProjectSpendAlertsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

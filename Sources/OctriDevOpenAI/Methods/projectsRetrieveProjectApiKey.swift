@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves an API key in an organization project by its identifier. Use `project_id` and `api_key_id` to select
     /// the project and key whose redacted value, owner access, and usage timestamps you need to inspect.
     ///
@@ -16,7 +16,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - apiKeyId: The ID of the API key.
-    public static func retrieveProjectApiKey(
+    static func retrieveProjectApiKey(
         config: ClientConfig,
         projectId: String,
         apiKeyId: String,
@@ -28,7 +28,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/api_keys/",
-                sdkPathParameter("api_key_id", apiKeyId)
+                sdkPathParameter("api_key_id", apiKeyId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - apiKeyId: The ID of the API key.
-    public static func deleteProjectApiKey(
+    static func deleteProjectApiKey(
         config: ClientConfig,
         projectId: String,
         apiKeyId: String,
@@ -62,7 +62,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/api_keys/",
-                sdkPathParameter("api_key_id", apiKeyId)
+                sdkPathParameter("api_key_id", apiKeyId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -72,7 +72,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

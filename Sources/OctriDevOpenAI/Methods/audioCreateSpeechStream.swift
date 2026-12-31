@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
+public extension AudioMethods {
     /// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and
     /// `voice`, then choose an output format or streaming mode as needed. The response contains audio data or streamed
     /// audio events.
@@ -34,7 +34,7 @@ extension AudioMethods {
     ///     `4.0`. `1.0` is the default.
     ///   - streamFormat: The format to stream the audio in. Supported formats are
     ///     `sse` and `audio`. `sse` is not supported for `tts-1` or `tts-1-hd`.
-    public static func createSpeechStream(
+    static func createSpeechStream(
         config: ClientConfig,
         model: String,
         input: String,
@@ -55,7 +55,6 @@ extension AudioMethods {
             streamFormat: streamFormat
         )
 
-
         let upstream = try await sdkStream(
             "POST",
             "/audio/speech",
@@ -71,7 +70,7 @@ extension AudioMethods {
                 "401": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -91,12 +90,12 @@ struct CreateSpeechStreamStreamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-        try keyedContainer.encode(self.voice, forKey: SdkCodingKey("voice"))
-        try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-        try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
-        try keyedContainer.encodeIfPresent(self.speed, forKey: SdkCodingKey("speed"))
-        try keyedContainer.encodeIfPresent(self.streamFormat, forKey: SdkCodingKey("stream_format"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+        try keyedContainer.encode(voice, forKey: SdkCodingKey("voice"))
+        try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+        try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
+        try keyedContainer.encodeIfPresent(speed, forKey: SdkCodingKey("speed"))
+        try keyedContainer.encodeIfPresent(streamFormat, forKey: SdkCodingKey("stream_format"))
     }
 }

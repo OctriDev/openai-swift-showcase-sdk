@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRole")
         let actual = try await client.roles.create(
-                    roleName: "Example Name",
-                    permissions: ["permissions"],
-                    description: "example text"
-                )
+            roleName: "Example Name",
+            permissions: ["permissions"],
+            description: "example text"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createRole", "400")
         await example.expectError(400) {
-        try await client.roles.create(
-                    roleName: "Example Name",
-                    permissions: ["permissions"],
-                    description: "example text"
-                )
+            try await client.roles.create(
+                roleName: "Example Name",
+                permissions: ["permissions"],
+                description: "example text"
+            )
         }
     }
 
@@ -33,11 +33,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRolesProjectRole")
         let actual = try await client.roles.createProjectRole(
-                    projectId: "project-1",
-                    roleName: "Example Name",
-                    permissions: ["permissions"],
-                    description: "example text"
-                )
+            projectId: "project-1",
+            roleName: "Example Name",
+            permissions: ["permissions"],
+            description: "example text"
+        )
         try example.expect(actual)
     }
 
@@ -45,12 +45,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createRolesProjectRole", "400")
         await example.expectError(400) {
-        try await client.roles.createProjectRole(
-                    projectId: "project-1",
-                    roleName: "Example Name",
-                    permissions: ["permissions"],
-                    description: "example text"
-                )
+            try await client.roles.createProjectRole(
+                projectId: "project-1",
+                roleName: "Example Name",
+                permissions: ["permissions"],
+                description: "example text"
+            )
         }
     }
 
@@ -58,8 +58,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRole")
         let actual = try await client.roles.delete(
-                    roleId: "role-1"
-                )
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -67,9 +67,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteRole", "400")
         await example.expectError(400) {
-        try await client.roles.delete(
-                    roleId: "role-1"
-                )
+            try await client.roles.delete(
+                roleId: "role-1"
+            )
         }
     }
 
@@ -77,9 +77,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRolesProjectRole")
         let actual = try await client.roles.deleteProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1"
-                )
+            projectId: "project-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -87,10 +87,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteRolesProjectRole", "400")
         await example.expectError(400) {
-        try await client.roles.deleteProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1"
-                )
+            try await client.roles.deleteProjectRole(
+                projectId: "project-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -98,10 +98,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRoles")
         let actual = try await client.roles.list(
-                    limit: 1000,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            limit: 1000,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -109,11 +109,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listRoles", "400")
         await example.expectError(400) {
-        try await client.roles.list(
-                    limit: 1000,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.roles.list(
+                limit: 1000,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -121,11 +121,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRolesProjectRoles")
         let actual = try await client.roles.listProjectRoles(
-                    projectId: "project-1",
-                    limit: 1000,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            projectId: "project-1",
+            limit: 1000,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -133,12 +133,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listRolesProjectRoles", "400")
         await example.expectError(400) {
-        try await client.roles.listProjectRoles(
-                    projectId: "project-1",
-                    limit: 1000,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.roles.listProjectRoles(
+                projectId: "project-1",
+                limit: 1000,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -146,8 +146,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveRole")
         let actual = try await client.roles.retrieve(
-                    roleId: "role-1"
-                )
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -155,9 +155,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveRole", "403")
         await example.expectError(403) {
-        try await client.roles.retrieve(
-                    roleId: "role-1"
-                )
+            try await client.roles.retrieve(
+                roleId: "role-1"
+            )
         }
     }
 
@@ -165,9 +165,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveRolesProjectRole")
         let actual = try await client.roles.retrieveProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1"
-                )
+            projectId: "project-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -175,10 +175,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveRolesProjectRole", "403")
         await example.expectError(403) {
-        try await client.roles.retrieveProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1"
-                )
+            try await client.roles.retrieveProjectRole(
+                projectId: "project-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -186,11 +186,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateRole")
         let actual = try await client.roles.update(
-                    roleId: "role-1",
-                    permissions: ["permissions"],
-                    description: "example text",
-                    roleName: "Example Name"
-                )
+            roleId: "role-1",
+            permissions: ["permissions"],
+            description: "example text",
+            roleName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -198,12 +198,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateRole", "400")
         await example.expectError(400) {
-        try await client.roles.update(
-                    roleId: "role-1",
-                    permissions: ["permissions"],
-                    description: "example text",
-                    roleName: "Example Name"
-                )
+            try await client.roles.update(
+                roleId: "role-1",
+                permissions: ["permissions"],
+                description: "example text",
+                roleName: "Example Name"
+            )
         }
     }
 
@@ -211,12 +211,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateRolesProjectRole")
         let actual = try await client.roles.updateProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1",
-                    permissions: ["permissions"],
-                    description: "example text",
-                    roleName: "Example Name"
-                )
+            projectId: "project-1",
+            roleId: "role-1",
+            permissions: ["permissions"],
+            description: "example text",
+            roleName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -224,13 +224,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateRolesProjectRole", "400")
         await example.expectError(400) {
-        try await client.roles.updateProjectRole(
-                    projectId: "project-1",
-                    roleId: "role-1",
-                    permissions: ["permissions"],
-                    description: "example text",
-                    roleName: "Example Name"
-                )
+            try await client.roles.updateProjectRole(
+                projectId: "project-1",
+                roleId: "role-1",
+                permissions: ["permissions"],
+                description: "example text",
+                roleName: "Example Name"
+            )
         }
     }
 }

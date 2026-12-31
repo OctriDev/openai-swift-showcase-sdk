@@ -27,15 +27,15 @@ public struct ProjectUserUpdateRequest: Codable {
     }
 }
 
-extension ProjectUserUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectUserUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
-extension ProjectUserUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ProjectUserUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(role, forKey: .role)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))

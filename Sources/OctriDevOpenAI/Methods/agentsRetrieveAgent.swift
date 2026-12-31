@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Retrieves a reusable agent by ID. See agent configuration.
     ///
     /// - Parameters:
     ///   - agentId: The ID of the reusable agent.
-    public static func retrieveAgent(
+    static func retrieveAgent(
         config: ClientConfig,
         agentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentResource {
-        try validateLength("agent_id", agentId, min: 0, max: 1048576)
+        try validateLength("agent_id", agentId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<AgentResource> = try await sdkRequest(
             "GET",
@@ -33,7 +33,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

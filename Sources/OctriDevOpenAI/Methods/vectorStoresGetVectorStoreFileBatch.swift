@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorStoresMethods {
+public extension VectorStoresMethods {
     /// Retrieves a file batch associated with a vector store. Use the batch status and file counts to check the
     /// progress and outcome of file processing.
     ///
@@ -16,7 +16,7 @@ extension VectorStoresMethods {
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store that the file batch belongs to.
     ///   - batchId: The ID of the file batch being retrieved.
-    public static func getVectorStoreFileBatch(
+    static func getVectorStoreFileBatch(
         config: ClientConfig,
         vectorStoreId: String,
         batchId: String,
@@ -28,7 +28,7 @@ extension VectorStoresMethods {
                 "/vector_stores/",
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/file_batches/",
-                sdkPathParameter("batch_id", batchId)
+                sdkPathParameter("batch_id", batchId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension VectorStoresMethods {
     /// - Parameters:
     ///   - vectorStoreId: The ID of the vector store that the file batch belongs to.
     ///   - batchId: The ID of the file batch to cancel.
-    public static func cancelVectorStoreFileBatch(
+    static func cancelVectorStoreFileBatch(
         config: ClientConfig,
         vectorStoreId: String,
         batchId: String,
@@ -61,7 +61,7 @@ extension VectorStoresMethods {
                 sdkPathParameter("vector_store_id", vectorStoreId),
                 "/file_batches/",
                 sdkPathParameter("batch_id", batchId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,
@@ -71,7 +71,7 @@ extension VectorStoresMethods {
                 "400": ErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

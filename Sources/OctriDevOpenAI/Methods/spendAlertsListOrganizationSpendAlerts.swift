@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpendAlertsMethods {
+public extension SpendAlertsMethods {
     /// Lists spend alerts configured for the organization. Use `limit` and `order` to control the result page, and use
     /// `after` or `before` to navigate from a spend alert in a previous response. The response includes cursor IDs and
     /// a `has_more` flag for pagination.
@@ -21,7 +21,7 @@ extension SpendAlertsMethods {
     ///     the previous response to fetch the next page.
     ///   - before: Cursor for pagination. Provide the ID of the first spend alert
     ///     from the previous response to fetch the previous page.
-    public static func listOrganizationSpendAlerts(
+    static func listOrganizationSpendAlerts(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrganizationSpendAlertsOrder? = nil,
@@ -29,7 +29,7 @@ extension SpendAlertsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSpendAlertListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
@@ -46,7 +46,8 @@ extension SpendAlertsMethods {
             decoder: .json,
             operationId: "listOrganizationSpendAlerts",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension SpendAlertsMethods {
     ///     the previous response to fetch the next page.
     ///   - before: Cursor for pagination. Provide the ID of the first spend alert
     ///     from the previous response to fetch the previous page.
-    public static func listOrganizationSpendAlertsPaginated(
+    static func listOrganizationSpendAlertsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrganizationSpendAlertsOrder? = nil,
@@ -83,13 +84,13 @@ extension SpendAlertsMethods {
         ) { $0.items }
     }
 
-    public struct ListOrganizationSpendAlertsPage {
+    struct ListOrganizationSpendAlertsPage {
         public let data: OrganizationSpendAlertListResource
         public let items: [OrganizationSpendAlert]
         public let hasMore: Bool
     }
 
-    public static func listOrganizationSpendAlertsPages(
+    static func listOrganizationSpendAlertsPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: ListOrganizationSpendAlertsOrder? = nil,
@@ -97,7 +98,7 @@ extension SpendAlertsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListOrganizationSpendAlertsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listOrganizationSpendAlerts(
@@ -109,13 +110,19 @@ extension SpendAlertsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListOrganizationSpendAlertsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

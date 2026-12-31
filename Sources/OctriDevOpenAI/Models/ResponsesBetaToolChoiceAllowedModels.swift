@@ -28,17 +28,17 @@ public struct BetaToolChoiceAllowed: Codable {
         self.type = type
         self.mode = mode
         self.tools = tools
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceAllowedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolChoiceAllowedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceAllowed {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolChoiceAllowed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceAllowedType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        mode = try container.sdkDecodeRequired(.mode)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum("type", type, BetaToolChoiceAllowedType.allCases.map(\.rawValue))
     }
 }
 

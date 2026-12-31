@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use
     /// `input`, `model`, and `tools` to control what the model processes and how it generates the response. Set
     /// `background` to true if you need to cancel the response later.
@@ -24,13 +24,12 @@ extension ResponsesMethods {
     ///
     /// - Parameters:
     ///   - openaiBeta: Optional beta features to enable for this request.
-    public static func betaCreateResponseStream(
+    static func betaCreateResponseStream(
         config: ClientConfig,
         body: BetaCreateResponse,
         openaiBeta: [BetaCreateResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<BetaResponseStreamEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "POST",
             "/responses?beta=true",
@@ -46,7 +45,7 @@ extension ResponsesMethods {
                 "400": BetaErrorResponse.self,
                 "404": BetaErrorResponse.self,
                 "429": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in

@@ -12,14 +12,11 @@ public indirect enum CreateSpeechRequestVoice {
 }
 
 extension CreateSpeechRequestVoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -52,8 +49,12 @@ extension CreateSpeechRequestVoice {
 
 extension CreateSpeechRequestVoice {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VoiceIdsShared.self) { return .voiceIdsShared(value) }
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(VoiceIdsShared.self) {
+            return .voiceIdsShared(value)
+        }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         if let value = try? container.decode(CreateSpeechRequestVoiceObject.self) {
             return .createSpeechRequestVoiceObject(value)
         }
@@ -73,7 +74,6 @@ public indirect enum CreateSpeechResponseStreamEvent {
 }
 
 extension CreateSpeechResponseStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -101,9 +101,9 @@ extension CreateSpeechResponseStreamEvent: Codable {
 extension CreateSpeechResponseStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "speech.audio.delta": return .speechAudioDeltaEvent(try SpeechAudioDeltaEvent(from: decoder))
-        case "speech.audio.done": return .speechAudioDoneEvent(try SpeechAudioDoneEvent(from: decoder))
-        default: return nil
+        case "speech.audio.delta": try .speechAudioDeltaEvent(SpeechAudioDeltaEvent(from: decoder))
+        case "speech.audio.done": try .speechAudioDoneEvent(SpeechAudioDoneEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -123,16 +123,16 @@ public struct SpeechAudioDeltaEvent: Codable {
     public init(type: SpeechAudioDeltaEventType, audio: String) throws {
         self.type = type
         self.audio = audio
-            try sdkValidateRawEnum("type", self.type, SpeechAudioDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SpeechAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension SpeechAudioDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension SpeechAudioDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-            try sdkValidateRawEnum("type", self.type, SpeechAudioDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        try sdkValidateRawEnum("type", type, SpeechAudioDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -158,12 +158,12 @@ public struct SpeechAudioDoneEventUsage: Codable {
     }
 }
 
-extension SpeechAudioDoneEventUsage {
-    public init(from decoder: Decoder) throws {
+public extension SpeechAudioDoneEventUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -182,10 +182,10 @@ public struct CreateSpeechRequestVoiceObject: Codable {
     }
 }
 
-extension CreateSpeechRequestVoiceObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateSpeechRequestVoiceObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -204,16 +204,16 @@ public struct SpeechAudioDoneEvent: Codable {
     public init(type: SpeechAudioDoneEventType, usage: SpeechAudioDoneEventUsage) throws {
         self.type = type
         self.usage = usage
-            try sdkValidateRawEnum("type", self.type, SpeechAudioDoneEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SpeechAudioDoneEventType.allCases.map(\.rawValue))
     }
 }
 
-extension SpeechAudioDoneEvent {
-    public init(from decoder: Decoder) throws {
+public extension SpeechAudioDoneEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.usage = try container.sdkDecodeRequired(.usage)
-            try sdkValidateRawEnum("type", self.type, SpeechAudioDoneEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        usage = try container.sdkDecodeRequired(.usage)
+        try sdkValidateRawEnum("type", type, SpeechAudioDoneEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -265,7 +265,7 @@ public struct CreateSpeechRequest: Codable {
         self.responseFormat = responseFormat
         self.speed = speed
         self.streamFormat = streamFormat
-            try validateLength("input", self.input, min: nil, max: 4096)
+        try validateLength("input", self.input, min: nil, max: 4096)
         if let value = self.instructions {
             try validateLength("instructions", value, min: nil, max: 4096)
         }
@@ -283,21 +283,21 @@ public struct CreateSpeechRequest: Codable {
     }
 }
 
-extension CreateSpeechRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateSpeechRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.voice = try container.sdkDecodeRequired(.voice)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.streamFormat = try container.sdkDecodeIfPresent(.streamFormat)
-            try validateLength("input", self.input, min: nil, max: 4096)
-        if let value = self.instructions {
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        voice = try container.sdkDecodeRequired(.voice)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        streamFormat = try container.sdkDecodeIfPresent(.streamFormat)
+        try validateLength("input", input, min: nil, max: 4096)
+        if let value = instructions {
             try validateLength("instructions", value, min: nil, max: 4096)
         }
-        if let value = self.speed {
+        if let value = speed {
             try validateRange(
                 "speed",
                 Double(value),

@@ -13,7 +13,6 @@ public indirect enum LiveHostedShellContainerAutoParamNetworkPolicy {
 }
 
 extension LiveHostedShellContainerAutoParamNetworkPolicy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension LiveHostedShellContainerAutoParamNetworkPolicy: Codable {
 extension LiveHostedShellContainerAutoParamNetworkPolicy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "disabled": return .liveContainerNetworkPolicyDisabledParam(
-            try LiveContainerNetworkPolicyDisabledParam(from: decoder)
-        )
-        case "allowlist": return .liveHostedShellNetworkPolicyAllowlistParam(
-            try LiveHostedShellNetworkPolicyAllowlistParam(from: decoder)
-        )
-        default: return nil
+        case "disabled": try .liveContainerNetworkPolicyDisabledParam(
+                LiveContainerNetworkPolicyDisabledParam(from: decoder)
+            )
+        case "allowlist": try .liveHostedShellNetworkPolicyAllowlistParam(
+                LiveHostedShellNetworkPolicyAllowlistParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum LiveHostedShellContainerAutoParamSkillsItem {
 }
 
 extension LiveHostedShellContainerAutoParamSkillsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,9 +86,9 @@ extension LiveHostedShellContainerAutoParamSkillsItem: Codable {
 extension LiveHostedShellContainerAutoParamSkillsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "skill_reference": return .liveSkillReferenceParam(try LiveSkillReferenceParam(from: decoder))
-        case "inline": return .liveInlineSkillParam(try LiveInlineSkillParam(from: decoder))
-        default: return nil
+        case "skill_reference": try .liveSkillReferenceParam(LiveSkillReferenceParam(from: decoder))
+        case "inline": try .liveInlineSkillParam(LiveInlineSkillParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -104,7 +102,6 @@ public indirect enum LiveHostedShellToolInputParamEnvironment {
 }
 
 extension LiveHostedShellToolInputParamEnvironment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -133,12 +130,12 @@ extension LiveHostedShellToolInputParamEnvironment: Codable {
 extension LiveHostedShellToolInputParamEnvironment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "container_auto": return .liveHostedShellContainerAutoParam(
-            try LiveHostedShellContainerAutoParam(from: decoder)
-        )
-        case "container_reference": return .liveContainerReferenceParam(try LiveContainerReferenceParam(from: decoder))
-        case "local": return .liveLocalEnvironmentParam(try LiveLocalEnvironmentParam(from: decoder))
-        default: return nil
+        case "container_auto": try .liveHostedShellContainerAutoParam(
+                LiveHostedShellContainerAutoParam(from: decoder)
+            )
+        case "container_reference": try .liveContainerReferenceParam(LiveContainerReferenceParam(from: decoder))
+        case "local": try .liveLocalEnvironmentParam(LiveLocalEnvironmentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -158,26 +155,26 @@ public struct LiveHostedShellNetworkPolicyAllowlistParam: Codable {
     public init(type: LiveHostedShellNetworkPolicyAllowlistParamType, allowedDomains: [String]) throws {
         self.type = type
         self.allowedDomains = allowedDomains
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveHostedShellNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            LiveHostedShellNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
     }
 }
 
-extension LiveHostedShellNetworkPolicyAllowlistParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveHostedShellNetworkPolicyAllowlistParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveHostedShellNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_domains", self.allowedDomains, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        allowedDomains = try container.sdkDecodeRequired(.allowedDomains)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            LiveHostedShellNetworkPolicyAllowlistParamType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_domains", allowedDomains, min: 1, max: nil)
     }
 }
 
@@ -209,21 +206,21 @@ public struct LiveHostedShellToolInputParam: Codable {
         self.type = type
         self.environment = environment
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveHostedShellToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveHostedShellToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveHostedShellToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveHostedShellToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-            try sdkValidateRawEnum("type", self.type, LiveHostedShellToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        try sdkValidateRawEnum("type", type, LiveHostedShellToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveHostedShellToolInputParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveHostedShellToolInputParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(environment, forKey: .environment)
@@ -276,7 +273,7 @@ public struct LiveHostedShellContainerAutoParam: Codable {
         self.networkPolicy = networkPolicy
         self.skills = skills
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, LiveHostedShellContainerAutoParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveHostedShellContainerAutoParamType.allCases.map(\.rawValue))
         if let value = self.fileIds {
             try validateItems("file_ids", value, min: nil, max: 50)
         }
@@ -286,26 +283,26 @@ public struct LiveHostedShellContainerAutoParam: Codable {
     }
 }
 
-extension LiveHostedShellContainerAutoParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveHostedShellContainerAutoParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum("type", self.type, LiveHostedShellContainerAutoParamType.allCases.map(\.rawValue))
-        if let value = self.fileIds {
+        type = try container.sdkDecodeRequired(.type)
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        memoryLimit = try container.sdkDecodeIfPresent(.memoryLimit)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum("type", type, LiveHostedShellContainerAutoParamType.allCases.map(\.rawValue))
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 50)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 200)
         }
     }
 }
 
-extension LiveHostedShellContainerAutoParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveHostedShellContainerAutoParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)

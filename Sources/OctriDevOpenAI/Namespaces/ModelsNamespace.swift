@@ -13,28 +13,29 @@ public class ModelsNamespace {
         self.config = config
     }
 
-/// Lists currently available models and basic information about each one, including its owner and availability. Use the
-/// list to inspect model identifiers and ownership before selecting a model for another request.
+    /// Lists currently available models and basic information about each one, including its owner and availability. Use
+    /// the
+    /// list to inspect model identifiers and ownership before selecting a model for another request.
     ///
     /// Lists the currently available models, and provides basic information about each one such as the owner and
     /// availability.
     public func list(requestOptions: RequestOptions? = nil) async throws -> ListModelsResponse {
-        return try await ModelsMethods.listModels(config: config, requestOptions: requestOptions)
+        try await ModelsMethods.listModels(config: config, requestOptions: requestOptions)
     }
 
-/// Retrieves information about a specific model, including its owner and permissioning details. Use the model
-/// identifier to look up the model before referencing it in other API requests.
+    /// Retrieves information about a specific model, including its owner and permissioning details. Use the model
+    /// identifier to look up the model before referencing it in other API requests.
     ///
     /// Retrieves a model instance, providing basic information about the model such as the owner and permissioning.
     public func retrieve(model: String, requestOptions: RequestOptions? = nil) async throws -> Model {
-        return try await ModelsMethods.retrieveModel(config: config, model: model, requestOptions: requestOptions)
+        try await ModelsMethods.retrieveModel(config: config, model: model, requestOptions: requestOptions)
     }
 
-/// Deletes a fine-tuned model. The authenticated user must have the Owner role in the organization and a credential
-/// that permits model deletion. Use `model` to identify the fine-tuned model to remove.
+    /// Deletes a fine-tuned model. The authenticated user must have the Owner role in the organization and a credential
+    /// that permits model deletion. Use `model` to identify the fine-tuned model to remove.
     ///
     /// Delete a fine-tuned model. You must have the Owner role in your organization to delete a model.
     public func delete(model: String, requestOptions: RequestOptions? = nil) async throws -> DeleteModelResponse {
-        return try await ModelsMethods.deleteModel(config: config, model: model, requestOptions: requestOptions)
+        try await ModelsMethods.deleteModel(config: config, model: model, requestOptions: requestOptions)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Cancels a run that is in progress on a thread. Use this operation when you need to stop the run before it
     /// completes; the returned run object reports its current status.
     ///
@@ -16,7 +16,7 @@ extension AssistantsMethods {
     /// - Parameters:
     ///   - threadId: The ID of the thread to which this run belongs.
     ///   - runId: The ID of the run to cancel.
-    public static func cancelRun(
+    static func cancelRun(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -29,7 +29,7 @@ extension AssistantsMethods {
                 sdkPathParameter("thread_id", threadId),
                 "/runs/",
                 sdkPathParameter("run_id", runId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,

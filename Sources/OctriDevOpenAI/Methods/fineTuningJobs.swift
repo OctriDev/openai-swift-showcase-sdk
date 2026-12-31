@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FineTuningMethods {
-    public struct CreateFineTuningJobOptions: Codable {
+public extension FineTuningMethods {
+    struct CreateFineTuningJobOptions: Codable {
         public var model: String
         public var trainingFile: String
         public var hyperparameters: CreateFineTuningJobRequestHyperparameters?
@@ -86,7 +86,7 @@ extension FineTuningMethods {
     ///     structured format, and querying for objects via API or the dashboard. Keys
     ///     are strings with a maximum length of 64 characters. Values are strings with
     ///     a maximum length of 512 characters.
-    public static func createFineTuningJob(
+    static func createFineTuningJob(
         config: ClientConfig,
         options: CreateFineTuningJobOptions,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension FineTuningMethods {
         }
 
         if let seed = options.seed {
-            try validateRange("seed", Double(seed), min: 0, max: 2147483647)
+            try validateRange("seed", Double(seed), min: 0, max: 2_147_483_647)
         }
 
         let requestBody = CreateFineTuningJobRequestBody(options: options)
@@ -135,27 +135,27 @@ extension FineTuningMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.trainingFile, forKey: SdkCodingKey("training_file"))
-            try keyedContainer.encodeIfPresent(self.hyperparameters, forKey: SdkCodingKey("hyperparameters"))
-            try keyedContainer.encodeIfPresent(self.suffix, forKey: SdkCodingKey("suffix"))
-            try keyedContainer.encodeIfPresent(self.validationFile, forKey: SdkCodingKey("validation_file"))
-            try keyedContainer.encodeIfPresent(self.integrations, forKey: SdkCodingKey("integrations"))
-            try keyedContainer.encodeIfPresent(self.seed, forKey: SdkCodingKey("seed"))
-            try keyedContainer.encodeIfPresent(self.method, forKey: SdkCodingKey("method"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(trainingFile, forKey: SdkCodingKey("training_file"))
+            try keyedContainer.encodeIfPresent(hyperparameters, forKey: SdkCodingKey("hyperparameters"))
+            try keyedContainer.encodeIfPresent(suffix, forKey: SdkCodingKey("suffix"))
+            try keyedContainer.encodeIfPresent(validationFile, forKey: SdkCodingKey("validation_file"))
+            try keyedContainer.encodeIfPresent(integrations, forKey: SdkCodingKey("integrations"))
+            try keyedContainer.encodeIfPresent(seed, forKey: SdkCodingKey("seed"))
+            try keyedContainer.encodeIfPresent(method, forKey: SdkCodingKey("method"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
 
         init(options: CreateFineTuningJobOptions) {
-            self.model = options.model
-            self.trainingFile = options.trainingFile
-            self.hyperparameters = options.hyperparameters
-            self.suffix = options.suffix
-            self.validationFile = options.validationFile
-            self.integrations = options.integrations
-            self.seed = options.seed
-            self.method = options.method
-            self.metadata = options.metadata
+            model = options.model
+            trainingFile = options.trainingFile
+            hyperparameters = options.hyperparameters
+            suffix = options.suffix
+            validationFile = options.validationFile
+            integrations = options.integrations
+            seed = options.seed
+            method = options.method
+            metadata = options.metadata
         }
     }
 }

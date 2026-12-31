@@ -13,7 +13,6 @@ public indirect enum VaultCredentialNetworkingParam {
 }
 
 extension VaultCredentialNetworkingParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,13 +41,13 @@ extension VaultCredentialNetworkingParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "unrestricted":
-        return .vaultCredentialNetworkingParamUnrestricted(
-            try VaultCredentialNetworkingParamUnrestricted(from: decoder)
-        )
-        case "limited": return .vaultCredentialNetworkingParamLimited(
-            try VaultCredentialNetworkingParamLimited(from: decoder)
-        )
-        default: return nil
+            try .vaultCredentialNetworkingParamUnrestricted(
+                VaultCredentialNetworkingParamUnrestricted(from: decoder)
+            )
+        case "limited": try .vaultCredentialNetworkingParamLimited(
+                VaultCredentialNetworkingParamLimited(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -65,23 +64,23 @@ public struct VaultCredentialNetworkingParamUnrestricted: Codable {
 
     public init(type: VaultCredentialNetworkingParamUnrestrictedType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingParamUnrestrictedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialNetworkingParamUnrestrictedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension VaultCredentialNetworkingParamUnrestricted {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialNetworkingParamUnrestricted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingParamUnrestrictedType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialNetworkingParamUnrestrictedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -101,26 +100,26 @@ public struct VaultCredentialNetworkingParamLimited: Codable {
     public init(type: VaultCredentialNetworkingParamLimitedType, allowedHosts: [String]) throws {
         self.type = type
         self.allowedHosts = allowedHosts
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingParamLimitedType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            VaultCredentialNetworkingParamLimitedType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
     }
 }
 
-extension VaultCredentialNetworkingParamLimited {
-    public init(from decoder: Decoder) throws {
+public extension VaultCredentialNetworkingParamLimited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                VaultCredentialNetworkingParamLimitedType.allCases.map(\.rawValue)
-            )
-            try validateItems("allowed_hosts", self.allowedHosts, min: 1, max: 16)
+        type = try container.sdkDecodeRequired(.type)
+        allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            VaultCredentialNetworkingParamLimitedType.allCases.map(\.rawValue)
+        )
+        try validateItems("allowed_hosts", allowedHosts, min: 1, max: 16)
     }
 }
 

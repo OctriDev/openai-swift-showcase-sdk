@@ -14,7 +14,6 @@ public indirect enum UserMessageItemParamContentItem {
 }
 
 extension UserMessageItemParamContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension UserMessageItemParamContentItem: Codable {
 extension UserMessageItemParamContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContentParam(try InputTextContentParam(from: decoder))
-        case "input_image": return .inputImageContentParamAutoParam(try InputImageContentParamAutoParam(from: decoder))
-        case "input_file": return .inputFileContentParam(try InputFileContentParam(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContentParam(InputTextContentParam(from: decoder))
+        case "input_image": try .inputImageContentParamAutoParam(InputImageContentParamAutoParam(from: decoder))
+        case "input_file": try .inputFileContentParam(InputFileContentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum UserMessageItemParamContent {
 }
 
 extension UserMessageItemParamContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([UserMessageItemParamContentItem].self) {
@@ -117,19 +115,19 @@ public struct UserMessageItemParam: Codable {
         self.content = content
         self.id = id
         self.status = status
-            try sdkValidateRawEnum("type", self.type, UserMessageItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UserMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension UserMessageItemParam {
-    public init(from decoder: Decoder) throws {
+public extension UserMessageItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, UserMessageItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, UserMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 

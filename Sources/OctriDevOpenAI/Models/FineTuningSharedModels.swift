@@ -16,7 +16,6 @@ public indirect enum FineTuneReinforcementMethodGrader {
 }
 
 extension FineTuneReinforcementMethodGrader: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,12 +46,12 @@ extension FineTuneReinforcementMethodGrader: Codable {
 extension FineTuneReinforcementMethodGrader {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string_check": return .graderStringCheck(try GraderStringCheck(from: decoder))
-        case "text_similarity": return .graderTextSimilarity(try GraderTextSimilarity(from: decoder))
-        case "python": return .graderPython(try GraderPython(from: decoder))
-        case "score_model": return .graderScoreModel(try GraderScoreModel(from: decoder))
-        case "multi": return .graderMulti(try GraderMulti(from: decoder))
-        default: return nil
+        case "string_check": try .graderStringCheck(GraderStringCheck(from: decoder))
+        case "text_similarity": try .graderTextSimilarity(GraderTextSimilarity(from: decoder))
+        case "python": try .graderPython(GraderPython(from: decoder))
+        case "score_model": try .graderScoreModel(GraderScoreModel(from: decoder))
+        case "multi": try .graderMulti(GraderMulti(from: decoder))
+        default: nil
         }
     }
 }
@@ -104,16 +103,16 @@ public struct FineTuneReinforcementHyperparameters: Codable {
     }
 }
 
-extension FineTuneReinforcementHyperparameters {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneReinforcementHyperparameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchSize = try container.sdkDecodeIfPresent(.batchSize)
-        self.learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
-        self.nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.computeMultiplier = try container.sdkDecodeIfPresent(.computeMultiplier)
-        self.evalInterval = try container.sdkDecodeIfPresent(.evalInterval)
-        self.evalSamples = try container.sdkDecodeIfPresent(.evalSamples)
+        batchSize = try container.sdkDecodeIfPresent(.batchSize)
+        learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
+        nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        computeMultiplier = try container.sdkDecodeIfPresent(.computeMultiplier)
+        evalInterval = try container.sdkDecodeIfPresent(.evalInterval)
+        evalSamples = try container.sdkDecodeIfPresent(.evalSamples)
     }
 }
 
@@ -129,10 +128,10 @@ public struct FineTuningJobValue: Codable {
     }
 }
 
-extension FineTuningJobValue {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.method = try container.sdkDecodeRequired(.method)
+        method = try container.sdkDecodeRequired(.method)
     }
 }
 
@@ -164,18 +163,18 @@ public struct GraderMulti: Codable {
         self.name = name
         self.graders = graders
         self.calculateOutput = calculateOutput
-            try sdkValidateRawEnum("type", self.type, GraderMultiType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GraderMultiType.allCases.map(\.rawValue))
     }
 }
 
-extension GraderMulti {
-    public init(from decoder: Decoder) throws {
+public extension GraderMulti {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.graders = try container.sdkDecodeRequired(.graders)
-        self.calculateOutput = try container.sdkDecodeRequired(.calculateOutput)
-            try sdkValidateRawEnum("type", self.type, GraderMultiType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        graders = try container.sdkDecodeRequired(.graders)
+        calculateOutput = try container.sdkDecodeRequired(.calculateOutput)
+        try sdkValidateRawEnum("type", type, GraderMultiType.allCases.map(\.rawValue))
     }
 }
 
@@ -201,12 +200,12 @@ public struct FineTuningJobErrorObject: Codable {
     }
 }
 
-extension FineTuningJobErrorObject {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobErrorObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.param = try container.sdkDecodeIfPresent(.param)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        param = try container.sdkDecodeIfPresent(.param)
     }
 }
 
@@ -238,12 +237,12 @@ public struct FineTuningJobHyperparameters: Codable {
     }
 }
 
-extension FineTuningJobHyperparameters {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJobHyperparameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchSize = try container.sdkDecodeIfPresent(.batchSize)
-        self.learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
-        self.nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
+        batchSize = try container.sdkDecodeIfPresent(.batchSize)
+        learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
+        nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
     }
 }
 
@@ -284,14 +283,14 @@ public struct ListFineTuningCheckpointPermissionResponse: Codable, SdkResource {
     }
 }
 
-extension ListFineTuningCheckpointPermissionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFineTuningCheckpointPermissionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -301,7 +300,6 @@ public indirect enum FineTuneDPOHyperparametersBeta {
 }
 
 extension FineTuneDPOHyperparametersBeta: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -343,7 +341,6 @@ public indirect enum FineTuneReinforcementHyperparametersLearningRateMultiplier 
 }
 
 extension FineTuneReinforcementHyperparametersLearningRateMultiplier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -494,29 +491,29 @@ public struct FineTuningJob: Codable, SdkResource {
     }
 }
 
-extension FineTuningJob {
-    public init(from decoder: Decoder) throws {
+public extension FineTuningJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.fineTunedModel = try container.sdkDecodeIfPresent(.fineTunedModel)
-        self.finishedAt = try container.sdkDecodeIfPresent(.finishedAt)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.resultFiles = try container.sdkDecodeRequired(.resultFiles)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.trainedTokens = try container.sdkDecodeIfPresent(.trainedTokens)
-        self.trainingFile = try container.sdkDecodeRequired(.trainingFile)
-        self.validationFile = try container.sdkDecodeIfPresent(.validationFile)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
-        self.integrations = try container.sdkDecodeIfPresent(.integrations)
-        self.estimatedFinish = try container.sdkDecodeIfPresent(.estimatedFinish)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        if let value = self.integrations {
+        fineTunedModel = try container.sdkDecodeIfPresent(.fineTunedModel)
+        finishedAt = try container.sdkDecodeIfPresent(.finishedAt)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        resultFiles = try container.sdkDecodeRequired(.resultFiles)
+        status = try container.sdkDecodeRequired(.status)
+        trainedTokens = try container.sdkDecodeIfPresent(.trainedTokens)
+        trainingFile = try container.sdkDecodeRequired(.trainingFile)
+        validationFile = try container.sdkDecodeIfPresent(.validationFile)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        hyperparameters = try container.sdkDecodeIfPresent(.hyperparameters)
+        integrations = try container.sdkDecodeIfPresent(.integrations)
+        estimatedFinish = try container.sdkDecodeIfPresent(.estimatedFinish)
+        method = try container.sdkDecodeIfPresent(.method)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        if let value = integrations {
             try validateItems("integrations", value, min: nil, max: 5)
         }
     }
@@ -553,13 +550,13 @@ public struct FineTuneMethod: Codable {
     }
 }
 
-extension FineTuneMethod {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneMethod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.supervised = try container.sdkDecodeIfPresent(.supervised)
-        self.dpo = try container.sdkDecodeIfPresent(.dpo)
-        self.reinforcement = try container.sdkDecodeIfPresent(.reinforcement)
+        type = try container.sdkDecodeRequired(.type)
+        supervised = try container.sdkDecodeIfPresent(.supervised)
+        dpo = try container.sdkDecodeIfPresent(.dpo)
+        reinforcement = try container.sdkDecodeIfPresent(.reinforcement)
     }
 }
 
@@ -590,11 +587,11 @@ public struct FineTuneSupervisedHyperparameters: Codable {
     }
 }
 
-extension FineTuneSupervisedHyperparameters {
-    public init(from decoder: Decoder) throws {
+public extension FineTuneSupervisedHyperparameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchSize = try container.sdkDecodeIfPresent(.batchSize)
-        self.learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
-        self.nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
+        batchSize = try container.sdkDecodeIfPresent(.batchSize)
+        learningRateMultiplier = try container.sdkDecodeIfPresent(.learningRateMultiplier)
+        nEpochs = try container.sdkDecodeIfPresent(.nEpochs)
     }
 }

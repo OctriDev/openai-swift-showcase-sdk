@@ -24,19 +24,19 @@ public struct SkillReferenceParam: Codable {
         self.type = type
         self.skillId = skillId
         self.version = version
-            try sdkValidateRawEnum("type", self.type, SkillReferenceParamType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try sdkValidateRawEnum("type", self.type, SkillReferenceParamType.allCases.map(\.rawValue))
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
     }
 }
 
-extension SkillReferenceParam {
-    public init(from decoder: Decoder) throws {
+public extension SkillReferenceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.version = try container.sdkDecodeIfPresent(.version)
-            try sdkValidateRawEnum("type", self.type, SkillReferenceParamType.allCases.map(\.rawValue))
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        type = try container.sdkDecodeRequired(.type)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        version = try container.sdkDecodeIfPresent(.version)
+        try sdkValidateRawEnum("type", type, SkillReferenceParamType.allCases.map(\.rawValue))
+        try validateLength("skill_id", skillId, min: 1, max: 64)
     }
 }
 
@@ -98,18 +98,18 @@ public struct WebhookEndpointWithSecretResource: Codable, SdkResource {
     }
 }
 
-extension WebhookEndpointWithSecretResource {
-    public init(from decoder: Decoder) throws {
+public extension WebhookEndpointWithSecretResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.eventTypes = try container.sdkDecodeRequired(.eventTypes)
-        self.signingSecretHint = try container.sdkDecodeIfPresent(.signingSecretHint)
-        self.signingSecret = try container.sdkDecodeRequired(.signingSecret)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        eventTypes = try container.sdkDecodeRequired(.eventTypes)
+        signingSecretHint = try container.sdkDecodeIfPresent(.signingSecretHint)
+        signingSecret = try container.sdkDecodeRequired(.signingSecret)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -128,16 +128,16 @@ public struct SummaryTextContent: Codable {
     public init(type: SummaryTextContentType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, SummaryTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SummaryTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension SummaryTextContent {
-    public init(from decoder: Decoder) throws {
+public extension SummaryTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, SummaryTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, SummaryTextContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -160,11 +160,11 @@ public struct DeletedRoleAssignmentResource: Codable, SdkResource {
     }
 }
 
-extension DeletedRoleAssignmentResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedRoleAssignmentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -204,14 +204,14 @@ public struct CompletionUsagePromptTokensDetails: Codable {
     }
 }
 
-extension CompletionUsagePromptTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension CompletionUsagePromptTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
-        self.cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
-        self.textTokens = try container.sdkDecodeIfPresent(.textTokens)
-        self.imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
-        self.cacheWriteTokens = try container.sdkDecodeIfPresent(.cacheWriteTokens)
+        audioTokens = try container.sdkDecodeIfPresent(.audioTokens)
+        cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
+        textTokens = try container.sdkDecodeIfPresent(.textTokens)
+        imageTokens = try container.sdkDecodeIfPresent(.imageTokens)
+        cacheWriteTokens = try container.sdkDecodeIfPresent(.cacheWriteTokens)
     }
 }
 
@@ -234,17 +234,17 @@ public struct HTTPError: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, HTTPErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, HTTPErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension HTTPError {
-    public init(from decoder: Decoder) throws {
+public extension HTTPError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, HTTPErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, HTTPErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -269,17 +269,17 @@ public struct ComparisonFilter: Codable {
         self.type = type
         self.key = key
         self.value = value
-            try sdkValidateRawEnum("type", self.type, ComparisonFilterType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ComparisonFilterType.allCases.map(\.rawValue))
     }
 }
 
-extension ComparisonFilter {
-    public init(from decoder: Decoder) throws {
+public extension ComparisonFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, ComparisonFilterType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, ComparisonFilterType.allCases.map(\.rawValue))
     }
 }
 
@@ -290,7 +290,6 @@ public indirect enum VectorStoreFileAttributesValue {
 }
 
 extension VectorStoreFileAttributesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -349,11 +348,11 @@ public struct CoordParam: Codable {
     }
 }
 
-extension CoordParam {
-    public init(from decoder: Decoder) throws {
+public extension CoordParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.x = try container.sdkDecodeRequired(.x)
-        self.y = try container.sdkDecodeRequired(.y)
+        x = try container.sdkDecodeRequired(.x)
+        y = try container.sdkDecodeRequired(.y)
     }
 }
 
@@ -451,19 +450,19 @@ public struct CreateModelResponseProperties: Codable {
     }
 }
 
-extension CreateModelResponseProperties {
-    public init(from decoder: Decoder) throws {
+public extension CreateModelResponseProperties {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        if let value = self.topLogprobs {
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        if let value = topLogprobs {
             try validateRange(
                 "top_logprobs",
                 Double(value),
@@ -477,8 +476,8 @@ extension CreateModelResponseProperties {
     }
 }
 
-extension CreateModelResponseProperties {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateModelResponseProperties {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(topLogprobs, forKey: .topLogprobs)
@@ -541,19 +540,19 @@ public struct ApproximateLocation: Codable {
     }
 }
 
-extension ApproximateLocation {
-    public init(from decoder: Decoder) throws {
+public extension ApproximateLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
+        type = try container.sdkDecodeRequired(.type)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
     }
 }
 
-extension ApproximateLocation {
-    public func encode(to encoder: Encoder) throws {
+public extension ApproximateLocation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(country, forKey: .country)
@@ -583,16 +582,16 @@ public struct MCPProtocolError: Codable {
         self.type = type
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("type", self.type, MCPProtocolErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MCPProtocolErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension MCPProtocolError {
-    public init(from decoder: Decoder) throws {
+public extension MCPProtocolError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("type", self.type, MCPProtocolErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("type", type, MCPProtocolErrorType.allCases.map(\.rawValue))
     }
 }

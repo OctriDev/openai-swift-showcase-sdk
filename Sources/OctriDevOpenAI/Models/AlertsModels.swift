@@ -68,19 +68,19 @@ public struct SafetyAlertResource: Codable, SdkResource {
     }
 }
 
-extension SafetyAlertResource {
-    public init(from decoder: Decoder) throws {
+public extension SafetyAlertResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.responseId = try container.sdkDecodeRequired(.responseId)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.requestPaused = try container.sdkDecodeRequired(.requestPaused)
-        self.errorType = try container.sdkDecodeRequired(.errorType)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.detailedExplanation = try container.sdkDecodeIfPresent(.detailedExplanation)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        responseId = try container.sdkDecodeRequired(.responseId)
+        model = try container.sdkDecodeRequired(.model)
+        requestPaused = try container.sdkDecodeRequired(.requestPaused)
+        errorType = try container.sdkDecodeRequired(.errorType)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        detailedExplanation = try container.sdkDecodeIfPresent(.detailedExplanation)
     }
 }
 

@@ -13,9 +13,11 @@ public class ResponsesNamespace {
         self.config = config
     }
 
-/// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input` and
-/// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools. Set
-/// `background` to run the response asynchronously or `stream` to receive generated events as they are produced.
+    /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input`
+    /// and
+    /// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools.
+    /// Set
+    /// `background` to run the response asynchronously or `stream` to receive generated events as they are produced.
     ///
     /// Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
     /// [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate
@@ -27,12 +29,14 @@ public class ResponsesNamespace {
     /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
     /// model's response.
     public func create(body: CreateResponse, requestOptions: RequestOptions? = nil) async throws -> Response {
-        return try await ResponsesMethods.createResponse(config: config, body: body, requestOptions: requestOptions)
+        try await ResponsesMethods.createResponse(config: config, body: body, requestOptions: requestOptions)
     }
 
-/// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input` and
-/// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools. Set
-/// `background` to run the response asynchronously or `stream` to receive generated events as they are produced.
+    /// Creates a model response from text, image, or file input and can produce text or JSON output. Provide `input`
+    /// and
+    /// `model`, and configure `tools` and `tool_choice` when you want the model to use custom code or built-in tools.
+    /// Set
+    /// `background` to run the response asynchronously or `stream` to receive generated events as they are produced.
     ///
     /// Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
     /// [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate
@@ -47,15 +51,16 @@ public class ResponsesNamespace {
         body: CreateResponse,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ResponseStreamEvent, Swift.Error> {
-        return try await ResponsesMethods.createResponseStream(
+        try await ResponsesMethods.createResponseStream(
             config: config,
             body: body,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
-/// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
+    /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
+    /// to
+    /// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
     ///
     /// Retrieves a model response with the given ID.
     public func get(
@@ -66,7 +71,7 @@ public class ResponsesNamespace {
         includeObfuscation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Response {
-        return try await ResponsesMethods.getResponse(
+        try await ResponsesMethods.getResponse(
             config: config,
             responseId: responseId,
             include: include,
@@ -77,8 +82,9 @@ public class ResponsesNamespace {
         )
     }
 
-/// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
-/// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
+    /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
+    /// to
+    /// receive server-sent events. When streaming, use `starting_after` to resume from an event sequence number.
     ///
     /// Retrieves a model response with the given ID.
     public func getStream(
@@ -89,7 +95,7 @@ public class ResponsesNamespace {
         includeObfuscation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ResponseStreamEvent, Swift.Error> {
-        return try await ResponsesMethods.getResponseStream(
+        try await ResponsesMethods.getResponseStream(
             config: config,
             responseId: responseId,
             include: include,
@@ -100,37 +106,39 @@ public class ResponsesNamespace {
         )
     }
 
-/// Deletes a model response by its identifier. Use this operation when you no longer need to retain the response. The
-/// successful result confirms deletion and includes the response identifier.
+    /// Deletes a model response by its identifier. Use this operation when you no longer need to retain the response.
+    /// The
+    /// successful result confirms deletion and includes the response identifier.
     ///
     /// Deletes a model response with the given ID.
     public func delete(
         responseId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteResponseResponse {
-        return try await ResponsesMethods.deleteResponse(
+        try await ResponsesMethods.deleteResponse(
             config: config,
             responseId: responseId,
             requestOptions: requestOptions
         )
     }
 
-/// Cancels a model response that is running in the background. Use this operation when you need to stop background
-/// generation before it completes. Only responses created with `background` set to `true` can be cancelled.
+    /// Cancels a model response that is running in the background. Use this operation when you need to stop background
+    /// generation before it completes. Only responses created with `background` set to `true` can be cancelled.
     ///
     /// Cancels a model response with the given ID. Only responses created with the `background` parameter set to `true`
     /// can be cancelled. [Learn more](https://developers.openai.com/api/docs/guides/background).
     public func cancel(responseId: String, requestOptions: RequestOptions? = nil) async throws -> Response {
-        return try await ResponsesMethods.cancelResponse(
+        try await ResponsesMethods.cancelResponse(
             config: config,
             responseId: responseId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose the
-/// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
-/// whether additional items are available.
+    /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose
+    /// the
+    /// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
+    /// whether additional items are available.
     ///
     /// Returns a list of input items for a given response.
     public func listInputItems(
@@ -141,7 +149,7 @@ public class ResponsesNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ResponseItemList {
-        return try await ResponsesMethods.listInputItems(
+        try await ResponsesMethods.listInputItems(
             config: config,
             responseId: responseId,
             limit: limit,
@@ -152,9 +160,10 @@ public class ResponsesNamespace {
         )
     }
 
-/// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose the
-/// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
-/// whether additional items are available.
+    /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose
+    /// the
+    /// item order. Use `after` with an item identifier to continue through the results; check `has_more` to determine
+    /// whether additional items are available.
     ///
     /// Returns a list of input items for a given response.
     public func listInputItemsPaginated(
@@ -165,7 +174,7 @@ public class ResponsesNamespace {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ItemResource, Swift.Error> {
-        return ResponsesMethods.listInputItemsPaginated(
+        ResponsesMethods.listInputItemsPaginated(
             config: config,
             responseId: responseId,
             limit: limit,
@@ -177,44 +186,48 @@ public class ResponsesNamespace {
     }
 }
 
-extension ResponsesNamespace {
-/// Counts the input tokens for a response request. Provide the model and any input or conversation context to count,
-/// and use `input_tokens` in the result to inspect the count. Do not combine `previous_response_id` with
-/// `conversation`.
+public extension ResponsesNamespace {
+    /// Counts the input tokens for a response request. Provide the model and any input or conversation context to
+    /// count,
+    /// and use `input_tokens` in the result to inspect the count. Do not combine `previous_response_id` with
+    /// `conversation`.
     ///
     /// Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and an
     /// `input_tokens` count.
-    public func countInputTokens(
+    func countInputTokens(
         options: ResponsesMethods.CountResponsesInputTokensOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TokenCountsResource {
-        return try await ResponsesMethods.countResponsesInputTokens(
+        try await ResponsesMethods.countResponsesInputTokens(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Compacts conversation input and returns a compacted response object with output items and token usage. Provide the
-/// required `model` and any input or conversation context to compact. Do not combine `previous_response_id` with
-/// `conversation`.
+    /// Compacts conversation input and returns a compacted response object with output items and token usage. Provide
+    /// the
+    /// required `model` and any input or conversation context to compact. Do not combine `previous_response_id` with
+    /// `conversation`.
     ///
     /// Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
     /// conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction (advanced).
-    public func compact(
+    func compact(
         options: ResponsesMethods.CompactResponsesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompactResource {
-        return try await ResponsesMethods.compactResponses(
+        try await ResponsesMethods.compactResponses(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a model response from text, image, or file input, with optional tools and output configuration. Use `input`,
-/// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to true
-/// if you need to cancel the response later.
+    /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use
+    /// `input`,
+    /// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to
+    /// true
+    /// if you need to cancel the response later.
     ///
     /// Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
     /// [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate
@@ -225,12 +238,12 @@ extension ResponsesNamespace {
     /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
     /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
     /// model's response.
-    public func betaCreate(
+    func betaCreate(
         body: BetaCreateResponse,
         openaiBeta: [BetaCreateResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaResponse {
-        return try await ResponsesMethods.betaCreateResponse(
+        try await ResponsesMethods.betaCreateResponse(
             config: config,
             body: body,
             openaiBeta: openaiBeta,
@@ -238,9 +251,11 @@ extension ResponsesNamespace {
         )
     }
 
-/// Creates a model response from text, image, or file input, with optional tools and output configuration. Use `input`,
-/// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to true
-/// if you need to cancel the response later.
+    /// Creates a model response from text, image, or file input, with optional tools and output configuration. Use
+    /// `input`,
+    /// `model`, and `tools` to control what the model processes and how it generates the response. Set `background` to
+    /// true
+    /// if you need to cancel the response later.
     ///
     /// Creates a model response. Provide [text](https://developers.openai.com/api/docs/guides/text) or
     /// [image](https://developers.openai.com/api/docs/guides/images-vision) inputs to generate
@@ -251,12 +266,12 @@ extension ResponsesNamespace {
     /// search](https://developers.openai.com/api/docs/guides/tools-web-search) or [file
     /// search](https://developers.openai.com/api/docs/guides/tools-file-search) to use your own data as input for the
     /// model's response.
-    public func betaCreateStream(
+    func betaCreateStream(
         body: BetaCreateResponse,
         openaiBeta: [BetaCreateResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<BetaResponseStreamEvent, Swift.Error> {
-        return try await ResponsesMethods.betaCreateResponseStream(
+        try await ResponsesMethods.betaCreateResponseStream(
             config: config,
             body: body,
             openaiBeta: openaiBeta,
@@ -264,12 +279,13 @@ extension ResponsesNamespace {
         )
     }
 
-/// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
-/// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
-/// sequence number.
+    /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
+    /// to
+    /// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
+    /// sequence number.
     ///
     /// Retrieves a model response with the given ID.
-    public func betaGet(
+    func betaGet(
         responseId: String,
         include: [BetaIncludeEnum]? = nil,
         stream: Bool? = nil,
@@ -278,7 +294,7 @@ extension ResponsesNamespace {
         openaiBeta: [BetaGetResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaResponse {
-        return try await ResponsesMethods.betaGetResponse(
+        try await ResponsesMethods.betaGetResponse(
             config: config,
             responseId: responseId,
             include: include,
@@ -290,12 +306,13 @@ extension ResponsesNamespace {
         )
     }
 
-/// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream` to
-/// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
-/// sequence number.
+    /// Retrieves a model response by its identifier. Use `include` to request additional response data, or set `stream`
+    /// to
+    /// receive response events as server-sent events. Use `starting_after` to begin streaming after a particular event
+    /// sequence number.
     ///
     /// Retrieves a model response with the given ID.
-    public func betaGetStream(
+    func betaGetStream(
         responseId: String,
         include: [BetaIncludeEnum]? = nil,
         stream: Bool? = nil,
@@ -304,7 +321,7 @@ extension ResponsesNamespace {
         openaiBeta: [BetaGetResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<BetaResponseStreamEvent, Swift.Error> {
-        return try await ResponsesMethods.betaGetResponseStream(
+        try await ResponsesMethods.betaGetResponseStream(
             config: config,
             responseId: responseId,
             include: include,
@@ -316,16 +333,16 @@ extension ResponsesNamespace {
         )
     }
 
-/// Deletes a model response by its identifier. Use this operation when you no longer need the response to remain
-/// available. The response identifies the deleted object and indicates that deletion occurred.
+    /// Deletes a model response by its identifier. Use this operation when you no longer need the response to remain
+    /// available. The response identifies the deleted object and indicates that deletion occurred.
     ///
     /// Deletes a model response with the given ID.
-    public func betaDelete(
+    func betaDelete(
         responseId: String,
         openaiBeta: [BetaDeleteResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteResponseResponse {
-        return try await ResponsesMethods.betaDeleteResponse(
+        try await ResponsesMethods.betaDeleteResponse(
             config: config,
             responseId: responseId,
             openaiBeta: openaiBeta,
@@ -333,18 +350,19 @@ extension ResponsesNamespace {
         )
     }
 
-/// Cancels a background model response by its identifier. Use this operation only for responses created with
-/// `background` set to true; responses created without background processing cannot be cancelled. The response includes
-/// the model response object and its current status.
+    /// Cancels a background model response by its identifier. Use this operation only for responses created with
+    /// `background` set to true; responses created without background processing cannot be cancelled. The response
+    /// includes
+    /// the model response object and its current status.
     ///
     /// Cancels a model response with the given ID. Only responses created with the `background` parameter set to `true`
     /// can be cancelled. [Learn more](https://developers.openai.com/api/docs/guides/background).
-    public func betaCancel(
+    func betaCancel(
         responseId: String,
         openaiBeta: [BetaCancelResponseOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaResponse {
-        return try await ResponsesMethods.betaCancelResponse(
+        try await ResponsesMethods.betaCancelResponse(
             config: config,
             responseId: responseId,
             openaiBeta: openaiBeta,
@@ -353,29 +371,31 @@ extension ResponsesNamespace {
     }
 }
 
-extension ResponsesNamespace {
-/// Compacts a conversation and returns a compacted response object. Provide the required `model` and conversation
-/// content through `input` or `previous_response_id` to produce a compacted representation. Use the result to manage
-/// the context window in a long-running conversation.
+public extension ResponsesNamespace {
+    /// Compacts a conversation and returns a compacted response object. Provide the required `model` and conversation
+    /// content through `input` or `previous_response_id` to produce a compacted representation. Use the result to
+    /// manage
+    /// the context window in a long-running conversation.
     ///
     /// Compact a conversation. Returns a compacted response object. Learn when and how to compact long-running
     /// conversations in the conversation state guide. For ZDR-compatible compaction details, see Compaction (advanced).
-    public func betaCompact(
+    func betaCompact(
         options: ResponsesMethods.BetaResponsesCompactOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaCompactResource {
-        return try await ResponsesMethods.betaResponsesCompact(
+        try await ResponsesMethods.betaResponsesCompact(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
-/// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the list.
+    /// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
+    /// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the
+    /// list.
     ///
     /// Returns a list of input items for a given response.
-    public func betaListInputItems(
+    func betaListInputItems(
         responseId: String,
         limit: Int? = nil,
         order: BetaListInputItemsOrder? = nil,
@@ -384,7 +404,7 @@ extension ResponsesNamespace {
         openaiBeta: [BetaListInputItemsOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaResponseItemList {
-        return try await ResponsesMethods.betaListInputItems(
+        try await ResponsesMethods.betaListInputItems(
             config: config,
             responseId: responseId,
             limit: limit,
@@ -396,11 +416,12 @@ extension ResponsesNamespace {
         )
     }
 
-/// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
-/// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the list.
+    /// Lists the input items used to generate a model response. Use `limit` to control the number of returned items and
+    /// `order` to choose their sequence. Pass `after` with an item ID from a previous page to continue through the
+    /// list.
     ///
     /// Returns a list of input items for a given response.
-    public func betaListInputItemsPaginated(
+    func betaListInputItemsPaginated(
         responseId: String,
         limit: Int? = nil,
         order: BetaListInputItemsOrder? = nil,
@@ -409,7 +430,7 @@ extension ResponsesNamespace {
         openaiBeta: [BetaListInputItemsOpenaiBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaItemResource, Swift.Error> {
-        return ResponsesMethods.betaListInputItemsPaginated(
+        ResponsesMethods.betaListInputItemsPaginated(
             config: config,
             responseId: responseId,
             limit: limit,
@@ -421,17 +442,18 @@ extension ResponsesNamespace {
         )
     }
 
-/// Counts the input tokens for a prospective model request. Supply the model and any input, tool, text, reasoning, or
-/// conversation settings whose token contribution you want counted. Use the returned count to assess the request's
-/// input size before generating a response.
+    /// Counts the input tokens for a prospective model request. Supply the model and any input, tool, text, reasoning,
+    /// or
+    /// conversation settings whose token contribution you want counted. Use the returned count to assess the request's
+    /// input size before generating a response.
     ///
     /// Returns input token counts of the request. Returns an object with `object` set to `response.input_tokens` and an
     /// `input_tokens` count.
-    public func betaCountInputTokens(
+    func betaCountInputTokens(
         options: ResponsesMethods.BetaResponsesCountInputTokensOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTokenCountsResource {
-        return try await ResponsesMethods.betaResponsesCountInputTokens(
+        try await ResponsesMethods.betaResponsesCountInputTokens(
             config: config,
             options: options,
             requestOptions: requestOptions

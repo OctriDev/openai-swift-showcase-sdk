@@ -23,11 +23,11 @@ public struct CreateEmbeddingResponseUsage: Codable {
     }
 }
 
-extension CreateEmbeddingResponseUsage {
-    public init(from decoder: Decoder) throws {
+public extension CreateEmbeddingResponseUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        promptTokens = try container.sdkDecodeRequired(.promptTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -55,12 +55,12 @@ public struct Embedding: Codable {
     }
 }
 
-extension Embedding {
-    public init(from decoder: Decoder) throws {
+public extension Embedding {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.embedding = try container.sdkDecodeRequired(.embedding)
-        self.object = try container.sdkDecodeRequired(.object)
+        index = try container.sdkDecodeRequired(.index)
+        embedding = try container.sdkDecodeRequired(.embedding)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 
@@ -72,7 +72,6 @@ public indirect enum CreateEmbeddingRequestInput {
 }
 
 extension CreateEmbeddingRequestInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -145,13 +144,13 @@ public struct CreateEmbeddingResponse: Codable, SdkResource {
     }
 }
 
-extension CreateEmbeddingResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateEmbeddingResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        data = try container.sdkDecodeRequired(.data)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        usage = try container.sdkDecodeRequired(.usage)
     }
 }
 
@@ -213,15 +212,15 @@ public struct CreateEmbeddingRequest: Codable {
     }
 }
 
-extension CreateEmbeddingRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateEmbeddingRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.encodingFormat = try container.sdkDecodeIfPresent(.encodingFormat)
-        self.dimensions = try container.sdkDecodeIfPresent(.dimensions)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        if let value = self.dimensions {
+        input = try container.sdkDecodeRequired(.input)
+        model = try container.sdkDecodeRequired(.model)
+        encodingFormat = try container.sdkDecodeIfPresent(.encodingFormat)
+        dimensions = try container.sdkDecodeIfPresent(.dimensions)
+        user = try container.sdkDecodeIfPresent(.user)
+        if let value = dimensions {
             try validateRange(
                 "dimensions",
                 Double(value),
@@ -241,7 +240,6 @@ public indirect enum EmbeddingEmbedding {
 }
 
 extension EmbeddingEmbedding: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([Double].self) {

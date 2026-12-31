@@ -14,7 +14,6 @@ public indirect enum InputContent {
 }
 
 extension InputContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension InputContent: Codable {
 extension InputContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputTextContent(try InputTextContent(from: decoder))
-        case "input_image": return .inputImageContent(try InputImageContent(from: decoder))
-        case "input_file": return .inputFileContent(try InputFileContent(from: decoder))
-        default: return nil
+        case "input_text": try .inputTextContent(InputTextContent(from: decoder))
+        case "input_image": try .inputImageContent(InputImageContent(from: decoder))
+        case "input_file": try .inputFileContent(InputFileContent(from: decoder))
+        default: nil
         }
     }
 }
@@ -61,14 +60,11 @@ public indirect enum InputItem {
 }
 
 extension InputItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -116,14 +112,24 @@ extension InputItem {
 
 extension InputItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(EasyInputMessage.self) { return .easyInputMessage(value) }
-        if let value = try? container.decode(Item.self) { return .item(value) }
+        if let value = try? container.decode(EasyInputMessage.self) {
+            return .easyInputMessage(value)
+        }
+        if let value = try? container.decode(Item.self) {
+            return .item(value)
+        }
         if let value = try? container.decode(CompactionTriggerItemParam.self) {
             return .compactionTriggerItemParam(value)
         }
-        if let value = try? container.decode(ItemReferenceParam.self) { return .itemReferenceParam(value) }
-        if let value = try? container.decode(ProgramItemParam.self) { return .programItemParam(value) }
-        if let value = try? container.decode(ProgramOutputItemParam.self) { return .programOutputItemParam(value) }
+        if let value = try? container.decode(ItemReferenceParam.self) {
+            return .itemReferenceParam(value)
+        }
+        if let value = try? container.decode(ProgramItemParam.self) {
+            return .programItemParam(value)
+        }
+        if let value = try? container.decode(ProgramOutputItemParam.self) {
+            return .programOutputItemParam(value)
+        }
         return nil
     }
 }
@@ -188,26 +194,26 @@ public struct InputFileContentParam: Codable {
         self.detail = detail
         self.promptCacheBreakpoint = promptCacheBreakpoint
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, InputFileContentParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputFileContentParamType.allCases.map(\.rawValue))
     }
 }
 
-extension InputFileContentParam {
-    public init(from decoder: Decoder) throws {
+public extension InputFileContentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.fileData = try container.sdkDecodeIfPresent(.fileData)
-        self.fileUrl = try container.sdkDecodeIfPresent(.fileUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, InputFileContentParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        fileData = try container.sdkDecodeIfPresent(.fileData)
+        fileUrl = try container.sdkDecodeIfPresent(.fileUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, InputFileContentParamType.allCases.map(\.rawValue))
     }
 }
 
-extension InputFileContentParam {
-    public func encode(to encoder: Encoder) throws {
+public extension InputFileContentParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(fileId, forKey: .fileId)
@@ -265,24 +271,24 @@ public struct InputImageContentParamAutoParam: Codable {
         self.detail = detail
         self.promptCacheBreakpoint = promptCacheBreakpoint
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, InputImageContentParamAutoParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputImageContentParamAutoParamType.allCases.map(\.rawValue))
     }
 }
 
-extension InputImageContentParamAutoParam {
-    public init(from decoder: Decoder) throws {
+public extension InputImageContentParamAutoParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, InputImageContentParamAutoParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, InputImageContentParamAutoParamType.allCases.map(\.rawValue))
     }
 }
 
-extension InputImageContentParamAutoParam {
-    public func encode(to encoder: Encoder) throws {
+public extension InputImageContentParamAutoParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
@@ -308,16 +314,16 @@ public struct InputAudio: Codable {
     public init(type: InputAudioType, inputAudio: InputAudioInputAudio) throws {
         self.type = type
         self.inputAudio = inputAudio
-            try sdkValidateRawEnum("type", self.type, InputAudioType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputAudioType.allCases.map(\.rawValue))
     }
 }
 
-extension InputAudio {
-    public init(from decoder: Decoder) throws {
+public extension InputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.inputAudio = try container.sdkDecodeRequired(.inputAudio)
-            try sdkValidateRawEnum("type", self.type, InputAudioType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        inputAudio = try container.sdkDecodeRequired(.inputAudio)
+        try sdkValidateRawEnum("type", type, InputAudioType.allCases.map(\.rawValue))
     }
 }
 
@@ -357,14 +363,14 @@ public struct InputMessage: Codable {
     }
 }
 
-extension InputMessage {
-    public init(from decoder: Decoder) throws {
+public extension InputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.type {
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = type {
             try sdkValidateRawEnum("type", value, InputMessageType.allCases.map(\.rawValue))
         }
     }
@@ -425,32 +431,32 @@ public struct InputFileContent: Codable {
         self.fileUrl = fileUrl
         self.detail = detail
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, InputFileContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputFileContentType.allCases.map(\.rawValue))
         if let value = self.fileUrl {
             try sdkValidateUri("file_url", value)
         }
     }
 }
 
-extension InputFileContent {
-    public init(from decoder: Decoder) throws {
+public extension InputFileContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.fileData = try container.sdkDecodeIfPresent(.fileData)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-        self.fileUrl = try container.sdkDecodeIfPresent(.fileUrl)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-            try sdkValidateRawEnum("type", self.type, InputFileContentType.allCases.map(\.rawValue))
-        if let value = self.fileUrl {
+        type = try container.sdkDecodeRequired(.type)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        fileData = try container.sdkDecodeIfPresent(.fileData)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        fileUrl = try container.sdkDecodeIfPresent(.fileUrl)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        try sdkValidateRawEnum("type", type, InputFileContentType.allCases.map(\.rawValue))
+        if let value = fileUrl {
             try sdkValidateUri("file_url", value)
         }
     }
 }
 
-extension InputFileContent {
-    public func encode(to encoder: Encoder) throws {
+public extension InputFileContent {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(fileId, forKey: .fileId)
@@ -487,17 +493,17 @@ public struct InputTextContent: Codable {
         self.type = type
         self.text = text
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum("type", self.type, InputTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension InputTextContent {
-    public init(from decoder: Decoder) throws {
+public extension InputTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, InputTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, InputTextContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -546,24 +552,24 @@ public struct InputImageContent: Codable {
         self.fileId = fileId
         self.promptCacheBreakpoint = promptCacheBreakpoint
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, InputImageContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputImageContentType.allCases.map(\.rawValue))
     }
 }
 
-extension InputImageContent {
-    public init(from decoder: Decoder) throws {
+public extension InputImageContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.detail = try container.sdkDecodeRequired(.detail)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum("type", self.type, InputImageContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        detail = try container.sdkDecodeRequired(.detail)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum("type", type, InputImageContentType.allCases.map(\.rawValue))
     }
 }
 
-extension InputImageContent {
-    public func encode(to encoder: Encoder) throws {
+public extension InputImageContent {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(detail, forKey: .detail)

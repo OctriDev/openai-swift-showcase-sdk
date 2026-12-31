@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ResponsesMethods {
+public extension ResponsesMethods {
     /// Lists the input items used to generate a model response. Use `limit` to set the page size and `order` to choose
     /// the item order. Use `after` with an item identifier to continue through the results; check `has_more` to
     /// determine whether additional items are available.
@@ -24,7 +24,7 @@ extension ResponsesMethods {
     ///   - after: An item ID to list items after, used in pagination.
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for Response creation above for more information.
-    public static func listInputItems(
+    static func listInputItems(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -46,7 +46,8 @@ extension ResponsesMethods {
             decoder: .json,
             operationId: "listInputItems",
             options: requestOptions,
-            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["404": ErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension ResponsesMethods {
     ///   - after: An item ID to list items after, used in pagination.
     ///   - include: Additional fields to include in the response. See the `include`
     ///     parameter for Response creation above for more information.
-    public static func listInputItemsPaginated(
+    static func listInputItemsPaginated(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -88,13 +89,13 @@ extension ResponsesMethods {
         ) { $0.items }
     }
 
-    public struct ListInputItemsPage {
+    struct ListInputItemsPage {
         public let data: ResponseItemList
         public let items: [ItemResource]
         public let hasMore: Bool
     }
 
-    public static func listInputItemsPages(
+    static func listInputItemsPages(
         config: ClientConfig,
         responseId: String,
         limit: Int? = nil,
@@ -103,7 +104,7 @@ extension ResponsesMethods {
         include: [IncludeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListInputItemsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listInputItems(
@@ -116,11 +117,17 @@ extension ResponsesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListInputItemsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

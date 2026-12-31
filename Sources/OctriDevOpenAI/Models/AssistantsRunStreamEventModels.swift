@@ -19,7 +19,6 @@ public indirect enum RunStreamEvent {
 }
 
 extension RunStreamEvent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -71,7 +70,7 @@ extension RunStreamEvent {
             return .runStreamEventThreadRunInProgress(value)
         }
         if let value = try? container.decode(RunStreamEventThreadRunRequiresAction.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .runStreamEventThreadRunRequiresAction(value)
         }
         if let value = try? container.decode(RunStreamEventThreadRunCompleted.self), sdkKeepsEveryKey(value, of: raw) {
@@ -119,7 +118,7 @@ extension RunStreamEvent {
         if let value = try? container.decode(
             RunStreamEventThreadRunRequiresAction.self
         ) {
-            return             .runStreamEventThreadRunRequiresAction(value)
+            return .runStreamEventThreadRunRequiresAction(value)
         }
         if let value = try? container.decode(RunStreamEventThreadRunCompleted.self) {
             return .runStreamEventThreadRunCompleted(value)
@@ -292,7 +291,7 @@ public struct RunObject: Codable, SdkResource {
         self.responseFormat = responseFormat
         self.temperature = temperature
         self.topP = topP
-            try validateItems("tools", self.tools, min: nil, max: 20)
+        try validateItems("tools", self.tools, min: nil, max: 20)
         if let value = self.maxPromptTokens {
             try validateRange(
                 "max_prompt_tokens",
@@ -318,38 +317,38 @@ public struct RunObject: Codable, SdkResource {
     }
 }
 
-extension RunObject {
-    public init(from decoder: Decoder) throws {
+public extension RunObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.threadId = try container.sdkDecodeRequired(.threadId)
-        self.assistantId = try container.sdkDecodeRequired(.assistantId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.requiredAction = try container.sdkDecodeIfPresent(.requiredAction)
-        self.lastError = try container.sdkDecodeIfPresent(.lastError)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.incompleteDetails = try container.sdkDecodeIfPresent(.incompleteDetails)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.maxPromptTokens = try container.sdkDecodeIfPresent(.maxPromptTokens)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.truncationStrategy = try container.sdkDecodeIfPresent(.truncationStrategy)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeRequired(.parallelToolCalls)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-            try validateItems("tools", self.tools, min: nil, max: 20)
-        if let value = self.maxPromptTokens {
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        threadId = try container.sdkDecodeRequired(.threadId)
+        assistantId = try container.sdkDecodeRequired(.assistantId)
+        status = try container.sdkDecodeRequired(.status)
+        requiredAction = try container.sdkDecodeIfPresent(.requiredAction)
+        lastError = try container.sdkDecodeIfPresent(.lastError)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        incompleteDetails = try container.sdkDecodeIfPresent(.incompleteDetails)
+        model = try container.sdkDecodeRequired(.model)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        tools = try container.sdkDecodeRequired(.tools)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        maxPromptTokens = try container.sdkDecodeIfPresent(.maxPromptTokens)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        truncationStrategy = try container.sdkDecodeIfPresent(.truncationStrategy)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeRequired(.parallelToolCalls)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        try validateItems("tools", tools, min: nil, max: 20)
+        if let value = maxPromptTokens {
             try validateRange(
                 "max_prompt_tokens",
                 Double(value),
@@ -360,7 +359,7 @@ extension RunObject {
                 multipleOf: nil
             )
         }
-        if let value = self.maxCompletionTokens {
+        if let value = maxCompletionTokens {
             try validateRange(
                 "max_completion_tokens",
                 Double(value),
@@ -392,11 +391,11 @@ public struct RunStepObjectLastError: Codable {
     }
 }
 
-extension RunStepObjectLastError {
-    public init(from decoder: Decoder) throws {
+public extension RunStepObjectLastError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -423,25 +422,25 @@ public struct RunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Codable {
         self.index = index
         self.type = type
         self.image = image
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.image = try container.sdkDecodeIfPresent(.image)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
-            )
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        image = try container.sdkDecodeIfPresent(.image)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -468,25 +467,25 @@ public struct RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject: Codable {
         self.index = index
         self.type = type
         self.logs = logs
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.logs = try container.sdkDecodeIfPresent(.logs)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType.allCases.map(\.rawValue)
-            )
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        logs = try container.sdkDecodeIfPresent(.logs)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsToolCallsCodeOutputLogsObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -504,16 +503,16 @@ public struct RunStreamEventThreadRunExpired: Codable {
     public init(event: RunStreamEventThreadRunExpiredEvent, data: RunObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunExpiredEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunExpiredEvent.allCases.map(\.rawValue))
     }
 }
 
-extension RunStreamEventThreadRunExpired {
-    public init(from decoder: Decoder) throws {
+public extension RunStreamEventThreadRunExpired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunExpiredEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, RunStreamEventThreadRunExpiredEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -539,12 +538,12 @@ public struct RunStepDetailsToolCallsFunctionObjectFunction: Codable {
     }
 }
 
-extension RunStepDetailsToolCallsFunctionObjectFunction {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsFunctionObjectFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -562,15 +561,15 @@ public struct RunStreamEventThreadRunQueued: Codable {
     public init(event: RunStreamEventThreadRunQueuedEvent, data: RunObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunQueuedEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunQueuedEvent.allCases.map(\.rawValue))
     }
 }
 
-extension RunStreamEventThreadRunQueued {
-    public init(from decoder: Decoder) throws {
+public extension RunStreamEventThreadRunQueued {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunQueuedEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, RunStreamEventThreadRunQueuedEvent.allCases.map(\.rawValue))
     }
 }

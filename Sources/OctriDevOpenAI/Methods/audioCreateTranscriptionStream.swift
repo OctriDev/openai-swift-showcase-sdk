@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudioMethods {
-    public struct CreateTranscriptionStreamOptions {
+public extension AudioMethods {
+    struct CreateTranscriptionStreamOptions {
         public var file: SdkUploadFile
         public var model: String
         public var language: String?
@@ -121,7 +121,7 @@ extension AudioMethods {
     ///     contain known speaker references matching `known_speaker_names[]`. Each
     ///     sample must be between 2 and 10 seconds, and can use any of the same input
     ///     audio formats supported by `file`.
-    public static func createTranscriptionStream(
+    static func createTranscriptionStream(
         config: ClientConfig,
         options: CreateTranscriptionStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -162,7 +162,7 @@ extension AudioMethods {
             }
         }
         if let chunkingStrategy = options.chunkingStrategy {
-            multipartParts.append(try .json("chunking_strategy", chunkingStrategy))
+            try multipartParts.append(.json("chunking_strategy", chunkingStrategy))
         }
         if let knownSpeakerNames = options.knownSpeakerNames {
             for item in knownSpeakerNames {
@@ -176,7 +176,6 @@ extension AudioMethods {
         }
         sdkSelectStreamPart(&multipartParts, operationId: "createTranscriptionStream")
         let multipart = sdkEncodeMultipart(multipartParts)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -196,7 +195,7 @@ extension AudioMethods {
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
                 "502": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in

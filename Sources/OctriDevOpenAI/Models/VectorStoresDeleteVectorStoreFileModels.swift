@@ -28,12 +28,12 @@ public struct DeleteVectorStoreFileResponse: Codable, SdkResource {
     }
 }
 
-extension DeleteVectorStoreFileResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteVectorStoreFileResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 

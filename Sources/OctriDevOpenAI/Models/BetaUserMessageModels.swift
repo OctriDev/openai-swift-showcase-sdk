@@ -14,7 +14,6 @@ public indirect enum BetaUserMessageItemParamContentItem {
 }
 
 extension BetaUserMessageItemParamContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension BetaUserMessageItemParamContentItem: Codable {
 extension BetaUserMessageItemParamContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .betaInputTextContentParam(try BetaInputTextContentParam(from: decoder))
-        case "input_image": return .betaInputImageContentParamAutoParam(
-            try BetaInputImageContentParamAutoParam(from: decoder)
-        )
-        case "input_file": return .betaInputFileContentParam(try BetaInputFileContentParam(from: decoder))
-        default: return nil
+        case "input_text": try .betaInputTextContentParam(BetaInputTextContentParam(from: decoder))
+        case "input_image": try .betaInputImageContentParamAutoParam(
+                BetaInputImageContentParamAutoParam(from: decoder)
+            )
+        case "input_file": try .betaInputFileContentParam(BetaInputFileContentParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum BetaUserMessageItemParamContent {
 }
 
 extension BetaUserMessageItemParamContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([BetaUserMessageItemParamContentItem].self) {
@@ -124,20 +122,20 @@ public struct BetaUserMessageItemParam: Codable {
         self.agent = agent
         self.id = id
         self.status = status
-            try sdkValidateRawEnum("type", self.type, BetaUserMessageItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaUserMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUserMessageItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserMessageItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaUserMessageItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaUserMessageItemParamType.allCases.map(\.rawValue))
     }
 }
 

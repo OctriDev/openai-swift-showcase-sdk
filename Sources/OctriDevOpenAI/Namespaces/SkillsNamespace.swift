@@ -13,8 +13,8 @@ public class SkillsNamespace {
         self.config = config
     }
 
-/// Creates a new skill from uploaded files or a ZIP archive. Include `files` with the skill contents, either as a
-/// directory upload or a single ZIP file. The response includes the created skill and its version identifiers.
+    /// Creates a new skill from uploaded files or a ZIP archive. Include `files` with the skill contents, either as a
+    /// directory upload or a single ZIP file. The response includes the created skill and its version identifiers.
     ///
     /// Create a new skill.
     public func create(
@@ -22,7 +22,7 @@ public class SkillsNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillResource {
-        return try await SkillsMethods.createSkill(
+        try await SkillsMethods.createSkill(
             config: config,
             files: files,
             contentType: contentType,
@@ -30,8 +30,9 @@ public class SkillsNamespace {
         )
     }
 
-/// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
-/// and `after` to continue from a previous result.
+    /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort
+    /// them,
+    /// and `after` to continue from a previous result.
     ///
     /// List all skills for the current project.
     public func list(
@@ -40,7 +41,7 @@ public class SkillsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillListResource {
-        return try await SkillsMethods.listSkills(
+        try await SkillsMethods.listSkills(
             config: config,
             limit: limit,
             order: order,
@@ -49,8 +50,9 @@ public class SkillsNamespace {
         )
     }
 
-/// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort them,
-/// and `after` to continue from a previous result.
+    /// Lists skills available in the current project. Use `limit` to control the number of results, `order` to sort
+    /// them,
+    /// and `after` to continue from a previous result.
     ///
     /// List all skills for the current project.
     public func listPaginated(
@@ -59,7 +61,7 @@ public class SkillsNamespace {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SkillResource, Swift.Error> {
-        return SkillsMethods.listSkillsPaginated(
+        SkillsMethods.listSkillsPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -68,23 +70,25 @@ public class SkillsNamespace {
         )
     }
 
-/// Deletes a skill by its identifier. Use `skill_id` to select the skill to remove. The response confirms whether the
-/// skill was deleted and includes its identifier.
+    /// Deletes a skill by its identifier. Use `skill_id` to select the skill to remove. The response confirms whether
+    /// the
+    /// skill was deleted and includes its identifier.
     ///
     /// Delete a skill by its ID.
     public func delete(skillId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedSkillResource {
-        return try await SkillsMethods.deleteSkill(config: config, skillId: skillId, requestOptions: requestOptions)
+        try await SkillsMethods.deleteSkill(config: config, skillId: skillId, requestOptions: requestOptions)
     }
 
-/// Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you need.
+    /// Retrieves a skill by its identifier. Use `skill_id` to select the skill whose details you need.
     ///
     /// Get a skill by its ID.
     public func get(skillId: String, requestOptions: RequestOptions? = nil) async throws -> SkillResource {
-        return try await SkillsMethods.getSkill(config: config, skillId: skillId, requestOptions: requestOptions)
+        try await SkillsMethods.getSkill(config: config, skillId: skillId, requestOptions: requestOptions)
     }
 
-/// Updates the default version pointer for a skill. Provide `default_version` to select the version that should be the
-/// skill's default. The response contains the updated skill details.
+    /// Updates the default version pointer for a skill. Provide `default_version` to select the version that should be
+    /// the
+    /// skill's default. The response contains the updated skill details.
     ///
     /// Update the default version pointer for a skill.
     public func updateDefaultVersion(
@@ -92,7 +96,7 @@ public class SkillsNamespace {
         defaultVersion: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillResource {
-        return try await SkillsMethods.updateSkillDefaultVersion(
+        try await SkillsMethods.updateSkillDefaultVersion(
             config: config,
             skillId: skillId,
             defaultVersion: defaultVersion,
@@ -100,16 +104,18 @@ public class SkillsNamespace {
         )
     }
 
-/// Retrieves the ZIP bundle for a skill. Use `skill_id` to select the skill whose files you want to download.
+    /// Retrieves the ZIP bundle for a skill. Use `skill_id` to select the skill whose files you want to download.
     ///
     /// Download a skill zip bundle by its ID.
     public func getContent(skillId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
-        return try await SkillsMethods.getSkillContent(config: config, skillId: skillId, requestOptions: requestOptions)
+        try await SkillsMethods.getSkillContent(config: config, skillId: skillId, requestOptions: requestOptions)
     }
 
-/// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include `files` with the version
-/// contents and optionally set `default` to make the new version the default. The response contains the created version
-/// details.
+    /// Creates a new immutable version of a skill from uploaded files or a ZIP archive. Include `files` with the
+    /// version
+    /// contents and optionally set `default` to make the new version the default. The response contains the created
+    /// version
+    /// details.
     ///
     /// Create a new immutable skill version.
     public func createVersion(
@@ -119,7 +125,7 @@ public class SkillsNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillVersionResource {
-        return try await SkillsMethods.createSkillVersion(
+        try await SkillsMethods.createSkillVersion(
             config: config,
             skillId: skillId,
             files: files,
@@ -130,19 +136,19 @@ public class SkillsNamespace {
     }
 }
 
-extension SkillsNamespace {
-/// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
-/// results, and `order` to sort by version number.
+public extension SkillsNamespace {
+    /// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
+    /// results, and `order` to sort by version number.
     ///
     /// List skill versions for a skill.
-    public func listVersions(
+    func listVersions(
         skillId: String,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillVersionListResource {
-        return try await SkillsMethods.listSkillVersions(
+        try await SkillsMethods.listSkillVersions(
             config: config,
             skillId: skillId,
             limit: limit,
@@ -152,18 +158,18 @@ extension SkillsNamespace {
         )
     }
 
-/// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
-/// results, and `order` to sort by version number.
+    /// Lists versions for a skill. Use `after` to continue from a skill version ID, `limit` to control the number of
+    /// results, and `order` to sort by version number.
     ///
     /// List skill versions for a skill.
-    public func listVersionsPaginated(
+    func listVersionsPaginated(
         skillId: String,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SkillVersionResource, Swift.Error> {
-        return SkillsMethods.listSkillVersionsPaginated(
+        SkillsMethods.listSkillVersionsPaginated(
             config: config,
             skillId: skillId,
             limit: limit,
@@ -173,16 +179,16 @@ extension SkillsNamespace {
         )
     }
 
-/// Retrieves a specific version of a skill. Provide `skill_id` to identify the skill and `version` to select the
-/// version to retrieve.
+    /// Retrieves a specific version of a skill. Provide `skill_id` to identify the skill and `version` to select the
+    /// version to retrieve.
     ///
     /// Get a specific skill version.
-    public func getVersion(
+    func getVersion(
         skillId: String,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillVersionResource {
-        return try await SkillsMethods.getSkillVersion(
+        try await SkillsMethods.getSkillVersion(
             config: config,
             skillId: skillId,
             version: version,
@@ -190,16 +196,17 @@ extension SkillsNamespace {
         )
     }
 
-/// Deletes a version of a skill. Use `skill_id` and `version` to select the version to remove. You cannot delete the
-/// default version while other versions remain.
+    /// Deletes a version of a skill. Use `skill_id` and `version` to select the version to remove. You cannot delete
+    /// the
+    /// default version while other versions remain.
     ///
     /// Delete a skill version.
-    public func deleteVersion(
+    func deleteVersion(
         skillId: String,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSkillVersionResource {
-        return try await SkillsMethods.deleteSkillVersion(
+        try await SkillsMethods.deleteSkillVersion(
             config: config,
             skillId: skillId,
             version: version,
@@ -207,16 +214,16 @@ extension SkillsNamespace {
         )
     }
 
-/// Retrieves the ZIP bundle for a specific skill version. Use `skill_id` and `version` to identify the skill and
-/// version whose content you need. The response provides the bundle as a downloadable binary file.
+    /// Retrieves the ZIP bundle for a specific skill version. Use `skill_id` and `version` to identify the skill and
+    /// version whose content you need. The response provides the bundle as a downloadable binary file.
     ///
     /// Download a skill version zip bundle.
-    public func getVersionContent(
+    func getVersionContent(
         skillId: String,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await SkillsMethods.getSkillVersionContent(
+        try await SkillsMethods.getSkillVersionContent(
             config: config,
             skillId: skillId,
             version: version,

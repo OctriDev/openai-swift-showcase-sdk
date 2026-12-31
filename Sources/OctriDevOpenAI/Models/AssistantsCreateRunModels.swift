@@ -14,7 +14,6 @@ public indirect enum CreateRunRequestToolsItem {
 }
 
 extension CreateRunRequestToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension CreateRunRequestToolsItem: Codable {
 extension CreateRunRequestToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearch(try AssistantToolsFileSearch(from: decoder))
-        case "function": return .assistantToolsFunction(try AssistantToolsFunction(from: decoder))
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearch(AssistantToolsFileSearch(from: decoder))
+        case "function": try .assistantToolsFunction(AssistantToolsFunction(from: decoder))
+        default: nil
         }
     }
 }
@@ -79,16 +78,16 @@ public struct CreateRunRequestTruncationStrategy: Codable {
     }
 }
 
-extension CreateRunRequestTruncationStrategy {
-    public init(from decoder: Decoder) throws {
+public extension CreateRunRequestTruncationStrategy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.lastMessages = try container.sdkDecodeIfPresent(.lastMessages)
+        type = try container.sdkDecodeRequired(.type)
+        lastMessages = try container.sdkDecodeIfPresent(.lastMessages)
     }
 }
 
-extension CreateRunRequestTruncationStrategy {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateRunRequestTruncationStrategy {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(lastMessages, forKey: .lastMessages)
@@ -283,30 +282,30 @@ public struct CreateRunRequest: Codable {
     }
 }
 
-extension CreateRunRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateRunRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.assistantId = try container.sdkDecodeRequired(.assistantId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.additionalInstructions = try container.sdkDecodeIfPresent(.additionalInstructions)
-        self.additionalMessages = try container.sdkDecodeIfPresent(.additionalMessages)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.maxPromptTokens = try container.sdkDecodeIfPresent(.maxPromptTokens)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.truncationStrategy = try container.sdkDecodeIfPresent(.truncationStrategy)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        if let value = self.tools {
+        assistantId = try container.sdkDecodeRequired(.assistantId)
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        additionalInstructions = try container.sdkDecodeIfPresent(.additionalInstructions)
+        additionalMessages = try container.sdkDecodeIfPresent(.additionalMessages)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        maxPromptTokens = try container.sdkDecodeIfPresent(.maxPromptTokens)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        truncationStrategy = try container.sdkDecodeIfPresent(.truncationStrategy)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        if let value = tools {
             try validateItems("tools", value, min: nil, max: 20)
         }
-        if let value = self.temperature {
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -317,7 +316,7 @@ extension CreateRunRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -328,7 +327,7 @@ extension CreateRunRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.maxPromptTokens {
+        if let value = maxPromptTokens {
             try validateRange(
                 "max_prompt_tokens",
                 Double(value),
@@ -339,7 +338,7 @@ extension CreateRunRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.maxCompletionTokens {
+        if let value = maxCompletionTokens {
             try validateRange(
                 "max_completion_tokens",
                 Double(value),
@@ -353,8 +352,8 @@ extension CreateRunRequest {
     }
 }
 
-extension CreateRunRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateRunRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(assistantId, forKey: .assistantId)
         try container.encodeIfPresent(model, forKey: .model)

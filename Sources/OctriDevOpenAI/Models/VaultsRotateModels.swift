@@ -13,7 +13,6 @@ public indirect enum RotateMcpOauthTokenEndpointAuthParam {
 }
 
 extension RotateMcpOauthTokenEndpointAuthParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,14 +41,14 @@ extension RotateMcpOauthTokenEndpointAuthParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "client_secret_basic":
-        return .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
-            try RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(from: decoder)
-        )
+            try .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(
+                RotateMcpOauthTokenEndpointAuthParamClientSecretBasic(from: decoder)
+            )
         case "client_secret_post":
-        return .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(
-            try RotateMcpOauthTokenEndpointAuthParamClientSecretPost(from: decoder)
-        )
-        default: return nil
+            try .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(
+                RotateMcpOauthTokenEndpointAuthParamClientSecretPost(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -63,7 +62,6 @@ public indirect enum RotateVaultCredentialAuthParam {
 }
 
 extension RotateVaultCredentialAuthParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -92,18 +90,18 @@ extension RotateVaultCredentialAuthParam: Codable {
 extension RotateVaultCredentialAuthParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_oauth": return .rotateVaultCredentialAuthParamMcpOauth(
-            try RotateVaultCredentialAuthParamMcpOauth(from: decoder)
-        )
+        case "mcp_oauth": try .rotateVaultCredentialAuthParamMcpOauth(
+                RotateVaultCredentialAuthParamMcpOauth(from: decoder)
+            )
         case "static_bearer":
-        return .rotateVaultCredentialAuthParamStaticBearer(
-            try RotateVaultCredentialAuthParamStaticBearer(from: decoder)
-        )
+            try .rotateVaultCredentialAuthParamStaticBearer(
+                RotateVaultCredentialAuthParamStaticBearer(from: decoder)
+            )
         case "environment_variable":
-        return .rotateVaultCredentialAuthParamEnvironmentVariable(
-            try RotateVaultCredentialAuthParamEnvironmentVariable(from: decoder)
-        )
-        default: return nil
+            try .rotateVaultCredentialAuthParamEnvironmentVariable(
+                RotateVaultCredentialAuthParamEnvironmentVariable(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -125,26 +123,26 @@ public struct RotateVaultCredentialAuthParamEnvironmentVariable: Codable {
     public init(type: RotateVaultCredentialAuthParamEnvironmentVariableType, secretValue: String) throws {
         self.type = type
         self.secretValue = secretValue
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_value", self.secretValue, min: 1, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RotateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_value", self.secretValue, min: 1, max: 1_048_576)
     }
 }
 
-extension RotateVaultCredentialAuthParamEnvironmentVariable {
-    public init(from decoder: Decoder) throws {
+public extension RotateVaultCredentialAuthParamEnvironmentVariable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secretValue = try container.sdkDecodeRequired(.secretValue)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_value", self.secretValue, min: 1, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        secretValue = try container.sdkDecodeRequired(.secretValue)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RotateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_value", secretValue, min: 1, max: 1_048_576)
     }
 }
 
@@ -176,35 +174,35 @@ public struct RotateMcpOauthTokenEndpointAuthParamClientSecretPost: Codable {
         self.type = type
         self.clientSecret = clientSecret
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
+        )
         if let value = self.clientSecret {
-            try validateLength("client_secret", value, min: 0, max: 1048576)
+            try validateLength("client_secret", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthTokenEndpointAuthParamClientSecretPost {
-    public init(from decoder: Decoder) throws {
+public extension RotateMcpOauthTokenEndpointAuthParamClientSecretPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
-            )
-        if let value = self.clientSecret {
-            try validateLength("client_secret", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RotateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
+        )
+        if let value = clientSecret {
+            try validateLength("client_secret", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthTokenEndpointAuthParamClientSecretPost {
-    public func encode(to encoder: Encoder) throws {
+public extension RotateMcpOauthTokenEndpointAuthParamClientSecretPost {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -252,43 +250,43 @@ public struct RotateVaultCredentialAuthParamMcpOauth: Codable {
         self.expiresAt = expiresAt
         self.refresh = refresh
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RotateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
+        )
         if let value = self.accessToken {
-            try validateLength("access_token", value, min: 0, max: 1048576)
+            try validateLength("access_token", value, min: 0, max: 1_048_576)
         }
         if let value = self.expiresAt {
-            try validateLength("expires_at", value, min: 0, max: 1048576)
+            try validateLength("expires_at", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateVaultCredentialAuthParamMcpOauth {
-    public init(from decoder: Decoder) throws {
+public extension RotateVaultCredentialAuthParamMcpOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.accessToken = try container.sdkDecodeIfPresent(.accessToken)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
-            )
-        if let value = self.accessToken {
-            try validateLength("access_token", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        accessToken = try container.sdkDecodeIfPresent(.accessToken)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RotateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
+        )
+        if let value = accessToken {
+            try validateLength("access_token", value, min: 0, max: 1_048_576)
         }
-        if let value = self.expiresAt {
-            try validateLength("expires_at", value, min: 0, max: 1048576)
+        if let value = expiresAt {
+            try validateLength("expires_at", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateVaultCredentialAuthParamMcpOauth {
-    public func encode(to encoder: Encoder) throws {
+public extension RotateVaultCredentialAuthParamMcpOauth {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(accessToken, forKey: .accessToken)
@@ -318,11 +316,11 @@ public struct RotateVaultCredentialParams: Codable {
     }
 }
 
-extension RotateVaultCredentialParams {
-    public init(from decoder: Decoder) throws {
+public extension RotateVaultCredentialParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.auth = try container.sdkDecodeIfPresent(.auth)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        auth = try container.sdkDecodeIfPresent(.auth)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -363,31 +361,31 @@ public struct RotateMcpOauthRefreshParam: Codable {
         self.tokenEndpointAuth = tokenEndpointAuth
         self.clear = clear
         if let value = self.refreshToken {
-            try validateLength("refresh_token", value, min: 0, max: 1048576)
+            try validateLength("refresh_token", value, min: 0, max: 1_048_576)
         }
         if let value = self.scope {
-            try validateLength("scope", value, min: 0, max: 1048576)
+            try validateLength("scope", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthRefreshParam {
-    public init(from decoder: Decoder) throws {
+public extension RotateMcpOauthRefreshParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.tokenEndpointAuth = try container.sdkDecodeIfPresent(.tokenEndpointAuth)
-        if let value = self.refreshToken {
-            try validateLength("refresh_token", value, min: 0, max: 1048576)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        tokenEndpointAuth = try container.sdkDecodeIfPresent(.tokenEndpointAuth)
+        if let value = refreshToken {
+            try validateLength("refresh_token", value, min: 0, max: 1_048_576)
         }
-        if let value = self.scope {
-            try validateLength("scope", value, min: 0, max: 1048576)
+        if let value = scope {
+            try validateLength("scope", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthRefreshParam {
-    public func encode(to encoder: Encoder) throws {
+public extension RotateMcpOauthRefreshParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(refreshToken, forKey: .refreshToken)
         try container.encodeIfPresent(scope, forKey: .scope)
@@ -424,35 +422,35 @@ public struct RotateMcpOauthTokenEndpointAuthParamClientSecretBasic: Codable {
         self.type = type
         self.clientSecret = clientSecret
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
+        )
         if let value = self.clientSecret {
-            try validateLength("client_secret", value, min: 0, max: 1048576)
+            try validateLength("client_secret", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
-    public init(from decoder: Decoder) throws {
+public extension RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
-            )
-        if let value = self.clientSecret {
-            try validateLength("client_secret", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RotateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
+        )
+        if let value = clientSecret {
+            try validateLength("client_secret", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
-    public func encode(to encoder: Encoder) throws {
+public extension RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -475,26 +473,26 @@ public struct RotateVaultCredentialAuthParamStaticBearer: Codable {
     public init(type: RotateVaultCredentialAuthParamStaticBearerType, token: String) throws {
         self.type = type
         self.token = token
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("token", self.token, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RotateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("token", self.token, min: 0, max: 1_048_576)
     }
 }
 
-extension RotateVaultCredentialAuthParamStaticBearer {
-    public init(from decoder: Decoder) throws {
+public extension RotateVaultCredentialAuthParamStaticBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.token = try container.sdkDecodeRequired(.token)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RotateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("token", self.token, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        token = try container.sdkDecodeRequired(.token)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RotateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("token", token, min: 0, max: 1_048_576)
     }
 }
 

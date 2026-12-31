@@ -14,7 +14,6 @@ public indirect enum BetaMCPToolCallError {
 }
 
 extension BetaMCPToolCallError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaMCPToolCallError: Codable {
 extension BetaMCPToolCallError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_protocol_error": return .betaMcpProtocolError(try BetaMCPProtocolError(from: decoder))
-        case "mcp_tool_execution_error": return .betaMcpToolExecutionError(try BetaMCPToolExecutionError(from: decoder))
-        case "http_error": return .betaHttpError(try BetaHTTPError(from: decoder))
-        default: return nil
+        case "mcp_protocol_error": try .betaMcpProtocolError(BetaMCPProtocolError(from: decoder))
+        case "mcp_tool_execution_error": try .betaMcpToolExecutionError(BetaMCPToolExecutionError(from: decoder))
+        case "http_error": try .betaHttpError(BetaHTTPError(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum BetaMCPToolRequireApproval {
 }
 
 extension BetaMCPToolRequireApproval: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(BetaMCPToolRequireApprovalMCPToolApprovalFilter.self) {
@@ -154,29 +152,29 @@ public struct BetaMCPToolCall: Codable {
         self.status = status
         self.approvalRequestId = approvalRequestId
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPToolCall {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolCallType.allCases.map(\.rawValue))
+        status = try container.sdkDecodeIfPresent(.status)
+        approvalRequestId = try container.sdkDecodeIfPresent(.approvalRequestId)
+        try sdkValidateRawEnum("type", type, BetaMCPToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -211,11 +209,11 @@ public struct BetaMCPToolFilter: Codable {
     }
 }
 
-extension BetaMCPToolFilter {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolNames = try container.sdkDecodeIfPresent(.toolNames)
-        self.readOnly = try container.sdkDecodeIfPresent(.readOnly)
+        toolNames = try container.sdkDecodeIfPresent(.toolNames)
+        readOnly = try container.sdkDecodeIfPresent(.readOnly)
     }
 }
 
@@ -305,7 +303,7 @@ public struct BetaMCPTool: Codable {
         self.requireApproval = requireApproval
         self.deferLoading = deferLoading
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPToolType.allCases.map(\.rawValue))
         if let value = self.serverUrl {
             try sdkValidateUri("server_url", value)
         }
@@ -318,36 +316,36 @@ public struct BetaMCPTool: Codable {
     }
 }
 
-extension BetaMCPTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serverLabel = try container.sdkDecodeRequired(.serverLabel)
-        self.serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
-        self.connectorId = try container.sdkDecodeIfPresent(.connectorId)
-        self.tunnelId = try container.sdkDecodeIfPresent(.tunnelId)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
-        self.serverDescription = try container.sdkDecodeIfPresent(.serverDescription)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolType.allCases.map(\.rawValue))
-        if let value = self.serverUrl {
+        type = try container.sdkDecodeRequired(.type)
+        serverLabel = try container.sdkDecodeRequired(.serverLabel)
+        serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
+        connectorId = try container.sdkDecodeIfPresent(.connectorId)
+        tunnelId = try container.sdkDecodeIfPresent(.tunnelId)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
+        serverDescription = try container.sdkDecodeIfPresent(.serverDescription)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        try sdkValidateRawEnum("type", type, BetaMCPToolType.allCases.map(\.rawValue))
+        if let value = serverUrl {
             try sdkValidateUri("server_url", value)
         }
-        if let value = self.tunnelId {
+        if let value = tunnelId {
             try sdkValidatePattern("tunnel_id", value, #"^tunnel_[a-z0-9]{32}$"#)
         }
-        if let value = self.allowedCallers {
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension BetaMCPTool {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaMCPTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(serverLabel, forKey: .serverLabel)
@@ -371,7 +369,6 @@ public indirect enum BetaMCPToolAllowedTools {
 }
 
 extension BetaMCPToolAllowedTools: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -413,16 +410,16 @@ public struct BetaMCPToolExecutionError: Codable {
     public init(type: BetaMCPToolExecutionErrorType, content: JSONValue) throws {
         self.type = type
         self.content = content
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolExecutionErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMCPToolExecutionError {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolExecutionError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-            try sdkValidateRawEnum("type", self.type, BetaMCPToolExecutionErrorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        try sdkValidateRawEnum("type", type, BetaMCPToolExecutionErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -445,11 +442,11 @@ public struct BetaMCPToolRequireApprovalMCPToolApprovalFilter: Codable {
     }
 }
 
-extension BetaMCPToolRequireApprovalMCPToolApprovalFilter {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolRequireApprovalMCPToolApprovalFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.always = try container.sdkDecodeIfPresent(.always)
-        self.never = try container.sdkDecodeIfPresent(.never)
+        always = try container.sdkDecodeIfPresent(.always)
+        never = try container.sdkDecodeIfPresent(.never)
     }
 }
 

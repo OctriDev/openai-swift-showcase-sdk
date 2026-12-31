@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Retrieves a specific step from a run on a thread. Use `include[]` to request file search result content when the
     /// step contains file search tool calls.
     ///
@@ -22,7 +22,7 @@ extension AssistantsMethods {
     ///     `step_details.tool_calls[*].file_search.results[*].content` to fetch the
     ///     file search result content. See the file search tool documentation for more
     ///     information.
-    public static func getRunStep(
+    static func getRunStep(
         config: ClientConfig,
         threadId: String,
         runId: String,
@@ -38,12 +38,13 @@ extension AssistantsMethods {
                 "/runs/",
                 sdkPathParameter("run_id", runId),
                 "/steps/",
-                sdkPathParameter("step_id", stepId)
+                sdkPathParameter("step_id", stepId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("include[]", values: include, style: "form", explode: true),
-            ], decoder: .json, operationId: "getRunStep", options: requestOptions, errors: ["429": ErrorResponse.self])
+            ], decoder: .json, operationId: "getRunStep", options: requestOptions, errors: ["429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

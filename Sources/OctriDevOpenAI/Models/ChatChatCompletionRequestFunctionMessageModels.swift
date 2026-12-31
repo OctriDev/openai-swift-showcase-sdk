@@ -24,22 +24,22 @@ public struct ChatCompletionRequestFunctionMessage: Codable {
         self.role = role
         self.content = content
         self.name = name
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestFunctionMessageRole.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", self.role, ChatCompletionRequestFunctionMessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionRequestFunctionMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestFunctionMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestFunctionMessageRole.allCases.map(\.rawValue))
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("role", role, ChatCompletionRequestFunctionMessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionRequestFunctionMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension ChatCompletionRequestFunctionMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encode(content, forKey: .content)
@@ -71,25 +71,25 @@ public struct ChatCompletionRequestMessageContentPartAudio: Codable {
         self.type = type
         self.inputAudio = inputAudio
         self.promptCacheBreakpoint = promptCacheBreakpoint
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartAudioType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ChatCompletionRequestMessageContentPartAudioType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestMessageContentPartAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.inputAudio = try container.sdkDecodeRequired(.inputAudio)
-        self.promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ChatCompletionRequestMessageContentPartAudioType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        inputAudio = try container.sdkDecodeRequired(.inputAudio)
+        promptCacheBreakpoint = try container.sdkDecodeIfPresent(.promptCacheBreakpoint)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ChatCompletionRequestMessageContentPartAudioType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -115,12 +115,12 @@ public struct ChatCompletionRequestMessageContentPartFileFile: Codable {
     }
 }
 
-extension ChatCompletionRequestMessageContentPartFileFile {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartFileFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filename = try container.sdkDecodeIfPresent(.filename)
-        self.fileData = try container.sdkDecodeIfPresent(.fileData)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
+        filename = try container.sdkDecodeIfPresent(.filename)
+        fileData = try container.sdkDecodeIfPresent(.fileData)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
     }
 }
 
@@ -181,34 +181,34 @@ public struct ChatCompletionRequestAssistantMessage: Codable {
         self.toolCalls = toolCalls
         self.functionCall = functionCall
         self.clear = clear
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "role",
+            self.role,
+            ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestAssistantMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestAssistantMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.functionCall = try container.sdkDecodeIfPresent(.functionCall)
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
-            )
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        name = try container.sdkDecodeIfPresent(.name)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        functionCall = try container.sdkDecodeIfPresent(.functionCall)
+        try sdkValidateRawEnum(
+            "role",
+            role,
+            ChatCompletionRequestAssistantMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestAssistantMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension ChatCompletionRequestAssistantMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encodeIfPresent(content, forKey: .content)
@@ -227,7 +227,6 @@ public indirect enum ChatCompletionRequestAssistantMessageContent {
 }
 
 extension ChatCompletionRequestAssistantMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -272,11 +271,11 @@ public struct ChatCompletionRequestMessageContentPartAudioInputAudio: Codable {
     }
 }
 
-extension ChatCompletionRequestMessageContentPartAudioInputAudio {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestMessageContentPartAudioInputAudio {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.format = try container.sdkDecodeRequired(.format)
+        data = try container.sdkDecodeRequired(.data)
+        format = try container.sdkDecodeRequired(.format)
     }
 }
 
@@ -304,17 +303,17 @@ public struct ChatCompletionRequestUserMessage: Codable {
         self.content = content
         self.role = role
         self.name = name
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestUserMessageRole.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", self.role, ChatCompletionRequestUserMessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionRequestUserMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestUserMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestUserMessageRole.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("role", role, ChatCompletionRequestUserMessageRole.allCases.map(\.rawValue))
     }
 }
 
@@ -324,7 +323,6 @@ public indirect enum ChatCompletionRequestSystemMessageContent {
 }
 
 extension ChatCompletionRequestSystemMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -376,25 +374,25 @@ public struct ChatCompletionRequestDeveloperMessage: Codable {
         self.content = content
         self.role = role
         self.name = name
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestDeveloperMessageRole.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "role",
+            self.role,
+            ChatCompletionRequestDeveloperMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ChatCompletionRequestDeveloperMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestDeveloperMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum(
-                "role",
-                self.role,
-                ChatCompletionRequestDeveloperMessageRole.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum(
+            "role",
+            role,
+            ChatCompletionRequestDeveloperMessageRole.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -404,7 +402,6 @@ public indirect enum ChatCompletionRequestUserMessageContent {
 }
 
 extension ChatCompletionRequestUserMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -454,17 +451,17 @@ public struct ChatCompletionRequestToolMessage: Codable {
         self.role = role
         self.content = content
         self.toolCallId = toolCallId
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestToolMessageRole.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", self.role, ChatCompletionRequestToolMessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionRequestToolMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestToolMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolCallId = try container.sdkDecodeRequired(.toolCallId)
-            try sdkValidateRawEnum("role", self.role, ChatCompletionRequestToolMessageRole.allCases.map(\.rawValue))
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        toolCallId = try container.sdkDecodeRequired(.toolCallId)
+        try sdkValidateRawEnum("role", role, ChatCompletionRequestToolMessageRole.allCases.map(\.rawValue))
     }
 }
 

@@ -16,15 +16,15 @@ public struct LiveSpecificFileSearchParam: Codable {
 
     public init(type: LiveSpecificFileSearchParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificFileSearchParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificFileSearchParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificFileSearchParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificFileSearchParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificFileSearchParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificFileSearchParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -39,15 +39,15 @@ public struct LiveSpecificFunctionShellParam: Codable {
 
     public init(type: LiveSpecificFunctionShellParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificFunctionShellParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificFunctionShellParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificFunctionShellParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificFunctionShellParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificFunctionShellParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificFunctionShellParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -62,15 +62,15 @@ public struct LiveSpecificCodeInterpreterParam: Codable {
 
     public init(type: LiveSpecificCodeInterpreterParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificCodeInterpreterParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificCodeInterpreterParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificCodeInterpreterParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificCodeInterpreterParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificCodeInterpreterParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificCodeInterpreterParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -85,15 +85,15 @@ public struct LiveSpecificApplyPatchParam: Codable {
 
     public init(type: LiveSpecificApplyPatchParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificApplyPatchParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificApplyPatchParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificApplyPatchParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificApplyPatchParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificApplyPatchParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificApplyPatchParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -108,23 +108,23 @@ public struct LiveSpecificProgrammaticToolCallingParam: Codable {
 
     public init(type: LiveSpecificProgrammaticToolCallingParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            LiveSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension LiveSpecificProgrammaticToolCallingParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificProgrammaticToolCallingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                LiveSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            LiveSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -139,15 +139,15 @@ public struct LiveSpecificWebSearchParam: Codable {
 
     public init(type: LiveSpecificWebSearchParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificWebSearchParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificWebSearchParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificWebSearchParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -162,15 +162,15 @@ public struct LiveSpecificImageGenParam: Codable {
 
     public init(type: LiveSpecificImageGenParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificImageGenParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificImageGenParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificImageGenParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificImageGenParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificImageGenParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificImageGenParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -189,16 +189,16 @@ public struct LiveSpecificCustomToolParam: Codable {
     public init(type: LiveSpecificCustomToolParamType, name: String) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, LiveSpecificCustomToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificCustomToolParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificCustomToolParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificCustomToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificCustomToolParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateRawEnum("type", type, LiveSpecificCustomToolParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -213,15 +213,15 @@ public struct LiveSpecificComputerParam: Codable {
 
     public init(type: LiveSpecificComputerParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificComputerParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificComputerParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificComputerParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificComputerParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificComputerParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificComputerParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -236,15 +236,15 @@ public struct LiveSpecificWebSearchPreviewParam: Codable {
 
     public init(type: LiveSpecificWebSearchPreviewParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchPreviewParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchPreviewParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSpecificWebSearchPreviewParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSpecificWebSearchPreviewParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveSpecificWebSearchPreviewParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveSpecificWebSearchPreviewParamType.allCases.map(\.rawValue))
     }
 }
 

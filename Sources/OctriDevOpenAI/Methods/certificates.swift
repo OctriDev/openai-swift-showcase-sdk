@@ -9,7 +9,7 @@ import Foundation
 
 public enum CertificatesMethods {}
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// Lists certificates uploaded for the organization. Use `after` to continue from a certificate ID, and set `order`
     /// to sort by creation time. The response includes pagination metadata and whether more certificates are available.
     ///
@@ -24,7 +24,7 @@ extension CertificatesMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - order: Sort order by the `created_at` timestamp of the objects. `asc` for
     ///     ascending order and `desc` for descending order.
-    public static func listCertificatesForOrganization(
+    static func listCertificatesForOrganization(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -43,7 +43,8 @@ extension CertificatesMethods {
             decoder: .json,
             operationId: "listCertificatesForOrganization",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension CertificatesMethods {
     ///     after=obj_foo in order to fetch the next page of the list.
     ///   - order: Sort order by the `created_at` timestamp of the objects. `asc` for
     ///     ascending order and `desc` for descending order.
-    public static func listCertificatesForOrganizationPaginated(
+    static func listCertificatesForOrganizationPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
@@ -79,20 +80,20 @@ extension CertificatesMethods {
         ) { $0.items }
     }
 
-    public struct ListCertificatesForOrganizationPage {
+    struct ListCertificatesForOrganizationPage {
         public let data: ListCertificatesResponse
         public let items: [OrganizationCertificate]
         public let hasMore: Bool
     }
 
-    public static func listCertificatesForOrganizationPages(
+    static func listCertificatesForOrganizationPages(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         order: ListCertificatesForOrganizationOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListCertificatesForOrganizationPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listCertificatesForOrganization(
@@ -103,13 +104,19 @@ extension CertificatesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListCertificatesForOrganizationPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

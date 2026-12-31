@@ -40,7 +40,6 @@ public indirect enum ConversationItem {
 }
 
 extension ConversationItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -60,9 +59,15 @@ extension ConversationItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromMessage(to: encoder) { return }
-        if try encodeBranchesFromReasoningItem(to: encoder) { return }
-        if try encodeBranchesFromMCpApprovalRequest(to: encoder) { return }
+        if try encodeBranchesFromMessage(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromReasoningItem(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromMCpApprovalRequest(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -73,31 +78,31 @@ extension ConversationItem: Codable {
 extension ConversationItem {
     static func decodeBranchesFromMessage(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .message(try Message(from: decoder))
-        case "function_call": return .functionToolCallResource(try FunctionToolCallResource(from: decoder))
-        case "function_call_output": return .functionToolCallOutputResource(
-            try FunctionToolCallOutputResource(from: decoder)
-        )
-        case "file_search_call": return .fileSearchToolCall(try FileSearchToolCall(from: decoder))
-        case "web_search_call": return .webSearchToolCall(try WebSearchToolCall(from: decoder))
-        case "image_generation_call": return .imageGenToolCall(try ImageGenToolCall(from: decoder))
-        case "computer_call": return .computerToolCall(try ComputerToolCall(from: decoder))
-        case "computer_call_output": return .computerToolCallOutputResource(
-            try ComputerToolCallOutputResource(from: decoder)
-        )
-        case "tool_search_call": return .toolSearchCall(try ToolSearchCall(from: decoder))
-        case "tool_search_output": return .toolSearchOutput(try ToolSearchOutput(from: decoder))
-        case "additional_tools": return .additionalTools(try AdditionalTools(from: decoder))
-        case "configuration_update": return .responseConfigurationUpdate(try ResponseConfigurationUpdate(from: decoder))
-        case "reasoning": return .reasoningItem(try ReasoningItem(from: decoder))
-        case "program": return .program(try Program(from: decoder))
-        case "program_output": return .programOutput(try ProgramOutput(from: decoder))
-        case "compaction": return .compactionBody(try CompactionBody(from: decoder))
-        case "code_interpreter_call": return .codeInterpreterToolCall(try CodeInterpreterToolCall(from: decoder))
-        case "local_shell_call": return .localShellToolCall(try LocalShellToolCall(from: decoder))
-        case "local_shell_call_output": return .localShellToolCallOutput(try LocalShellToolCallOutput(from: decoder))
-        case "shell_call": return .functionShellCall(try FunctionShellCall(from: decoder))
-        default: return nil
+        case "message": try .message(Message(from: decoder))
+        case "function_call": try .functionToolCallResource(FunctionToolCallResource(from: decoder))
+        case "function_call_output": try .functionToolCallOutputResource(
+                FunctionToolCallOutputResource(from: decoder)
+            )
+        case "file_search_call": try .fileSearchToolCall(FileSearchToolCall(from: decoder))
+        case "web_search_call": try .webSearchToolCall(WebSearchToolCall(from: decoder))
+        case "image_generation_call": try .imageGenToolCall(ImageGenToolCall(from: decoder))
+        case "computer_call": try .computerToolCall(ComputerToolCall(from: decoder))
+        case "computer_call_output": try .computerToolCallOutputResource(
+                ComputerToolCallOutputResource(from: decoder)
+            )
+        case "tool_search_call": try .toolSearchCall(ToolSearchCall(from: decoder))
+        case "tool_search_output": try .toolSearchOutput(ToolSearchOutput(from: decoder))
+        case "additional_tools": try .additionalTools(AdditionalTools(from: decoder))
+        case "configuration_update": try .responseConfigurationUpdate(ResponseConfigurationUpdate(from: decoder))
+        case "reasoning": try .reasoningItem(ReasoningItem(from: decoder))
+        case "program": try .program(Program(from: decoder))
+        case "program_output": try .programOutput(ProgramOutput(from: decoder))
+        case "compaction": try .compactionBody(CompactionBody(from: decoder))
+        case "code_interpreter_call": try .codeInterpreterToolCall(CodeInterpreterToolCall(from: decoder))
+        case "local_shell_call": try .localShellToolCall(LocalShellToolCall(from: decoder))
+        case "local_shell_call_output": try .localShellToolCallOutput(LocalShellToolCallOutput(from: decoder))
+        case "shell_call": try .functionShellCall(FunctionShellCall(from: decoder))
+        default: nil
         }
     }
 }
@@ -108,18 +113,18 @@ extension ConversationItem {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "shell_call_output": return .functionShellCallOutput(try FunctionShellCallOutput(from: decoder))
-        case "apply_patch_call": return .applyPatchToolCall(try ApplyPatchToolCall(from: decoder))
-        case "apply_patch_call_output": return .applyPatchToolCallOutput(try ApplyPatchToolCallOutput(from: decoder))
-        case "mcp_list_tools": return .mCpListTools(try MCPListTools(from: decoder))
-        case "mcp_approval_request": return .mCpApprovalRequest(try MCPApprovalRequest(from: decoder))
-        case "mcp_approval_response": return .mCpApprovalResponseResource(
-            try MCPApprovalResponseResource(from: decoder)
-        )
-        case "mcp_call": return .mCpToolCall(try MCPToolCall(from: decoder))
-        case "custom_tool_call": return .customToolCall(try CustomToolCall(from: decoder))
-        case "custom_tool_call_output": return .customToolCallOutput(try CustomToolCallOutput(from: decoder))
-        default: return nil
+        case "shell_call_output": try .functionShellCallOutput(FunctionShellCallOutput(from: decoder))
+        case "apply_patch_call": try .applyPatchToolCall(ApplyPatchToolCall(from: decoder))
+        case "apply_patch_call_output": try .applyPatchToolCallOutput(ApplyPatchToolCallOutput(from: decoder))
+        case "mcp_list_tools": try .mCpListTools(MCPListTools(from: decoder))
+        case "mcp_approval_request": try .mCpApprovalRequest(MCPApprovalRequest(from: decoder))
+        case "mcp_approval_response": try .mCpApprovalResponseResource(
+                MCPApprovalResponseResource(from: decoder)
+            )
+        case "mcp_call": try .mCpToolCall(MCPToolCall(from: decoder))
+        case "custom_tool_call": try .customToolCall(CustomToolCall(from: decoder))
+        case "custom_tool_call_output": try .customToolCallOutput(CustomToolCallOutput(from: decoder))
+        default: nil
         }
     }
 }
@@ -203,12 +208,12 @@ public struct DeletedConversationResource: Codable, SdkResource {
     }
 }
 
-extension DeletedConversationResource {
-    public init(from decoder: Decoder) throws {
+public extension DeletedConversationResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -249,14 +254,14 @@ public struct ConversationItemList: Codable, SdkResource {
     }
 }
 
-extension ConversationItemList {
-    public init(from decoder: Decoder) throws {
+public extension ConversationItemList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeRequired(.firstId)
-        self.lastId = try container.sdkDecodeRequired(.lastId)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeRequired(.firstId)
+        lastId = try container.sdkDecodeRequired(.lastId)
     }
 }
 
@@ -290,19 +295,19 @@ public struct CreateConversationBody: Codable {
     }
 }
 
-extension CreateConversationBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.items = try container.sdkDecodeIfPresent(.items)
-        if let value = self.items {
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        items = try container.sdkDecodeIfPresent(.items)
+        if let value = items {
             try validateItems("items", value, min: nil, max: 20)
         }
     }
 }
 
-extension CreateConversationBody {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConversationBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(items, forKey: .items)
@@ -340,13 +345,13 @@ public struct ConversationResource: Codable, SdkResource {
     }
 }
 
-extension ConversationResource {
-    public init(from decoder: Decoder) throws {
+public extension ConversationResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -367,15 +372,15 @@ public struct UpdateConversationBody: Codable {
     }
 }
 
-extension UpdateConversationBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateConversationBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension UpdateConversationBody {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateConversationBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(metadata, forKey: .metadata)
     }

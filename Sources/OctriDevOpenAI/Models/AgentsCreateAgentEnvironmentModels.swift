@@ -12,7 +12,6 @@ public indirect enum CreateEnvironmentParam {
 }
 
 extension CreateEnvironmentParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,10 +38,10 @@ extension CreateEnvironmentParam: Codable {
 extension CreateEnvironmentParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "openai_hosted": return .createEnvironmentParamOpenaiHosted(
-            try CreateEnvironmentParamOpenaiHosted(from: decoder)
-        )
-        default: return nil
+        case "openai_hosted": try .createEnvironmentParamOpenaiHosted(
+                CreateEnvironmentParamOpenaiHosted(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -80,19 +79,19 @@ public struct CreateAgentEnvironmentParams: Codable {
     }
 }
 
-extension CreateAgentEnvironmentParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateAgentEnvironmentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        if let value = self.vaultIds {
+        environment = try container.sdkDecodeRequired(.environment)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        if let value = vaultIds {
             try validateItems("vault_ids", value, min: 0, max: 10)
         }
     }
 }
 
-extension CreateAgentEnvironmentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateAgentEnvironmentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(environment, forKey: .environment)
         try container.encodeIfPresent(vaultIds, forKey: .vaultIds)
@@ -186,26 +185,26 @@ public struct CreateEnvironmentParamOpenaiHosted: Codable {
     }
 }
 
-extension CreateEnvironmentParamOpenaiHosted {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnvironmentParamOpenaiHosted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.desktop = try container.sdkDecodeIfPresent(.desktop)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.plugins = try container.sdkDecodeIfPresent(.plugins)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.environmentTemplateId = try container.sdkDecodeIfPresent(.environmentTemplateId)
+        type = try container.sdkDecodeRequired(.type)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
+        network = try container.sdkDecodeIfPresent(.network)
+        desktop = try container.sdkDecodeIfPresent(.desktop)
+        env = try container.sdkDecodeIfPresent(.env)
+        capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        plugins = try container.sdkDecodeIfPresent(.plugins)
+        files = try container.sdkDecodeIfPresent(.files)
+        environmentTemplateId = try container.sdkDecodeIfPresent(.environmentTemplateId)
         try sdkValidateConstraints()
     }
 }
 
-extension CreateEnvironmentParamOpenaiHosted {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEnvironmentParamOpenaiHosted {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(packages, forKey: .packages)
@@ -224,23 +223,23 @@ extension CreateEnvironmentParamOpenaiHosted {
 
 extension CreateEnvironmentParamOpenaiHosted {
     func sdkValidateConstraints() throws {
-            try sdkValidateRawEnum("type", self.type, CreateEnvironmentParamOpenaiHostedType.allCases.map(\.rawValue))
-        if let value = self.setupCommands {
+        try sdkValidateRawEnum("type", type, CreateEnvironmentParamOpenaiHostedType.allCases.map(\.rawValue))
+        if let value = setupCommands {
             try validateItems("setup_commands", value, min: 0, max: 16)
         }
-        if let value = self.capabilityDirectories {
+        if let value = capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: 0, max: 200)
         }
-        if let value = self.plugins {
+        if let value = plugins {
             try validateItems("plugins", value, min: 0, max: 32)
         }
-        if let value = self.files {
+        if let value = files {
             try validateItems("files", value, min: 0, max: 50)
         }
-        if let value = self.environmentTemplateId {
+        if let value = environmentTemplateId {
             try validateLength("environment_template_id", value, min: 0, max: 64)
         }
     }

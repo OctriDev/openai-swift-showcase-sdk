@@ -13,7 +13,6 @@ public indirect enum CreateMessageRequestAttachmentsItemToolsItem {
 }
 
 extension CreateMessageRequestAttachmentsItemToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension CreateMessageRequestAttachmentsItemToolsItem: Codable {
 extension CreateMessageRequestAttachmentsItemToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearchTypeOnly(
-            try AssistantToolsFileSearchTypeOnly(from: decoder)
-        )
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearchTypeOnly(
+                AssistantToolsFileSearchTypeOnly(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum CreateMessageRequestContentItem {
 }
 
 extension CreateMessageRequestContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,10 +86,10 @@ extension CreateMessageRequestContentItem: Codable {
 extension CreateMessageRequestContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "image_file": return .messageContentImageFileObject(try MessageContentImageFileObject(from: decoder))
-        case "image_url": return .messageContentImageUrlObject(try MessageContentImageUrlObject(from: decoder))
-        case "text": return .messageRequestContentTextObject(try MessageRequestContentTextObject(from: decoder))
-        default: return nil
+        case "image_file": try .messageContentImageFileObject(MessageContentImageFileObject(from: decoder))
+        case "image_url": try .messageContentImageUrlObject(MessageContentImageUrlObject(from: decoder))
+        case "text": try .messageRequestContentTextObject(MessageRequestContentTextObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -106,14 +104,11 @@ public indirect enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemC
 }
 
 extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -127,7 +122,9 @@ extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStra
         switch self {
         case let .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(value):
             try container.encode(value)
-        case let .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(value):
+        case let .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -136,16 +133,20 @@ extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStra
 extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(
-            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.self
-        ),
+               CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
-            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(value)
+            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
+                value
+            )
         }
         if let value = try? container.decode(
-            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.self
-        ),
+               CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.self
+           ),
            sdkKeepsEveryKey(value, of: raw) {
-            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(value)
+            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
+                value
+            )
         }
         return nil
     }
@@ -156,12 +157,16 @@ extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStra
         if let value = try? container.decode(
             CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy.self
         ) {
-            return             .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(value)
+            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy(
+                value
+            )
         }
         if let value = try? container.decode(
             CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy.self
         ) {
-            return             .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(value)
+            return .createThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy(
+                value
+            )
         }
         return nil
     }
@@ -181,23 +186,25 @@ public struct CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunking
         type: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType
     ) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyAutoChunkingStrategyType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -243,17 +250,17 @@ public struct CreateThreadRequest: Codable {
     }
 }
 
-extension CreateThreadRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeIfPresent(.messages)
-        self.toolResources = try container.sdkDecodeIfPresent(.toolResources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        messages = try container.sdkDecodeIfPresent(.messages)
+        toolResources = try container.sdkDecodeIfPresent(.toolResources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension CreateThreadRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateThreadRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(messages, forKey: .messages)
         try container.encodeIfPresent(toolResources, forKey: .toolResources)
@@ -268,7 +275,6 @@ public indirect enum CreateMessageRequestContent {
 }
 
 extension CreateMessageRequestContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -342,18 +348,18 @@ public struct CreateMessageRequest: Codable {
     }
 }
 
-extension CreateMessageRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension CreateMessageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateMessageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encode(content, forKey: .content)
@@ -391,15 +397,15 @@ public struct CreateThreadRequestToolResourcesFileSearch: Codable {
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearch {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
-        self.vectorStores = try container.sdkDecodeIfPresent(.vectorStores)
-        if let value = self.vectorStoreIds {
+        vectorStoreIds = try container.sdkDecodeIfPresent(.vectorStoreIds)
+        vectorStores = try container.sdkDecodeIfPresent(.vectorStores)
+        if let value = vectorStoreIds {
             try validateItems("vector_store_ids", value, min: nil, max: 1)
         }
-        if let value = self.vectorStores {
+        if let value = vectorStores {
             try validateItems("vector_stores", value, min: nil, max: 1)
         }
     }
@@ -421,28 +427,30 @@ public struct CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunking
 
     public init(
         type: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType,
-        `static`: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
+        static: CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic
     ) throws {
         self.type = type
-        self.`static` = `static`
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType.allCases.map(\.rawValue)
-            )
+        self.static = `static`
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.`static` = try container.sdkDecodeRequired(.`static`)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        self.static = try container.sdkDecodeRequired(.static)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -464,11 +472,11 @@ public struct CreateMessageRequestAttachmentsItem: Codable {
     }
 }
 
-extension CreateMessageRequestAttachmentsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageRequestAttachmentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeIfPresent(.fileId)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
+        fileId = try container.sdkDecodeIfPresent(.fileId)
+        tools = try container.sdkDecodeIfPresent(.tools)
     }
 }
 
@@ -495,11 +503,11 @@ public struct CreateThreadRequestToolResources: Codable {
     }
 }
 
-extension CreateThreadRequestToolResources {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
-        self.fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
+        codeInterpreter = try container.sdkDecodeIfPresent(.codeInterpreter)
+        fileSearch = try container.sdkDecodeIfPresent(.fileSearch)
     }
 }
 
@@ -521,11 +529,11 @@ public struct CreateThreadRequestToolResourcesCodeInterpreter: Codable {
     }
 }
 
-extension CreateThreadRequestToolResourcesCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        if let value = self.fileIds {
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        if let value = fileIds {
             try validateItems("file_ids", value, min: nil, max: 20)
         }
     }
@@ -548,31 +556,31 @@ public struct CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunking
     public init(maxChunkSizeTokens: Int, chunkOverlapTokens: Int) throws {
         self.maxChunkSizeTokens = maxChunkSizeTokens
         self.chunkOverlapTokens = chunkOverlapTokens
-            try validateRange(
-                "max_chunk_size_tokens",
-                Double(self.maxChunkSizeTokens),
-                min: 100,
-                max: 4096,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_chunk_size_tokens",
+            Double(self.maxChunkSizeTokens),
+            min: 100,
+            max: 4096,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyStatic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxChunkSizeTokens = try container.sdkDecodeRequired(.maxChunkSizeTokens)
-        self.chunkOverlapTokens = try container.sdkDecodeRequired(.chunkOverlapTokens)
-            try validateRange(
-                "max_chunk_size_tokens",
-                Double(self.maxChunkSizeTokens),
-                min: 100,
-                max: 4096,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        maxChunkSizeTokens = try container.sdkDecodeRequired(.maxChunkSizeTokens)
+        chunkOverlapTokens = try container.sdkDecodeRequired(.chunkOverlapTokens)
+        try validateRange(
+            "max_chunk_size_tokens",
+            Double(maxChunkSizeTokens),
+            min: 100,
+            max: 4096,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

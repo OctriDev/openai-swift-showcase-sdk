@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("deleteSpendLimitsOrganization", "403")
         await example.expectError(403) {
-        try await client.spendLimits.deleteOrganization()
+            try await client.spendLimits.deleteOrganization()
         }
     }
 
@@ -25,8 +25,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSpendLimitsProject")
         let actual = try await client.spendLimits.deleteProject(
-                    projectId: "proj_123"
-                )
+            projectId: "proj_123"
+        )
         try example.expect(actual)
     }
 
@@ -34,9 +34,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteSpendLimitsProject", "400")
         await example.expectError(400) {
-        try await client.spendLimits.deleteProject(
-                    projectId: "proj_123"
-                )
+            try await client.spendLimits.deleteProject(
+                projectId: "proj_123"
+            )
         }
     }
 
@@ -51,7 +51,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveSpendLimitsOrganization", "403")
         await example.expectError(403) {
-        try await client.spendLimits.retrieveOrganization()
+            try await client.spendLimits.retrieveOrganization()
         }
     }
 
@@ -59,8 +59,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveSpendLimitsProject")
         let actual = try await client.spendLimits.retrieveProject(
-                    projectId: "proj_123"
-                )
+            projectId: "proj_123"
+        )
         try example.expect(actual)
     }
 
@@ -68,9 +68,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveSpendLimitsProject", "400")
         await example.expectError(400) {
-        try await client.spendLimits.retrieveProject(
-                    projectId: "proj_123"
-                )
+            try await client.spendLimits.retrieveProject(
+                projectId: "proj_123"
+            )
         }
     }
 
@@ -78,11 +78,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectSpendLimit")
         let actual = try await client.spendLimits.update(
-                    projectId: "proj_123",
-                    thresholdAmount: 1,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval")
-                )
+            projectId: "proj_123",
+            thresholdAmount: 1,
+            currency: example.argument("currency"),
+            interval: example.argument("interval")
+        )
         try example.expect(actual)
     }
 
@@ -90,12 +90,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateProjectSpendLimit", "400")
         await example.expectError(400) {
-        try await client.spendLimits.update(
-                    projectId: "proj_123",
-                    thresholdAmount: 1,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval")
-                )
+            try await client.spendLimits.update(
+                projectId: "proj_123",
+                thresholdAmount: 1,
+                currency: example.argument("currency"),
+                interval: example.argument("interval")
+            )
         }
     }
 
@@ -103,10 +103,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSpendLimitsOrganization")
         let actual = try await client.spendLimits.updateOrganization(
-                    thresholdAmount: 1,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval")
-                )
+            thresholdAmount: 1,
+            currency: example.argument("currency"),
+            interval: example.argument("interval")
+        )
         try example.expect(actual)
     }
 
@@ -114,11 +114,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateSpendLimitsOrganization", "400")
         await example.expectError(400) {
-        try await client.spendLimits.updateOrganization(
-                    thresholdAmount: 1,
-                    currency: example.argument("currency"),
-                    interval: example.argument("interval")
-                )
+            try await client.spendLimits.updateOrganization(
+                thresholdAmount: 1,
+                currency: example.argument("currency"),
+                interval: example.argument("interval")
+            )
         }
     }
 }

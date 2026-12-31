@@ -25,10 +25,10 @@ public struct SpendLimitEnforcement: Codable {
     }
 }
 
-extension SpendLimitEnforcement {
-    public init(from decoder: Decoder) throws {
+public extension SpendLimitEnforcement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -69,14 +69,14 @@ public struct ProjectSpendLimitResource: Codable, SdkResource {
     }
 }
 
-extension ProjectSpendLimitResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectSpendLimitResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-        self.enforcement = try container.sdkDecodeRequired(.enforcement)
+        object = try container.sdkDecodeRequired(.object)
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        enforcement = try container.sdkDecodeRequired(.enforcement)
     }
 }
 
@@ -99,11 +99,11 @@ public struct ProjectSpendLimitDeletedResource: Codable, SdkResource {
     }
 }
 
-extension ProjectSpendLimitDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectSpendLimitDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -130,33 +130,33 @@ public struct UpdateProjectSpendLimitBody: Codable {
         self.thresholdAmount = thresholdAmount
         self.currency = currency
         self.interval = interval
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "threshold_amount",
+            Double(self.thresholdAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateProjectSpendLimitBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectSpendLimitBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        try validateRange(
+            "threshold_amount",
+            Double(thresholdAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -197,14 +197,14 @@ public struct OrganizationSpendLimitResource: Codable, SdkResource {
     }
 }
 
-extension OrganizationSpendLimitResource {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSpendLimitResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-        self.enforcement = try container.sdkDecodeRequired(.enforcement)
+        object = try container.sdkDecodeRequired(.object)
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        enforcement = try container.sdkDecodeRequired(.enforcement)
     }
 }
 
@@ -227,11 +227,11 @@ public struct OrganizationSpendLimitDeletedResource: Codable, SdkResource {
     }
 }
 
-extension OrganizationSpendLimitDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSpendLimitDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -258,33 +258,33 @@ public struct UpdateOrganizationSpendLimitBody: Codable {
         self.thresholdAmount = thresholdAmount
         self.currency = currency
         self.interval = interval
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "threshold_amount",
+            Double(self.thresholdAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateOrganizationSpendLimitBody {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOrganizationSpendLimitBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        try validateRange(
+            "threshold_amount",
+            Double(thresholdAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

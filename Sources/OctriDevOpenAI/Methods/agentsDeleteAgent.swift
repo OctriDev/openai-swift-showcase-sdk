@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Deletes a reusable agent. See agent configuration.
     ///
     /// - Parameters:
     ///   - agentId: The ID of the reusable agent.
-    public static func deleteAgent(
+    static func deleteAgent(
         config: ClientConfig,
         agentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedAgentResource {
-        try validateLength("agent_id", agentId, min: 0, max: 1048576)
+        try validateLength("agent_id", agentId, min: 0, max: 1_048_576)
 
         let responseEnvelope: SdkResponse<DeletedAgentResource> = try await sdkRequest(
             "DELETE",
@@ -33,7 +33,7 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
+                "503": ErrorResponse2.self,
             ]
         )
         return responseEnvelope.sdkResource()

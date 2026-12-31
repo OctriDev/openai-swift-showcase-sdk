@@ -13,9 +13,11 @@ public class BatchNamespace {
         self.config = config
     }
 
-/// Creates and executes a batch from an uploaded file of requests. Supply the required `input_file_id`, `endpoint`, and
-/// `completion_window`; the batch endpoint must be one of the supported API paths, and the only supported completion
-/// window is `24h`. The response includes the batch status so you can track processing.
+    /// Creates and executes a batch from an uploaded file of requests. Supply the required `input_file_id`, `endpoint`,
+    /// and
+    /// `completion_window`; the batch endpoint must be one of the supported API paths, and the only supported
+    /// completion
+    /// window is `24h`. The response includes the batch status so you can track processing.
     ///
     /// Creates and executes a batch from an uploaded file of requests
     public func create(
@@ -26,7 +28,7 @@ public class BatchNamespace {
         outputExpiresAfter: BatchFileExpirationAfter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Batch {
-        return try await BatchMethods.createBatch(
+        try await BatchMethods.createBatch(
             config: config,
             inputFileId: inputFileId,
             endpoint: endpoint,
@@ -37,8 +39,9 @@ public class BatchNamespace {
         )
     }
 
-/// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the number of
-/// results, from 1 to 100.
+    /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the
+    /// number of
+    /// results, from 1 to 100.
     ///
     /// List your organization's batches.
     public func list(
@@ -46,7 +49,7 @@ public class BatchNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBatchesResponse {
-        return try await BatchMethods.listBatch(
+        try await BatchMethods.listBatch(
             config: config,
             after: after,
             limit: limit,
@@ -54,8 +57,9 @@ public class BatchNamespace {
         )
     }
 
-/// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the number of
-/// results, from 1 to 100.
+    /// Lists batches created by your organization. Use `after` to continue from a batch ID and `limit` to set the
+    /// number of
+    /// results, from 1 to 100.
     ///
     /// List your organization's batches.
     public func listPaginated(
@@ -63,7 +67,7 @@ public class BatchNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Batch, Swift.Error> {
-        return BatchMethods.listBatchPaginated(
+        BatchMethods.listBatchPaginated(
             config: config,
             after: after,
             limit: limit,
@@ -71,17 +75,18 @@ public class BatchNamespace {
         )
     }
 
-/// Retrieves a batch by its identifier. Use `batch_id` to inspect the batch configuration, status, and available output
-/// or error file references.
+    /// Retrieves a batch by its identifier. Use `batch_id` to inspect the batch configuration, status, and available
+    /// output
+    /// or error file references.
     ///
     /// Retrieves a batch.
     public func retrieve(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
-        return try await BatchMethods.retrieveBatch(config: config, batchId: batchId, requestOptions: requestOptions)
+        try await BatchMethods.retrieveBatch(config: config, batchId: batchId, requestOptions: requestOptions)
     }
 
-/// Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
-/// `cancelled`, where it will have partial results (if any) available in the output file.
+    /// Cancels an in-progress batch. The batch will be in status `cancelling` for up to 10 minutes, before changing to
+    /// `cancelled`, where it will have partial results (if any) available in the output file.
     public func cancel(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
-        return try await BatchMethods.cancelBatch(config: config, batchId: batchId, requestOptions: requestOptions)
+        try await BatchMethods.cancelBatch(config: config, batchId: batchId, requestOptions: requestOptions)
     }
 }

@@ -17,7 +17,6 @@ public indirect enum SessionInputParam {
 }
 
 extension SessionInputParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -48,18 +47,18 @@ extension SessionInputParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "agent.session.input.computer_use_approval_request_result":
-        return .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
-            try SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(from: decoder)
-        )
+            try .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(
+                SessionInputParamAgentSessionInputComputerUseApprovalRequestResult(from: decoder)
+            )
         case "agent.session.input.message":
-        return .sessionInputParamAgentSessionInputMessage(try SessionInputParamAgentSessionInputMessage(from: decoder))
+            try .sessionInputParamAgentSessionInputMessage(SessionInputParamAgentSessionInputMessage(from: decoder))
         case "agent.session.input.cancel":
-        return .sessionInputParamAgentSessionInputCancel(try SessionInputParamAgentSessionInputCancel(from: decoder))
+            try .sessionInputParamAgentSessionInputCancel(SessionInputParamAgentSessionInputCancel(from: decoder))
         case "agent.session.input.tool_result":
-        return .sessionInputParamAgentSessionInputToolResult(
-            try SessionInputParamAgentSessionInputToolResult(from: decoder)
-        )
-        default: return nil
+            try .sessionInputParamAgentSessionInputToolResult(
+                SessionInputParamAgentSessionInputToolResult(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -87,27 +86,27 @@ public struct SessionInputParamAgentSessionInputComputerUseApprovalRequestResult
         self.type = type
         self.requestId = requestId
         self.response = response
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.allCases.map(\.rawValue)
-            )
-            try validateLength("request_id", self.requestId, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.allCases.map(\.rawValue)
+        )
+        try validateLength("request_id", self.requestId, min: 0, max: 1_048_576)
     }
 }
 
-extension SessionInputParamAgentSessionInputComputerUseApprovalRequestResult {
-    public init(from decoder: Decoder) throws {
+public extension SessionInputParamAgentSessionInputComputerUseApprovalRequestResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.response = try container.sdkDecodeRequired(.response)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.allCases.map(\.rawValue)
-            )
-            try validateLength("request_id", self.requestId, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        response = try container.sdkDecodeRequired(.response)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionInputParamAgentSessionInputComputerUseApprovalRequestResultType.allCases.map(\.rawValue)
+        )
+        try validateLength("request_id", requestId, min: 0, max: 1_048_576)
     }
 }
 
@@ -122,23 +121,23 @@ public struct SessionInputParamAgentSessionInputCancel: Codable {
 
     public init(type: SessionInputParamAgentSessionInputCancelType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputCancelType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionInputParamAgentSessionInputCancelType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension SessionInputParamAgentSessionInputCancel {
-    public init(from decoder: Decoder) throws {
+public extension SessionInputParamAgentSessionInputCancel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputCancelType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionInputParamAgentSessionInputCancelType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -157,26 +156,26 @@ public struct SessionInputParamAgentSessionInputMessage: Codable {
     public init(type: SessionInputParamAgentSessionInputMessageType, input: [InputMessageParam]) throws {
         self.type = type
         self.input = input
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputMessageType.allCases.map(\.rawValue)
-            )
-            try validateItems("input", self.input, min: 0, max: 16384)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionInputParamAgentSessionInputMessageType.allCases.map(\.rawValue)
+        )
+        try validateItems("input", self.input, min: 0, max: 16384)
     }
 }
 
-extension SessionInputParamAgentSessionInputMessage {
-    public init(from decoder: Decoder) throws {
+public extension SessionInputParamAgentSessionInputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.input = try container.sdkDecodeRequired(.input)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputMessageType.allCases.map(\.rawValue)
-            )
-            try validateItems("input", self.input, min: 0, max: 16384)
+        type = try container.sdkDecodeRequired(.type)
+        input = try container.sdkDecodeRequired(.input)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionInputParamAgentSessionInputMessageType.allCases.map(\.rawValue)
+        )
+        try validateItems("input", input, min: 0, max: 16384)
     }
 }
 
@@ -228,43 +227,43 @@ public struct SessionInputParamAgentSessionInputToolResult: Codable {
         self.output = output
         self.error = error
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputToolResultType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: 1048576)
-            try validateLength("call_id", self.callId, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionInputParamAgentSessionInputToolResultType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", self.turnId, min: 0, max: 1_048_576)
+        try validateLength("call_id", self.callId, min: 0, max: 1_048_576)
         if let value = self.error {
-            try validateLength("error", value, min: 0, max: 1048576)
+            try validateLength("error", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension SessionInputParamAgentSessionInputToolResult {
-    public init(from decoder: Decoder) throws {
+public extension SessionInputParamAgentSessionInputToolResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.success = try container.sdkDecodeRequired(.success)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        callId = try container.sdkDecodeRequired(.callId)
+        success = try container.sdkDecodeRequired(.success)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionInputParamAgentSessionInputToolResultType.allCases.map(\.rawValue)
-            )
-            try validateLength("turn_id", self.turnId, min: 0, max: 1048576)
-            try validateLength("call_id", self.callId, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionInputParamAgentSessionInputToolResultType.allCases.map(\.rawValue)
+        )
+        try validateLength("turn_id", turnId, min: 0, max: 1_048_576)
+        try validateLength("call_id", callId, min: 0, max: 1_048_576)
         if let value = self.error {
-            try validateLength("error", value, min: 0, max: 1048576)
+            try validateLength("error", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension SessionInputParamAgentSessionInputToolResult {
-    public func encode(to encoder: Encoder) throws {
+public extension SessionInputParamAgentSessionInputToolResult {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(turnId, forKey: .turnId)

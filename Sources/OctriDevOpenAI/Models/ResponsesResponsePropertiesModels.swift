@@ -77,22 +77,22 @@ public struct ResponseProperties: Codable {
     }
 }
 
-extension ResponseProperties {
-    public init(from decoder: Decoder) throws {
+public extension ResponseProperties {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        model = try container.sdkDecodeIfPresent(.model)
+        background = try container.sdkDecodeIfPresent(.background)
+        maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
+        text = try container.sdkDecodeIfPresent(.text)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
     }
 }
 
-extension ResponseProperties {
-    public func encode(to encoder: Encoder) throws {
+public extension ResponseProperties {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(previousResponseId, forKey: .previousResponseId)
         try container.encodeIfPresent(model, forKey: .model)
@@ -138,17 +138,17 @@ public struct ResponseCompletedEvent: Codable {
         self.type = type
         self.response = response
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseCompletedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseCompletedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCompletedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseCompletedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseCompletedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -184,17 +184,17 @@ public struct ResponseQueuedEvent: Codable {
         self.type = type
         self.response = response
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseQueuedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseQueuedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseQueuedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseQueuedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseQueuedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseQueuedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -214,10 +214,10 @@ public struct ResponseIncompleteDetails: Codable {
     }
 }
 
-extension ResponseIncompleteDetails {
-    public init(from decoder: Decoder) throws {
+public extension ResponseIncompleteDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -239,11 +239,11 @@ public struct ResponseUsageInputTokensDetails: Codable {
     }
 }
 
-extension ResponseUsageInputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsageInputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
-        self.cacheWriteTokens = try container.sdkDecodeRequired(.cacheWriteTokens)
+        cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
+        cacheWriteTokens = try container.sdkDecodeRequired(.cacheWriteTokens)
     }
 }
 
@@ -279,17 +279,17 @@ public struct ResponseInProgressEvent: Codable {
         self.type = type
         self.response = response
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseInProgressEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseInProgressEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseInProgressEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseInProgressEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseInProgressEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -307,10 +307,10 @@ public struct ResponseUsageOutputTokensDetails: Codable {
     }
 }
 
-extension ResponseUsageOutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsageOutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
+        reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
     }
 }
 
@@ -338,12 +338,12 @@ public struct ResponseLogProb: Codable {
     }
 }
 
-extension ResponseLogProb {
-    public init(from decoder: Decoder) throws {
+public extension ResponseLogProb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
     }
 }
 

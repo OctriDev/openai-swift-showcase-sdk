@@ -43,30 +43,30 @@ public struct AgentMessageItemResource: Codable {
         self.senderAgentId = senderAgentId
         self.recipientAgentId = recipientAgentId
         self.content = content
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try sdkValidateRawEnum("type", self.type, AgentMessageItemResourceType.allCases.map(\.rawValue))
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, AgentMessageItemResourceType.allCases.map(\.rawValue))
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        try validateItems("content", self.content, min: 0, max: 2000)
     }
 }
 
-extension AgentMessageItemResource {
-    public init(from decoder: Decoder) throws {
+public extension AgentMessageItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
-        self.content = try container.sdkDecodeRequired(.content)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try sdkValidateRawEnum("type", self.type, AgentMessageItemResourceType.allCases.map(\.rawValue))
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        type = try container.sdkDecodeRequired(.type)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
+        content = try container.sdkDecodeRequired(.content)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", type, AgentMessageItemResourceType.allCases.map(\.rawValue))
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", recipientAgentId, min: 0, max: nil)
+        try validateItems("content", content, min: 0, max: 2000)
     }
 }
 

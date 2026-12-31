@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Updates the default version pointer for a skill. Provide `default_version` to select the version that should be
     /// the skill's default. The response contains the updated skill details.
     ///
@@ -16,7 +16,7 @@ extension SkillsMethods {
     /// - Parameters:
     ///   - skillId: The identifier of the skill.
     ///   - defaultVersion: The skill version number to set as default.
-    public static func updateSkillDefaultVersion(
+    static func updateSkillDefaultVersion(
         config: ClientConfig,
         skillId: String,
         defaultVersion: String,
@@ -43,6 +43,6 @@ struct UpdateSkillDefaultVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.defaultVersion, forKey: SdkCodingKey("default_version"))
+        try keyedContainer.encode(defaultVersion, forKey: SdkCodingKey("default_version"))
     }
 }

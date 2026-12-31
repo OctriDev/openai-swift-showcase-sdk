@@ -28,6 +28,7 @@ public enum ModelsMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves information about a specific model, including its owner and permissioning details. Use the model
     /// identifier to look up the model before referencing it in other API requests.
     ///
@@ -51,6 +52,7 @@ public enum ModelsMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Deletes a fine-tuned model. The authenticated user must have the Owner role in the organization and a credential
     /// that permits model deletion. Use `model` to identify the fine-tuned model to remove.
     ///

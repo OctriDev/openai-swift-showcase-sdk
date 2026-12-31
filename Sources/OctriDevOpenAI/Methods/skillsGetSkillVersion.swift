@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Retrieves a specific version of a skill. Provide `skill_id` to identify the skill and `version` to select the
     /// version to retrieve.
     ///
@@ -16,7 +16,7 @@ extension SkillsMethods {
     /// - Parameters:
     ///   - skillId: The identifier of the skill.
     ///   - version: The version number to retrieve.
-    public static func getSkillVersion(
+    static func getSkillVersion(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -28,7 +28,7 @@ extension SkillsMethods {
                 "/skills/",
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension SkillsMethods {
     /// - Parameters:
     ///   - skillId: The identifier of the skill.
     ///   - version: The skill version number.
-    public static func deleteSkillVersion(
+    static func deleteSkillVersion(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -59,7 +59,7 @@ extension SkillsMethods {
                 "/skills/",
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,

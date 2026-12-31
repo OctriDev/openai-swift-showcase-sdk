@@ -11,7 +11,6 @@ public indirect enum ChoiceValueParam {
 }
 
 extension ChoiceValueParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -44,7 +43,6 @@ public indirect enum ChoiceValueResource {
 }
 
 extension ChoiceValueResource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -87,18 +85,18 @@ public struct ChoiceOptionParam: Codable {
         self.value = value
         self.description = description
         if let value = self.description {
-            try validateLength("description", value, min: 0, max: 1048576)
+            try validateLength("description", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension ChoiceOptionParam {
-    public init(from decoder: Decoder) throws {
+public extension ChoiceOptionParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        if let value = self.description {
-            try validateLength("description", value, min: 0, max: 1048576)
+        value = try container.sdkDecodeRequired(.value)
+        description = try container.sdkDecodeIfPresent(.description)
+        if let value = description {
+            try validateLength("description", value, min: 0, max: 1_048_576)
         }
     }
 }
@@ -121,10 +119,10 @@ public struct ChoiceProbabilityResource: Codable {
     }
 }
 
-extension ChoiceProbabilityResource {
-    public init(from decoder: Decoder) throws {
+public extension ChoiceProbabilityResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.probability = try container.sdkDecodeRequired(.probability)
+        value = try container.sdkDecodeRequired(.value)
+        probability = try container.sdkDecodeRequired(.probability)
     }
 }

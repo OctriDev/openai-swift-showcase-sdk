@@ -47,28 +47,28 @@ public struct RealtimeConversationItemMessageSystem: Codable {
         self.id = id
         self.object = object
         self.status = status
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemMessageSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeConversationItemMessageSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeConversationItemMessageSystem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeConversationItemMessageSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeConversationItemMessageSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeConversationItemMessageSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 

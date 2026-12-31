@@ -14,7 +14,6 @@ public indirect enum CreateMcpOauthTokenEndpointAuthParam {
 }
 
 extension CreateMcpOauthTokenEndpointAuthParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,18 +42,18 @@ extension CreateMcpOauthTokenEndpointAuthParam: Codable {
 extension CreateMcpOauthTokenEndpointAuthParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "none": return .createMcpOauthTokenEndpointAuthParamNone(
-            try CreateMcpOauthTokenEndpointAuthParamNone(from: decoder)
-        )
+        case "none": try .createMcpOauthTokenEndpointAuthParamNone(
+                CreateMcpOauthTokenEndpointAuthParamNone(from: decoder)
+            )
         case "client_secret_basic":
-        return .createMcpOauthTokenEndpointAuthParamClientSecretBasic(
-            try CreateMcpOauthTokenEndpointAuthParamClientSecretBasic(from: decoder)
-        )
+            try .createMcpOauthTokenEndpointAuthParamClientSecretBasic(
+                CreateMcpOauthTokenEndpointAuthParamClientSecretBasic(from: decoder)
+            )
         case "client_secret_post":
-        return .createMcpOauthTokenEndpointAuthParamClientSecretPost(
-            try CreateMcpOauthTokenEndpointAuthParamClientSecretPost(from: decoder)
-        )
-        default: return nil
+            try .createMcpOauthTokenEndpointAuthParamClientSecretPost(
+                CreateMcpOauthTokenEndpointAuthParamClientSecretPost(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -68,7 +67,6 @@ public indirect enum CreateVaultCredentialAuthParam {
 }
 
 extension CreateVaultCredentialAuthParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -97,18 +95,18 @@ extension CreateVaultCredentialAuthParam: Codable {
 extension CreateVaultCredentialAuthParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_oauth": return .createVaultCredentialAuthParamMcpOauth(
-            try CreateVaultCredentialAuthParamMcpOauth(from: decoder)
-        )
+        case "mcp_oauth": try .createVaultCredentialAuthParamMcpOauth(
+                CreateVaultCredentialAuthParamMcpOauth(from: decoder)
+            )
         case "static_bearer":
-        return .createVaultCredentialAuthParamStaticBearer(
-            try CreateVaultCredentialAuthParamStaticBearer(from: decoder)
-        )
+            try .createVaultCredentialAuthParamStaticBearer(
+                CreateVaultCredentialAuthParamStaticBearer(from: decoder)
+            )
         case "environment_variable":
-        return .createVaultCredentialAuthParamEnvironmentVariable(
-            try CreateVaultCredentialAuthParamEnvironmentVariable(from: decoder)
-        )
-        default: return nil
+            try .createVaultCredentialAuthParamEnvironmentVariable(
+                CreateVaultCredentialAuthParamEnvironmentVariable(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -128,26 +126,26 @@ public struct CreateMcpOauthTokenEndpointAuthParamClientSecretBasic: Codable {
     public init(type: CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType, clientSecret: String) throws {
         self.type = type
         self.clientSecret = clientSecret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", self.clientSecret, min: 0, max: 1_048_576)
     }
 }
 
-extension CreateMcpOauthTokenEndpointAuthParamClientSecretBasic {
-    public init(from decoder: Decoder) throws {
+public extension CreateMcpOauthTokenEndpointAuthParamClientSecretBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateMcpOauthTokenEndpointAuthParamClientSecretBasicType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", clientSecret, min: 0, max: 1_048_576)
     }
 }
 
@@ -170,29 +168,29 @@ public struct CreateVaultCredentialAuthParamStaticBearer: Codable {
         self.type = type
         self.mcpServerUrl = mcpServerUrl
         self.token = token
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1048576)
-            try validateLength("token", self.token, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1_048_576)
+        try validateLength("token", self.token, min: 0, max: 1_048_576)
     }
 }
 
-extension CreateVaultCredentialAuthParamStaticBearer {
-    public init(from decoder: Decoder) throws {
+public extension CreateVaultCredentialAuthParamStaticBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-        self.token = try container.sdkDecodeRequired(.token)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1048576)
-            try validateLength("token", self.token, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        token = try container.sdkDecodeRequired(.token)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateVaultCredentialAuthParamStaticBearerType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", mcpServerUrl, min: 0, max: 1_048_576)
+        try validateLength("token", token, min: 0, max: 1_048_576)
     }
 }
 
@@ -231,30 +229,30 @@ public struct CreateVaultCredentialAuthParamEnvironmentVariable: Codable {
         self.secretName = secretName
         self.secretValue = secretValue
         self.networking = networking
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 1, max: 1048576)
-            try validateLength("secret_value", self.secretValue, min: 1, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", self.secretName, min: 1, max: 1_048_576)
+        try validateLength("secret_value", self.secretValue, min: 1, max: 1_048_576)
     }
 }
 
-extension CreateVaultCredentialAuthParamEnvironmentVariable {
-    public init(from decoder: Decoder) throws {
+public extension CreateVaultCredentialAuthParamEnvironmentVariable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secretName = try container.sdkDecodeRequired(.secretName)
-        self.secretValue = try container.sdkDecodeRequired(.secretValue)
-        self.networking = try container.sdkDecodeRequired(.networking)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 1, max: 1048576)
-            try validateLength("secret_value", self.secretValue, min: 1, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        secretName = try container.sdkDecodeRequired(.secretName)
+        secretValue = try container.sdkDecodeRequired(.secretValue)
+        networking = try container.sdkDecodeRequired(.networking)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateVaultCredentialAuthParamEnvironmentVariableType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", secretName, min: 1, max: 1_048_576)
+        try validateLength("secret_value", secretValue, min: 1, max: 1_048_576)
     }
 }
 
@@ -306,41 +304,41 @@ public struct CreateMcpOauthRefreshParam: Codable {
         self.resource = resource
         self.scope = scope
         self.clear = clear
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: 1048576)
-            try validateLength("client_id", self.clientId, min: 0, max: 1048576)
-            try validateLength("refresh_token", self.refreshToken, min: 0, max: 1048576)
+        try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: 1_048_576)
+        try validateLength("client_id", self.clientId, min: 0, max: 1_048_576)
+        try validateLength("refresh_token", self.refreshToken, min: 0, max: 1_048_576)
         if let value = self.resource {
-            try validateLength("resource", value, min: 0, max: 1048576)
+            try validateLength("resource", value, min: 0, max: 1_048_576)
         }
         if let value = self.scope {
-            try validateLength("scope", value, min: 0, max: 1048576)
+            try validateLength("scope", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension CreateMcpOauthRefreshParam {
-    public init(from decoder: Decoder) throws {
+public extension CreateMcpOauthRefreshParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.refreshToken = try container.sdkDecodeRequired(.refreshToken)
-        self.tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 0, max: 1048576)
-            try validateLength("client_id", self.clientId, min: 0, max: 1048576)
-            try validateLength("refresh_token", self.refreshToken, min: 0, max: 1048576)
-        if let value = self.resource {
-            try validateLength("resource", value, min: 0, max: 1048576)
+        tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        refreshToken = try container.sdkDecodeRequired(.refreshToken)
+        tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        try validateLength("token_endpoint", tokenEndpoint, min: 0, max: 1_048_576)
+        try validateLength("client_id", clientId, min: 0, max: 1_048_576)
+        try validateLength("refresh_token", refreshToken, min: 0, max: 1_048_576)
+        if let value = resource {
+            try validateLength("resource", value, min: 0, max: 1_048_576)
         }
-        if let value = self.scope {
-            try validateLength("scope", value, min: 0, max: 1048576)
+        if let value = scope {
+            try validateLength("scope", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension CreateMcpOauthRefreshParam {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateMcpOauthRefreshParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tokenEndpoint, forKey: .tokenEndpoint)
         try container.encode(clientId, forKey: .clientId)
@@ -372,17 +370,17 @@ public struct CreateVaultCredentialParams: Codable {
         self.name = name
         self.auth = auth
         self.metadata = metadata
-            try validateLength("name", self.name, min: 1, max: 1048576)
+        try validateLength("name", self.name, min: 1, max: 1_048_576)
     }
 }
 
-extension CreateVaultCredentialParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateVaultCredentialParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.auth = try container.sdkDecodeRequired(.auth)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try validateLength("name", self.name, min: 1, max: 1048576)
+        name = try container.sdkDecodeRequired(.name)
+        auth = try container.sdkDecodeRequired(.auth)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try validateLength("name", name, min: 1, max: 1_048_576)
     }
 }
 
@@ -397,23 +395,23 @@ public struct CreateMcpOauthTokenEndpointAuthParamNone: Codable {
 
     public init(type: CreateMcpOauthTokenEndpointAuthParamNoneType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamNoneType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateMcpOauthTokenEndpointAuthParamNoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateMcpOauthTokenEndpointAuthParamNone {
-    public init(from decoder: Decoder) throws {
+public extension CreateMcpOauthTokenEndpointAuthParamNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamNoneType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateMcpOauthTokenEndpointAuthParamNoneType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -460,42 +458,42 @@ public struct CreateVaultCredentialAuthParamMcpOauth: Codable {
         self.expiresAt = expiresAt
         self.refresh = refresh
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1048576)
-            try validateLength("access_token", self.accessToken, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1_048_576)
+        try validateLength("access_token", self.accessToken, min: 0, max: 1_048_576)
         if let value = self.expiresAt {
-            try validateLength("expires_at", value, min: 0, max: 1048576)
+            try validateLength("expires_at", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension CreateVaultCredentialAuthParamMcpOauth {
-    public init(from decoder: Decoder) throws {
+public extension CreateVaultCredentialAuthParamMcpOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-        self.accessToken = try container.sdkDecodeRequired(.accessToken)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 0, max: 1048576)
-            try validateLength("access_token", self.accessToken, min: 0, max: 1048576)
-        if let value = self.expiresAt {
-            try validateLength("expires_at", value, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        accessToken = try container.sdkDecodeRequired(.accessToken)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateVaultCredentialAuthParamMcpOauthType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", mcpServerUrl, min: 0, max: 1_048_576)
+        try validateLength("access_token", accessToken, min: 0, max: 1_048_576)
+        if let value = expiresAt {
+            try validateLength("expires_at", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension CreateVaultCredentialAuthParamMcpOauth {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateVaultCredentialAuthParamMcpOauth {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(mcpServerUrl, forKey: .mcpServerUrl)
@@ -521,26 +519,26 @@ public struct CreateMcpOauthTokenEndpointAuthParamClientSecretPost: Codable {
     public init(type: CreateMcpOauthTokenEndpointAuthParamClientSecretPostType, clientSecret: String) throws {
         self.type = type
         self.clientSecret = clientSecret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 0, max: 1048576)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", self.clientSecret, min: 0, max: 1_048_576)
     }
 }
 
-extension CreateMcpOauthTokenEndpointAuthParamClientSecretPost {
-    public init(from decoder: Decoder) throws {
+public extension CreateMcpOauthTokenEndpointAuthParamClientSecretPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateMcpOauthTokenEndpointAuthParamClientSecretPostType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", clientSecret, min: 0, max: 1_048_576)
     }
 }
 

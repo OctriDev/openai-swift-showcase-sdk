@@ -103,42 +103,42 @@ public struct UpdateEnvironmentTemplateParams: Codable {
     }
 }
 
-extension UpdateEnvironmentTemplateParams {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnvironmentTemplateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.desktop = try container.sdkDecodeIfPresent(.desktop)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.plugins = try container.sdkDecodeIfPresent(.plugins)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
+        network = try container.sdkDecodeIfPresent(.network)
+        desktop = try container.sdkDecodeIfPresent(.desktop)
+        env = try container.sdkDecodeIfPresent(.env)
+        capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        plugins = try container.sdkDecodeIfPresent(.plugins)
+        files = try container.sdkDecodeIfPresent(.files)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.setupCommands {
+        if let value = setupCommands {
             try validateItems("setup_commands", value, min: 0, max: 16)
         }
-        if let value = self.capabilityDirectories {
+        if let value = capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: 0, max: 200)
         }
-        if let value = self.plugins {
+        if let value = plugins {
             try validateItems("plugins", value, min: 0, max: 32)
         }
-        if let value = self.files {
+        if let value = files {
             try validateItems("files", value, min: 0, max: 50)
         }
     }
 }
 
-extension UpdateEnvironmentTemplateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateEnvironmentTemplateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(packages, forKey: .packages)
@@ -176,15 +176,15 @@ public struct UpdateSessionReasoningParam: Codable {
     }
 }
 
-extension UpdateSessionReasoningParam {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionReasoningParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
+        effort = try container.sdkDecodeIfPresent(.effort)
     }
 }
 
-extension UpdateSessionReasoningParam {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateSessionReasoningParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -264,10 +264,10 @@ public struct UpdateAgentParams: Codable {
         self.tools = tools
         self.clear = clear
         if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
         if let value = self.instructions {
-            try validateLength("instructions", value, min: 0, max: 1048576)
+            try validateLength("instructions", value, min: 0, max: 1_048_576)
         }
         if let value = self.name {
             try validateLength("name", value, min: 0, max: 128)
@@ -278,35 +278,35 @@ public struct UpdateAgentParams: Codable {
     }
 }
 
-extension UpdateAgentParams {
-    public init(from decoder: Decoder) throws {
+public extension UpdateAgentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        text = try container.sdkDecodeIfPresent(.text)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        multiAgent = try container.sdkDecodeIfPresent(.multiAgent)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        if let value = model {
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
-        if let value = self.instructions {
-            try validateLength("instructions", value, min: 0, max: 1048576)
+        if let value = instructions {
+            try validateLength("instructions", value, min: 0, max: 1_048_576)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 0, max: 128)
         }
-        if let value = self.tools {
+        if let value = tools {
             try validateItems("tools", value, min: 0, max: 2000)
         }
     }
 }
 
-extension UpdateAgentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateAgentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(reasoning, forKey: .reasoning)
@@ -354,25 +354,25 @@ public struct UpdateSessionAgentParam: Codable {
         self.serviceTier = serviceTier
         self.clear = clear
         if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension UpdateSessionAgentParam {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionAgentParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        if let value = self.model {
-            try validateLength("model", value, min: 0, max: 1048576)
+        model = try container.sdkDecodeIfPresent(.model)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        if let value = model {
+            try validateLength("model", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension UpdateSessionAgentParam {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateSessionAgentParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(reasoning, forKey: .reasoning)
@@ -418,17 +418,17 @@ public struct UpdateAgentSessionParams: Codable {
     }
 }
 
-extension UpdateAgentSessionParams {
-    public init(from decoder: Decoder) throws {
+public extension UpdateAgentSessionParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spendControl = try container.sdkDecodeIfPresent(.spendControl)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        spendControl = try container.sdkDecodeIfPresent(.spendControl)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension UpdateAgentSessionParams {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateAgentSessionParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(spendControl, forKey: .spendControl)
         try container.encodeIfPresent(agent, forKey: .agent)

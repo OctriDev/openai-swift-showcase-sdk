@@ -9,13 +9,13 @@ import Foundation
 
 public enum AdminApiKeysMethods {}
 
-extension AdminApiKeysMethods {
+public extension AdminApiKeysMethods {
     /// Lists organization API keys, including keys associated with projects. Use `after` to continue from a key ID and
     /// `order` to control creation-time sorting. The response includes pagination metadata to help you determine
     /// whether more keys are available.
     ///
     /// List organization API keys
-    public static func listAdminApiKeys(
+    static func listAdminApiKeys(
         config: ClientConfig,
         after: String? = nil,
         order: ListAdminApiKeysOrder? = nil,
@@ -34,7 +34,8 @@ extension AdminApiKeysMethods {
             decoder: .json,
             operationId: "listAdminApiKeys",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension AdminApiKeysMethods {
     /// whether more keys are available.
     ///
     /// List organization API keys
-    public static func listAdminApiKeysPaginated(
+    static func listAdminApiKeysPaginated(
         config: ClientConfig,
         after: String? = nil,
         order: ListAdminApiKeysOrder? = nil,
@@ -61,20 +62,20 @@ extension AdminApiKeysMethods {
         ) { $0.items }
     }
 
-    public struct ListAdminApiKeysPage {
+    struct ListAdminApiKeysPage {
         public let data: ApiKeyList
         public let items: [AdminApiKey]
         public let hasMore: Bool
     }
 
-    public static func listAdminApiKeysPages(
+    static func listAdminApiKeysPages(
         config: ClientConfig,
         after: String? = nil,
         order: ListAdminApiKeysOrder? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAdminApiKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAdminApiKeys(
@@ -85,11 +86,17 @@ extension AdminApiKeysMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListAdminApiKeysPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -22,7 +22,6 @@ public indirect enum RealtimeClientEvent {
 }
 
 extension RealtimeClientEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -60,35 +59,35 @@ extension RealtimeClientEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "conversation.item.create":
-        return .realtimeClientEventConversationItemCreate(try RealtimeClientEventConversationItemCreate(from: decoder))
+            try .realtimeClientEventConversationItemCreate(RealtimeClientEventConversationItemCreate(from: decoder))
         case "conversation.item.delete":
-        return .realtimeClientEventConversationItemDelete(try RealtimeClientEventConversationItemDelete(from: decoder))
+            try .realtimeClientEventConversationItemDelete(RealtimeClientEventConversationItemDelete(from: decoder))
         case "conversation.item.retrieve":
-        return .realtimeClientEventConversationItemRetrieve(
-            try RealtimeClientEventConversationItemRetrieve(from: decoder)
-        )
+            try .realtimeClientEventConversationItemRetrieve(
+                RealtimeClientEventConversationItemRetrieve(from: decoder)
+            )
         case "conversation.item.truncate":
-        return .realtimeClientEventConversationItemTruncate(
-            try RealtimeClientEventConversationItemTruncate(from: decoder)
-        )
+            try .realtimeClientEventConversationItemTruncate(
+                RealtimeClientEventConversationItemTruncate(from: decoder)
+            )
         case "input_audio_buffer.append":
-        return .realtimeClientEventInputAudioBufferAppend(try RealtimeClientEventInputAudioBufferAppend(from: decoder))
+            try .realtimeClientEventInputAudioBufferAppend(RealtimeClientEventInputAudioBufferAppend(from: decoder))
         case "input_audio_buffer.clear":
-        return .realtimeClientEventInputAudioBufferClear(try RealtimeClientEventInputAudioBufferClear(from: decoder))
+            try .realtimeClientEventInputAudioBufferClear(RealtimeClientEventInputAudioBufferClear(from: decoder))
         case "output_audio_buffer.clear":
-        return .realtimeClientEventOutputAudioBufferClear(try RealtimeClientEventOutputAudioBufferClear(from: decoder))
+            try .realtimeClientEventOutputAudioBufferClear(RealtimeClientEventOutputAudioBufferClear(from: decoder))
         case "input_audio_buffer.commit":
-        return .realtimeClientEventInputAudioBufferCommit(try RealtimeClientEventInputAudioBufferCommit(from: decoder))
-        case "response.cancel": return .realtimeClientEventResponseCancel(
-            try RealtimeClientEventResponseCancel(from: decoder)
-        )
-        case "response.create": return .realtimeClientEventResponseCreate(
-            try RealtimeClientEventResponseCreate(from: decoder)
-        )
-        case "session.update": return .realtimeClientEventSessionUpdate(
-            try RealtimeClientEventSessionUpdate(from: decoder)
-        )
-        default: return nil
+            try .realtimeClientEventInputAudioBufferCommit(RealtimeClientEventInputAudioBufferCommit(from: decoder))
+        case "response.cancel": try .realtimeClientEventResponseCancel(
+                RealtimeClientEventResponseCancel(from: decoder)
+            )
+        case "response.create": try .realtimeClientEventResponseCreate(
+                RealtimeClientEventResponseCreate(from: decoder)
+            )
+        case "session.update": try .realtimeClientEventSessionUpdate(
+                RealtimeClientEventSessionUpdate(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -101,7 +100,6 @@ public indirect enum RealtimeClientEventSessionUpdateSession {
 }
 
 extension RealtimeClientEventSessionUpdateSession: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -129,12 +127,12 @@ extension RealtimeClientEventSessionUpdateSession: Codable {
 extension RealtimeClientEventSessionUpdateSession {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "realtime": return .realtimeSessionCreateRequestGa(try RealtimeSessionCreateRequestGA(from: decoder))
+        case "realtime": try .realtimeSessionCreateRequestGa(RealtimeSessionCreateRequestGA(from: decoder))
         case "transcription":
-        return .realtimeTranscriptionSessionCreateRequestGa(
-            try RealtimeTranscriptionSessionCreateRequestGA(from: decoder)
-        )
-        default: return nil
+            try .realtimeTranscriptionSessionCreateRequestGa(
+                RealtimeTranscriptionSessionCreateRequestGA(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -155,28 +153,28 @@ public struct RealtimeClientEventInputAudioBufferClear: Codable {
     public init(type: RealtimeClientEventInputAudioBufferClearType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventInputAudioBufferClearType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventInputAudioBufferClearType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventInputAudioBufferClear {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventInputAudioBufferClear {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventInputAudioBufferClearType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventInputAudioBufferClearType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -199,24 +197,24 @@ public struct RealtimeClientEventOutputAudioBufferClear: Codable {
     public init(type: RealtimeClientEventOutputAudioBufferClearType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventOutputAudioBufferClearType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventOutputAudioBufferClearType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RealtimeClientEventOutputAudioBufferClear {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventOutputAudioBufferClear {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventOutputAudioBufferClearType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventOutputAudioBufferClearType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -241,29 +239,29 @@ public struct RealtimeClientEventConversationItemDelete: Codable {
         self.type = type
         self.itemId = itemId
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemDeleteType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventConversationItemDeleteType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventConversationItemDelete {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventConversationItemDelete {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemDeleteType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventConversationItemDeleteType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -291,29 +289,29 @@ public struct RealtimeClientEventConversationItemRetrieve: Codable {
         self.type = type
         self.itemId = itemId
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemRetrieveType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventConversationItemRetrieveType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventConversationItemRetrieve {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventConversationItemRetrieve {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemRetrieveType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventConversationItemRetrieveType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -348,21 +346,21 @@ public struct RealtimeClientEventSessionUpdate: Codable {
         self.type = type
         self.session = session
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, RealtimeClientEventSessionUpdateType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeClientEventSessionUpdateType.allCases.map(\.rawValue))
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventSessionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventSessionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, RealtimeClientEventSessionUpdateType.allCases.map(\.rawValue))
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, RealtimeClientEventSessionUpdateType.allCases.map(\.rawValue))
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -391,21 +389,21 @@ public struct RealtimeClientEventResponseCancel: Codable {
         self.type = type
         self.eventId = eventId
         self.responseId = responseId
-            try sdkValidateRawEnum("type", self.type, RealtimeClientEventResponseCancelType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RealtimeClientEventResponseCancelType.allCases.map(\.rawValue))
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventResponseCancel {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventResponseCancel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.responseId = try container.sdkDecodeIfPresent(.responseId)
-            try sdkValidateRawEnum("type", self.type, RealtimeClientEventResponseCancelType.allCases.map(\.rawValue))
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        responseId = try container.sdkDecodeIfPresent(.responseId)
+        try sdkValidateRawEnum("type", type, RealtimeClientEventResponseCancelType.allCases.map(\.rawValue))
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -446,30 +444,30 @@ public struct RealtimeClientEventConversationItemCreate: Codable {
         self.item = item
         self.eventId = eventId
         self.previousItemId = previousItemId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemCreateType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventConversationItemCreateType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventConversationItemCreate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventConversationItemCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.item = try container.sdkDecodeRequired(.item)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.previousItemId = try container.sdkDecodeIfPresent(.previousItemId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventConversationItemCreateType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        item = try container.sdkDecodeRequired(.item)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        previousItemId = try container.sdkDecodeIfPresent(.previousItemId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventConversationItemCreateType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -499,29 +497,29 @@ public struct RealtimeClientEventInputAudioBufferAppend: Codable {
         self.type = type
         self.audio = audio
         self.eventId = eventId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RealtimeClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
+        )
         if let value = self.eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
 }
 
-extension RealtimeClientEventInputAudioBufferAppend {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventInputAudioBufferAppend {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RealtimeClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
-            )
-        if let value = self.eventId {
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RealtimeClientEventInputAudioBufferAppendType.allCases.map(\.rawValue)
+        )
+        if let value = eventId {
             try validateLength("event_id", value, min: nil, max: 512)
         }
     }
@@ -553,11 +551,11 @@ public struct RealtimeClientEventTranscriptionSessionUpdate: Codable {
     }
 }
 
-extension RealtimeClientEventTranscriptionSessionUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeClientEventTranscriptionSessionUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
     }
 }

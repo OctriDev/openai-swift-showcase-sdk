@@ -43,14 +43,14 @@ public struct CreateUploadRequest: Codable {
     }
 }
 
-extension CreateUploadRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateUploadRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.purpose = try container.sdkDecodeRequired(.purpose)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
-        self.mimeType = try container.sdkDecodeRequired(.mimeType)
-        self.expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
+        filename = try container.sdkDecodeRequired(.filename)
+        purpose = try container.sdkDecodeRequired(.purpose)
+        bytes = try container.sdkDecodeRequired(.bytes)
+        mimeType = try container.sdkDecodeRequired(.mimeType)
+        expiresAfter = try container.sdkDecodeIfPresent(.expiresAfter)
     }
 }
 
@@ -111,18 +111,18 @@ public struct Upload: Codable, SdkResource {
     }
 }
 
-extension Upload {
-    public init(from decoder: Decoder) throws {
+public extension Upload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.bytes = try container.sdkDecodeRequired(.bytes)
-        self.purpose = try container.sdkDecodeRequired(.purpose)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.file = try container.sdkDecodeIfPresent(.file)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        filename = try container.sdkDecodeRequired(.filename)
+        bytes = try container.sdkDecodeRequired(.bytes)
+        purpose = try container.sdkDecodeRequired(.purpose)
+        status = try container.sdkDecodeRequired(.status)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        file = try container.sdkDecodeIfPresent(.file)
     }
 }
 
@@ -144,11 +144,11 @@ public struct CompleteUploadRequest: Codable {
     }
 }
 
-extension CompleteUploadRequest {
-    public init(from decoder: Decoder) throws {
+public extension CompleteUploadRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partIds = try container.sdkDecodeRequired(.partIds)
-        self.md5 = try container.sdkDecodeIfPresent(.md5)
+        partIds = try container.sdkDecodeRequired(.partIds)
+        md5 = try container.sdkDecodeIfPresent(.md5)
     }
 }
 
@@ -166,10 +166,10 @@ public struct AddUploadPartRequest: Codable {
     }
 }
 
-extension AddUploadPartRequest {
-    public init(from decoder: Decoder) throws {
+public extension AddUploadPartRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -200,13 +200,13 @@ public struct UploadPart: Codable, SdkResource {
     }
 }
 
-extension UploadPart {
-    public init(from decoder: Decoder) throws {
+public extension UploadPart {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.uploadId = try container.sdkDecodeRequired(.uploadId)
-        self.object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        uploadId = try container.sdkDecodeRequired(.uploadId)
+        object = try container.sdkDecodeRequired(.object)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RolesMethods {
+public extension RolesMethods {
     /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
     /// continue from a cursor, and `order` to choose the sort direction.
     ///
@@ -19,7 +19,7 @@ extension RolesMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing roles.
     ///   - order: Sort order for the returned roles.
-    public static func listRolesProjectRoles(
+    static func listRolesProjectRoles(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -27,7 +27,7 @@ extension RolesMethods {
         order: ListRolesProjectRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicRoleListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 1000)
         }
 
@@ -47,8 +47,9 @@ extension RolesMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
-            ])
+                "429": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension RolesMethods {
     ///   - after: Cursor for pagination. Provide the value from the previous
     ///     response's `next` field to continue listing roles.
     ///   - order: Sort order for the returned roles.
-    public static func listRolesProjectRolesPaginated(
+    static func listRolesProjectRolesPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -83,13 +84,13 @@ extension RolesMethods {
         ) { $0.items }
     }
 
-    public struct ListRolesProjectRolesPage {
+    struct ListRolesProjectRolesPage {
         public let data: PublicRoleListResource
         public let items: [Role]
         public let hasMore: Bool
     }
 
-    public static func listRolesProjectRolesPages(
+    static func listRolesProjectRolesPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -97,7 +98,7 @@ extension RolesMethods {
         order: ListRolesProjectRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRolesProjectRolesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listRolesProjectRoles(
@@ -109,13 +110,19 @@ extension RolesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.next ?? "").isEmpty
                 pageContinuation.yield(
                     ListRolesProjectRolesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

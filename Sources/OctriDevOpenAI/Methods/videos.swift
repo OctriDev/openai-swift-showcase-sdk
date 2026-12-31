@@ -9,11 +9,11 @@ import Foundation
 
 public enum VideosMethods {}
 
-extension VideosMethods {
+public extension VideosMethods {
     /// Create a new video generation job from a prompt and optional reference assets.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createVideo(
+    static func createVideo(
         config: ClientConfig,
         body: CreateVideoBody? = nil,
         contentType: String? = nil,
@@ -35,7 +35,7 @@ extension VideosMethods {
                 "404": ErrorResponse.self,
                 "429": ErrorResponse.self,
                 "500": ErrorResponse.self,
-                "503": ErrorResponse.self
+                "503": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,9 +53,9 @@ public enum CreateVideoBody {
     func encoded(contentType: String?) throws -> (data: Data, contentType: String) {
         switch self {
         case let .createVideoJsonBody(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "application/json")
         case let .createVideoMultipartBody(value):
-            return try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
+            try sdkEncodeStructuredBody(value, contentType: contentType ?? "multipart/form-data")
         }
     }
 }

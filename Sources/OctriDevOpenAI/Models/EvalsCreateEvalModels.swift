@@ -11,14 +11,11 @@ public indirect enum CreateEvalItem {
 }
 
 extension CreateEvalItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -53,7 +50,9 @@ extension CreateEvalItem {
         if let value = try? container.decode(CreateEvalItemSimpleInputMessage.self) {
             return .createEvalItemSimpleInputMessage(value)
         }
-        if let value = try? container.decode(EvalItem.self) { return .evalItem(value) }
+        if let value = try? container.decode(EvalItem.self) {
+            return .evalItem(value)
+        }
         return nil
     }
 }
@@ -67,7 +66,6 @@ public indirect enum CreateEvalRequestDataSourceConfig {
 }
 
 extension CreateEvalRequestDataSourceConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -96,13 +94,13 @@ extension CreateEvalRequestDataSourceConfig: Codable {
 extension CreateEvalRequestDataSourceConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "custom": return .createEvalCustomDataSourceConfig(try CreateEvalCustomDataSourceConfig(from: decoder))
-        case "logs": return .createEvalLogsDataSourceConfig(try CreateEvalLogsDataSourceConfig(from: decoder))
+        case "custom": try .createEvalCustomDataSourceConfig(CreateEvalCustomDataSourceConfig(from: decoder))
+        case "logs": try .createEvalLogsDataSourceConfig(CreateEvalLogsDataSourceConfig(from: decoder))
         case "stored_completions":
-        return .createEvalStoredCompletionsDataSourceConfig(
-            try CreateEvalStoredCompletionsDataSourceConfig(from: decoder)
-        )
-        default: return nil
+            try .createEvalStoredCompletionsDataSourceConfig(
+                CreateEvalStoredCompletionsDataSourceConfig(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -118,7 +116,6 @@ public indirect enum CreateEvalRequestTestingCriteriaItem {
 }
 
 extension CreateEvalRequestTestingCriteriaItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -149,12 +146,12 @@ extension CreateEvalRequestTestingCriteriaItem: Codable {
 extension CreateEvalRequestTestingCriteriaItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "label_model": return .createEvalLabelModelGrader(try CreateEvalLabelModelGrader(from: decoder))
-        case "string_check": return .evalGraderStringCheck(try EvalGraderStringCheck(from: decoder))
-        case "text_similarity": return .evalGraderTextSimilarity(try EvalGraderTextSimilarity(from: decoder))
-        case "python": return .evalGraderPython(try EvalGraderPython(from: decoder))
-        case "score_model": return .evalGraderScoreModel(try EvalGraderScoreModel(from: decoder))
-        default: return nil
+        case "label_model": try .createEvalLabelModelGrader(CreateEvalLabelModelGrader(from: decoder))
+        case "string_check": try .evalGraderStringCheck(EvalGraderStringCheck(from: decoder))
+        case "text_similarity": try .evalGraderTextSimilarity(EvalGraderTextSimilarity(from: decoder))
+        case "python": try .evalGraderPython(EvalGraderPython(from: decoder))
+        case "score_model": try .evalGraderScoreModel(EvalGraderScoreModel(from: decoder))
+        default: nil
         }
     }
 }
@@ -205,18 +202,18 @@ public struct CreateEvalRequest: Codable {
     }
 }
 
-extension CreateEvalRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataSourceConfig = try container.sdkDecodeRequired(.dataSourceConfig)
-        self.testingCriteria = try container.sdkDecodeRequired(.testingCriteria)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        dataSourceConfig = try container.sdkDecodeRequired(.dataSourceConfig)
+        testingCriteria = try container.sdkDecodeRequired(.testingCriteria)
+        name = try container.sdkDecodeIfPresent(.name)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension CreateEvalRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEvalRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(dataSourceConfig, forKey: .dataSourceConfig)
         try container.encode(testingCriteria, forKey: .testingCriteria)
@@ -243,16 +240,16 @@ public struct CreateEvalLogsDataSourceConfig: Codable {
     public init(type: CreateEvalLogsDataSourceConfigType, metadata: [String: JSONValue]? = nil) throws {
         self.type = type
         self.metadata = metadata
-            try sdkValidateRawEnum("type", self.type, CreateEvalLogsDataSourceConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalLogsDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalLogsDataSourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalLogsDataSourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try sdkValidateRawEnum("type", self.type, CreateEvalLogsDataSourceConfigType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try sdkValidateRawEnum("type", type, CreateEvalLogsDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
@@ -274,11 +271,11 @@ public struct CreateEvalItemSimpleInputMessage: Codable {
     }
 }
 
-extension CreateEvalItemSimpleInputMessage {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalItemSimpleInputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
@@ -321,20 +318,20 @@ public struct CreateEvalLabelModelGrader: Codable {
         self.input = input
         self.labels = labels
         self.passingLabels = passingLabels
-            try sdkValidateRawEnum("type", self.type, CreateEvalLabelModelGraderType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalLabelModelGraderType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalLabelModelGrader {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalLabelModelGrader {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.labels = try container.sdkDecodeRequired(.labels)
-        self.passingLabels = try container.sdkDecodeRequired(.passingLabels)
-            try sdkValidateRawEnum("type", self.type, CreateEvalLabelModelGraderType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        labels = try container.sdkDecodeRequired(.labels)
+        passingLabels = try container.sdkDecodeRequired(.passingLabels)
+        try sdkValidateRawEnum("type", type, CreateEvalLabelModelGraderType.allCases.map(\.rawValue))
     }
 }
 
@@ -366,17 +363,17 @@ public struct CreateEvalCustomDataSourceConfig: Codable {
         self.type = type
         self.itemSchema = itemSchema
         self.includeSampleSchema = includeSampleSchema
-            try sdkValidateRawEnum("type", self.type, CreateEvalCustomDataSourceConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateEvalCustomDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateEvalCustomDataSourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalCustomDataSourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.itemSchema = try container.sdkDecodeRequired(.itemSchema)
-        self.includeSampleSchema = try container.sdkDecodeIfPresent(.includeSampleSchema)
-            try sdkValidateRawEnum("type", self.type, CreateEvalCustomDataSourceConfigType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        itemSchema = try container.sdkDecodeRequired(.itemSchema)
+        includeSampleSchema = try container.sdkDecodeIfPresent(.includeSampleSchema)
+        try sdkValidateRawEnum("type", type, CreateEvalCustomDataSourceConfigType.allCases.map(\.rawValue))
     }
 }
 
@@ -396,24 +393,24 @@ public struct CreateEvalStoredCompletionsDataSourceConfig: Codable {
     public init(type: CreateEvalStoredCompletionsDataSourceConfigType, metadata: [String: JSONValue]? = nil) throws {
         self.type = type
         self.metadata = metadata
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalStoredCompletionsDataSourceConfigType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEvalStoredCompletionsDataSourceConfigType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEvalStoredCompletionsDataSourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension CreateEvalStoredCompletionsDataSourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEvalStoredCompletionsDataSourceConfigType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEvalStoredCompletionsDataSourceConfigType.allCases.map(\.rawValue)
+        )
     }
 }
 

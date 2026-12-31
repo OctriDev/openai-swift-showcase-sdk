@@ -21,16 +21,16 @@ public struct LiveInputAudioUnmuteParam: Codable {
     public init(type: LiveInputAudioUnmuteParamType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmuteParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmuteParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputAudioUnmuteParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioUnmuteParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmuteParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveInputAudioUnmuteParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -57,19 +57,19 @@ public struct LiveInputAudioAppendEvent: Codable {
         self.type = type
         self.audio = audio
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendEventType.allCases.map(\.rawValue))
-            try validateLength("audio", self.audio, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendEventType.allCases.map(\.rawValue))
+        try validateLength("audio", self.audio, min: 1, max: nil)
     }
 }
 
-extension LiveInputAudioAppendEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioAppendEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendEventType.allCases.map(\.rawValue))
-            try validateLength("audio", self.audio, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveInputAudioAppendEventType.allCases.map(\.rawValue))
+        try validateLength("audio", audio, min: 1, max: nil)
     }
 }
 
@@ -89,16 +89,16 @@ public struct LiveInputAudioMuteParam: Codable {
     public init(type: LiveInputAudioMuteParamType, eventId: String? = nil) throws {
         self.type = type
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioMuteParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioMuteParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputAudioMuteParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioMuteParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioMuteParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveInputAudioMuteParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -122,17 +122,17 @@ public struct LiveInputAudioUnmuted: Codable {
         self.eventId = eventId
         self.type = type
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmutedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmutedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputAudioUnmuted {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioUnmuted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioUnmutedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveInputAudioUnmutedType.allCases.map(\.rawValue))
     }
 }
 
@@ -156,17 +156,17 @@ public struct LiveInputAudioMuted: Codable {
         self.eventId = eventId
         self.type = type
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioMutedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioMutedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputAudioMuted {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioMuted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioMutedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveInputAudioMutedType.allCases.map(\.rawValue))
     }
 }
 
@@ -211,20 +211,20 @@ public struct LiveInputTranscriptDelta: Codable {
         self.delta = delta
         self.type = type
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveInputTranscriptDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputTranscriptDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputTranscriptDelta {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputTranscriptDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.startMs = try container.sdkDecodeRequired(.startMs)
-        self.endMs = try container.sdkDecodeRequired(.endMs)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveInputTranscriptDeltaType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        startMs = try container.sdkDecodeRequired(.startMs)
+        endMs = try container.sdkDecodeRequired(.endMs)
+        delta = try container.sdkDecodeRequired(.delta)
+        type = try container.sdkDecodeRequired(.type)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveInputTranscriptDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -246,16 +246,16 @@ public struct LiveInputAudioAppend: Codable {
     public init(type: LiveInputAudioAppendType, audio: String) throws {
         self.type = type
         self.audio = audio
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveInputAudioAppend {
-    public init(from decoder: Decoder) throws {
+public extension LiveInputAudioAppend {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.audio = try container.sdkDecodeRequired(.audio)
-            try sdkValidateRawEnum("type", self.type, LiveInputAudioAppendType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        audio = try container.sdkDecodeRequired(.audio)
+        try sdkValidateRawEnum("type", type, LiveInputAudioAppendType.allCases.map(\.rawValue))
     }
 }
 

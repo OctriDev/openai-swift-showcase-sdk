@@ -14,7 +14,6 @@ public indirect enum EnvironmentParam {
 }
 
 extension EnvironmentParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension EnvironmentParam: Codable {
 extension EnvironmentParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "none": return .environmentParamNone(try EnvironmentParamNone(from: decoder))
-        case "openai_hosted": return .environmentParamOpenaiHosted(try EnvironmentParamOpenaiHosted(from: decoder))
-        case "self_hosted": return .environmentParamSelfHosted(try EnvironmentParamSelfHosted(from: decoder))
-        default: return nil
+        case "none": try .environmentParamNone(EnvironmentParamNone(from: decoder))
+        case "openai_hosted": try .environmentParamOpenaiHosted(EnvironmentParamOpenaiHosted(from: decoder))
+        case "self_hosted": try .environmentParamSelfHosted(EnvironmentParamSelfHosted(from: decoder))
+        default: nil
         }
     }
 }
@@ -62,15 +61,15 @@ public struct EnvironmentParamNone: Codable {
 
     public init(type: EnvironmentParamNoneType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, EnvironmentParamNoneType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, EnvironmentParamNoneType.allCases.map(\.rawValue))
     }
 }
 
-extension EnvironmentParamNone {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentParamNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, EnvironmentParamNoneType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, EnvironmentParamNoneType.allCases.map(\.rawValue))
     }
 }
 
@@ -170,28 +169,28 @@ public struct EnvironmentParamOpenaiHosted: Codable {
     }
 }
 
-extension EnvironmentParamOpenaiHosted {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentParamOpenaiHosted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-        self.setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.desktop = try container.sdkDecodeIfPresent(.desktop)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.plugins = try container.sdkDecodeIfPresent(.plugins)
-        self.files = try container.sdkDecodeIfPresent(.files)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-        self.environmentTemplateId = try container.sdkDecodeIfPresent(.environmentTemplateId)
-        self.containerSize = try container.sdkDecodeIfPresent(.containerSize)
+        type = try container.sdkDecodeRequired(.type)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        setupCommands = try container.sdkDecodeIfPresent(.setupCommands)
+        network = try container.sdkDecodeIfPresent(.network)
+        desktop = try container.sdkDecodeIfPresent(.desktop)
+        env = try container.sdkDecodeIfPresent(.env)
+        capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        plugins = try container.sdkDecodeIfPresent(.plugins)
+        files = try container.sdkDecodeIfPresent(.files)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        environmentTemplateId = try container.sdkDecodeIfPresent(.environmentTemplateId)
+        containerSize = try container.sdkDecodeIfPresent(.containerSize)
         try sdkValidateConstraints()
     }
 }
 
-extension EnvironmentParamOpenaiHosted {
-    public func encode(to encoder: Encoder) throws {
+public extension EnvironmentParamOpenaiHosted {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(packages, forKey: .packages)
@@ -212,26 +211,26 @@ extension EnvironmentParamOpenaiHosted {
 
 extension EnvironmentParamOpenaiHosted {
     func sdkValidateConstraints() throws {
-            try sdkValidateRawEnum("type", self.type, EnvironmentParamOpenaiHostedType.allCases.map(\.rawValue))
-        if let value = self.setupCommands {
+        try sdkValidateRawEnum("type", type, EnvironmentParamOpenaiHostedType.allCases.map(\.rawValue))
+        if let value = setupCommands {
             try validateItems("setup_commands", value, min: 0, max: 16)
         }
-        if let value = self.capabilityDirectories {
+        if let value = capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
-        if let value = self.skills {
+        if let value = skills {
             try validateItems("skills", value, min: 0, max: 200)
         }
-        if let value = self.plugins {
+        if let value = plugins {
             try validateItems("plugins", value, min: 0, max: 32)
         }
-        if let value = self.files {
+        if let value = files {
             try validateItems("files", value, min: 0, max: 50)
         }
-        if let value = self.environmentId {
+        if let value = environmentId {
             try validateLength("environment_id", value, min: 9, max: 256)
         }
-        if let value = self.environmentTemplateId {
+        if let value = environmentTemplateId {
             try validateLength("environment_template_id", value, min: 0, max: 64)
         }
     }
@@ -242,7 +241,6 @@ public indirect enum EnvironmentParamOpenaiHostedValue {
 }
 
 extension EnvironmentParamOpenaiHostedValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -292,30 +290,30 @@ public struct EnvironmentParamSelfHosted: Codable {
         self.workspaceDirectory = workspaceDirectory
         self.capabilityDirectories = capabilityDirectories
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, EnvironmentParamSelfHostedType.allCases.map(\.rawValue))
-            try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, EnvironmentParamSelfHostedType.allCases.map(\.rawValue))
+        try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: 1_048_576)
         if let value = self.capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
     }
 }
 
-extension EnvironmentParamSelfHosted {
-    public init(from decoder: Decoder) throws {
+public extension EnvironmentParamSelfHosted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceDirectory = try container.sdkDecodeRequired(.workspaceDirectory)
-        self.capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
-            try sdkValidateRawEnum("type", self.type, EnvironmentParamSelfHostedType.allCases.map(\.rawValue))
-            try validateLength("workspace_directory", self.workspaceDirectory, min: 0, max: 1048576)
-        if let value = self.capabilityDirectories {
+        type = try container.sdkDecodeRequired(.type)
+        workspaceDirectory = try container.sdkDecodeRequired(.workspaceDirectory)
+        capabilityDirectories = try container.sdkDecodeIfPresent(.capabilityDirectories)
+        try sdkValidateRawEnum("type", type, EnvironmentParamSelfHostedType.allCases.map(\.rawValue))
+        try validateLength("workspace_directory", workspaceDirectory, min: 0, max: 1_048_576)
+        if let value = capabilityDirectories {
             try validateItems("capability_directories", value, min: 0, max: 16384)
         }
     }
 }
 
-extension EnvironmentParamSelfHosted {
-    public func encode(to encoder: Encoder) throws {
+public extension EnvironmentParamSelfHosted {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(workspaceDirectory, forKey: .workspaceDirectory)

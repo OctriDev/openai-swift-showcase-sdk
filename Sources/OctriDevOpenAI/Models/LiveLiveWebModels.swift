@@ -16,15 +16,15 @@ public struct LiveWebSearchToolInputParam: Codable {
 
     public init(type: LiveWebSearchToolInputParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, LiveWebSearchToolInputParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveWebSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveWebSearchToolInputParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveWebSearchToolInputParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, LiveWebSearchToolInputParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, LiveWebSearchToolInputParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -43,18 +43,18 @@ public struct LiveWebRTCTransport: Codable {
     public init(type: LiveWebRTCTransportType, sdp: String) throws {
         self.type = type
         self.sdp = sdp
-            try sdkValidateRawEnum("type", self.type, LiveWebRTCTransportType.allCases.map(\.rawValue))
-            try validateLength("sdp", self.sdp, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, LiveWebRTCTransportType.allCases.map(\.rawValue))
+        try validateLength("sdp", self.sdp, min: 1, max: nil)
     }
 }
 
-extension LiveWebRTCTransport {
-    public init(from decoder: Decoder) throws {
+public extension LiveWebRTCTransport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sdp = try container.sdkDecodeRequired(.sdp)
-            try sdkValidateRawEnum("type", self.type, LiveWebRTCTransportType.allCases.map(\.rawValue))
-            try validateLength("sdp", self.sdp, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        sdp = try container.sdkDecodeRequired(.sdp)
+        try sdkValidateRawEnum("type", type, LiveWebRTCTransportType.allCases.map(\.rawValue))
+        try validateLength("sdp", sdp, min: 1, max: nil)
     }
 }
 

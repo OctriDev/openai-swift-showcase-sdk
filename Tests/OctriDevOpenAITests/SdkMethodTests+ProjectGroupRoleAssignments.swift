@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("assignProjectGroupRole")
         let actual = try await client.projectGroupRoleAssignments.assignProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("assignProjectGroupRole", "400")
         await example.expectError(400) {
-        try await client.projectGroupRoleAssignments.assignProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.projectGroupRoleAssignments.assignProjectGroupRole(
+                projectId: "project-1",
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -33,12 +33,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectGroupRoleAssignments")
         let actual = try await client.projectGroupRoleAssignments.list(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            limit: 0,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -46,13 +46,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listProjectGroupRoleAssignments", "400")
         await example.expectError(400) {
-        try await client.projectGroupRoleAssignments.list(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.projectGroupRoleAssignments.list(
+                projectId: "project-1",
+                groupId: "group-1",
+                limit: 0,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveProjectGroupRole")
         let actual = try await client.projectGroupRoleAssignments.retrieveProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -71,11 +71,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveProjectGroupRole", "400")
         await example.expectError(400) {
-        try await client.projectGroupRoleAssignments.retrieveProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.projectGroupRoleAssignments.retrieveProjectGroupRole(
+                projectId: "project-1",
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("unassignProjectGroupRole")
         let actual = try await client.projectGroupRoleAssignments.unassignProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            projectId: "project-1",
+            groupId: "group-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -94,11 +94,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("unassignProjectGroupRole", "400")
         await example.expectError(400) {
-        try await client.projectGroupRoleAssignments.unassignProjectGroupRole(
-                    projectId: "project-1",
-                    groupId: "group-1",
-                    roleId: "role-1"
-                )
+            try await client.projectGroupRoleAssignments.unassignProjectGroupRole(
+                projectId: "project-1",
+                groupId: "group-1",
+                roleId: "role-1"
+            )
         }
     }
 }

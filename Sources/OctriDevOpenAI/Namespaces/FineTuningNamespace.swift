@@ -13,8 +13,8 @@ public class FineTuningNamespace {
         self.config = config
     }
 
-/// Runs a grader against a model sample and, optionally, a data source item. Supply a grader definition and
-/// `model_sample` to receive the overall reward, grader metadata, and any sub-rewards.
+    /// Runs a grader against a model sample and, optionally, a data source item. Supply a grader definition and
+    /// `model_sample` to receive the overall reward, grader metadata, and any sub-rewards.
     ///
     /// Run a grader.
     public func runGrader(
@@ -23,7 +23,7 @@ public class FineTuningNamespace {
         item: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunGraderResponse {
-        return try await FineTuningMethods.runGrader(
+        try await FineTuningMethods.runGrader(
             config: config,
             grader: grader,
             modelSample: modelSample,
@@ -32,23 +32,25 @@ public class FineTuningNamespace {
         )
     }
 
-/// Validates a grader definition without running it against a model sample. Supply a `grader` that matches one of the
-/// supported grader types to receive the validated definition.
+    /// Validates a grader definition without running it against a model sample. Supply a `grader` that matches one of
+    /// the
+    /// supported grader types to receive the validated definition.
     ///
     /// Validate a grader.
     public func validateGrader(
         grader: ValidateGraderRequestGrader,
         requestOptions: RequestOptions? = nil
     ) async throws -> ValidateGraderResponse {
-        return try await FineTuningMethods.validateGrader(
+        try await FineTuningMethods.validateGrader(
             config: config,
             grader: grader,
             requestOptions: requestOptions
         )
     }
 
-/// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and `after`
-/// to continue from a permission ID; this endpoint requires an admin API key.
+    /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and
+    /// `after`
+    /// to continue from a permission ID; this endpoint requires an admin API key.
     ///
     /// **NOTE:** This endpoint requires an admin API key. Organization owners can use this endpoint to view all
     /// permissions for a fine-tuned model checkpoint.
@@ -60,7 +62,7 @@ public class FineTuningNamespace {
         order: ListFineTuningCheckpointPermissionsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFineTuningCheckpointPermissionResponse {
-        return try await FineTuningMethods.listFineTuningCheckpointPermissions(
+        try await FineTuningMethods.listFineTuningCheckpointPermissions(
             config: config,
             fineTunedModelCheckpoint: fineTunedModelCheckpoint,
             projectId: projectId,
@@ -71,8 +73,9 @@ public class FineTuningNamespace {
         )
     }
 
-/// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and `after`
-/// to continue from a permission ID; this endpoint requires an admin API key.
+    /// Lists permissions for a fine-tuned model checkpoint. Use `project_id` to filter permissions by project and
+    /// `after`
+    /// to continue from a permission ID; this endpoint requires an admin API key.
     ///
     /// **NOTE:** This endpoint requires an admin API key. Organization owners can use this endpoint to view all
     /// permissions for a fine-tuned model checkpoint.
@@ -84,7 +87,7 @@ public class FineTuningNamespace {
         order: ListFineTuningCheckpointPermissionsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<FineTuningCheckpointPermission, Swift.Error> {
-        return FineTuningMethods.listFineTuningCheckpointPermissionsPaginated(
+        FineTuningMethods.listFineTuningCheckpointPermissionsPaginated(
             config: config,
             fineTunedModelCheckpoint: fineTunedModelCheckpoint,
             projectId: projectId,
@@ -95,8 +98,8 @@ public class FineTuningNamespace {
         )
     }
 
-/// Creates permissions that let other projects in the organization access a fine-tuned model checkpoint. Supply the
-/// target project IDs in `project_ids`; this operation requires an admin API key.
+    /// Creates permissions that let other projects in the organization access a fine-tuned model checkpoint. Supply the
+    /// target project IDs in `project_ids`; this operation requires an admin API key.
     ///
     /// **NOTE:** Calling this endpoint requires an admin API key. This enables organization owners to share fine-tuned
     /// models with other projects in their organization.
@@ -105,7 +108,7 @@ public class FineTuningNamespace {
         projectIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFineTuningCheckpointPermissionResponse {
-        return try await FineTuningMethods.createFineTuningCheckpointPermission(
+        try await FineTuningMethods.createFineTuningCheckpointPermission(
             config: config,
             fineTunedModelCheckpoint: fineTunedModelCheckpoint,
             projectIds: projectIds,
@@ -113,8 +116,9 @@ public class FineTuningNamespace {
         )
     }
 
-/// Deletes a permission for a fine-tuned model checkpoint. Use an admin API key as an organization owner, and provide
-/// both identifiers to target the permission. The response confirms whether the permission was deleted.
+    /// Deletes a permission for a fine-tuned model checkpoint. Use an admin API key as an organization owner, and
+    /// provide
+    /// both identifiers to target the permission. The response confirms whether the permission was deleted.
     ///
     /// **NOTE:** This endpoint requires an admin API key. Organization owners can use this endpoint to delete a
     /// permission for a fine-tuned model checkpoint.
@@ -123,7 +127,7 @@ public class FineTuningNamespace {
         permissionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteFineTuningCheckpointPermissionResponse {
-        return try await FineTuningMethods.deleteFineTuningCheckpointPermission(
+        try await FineTuningMethods.deleteFineTuningCheckpointPermission(
             config: config,
             fineTunedModelCheckpoint: fineTunedModelCheckpoint,
             permissionId: permissionId,
@@ -131,9 +135,10 @@ public class FineTuningNamespace {
         )
     }
 
-/// Creates and queues a fine-tuning job to train a model on a dataset. Supply `model` and `training_file`, and
-/// optionally configure the training method, validation data, integrations, and metadata. The job runs asynchronously;
-/// retrieve it with GET /fine_tuning/jobs/{fine_tuning_job_id} to check its status.
+    /// Creates and queues a fine-tuning job to train a model on a dataset. Supply `model` and `training_file`, and
+    /// optionally configure the training method, validation data, integrations, and metadata. The job runs
+    /// asynchronously;
+    /// retrieve it with GET /fine_tuning/jobs/{fine_tuning_job_id} to check its status.
     ///
     /// Creates a fine-tuning job which begins the process of creating a new model from a given dataset. Response
     /// includes details of the enqueued job including job status and the name of the fine-tuned models once complete.
@@ -142,16 +147,17 @@ public class FineTuningNamespace {
         options: FineTuningMethods.CreateFineTuningJobOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FineTuningJob {
-        return try await FineTuningMethods.createFineTuningJob(
+        try await FineTuningMethods.createFineTuningJob(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists fine-tuning jobs belonging to your organization. Use `after` to continue from the last job in a previous page,
-/// and use `limit` to control how many jobs to retrieve. You can filter jobs by metadata using the `metadata[k]=v`
-/// query syntax.
+    /// Lists fine-tuning jobs belonging to your organization. Use `after` to continue from the last job in a previous
+    /// page,
+    /// and use `limit` to control how many jobs to retrieve. You can filter jobs by metadata using the `metadata[k]=v`
+    /// query syntax.
     ///
     /// List your organization's fine-tuning jobs
     public func listJobs(
@@ -160,7 +166,7 @@ public class FineTuningNamespace {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListPaginatedFineTuningJobsResponse {
-        return try await FineTuningMethods.listFineTuningJobs(
+        try await FineTuningMethods.listFineTuningJobs(
             config: config,
             after: after,
             limit: limit,
@@ -170,49 +176,50 @@ public class FineTuningNamespace {
     }
 }
 
-extension FineTuningNamespace {
-/// Retrieves details for a fine-tuning job. Use `fine_tuning_job_id` to identify the job whose status, model, and
-/// training details you need. The response includes result file IDs when they are available.
+public extension FineTuningNamespace {
+    /// Retrieves details for a fine-tuning job. Use `fine_tuning_job_id` to identify the job whose status, model, and
+    /// training details you need. The response includes result file IDs when they are available.
     ///
     /// Get info about a fine-tuning job. [Learn more about
     /// fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
-    public func retrieveJob(
+    func retrieveJob(
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> FineTuningJob {
-        return try await FineTuningMethods.retrieveFineTuningJob(
+        try await FineTuningMethods.retrieveFineTuningJob(
             config: config,
             fineTuningJobId: fineTuningJobId,
             requestOptions: requestOptions
         )
     }
 
-/// Cancels a fine-tuning job immediately. Use `fine_tuning_job_id` to identify the job you want to stop. The response
-/// returns the job object with its current status.
+    /// Cancels a fine-tuning job immediately. Use `fine_tuning_job_id` to identify the job you want to stop. The
+    /// response
+    /// returns the job object with its current status.
     ///
     /// Immediately cancel a fine-tune job.
-    public func cancelJob(
+    func cancelJob(
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> FineTuningJob {
-        return try await FineTuningMethods.cancelFineTuningJob(
+        try await FineTuningMethods.cancelFineTuningJob(
             config: config,
             fineTuningJobId: fineTuningJobId,
             requestOptions: requestOptions
         )
     }
 
-/// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
-/// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
+    /// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
+    /// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
     ///
     /// List checkpoints for a fine-tuning job.
-    public func listJobCheckpoints(
+    func listJobCheckpoints(
         fineTuningJobId: String,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFineTuningJobCheckpointsResponse {
-        return try await FineTuningMethods.listFineTuningJobCheckpoints(
+        try await FineTuningMethods.listFineTuningJobCheckpoints(
             config: config,
             fineTuningJobId: fineTuningJobId,
             after: after,
@@ -221,17 +228,17 @@ extension FineTuningNamespace {
         )
     }
 
-/// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
-/// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
+    /// Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
+    /// continue from a checkpoint on a previous page. Set `limit` to control the number of checkpoints retrieved.
     ///
     /// List checkpoints for a fine-tuning job.
-    public func listJobCheckpointsPaginated(
+    func listJobCheckpointsPaginated(
         fineTuningJobId: String,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<FineTuningJobCheckpoint, Swift.Error> {
-        return FineTuningMethods.listFineTuningJobCheckpointsPaginated(
+        FineTuningMethods.listFineTuningJobCheckpointsPaginated(
             config: config,
             fineTuningJobId: fineTuningJobId,
             after: after,
@@ -240,17 +247,17 @@ extension FineTuningNamespace {
         )
     }
 
-/// Lists status-update events for a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
-/// continue from an event on a previous page. Set `limit` to control the number of events retrieved.
+    /// Lists status-update events for a fine-tuning job. Use `fine_tuning_job_id` to select the job, and use `after` to
+    /// continue from an event on a previous page. Set `limit` to control the number of events retrieved.
     ///
     /// Get status updates for a fine-tuning job.
-    public func listEvents(
+    func listEvents(
         fineTuningJobId: String,
         after: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFineTuningJobEventsResponse {
-        return try await FineTuningMethods.listFineTuningEvents(
+        try await FineTuningMethods.listFineTuningEvents(
             config: config,
             fineTuningJobId: fineTuningJobId,
             after: after,
@@ -259,27 +266,29 @@ extension FineTuningNamespace {
         )
     }
 
-/// Pauses a fine-tuning job that supports pausing. Use `fine_tuning_job_id` to identify the job you want to pause. The
-/// response returns the job object and its current status.
+    /// Pauses a fine-tuning job that supports pausing. Use `fine_tuning_job_id` to identify the job you want to pause.
+    /// The
+    /// response returns the job object and its current status.
     ///
     /// Pause a fine-tune job.
-    public func pauseJob(fineTuningJobId: String, requestOptions: RequestOptions? = nil) async throws -> FineTuningJob {
-        return try await FineTuningMethods.pauseFineTuningJob(
+    func pauseJob(fineTuningJobId: String, requestOptions: RequestOptions? = nil) async throws -> FineTuningJob {
+        try await FineTuningMethods.pauseFineTuningJob(
             config: config,
             fineTuningJobId: fineTuningJobId,
             requestOptions: requestOptions
         )
     }
 
-/// Resumes a paused fine-tuning job that supports resuming. Use `fine_tuning_job_id` to identify the job you want to
-/// resume. The response returns the job object and its current status.
+    /// Resumes a paused fine-tuning job that supports resuming. Use `fine_tuning_job_id` to identify the job you want
+    /// to
+    /// resume. The response returns the job object and its current status.
     ///
     /// Resume a fine-tune job.
-    public func resumeJob(
+    func resumeJob(
         fineTuningJobId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> FineTuningJob {
-        return try await FineTuningMethods.resumeFineTuningJob(
+        try await FineTuningMethods.resumeFineTuningJob(
             config: config,
             fineTuningJobId: fineTuningJobId,
             requestOptions: requestOptions

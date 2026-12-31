@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Lists messages belonging to a thread. Use `run_id` to filter by the run that generated the messages and `order`
     /// to control their creation-time order. Use `after` or `before` cursors to navigate the results.
     ///
@@ -30,7 +30,7 @@ extension AssistantsMethods {
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - runId: Filter messages by the run ID that generated them.
-    public static func listMessages(
+    static func listMessages(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -54,7 +54,8 @@ extension AssistantsMethods {
             decoder: .json,
             operationId: "listMessages",
             options: requestOptions,
-            errors: ["429": ErrorResponse.self])
+            errors: ["429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -80,7 +81,7 @@ extension AssistantsMethods {
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
     ///   - runId: Filter messages by the run ID that generated them.
-    public static func listMessagesPaginated(
+    static func listMessagesPaginated(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -104,13 +105,13 @@ extension AssistantsMethods {
         ) { $0.items }
     }
 
-    public struct ListMessagesPage {
+    struct ListMessagesPage {
         public let data: ListMessagesResponse
         public let items: [MessageObject]
         public let hasMore: Bool
     }
 
-    public static func listMessagesPages(
+    static func listMessagesPages(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -120,7 +121,7 @@ extension AssistantsMethods {
         runId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListMessagesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listMessages(
@@ -134,11 +135,17 @@ extension AssistantsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListMessagesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

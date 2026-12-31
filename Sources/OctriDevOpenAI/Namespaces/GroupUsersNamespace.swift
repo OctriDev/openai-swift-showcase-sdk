@@ -13,9 +13,11 @@ public class GroupUsersNamespace {
         self.config = config
     }
 
-/// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous response,
-/// and use `limit` and `order` to control the page size and sort order. The response indicates whether more users are
-/// available and provides the cursor for the next page.
+    /// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous
+    /// response,
+    /// and use `limit` and `order` to control the page size and sort order. The response indicates whether more users
+    /// are
+    /// available and provides the cursor for the next page.
     ///
     /// Lists the users assigned to a group.
     public func list(
@@ -25,7 +27,7 @@ public class GroupUsersNamespace {
         order: ListGroupUsersOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserListResource {
-        return try await GroupUsersMethods.listGroupUsers(
+        try await GroupUsersMethods.listGroupUsers(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -35,9 +37,11 @@ public class GroupUsersNamespace {
         )
     }
 
-/// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous response,
-/// and use `limit` and `order` to control the page size and sort order. The response indicates whether more users are
-/// available and provides the cursor for the next page.
+    /// Lists the users assigned to a group. Use `after` to continue from the last user's identifier in a previous
+    /// response,
+    /// and use `limit` and `order` to control the page size and sort order. The response indicates whether more users
+    /// are
+    /// available and provides the cursor for the next page.
     ///
     /// Lists the users assigned to a group.
     public func listPaginated(
@@ -47,7 +51,7 @@ public class GroupUsersNamespace {
         order: ListGroupUsersOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GroupUser, Swift.Error> {
-        return GroupUsersMethods.listGroupUsersPaginated(
+        GroupUsersMethods.listGroupUsersPaginated(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -57,8 +61,9 @@ public class GroupUsersNamespace {
         )
     }
 
-/// Adds a user to a group in the organization. Supply the user's identifier in `user_id` to specify the membership to
-/// create. The response confirms the added user and the group they were added to.
+    /// Adds a user to a group in the organization. Supply the user's identifier in `user_id` to specify the membership
+    /// to
+    /// create. The response confirms the added user and the group they were added to.
     ///
     /// Adds a user to a group.
     public func add(
@@ -66,7 +71,7 @@ public class GroupUsersNamespace {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupUserAssignment {
-        return try await GroupUsersMethods.addGroupUser(
+        try await GroupUsersMethods.addGroupUser(
             config: config,
             groupId: groupId,
             userId: userId,
@@ -74,8 +79,10 @@ public class GroupUsersNamespace {
         )
     }
 
-/// Retrieves a user's membership details for a group. Provide both `group_id` and `user_id` to identify the membership
-/// to inspect. The response includes the user's name, email, profile picture, account type, and service-account status.
+    /// Retrieves a user's membership details for a group. Provide both `group_id` and `user_id` to identify the
+    /// membership
+    /// to inspect. The response includes the user's name, email, profile picture, account type, and service-account
+    /// status.
     ///
     /// Retrieves a user in a group.
     public func retrieve(
@@ -83,7 +90,7 @@ public class GroupUsersNamespace {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupMemberUser {
-        return try await GroupUsersMethods.retrieveGroupUser(
+        try await GroupUsersMethods.retrieveGroupUser(
             config: config,
             groupId: groupId,
             userId: userId,
@@ -91,8 +98,8 @@ public class GroupUsersNamespace {
         )
     }
 
-/// Removes a user's membership from a group. Supply `group_id` and `user_id` to identify the group membership to
-/// remove. The response confirms whether the membership was deleted.
+    /// Removes a user's membership from a group. Supply `group_id` and `user_id` to identify the group membership to
+    /// remove. The response confirms whether the membership was deleted.
     ///
     /// Removes a user from a group.
     public func remove(
@@ -100,7 +107,7 @@ public class GroupUsersNamespace {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupUserDeletedResource {
-        return try await GroupUsersMethods.removeGroupUser(
+        try await GroupUsersMethods.removeGroupUser(
             config: config,
             groupId: groupId,
             userId: userId,

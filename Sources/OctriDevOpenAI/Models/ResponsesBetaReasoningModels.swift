@@ -10,7 +10,6 @@ public indirect enum BetaReasoningEffort {
 }
 
 extension BetaReasoningEffort: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -49,16 +48,16 @@ public struct BetaReasoningTextContent: Codable {
     public init(type: BetaReasoningTextContentType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, BetaReasoningTextContentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaReasoningTextContentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaReasoningTextContent {
-    public init(from decoder: Decoder) throws {
+public extension BetaReasoningTextContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, BetaReasoningTextContentType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, BetaReasoningTextContentType.allCases.map(\.rawValue))
     }
 }
 
@@ -118,26 +117,26 @@ public struct BetaReasoningItem: Codable {
         self.content = content
         self.status = status
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaReasoningItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaReasoningItemType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaReasoningItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaReasoningItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.summary = try container.sdkDecodeRequired(.summary)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateRawEnum("type", self.type, BetaReasoningItemType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        summary = try container.sdkDecodeRequired(.summary)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
+        content = try container.sdkDecodeIfPresent(.content)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateRawEnum("type", type, BetaReasoningItemType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaReasoningItem {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaReasoningItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -199,19 +198,19 @@ public struct BetaReasoning: Codable {
     }
 }
 
-extension BetaReasoning {
-    public init(from decoder: Decoder) throws {
+public extension BetaReasoning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.context = try container.sdkDecodeIfPresent(.context)
-        self.generateSummary = try container.sdkDecodeIfPresent(.generateSummary)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        context = try container.sdkDecodeIfPresent(.context)
+        generateSummary = try container.sdkDecodeIfPresent(.generateSummary)
     }
 }
 
-extension BetaReasoning {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaReasoning {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(mode, forKey: .mode)
         try container.encodeIfPresent(effort, forKey: .effort)

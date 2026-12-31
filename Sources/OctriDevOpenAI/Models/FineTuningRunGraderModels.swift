@@ -16,7 +16,6 @@ public indirect enum RunGraderRequestGrader {
 }
 
 extension RunGraderRequestGrader: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,12 +46,12 @@ extension RunGraderRequestGrader: Codable {
 extension RunGraderRequestGrader {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string_check": return .graderStringCheck(try GraderStringCheck(from: decoder))
-        case "text_similarity": return .graderTextSimilarity(try GraderTextSimilarity(from: decoder))
-        case "python": return .graderPython(try GraderPython(from: decoder))
-        case "score_model": return .graderScoreModel(try GraderScoreModel(from: decoder))
-        case "multi": return .graderMulti(try GraderMulti(from: decoder))
-        default: return nil
+        case "string_check": try .graderStringCheck(GraderStringCheck(from: decoder))
+        case "text_similarity": try .graderTextSimilarity(GraderTextSimilarity(from: decoder))
+        case "python": try .graderPython(GraderPython(from: decoder))
+        case "score_model": try .graderScoreModel(GraderScoreModel(from: decoder))
+        case "multi": try .graderMulti(GraderMulti(from: decoder))
+        default: nil
         }
     }
 }
@@ -81,12 +80,12 @@ public struct RunGraderRequest: Codable {
     }
 }
 
-extension RunGraderRequest {
-    public init(from decoder: Decoder) throws {
+public extension RunGraderRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grader = try container.sdkDecodeRequired(.grader)
-        self.modelSample = try container.sdkDecodeRequired(.modelSample)
-        self.item = try container.sdkDecodeIfPresent(.item)
+        grader = try container.sdkDecodeRequired(.grader)
+        modelSample = try container.sdkDecodeRequired(.modelSample)
+        item = try container.sdkDecodeIfPresent(.item)
     }
 }
 
@@ -116,13 +115,13 @@ public struct RunGraderResponseMetadataTokenUsage: Codable {
     }
 }
 
-extension RunGraderResponseMetadataTokenUsage {
-    public init(from decoder: Decoder) throws {
+public extension RunGraderResponseMetadataTokenUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.completionTokens = try container.sdkDecodeIfPresent(.completionTokens)
-        self.cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
+        promptTokens = try container.sdkDecodeRequired(.promptTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        completionTokens = try container.sdkDecodeIfPresent(.completionTokens)
+        cachedTokens = try container.sdkDecodeIfPresent(.cachedTokens)
     }
 }
 
@@ -172,16 +171,16 @@ public struct RunGraderResponseMetadata: Codable {
     }
 }
 
-extension RunGraderResponseMetadata {
-    public init(from decoder: Decoder) throws {
+public extension RunGraderResponseMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.errors = try container.sdkDecodeRequired(.errors)
-        self.executionTime = try container.sdkDecodeRequired(.executionTime)
-        self.scores = try container.sdkDecodeRequired(.scores)
-        self.tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
-        self.sampledModelName = try container.sdkDecodeIfPresent(.sampledModelName)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        errors = try container.sdkDecodeRequired(.errors)
+        executionTime = try container.sdkDecodeRequired(.executionTime)
+        scores = try container.sdkDecodeRequired(.scores)
+        tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
+        sampledModelName = try container.sdkDecodeIfPresent(.sampledModelName)
     }
 }
 
@@ -266,23 +265,23 @@ public struct RunGraderResponseMetadataErrors: Codable {
     }
 }
 
-extension RunGraderResponseMetadataErrors {
-    public init(from decoder: Decoder) throws {
+public extension RunGraderResponseMetadataErrors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.formulaParseError = try container.sdkDecodeRequired(.formulaParseError)
-        self.sampleParseError = try container.sdkDecodeRequired(.sampleParseError)
-        self.truncatedObservationError = try container.sdkDecodeRequired(.truncatedObservationError)
-        self.unresponsiveRewardError = try container.sdkDecodeRequired(.unresponsiveRewardError)
-        self.invalidVariableError = try container.sdkDecodeRequired(.invalidVariableError)
-        self.otherError = try container.sdkDecodeRequired(.otherError)
-        self.pythonGraderServerError = try container.sdkDecodeRequired(.pythonGraderServerError)
-        self.pythonGraderServerErrorType = try container.sdkDecodeIfPresent(.pythonGraderServerErrorType)
-        self.pythonGraderRuntimeError = try container.sdkDecodeRequired(.pythonGraderRuntimeError)
-        self.pythonGraderRuntimeErrorDetails = try container.sdkDecodeIfPresent(.pythonGraderRuntimeErrorDetails)
-        self.modelGraderServerError = try container.sdkDecodeRequired(.modelGraderServerError)
-        self.modelGraderRefusalError = try container.sdkDecodeRequired(.modelGraderRefusalError)
-        self.modelGraderParseError = try container.sdkDecodeRequired(.modelGraderParseError)
-        self.modelGraderServerErrorDetails = try container.sdkDecodeIfPresent(.modelGraderServerErrorDetails)
+        formulaParseError = try container.sdkDecodeRequired(.formulaParseError)
+        sampleParseError = try container.sdkDecodeRequired(.sampleParseError)
+        truncatedObservationError = try container.sdkDecodeRequired(.truncatedObservationError)
+        unresponsiveRewardError = try container.sdkDecodeRequired(.unresponsiveRewardError)
+        invalidVariableError = try container.sdkDecodeRequired(.invalidVariableError)
+        otherError = try container.sdkDecodeRequired(.otherError)
+        pythonGraderServerError = try container.sdkDecodeRequired(.pythonGraderServerError)
+        pythonGraderServerErrorType = try container.sdkDecodeIfPresent(.pythonGraderServerErrorType)
+        pythonGraderRuntimeError = try container.sdkDecodeRequired(.pythonGraderRuntimeError)
+        pythonGraderRuntimeErrorDetails = try container.sdkDecodeIfPresent(.pythonGraderRuntimeErrorDetails)
+        modelGraderServerError = try container.sdkDecodeRequired(.modelGraderServerError)
+        modelGraderRefusalError = try container.sdkDecodeRequired(.modelGraderRefusalError)
+        modelGraderParseError = try container.sdkDecodeRequired(.modelGraderParseError)
+        modelGraderServerErrorDetails = try container.sdkDecodeIfPresent(.modelGraderServerErrorDetails)
     }
 }
 
@@ -318,12 +317,12 @@ public struct RunGraderResponse: Codable, SdkResource {
     }
 }
 
-extension RunGraderResponse {
-    public init(from decoder: Decoder) throws {
+public extension RunGraderResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reward = try container.sdkDecodeRequired(.reward)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.subRewards = try container.sdkDecodeRequired(.subRewards)
-        self.modelGraderTokenUsagePerModel = try container.sdkDecodeRequired(.modelGraderTokenUsagePerModel)
+        reward = try container.sdkDecodeRequired(.reward)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        subRewards = try container.sdkDecodeRequired(.subRewards)
+        modelGraderTokenUsagePerModel = try container.sdkDecodeRequired(.modelGraderTokenUsagePerModel)
     }
 }

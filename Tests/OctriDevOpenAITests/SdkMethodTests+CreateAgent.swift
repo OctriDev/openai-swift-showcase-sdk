@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAgent")
         let actual = try await client.agents.create(
-                    options: AgentsMethods.CreateAgentOptions(
-                        model: "model",
-                        metadata: example.argument("metadata"),
-                        name: "Example Name",
-                        reasoning: example.argument("reasoning"),
-                        text: example.argument("text"),
-                        serviceTier: example.argument("serviceTier"),
-                        instructions: "instructions",
-                        tools: example.argument("tools"),
-                        multiAgent: example.argument("multiAgent")
-                    )
-                )
+            options: AgentsMethods.CreateAgentOptions(
+                model: "model",
+                metadata: example.argument("metadata"),
+                name: "Example Name",
+                reasoning: example.argument("reasoning"),
+                text: example.argument("text"),
+                serviceTier: example.argument("serviceTier"),
+                instructions: "instructions",
+                tools: example.argument("tools"),
+                multiAgent: example.argument("multiAgent")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAgent", "400")
         await example.expectError(400) {
-        try await client.agents.create(
-                    options: AgentsMethods.CreateAgentOptions(
-                        model: "model",
-                        metadata: example.argument("metadata"),
-                        name: "Example Name",
-                        reasoning: example.argument("reasoning"),
-                        text: example.argument("text"),
-                        serviceTier: example.argument("serviceTier"),
-                        instructions: "instructions",
-                        tools: example.argument("tools"),
-                        multiAgent: example.argument("multiAgent")
-                    )
+            try await client.agents.create(
+                options: AgentsMethods.CreateAgentOptions(
+                    model: "model",
+                    metadata: example.argument("metadata"),
+                    name: "Example Name",
+                    reasoning: example.argument("reasoning"),
+                    text: example.argument("text"),
+                    serviceTier: example.argument("serviceTier"),
+                    instructions: "instructions",
+                    tools: example.argument("tools"),
+                    multiAgent: example.argument("multiAgent")
                 )
+            )
         }
     }
 }

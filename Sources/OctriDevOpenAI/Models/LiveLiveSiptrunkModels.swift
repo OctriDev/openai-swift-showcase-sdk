@@ -25,19 +25,19 @@ public struct LiveSIPTrunkAuthRequest: Codable {
         self.type = type
         self.username = username
         self.password = password
-            try validateLength("username", self.username, min: 1, max: nil)
-            try validateLength("password", self.password, min: 1, max: nil)
+        try validateLength("username", self.username, min: 1, max: nil)
+        try validateLength("password", self.password, min: 1, max: nil)
     }
 }
 
-extension LiveSIPTrunkAuthRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTrunkAuthRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.password = try container.sdkDecodeRequired(.password)
-            try validateLength("username", self.username, min: 1, max: nil)
-            try validateLength("password", self.password, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        username = try container.sdkDecodeRequired(.username)
+        password = try container.sdkDecodeRequired(.password)
+        try validateLength("username", username, min: 1, max: nil)
+        try validateLength("password", password, min: 1, max: nil)
     }
 }
 
@@ -66,17 +66,17 @@ public struct LiveSIPTrunk: Codable {
         self.providerUrl = providerUrl
         self.auth = auth
         self.callerNumber = callerNumber
-            try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
+        try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
-extension LiveSIPTrunk {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTrunk {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providerUrl = try container.sdkDecodeRequired(.providerUrl)
-        self.auth = try container.sdkDecodeRequired(.auth)
-        self.callerNumber = try container.sdkDecodeRequired(.callerNumber)
-            try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
+        providerUrl = try container.sdkDecodeRequired(.providerUrl)
+        auth = try container.sdkDecodeRequired(.auth)
+        callerNumber = try container.sdkDecodeRequired(.callerNumber)
+        try sdkValidatePattern("caller_number", callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
@@ -96,16 +96,16 @@ public struct LiveSIPTrunkAuth: Codable {
     public init(type: LiveSIPTrunkAuthType, username: String) throws {
         self.type = type
         self.username = username
-            try validateLength("username", self.username, min: 1, max: nil)
+        try validateLength("username", self.username, min: 1, max: nil)
     }
 }
 
-extension LiveSIPTrunkAuth {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTrunkAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.username = try container.sdkDecodeRequired(.username)
-            try validateLength("username", self.username, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        username = try container.sdkDecodeRequired(.username)
+        try validateLength("username", username, min: 1, max: nil)
     }
 }
 
@@ -134,17 +134,17 @@ public struct LiveSIPTrunkRequest: Codable {
         self.providerUrl = providerUrl
         self.auth = auth
         self.callerNumber = callerNumber
-            try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
+        try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 
-extension LiveSIPTrunkRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveSIPTrunkRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providerUrl = try container.sdkDecodeRequired(.providerUrl)
-        self.auth = try container.sdkDecodeRequired(.auth)
-        self.callerNumber = try container.sdkDecodeRequired(.callerNumber)
-            try sdkValidatePattern("caller_number", self.callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
+        providerUrl = try container.sdkDecodeRequired(.providerUrl)
+        auth = try container.sdkDecodeRequired(.auth)
+        callerNumber = try container.sdkDecodeRequired(.callerNumber)
+        try sdkValidatePattern("caller_number", callerNumber, #"^\+[1-9][0-9]{1,14}$"#)
     }
 }
 

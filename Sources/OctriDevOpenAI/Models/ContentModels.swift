@@ -11,14 +11,11 @@ public indirect enum Content {
 }
 
 extension Content: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension Content {
 
 extension Content {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(InputContent.self) { return .inputContent(value) }
-        if let value = try? container.decode(OutputContent.self) { return .outputContent(value) }
+        if let value = try? container.decode(InputContent.self) {
+            return .inputContent(value)
+        }
+        if let value = try? container.decode(OutputContent.self) {
+            return .outputContent(value)
+        }
         return nil
     }
 }

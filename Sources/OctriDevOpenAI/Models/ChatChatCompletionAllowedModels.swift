@@ -27,11 +27,11 @@ public struct ChatCompletionAllowedTools: Codable {
     }
 }
 
-extension ChatCompletionAllowedTools {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionAllowedTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.tools = try container.sdkDecodeRequired(.tools)
+        mode = try container.sdkDecodeRequired(.mode)
+        tools = try container.sdkDecodeRequired(.tools)
     }
 }
 
@@ -50,16 +50,16 @@ public struct ChatCompletionAllowedToolsChoice: Codable {
     public init(type: ChatCompletionAllowedToolsChoiceType, allowedTools: ChatCompletionAllowedTools) throws {
         self.type = type
         self.allowedTools = allowedTools
-            try sdkValidateRawEnum("type", self.type, ChatCompletionAllowedToolsChoiceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ChatCompletionAllowedToolsChoiceType.allCases.map(\.rawValue))
     }
 }
 
-extension ChatCompletionAllowedToolsChoice {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionAllowedToolsChoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedTools = try container.sdkDecodeRequired(.allowedTools)
-            try sdkValidateRawEnum("type", self.type, ChatCompletionAllowedToolsChoiceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        allowedTools = try container.sdkDecodeRequired(.allowedTools)
+        try sdkValidateRawEnum("type", type, ChatCompletionAllowedToolsChoiceType.allCases.map(\.rawValue))
     }
 }
 

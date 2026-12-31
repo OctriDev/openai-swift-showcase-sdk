@@ -42,14 +42,14 @@ public struct OrganizationSpendAlertListResource: Codable, SdkResource {
     }
 }
 
-extension OrganizationSpendAlertListResource {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSpendAlertListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -90,14 +90,14 @@ public struct ProjectSpendAlertListResource: Codable, SdkResource {
     }
 }
 
-extension ProjectSpendAlertListResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectSpendAlertListResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }
 
@@ -124,12 +124,12 @@ public struct ProjectSpendAlertDeletedResource: Codable, SdkResource {
     }
 }
 
-extension ProjectSpendAlertDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension ProjectSpendAlertDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -175,15 +175,15 @@ public struct ProjectSpendAlert: Codable, SdkResource {
     }
 }
 
-extension ProjectSpendAlert {
-    public init(from decoder: Decoder) throws {
+public extension ProjectSpendAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-        self.notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
     }
 }
 
@@ -229,15 +229,15 @@ public struct OrganizationSpendAlert: Codable, SdkResource {
     }
 }
 
-extension OrganizationSpendAlert {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSpendAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-        self.notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
     }
 }
 
@@ -276,17 +276,17 @@ public struct SpendAlertNotificationChannel: Codable {
     }
 }
 
-extension SpendAlertNotificationChannel {
-    public init(from decoder: Decoder) throws {
+public extension SpendAlertNotificationChannel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.recipients = try container.sdkDecodeRequired(.recipients)
-        self.subjectPrefix = try container.sdkDecodeIfPresent(.subjectPrefix)
+        type = try container.sdkDecodeRequired(.type)
+        recipients = try container.sdkDecodeRequired(.recipients)
+        subjectPrefix = try container.sdkDecodeIfPresent(.subjectPrefix)
     }
 }
 
-extension SpendAlertNotificationChannel {
-    public func encode(to encoder: Encoder) throws {
+public extension SpendAlertNotificationChannel {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(recipients, forKey: .recipients)
@@ -323,34 +323,34 @@ public struct CreateSpendAlertBody: Codable {
         self.currency = currency
         self.interval = interval
         self.notificationChannel = notificationChannel
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "threshold_amount",
+            Double(self.thresholdAmount),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateSpendAlertBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateSpendAlertBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.interval = try container.sdkDecodeRequired(.interval)
-        self.notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
-            try validateRange(
-                "threshold_amount",
-                Double(self.thresholdAmount),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        thresholdAmount = try container.sdkDecodeRequired(.thresholdAmount)
+        currency = try container.sdkDecodeRequired(.currency)
+        interval = try container.sdkDecodeRequired(.interval)
+        notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
+        try validateRange(
+            "threshold_amount",
+            Double(thresholdAmount),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -377,12 +377,12 @@ public struct OrganizationSpendAlertDeletedResource: Codable, SdkResource {
     }
 }
 
-extension OrganizationSpendAlertDeletedResource {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSpendAlertDeletedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 

@@ -23,7 +23,6 @@ public indirect enum LiveAllowedToolsChoiceParamToolsItem {
 }
 
 extension LiveAllowedToolsChoiceParamToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -61,24 +60,24 @@ extension LiveAllowedToolsChoiceParamToolsItem: Codable {
 extension LiveAllowedToolsChoiceParamToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .liveFunctionToolChoiceParam(try LiveFunctionToolChoiceParam(from: decoder))
-        case "mcp": return .liveMcpToolChoiceParam(try LiveMCPToolChoiceParam(from: decoder))
-        case "file_search": return .liveSpecificFileSearchParam(try LiveSpecificFileSearchParam(from: decoder))
-        case "web_search": return .liveSpecificWebSearchParam(try LiveSpecificWebSearchParam(from: decoder))
-        case "web_search_preview": return .liveSpecificWebSearchPreviewParam(
-            try LiveSpecificWebSearchPreviewParam(from: decoder)
-        )
-        case "image_generation": return .liveSpecificImageGenParam(try LiveSpecificImageGenParam(from: decoder))
-        case "computer": return .liveSpecificComputerParam(try LiveSpecificComputerParam(from: decoder))
-        case "code_interpreter": return .liveSpecificCodeInterpreterParam(
-            try LiveSpecificCodeInterpreterParam(from: decoder)
-        )
+        case "function": try .liveFunctionToolChoiceParam(LiveFunctionToolChoiceParam(from: decoder))
+        case "mcp": try .liveMcpToolChoiceParam(LiveMCPToolChoiceParam(from: decoder))
+        case "file_search": try .liveSpecificFileSearchParam(LiveSpecificFileSearchParam(from: decoder))
+        case "web_search": try .liveSpecificWebSearchParam(LiveSpecificWebSearchParam(from: decoder))
+        case "web_search_preview": try .liveSpecificWebSearchPreviewParam(
+                LiveSpecificWebSearchPreviewParam(from: decoder)
+            )
+        case "image_generation": try .liveSpecificImageGenParam(LiveSpecificImageGenParam(from: decoder))
+        case "computer": try .liveSpecificComputerParam(LiveSpecificComputerParam(from: decoder))
+        case "code_interpreter": try .liveSpecificCodeInterpreterParam(
+                LiveSpecificCodeInterpreterParam(from: decoder)
+            )
         case "programmatic_tool_calling":
-        return .liveSpecificProgrammaticToolCallingParam(try LiveSpecificProgrammaticToolCallingParam(from: decoder))
-        case "shell": return .liveSpecificFunctionShellParam(try LiveSpecificFunctionShellParam(from: decoder))
-        case "custom": return .liveSpecificCustomToolParam(try LiveSpecificCustomToolParam(from: decoder))
-        case "apply_patch": return .liveSpecificApplyPatchParam(try LiveSpecificApplyPatchParam(from: decoder))
-        default: return nil
+            try .liveSpecificProgrammaticToolCallingParam(LiveSpecificProgrammaticToolCallingParam(from: decoder))
+        case "shell": try .liveSpecificFunctionShellParam(LiveSpecificFunctionShellParam(from: decoder))
+        case "custom": try .liveSpecificCustomToolParam(LiveSpecificCustomToolParam(from: decoder))
+        case "apply_patch": try .liveSpecificApplyPatchParam(LiveSpecificApplyPatchParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -115,22 +114,22 @@ public struct LiveAllowedToolsChoiceParam: Codable {
         self.tools = tools
         self.mode = mode
         self.clear = clear
-            try validateItems("tools", self.tools, min: 1, max: 128)
+        try validateItems("tools", self.tools, min: 1, max: 128)
     }
 }
 
-extension LiveAllowedToolsChoiceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveAllowedToolsChoiceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-            try validateItems("tools", self.tools, min: 1, max: 128)
+        type = try container.sdkDecodeRequired(.type)
+        tools = try container.sdkDecodeRequired(.tools)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        try validateItems("tools", tools, min: 1, max: 128)
     }
 }
 
-extension LiveAllowedToolsChoiceParam {
-    public func encode(to encoder: Encoder) throws {
+public extension LiveAllowedToolsChoiceParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(tools, forKey: .tools)
@@ -154,20 +153,20 @@ public struct LiveAllowedServerEventParam: Codable {
     public init(type: String, responseEvent: String? = nil) throws {
         self.type = type
         self.responseEvent = responseEvent
-            try validateLength("type", self.type, min: 1, max: 256)
+        try validateLength("type", self.type, min: 1, max: 256)
         if let value = self.responseEvent {
             try validateLength("response_event", value, min: 1, max: 256)
         }
     }
 }
 
-extension LiveAllowedServerEventParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveAllowedServerEventParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.responseEvent = try container.sdkDecodeIfPresent(.responseEvent)
-            try validateLength("type", self.type, min: 1, max: 256)
-        if let value = self.responseEvent {
+        type = try container.sdkDecodeRequired(.type)
+        responseEvent = try container.sdkDecodeIfPresent(.responseEvent)
+        try validateLength("type", type, min: 1, max: 256)
+        if let value = responseEvent {
             try validateLength("response_event", value, min: 1, max: 256)
         }
     }

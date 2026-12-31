@@ -15,7 +15,6 @@ public indirect enum WebSearchActionResource {
 }
 
 extension WebSearchActionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,13 +44,13 @@ extension WebSearchActionResource: Codable {
 extension WebSearchActionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "search": return .webSearchActionResourceSearch(try WebSearchActionResourceSearch(from: decoder))
-        case "open_page": return .webSearchActionResourceOpenPage(try WebSearchActionResourceOpenPage(from: decoder))
-        case "find_in_page": return .webSearchActionResourceFindInPage(
-            try WebSearchActionResourceFindInPage(from: decoder)
-        )
-        case "other": return .webSearchActionResourceOther(try WebSearchActionResourceOther(from: decoder))
-        default: return nil
+        case "search": try .webSearchActionResourceSearch(WebSearchActionResourceSearch(from: decoder))
+        case "open_page": try .webSearchActionResourceOpenPage(WebSearchActionResourceOpenPage(from: decoder))
+        case "find_in_page": try .webSearchActionResourceFindInPage(
+                WebSearchActionResourceFindInPage(from: decoder)
+            )
+        case "other": try .webSearchActionResourceOther(WebSearchActionResourceOther(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,23 +88,23 @@ public struct WebSearchCallItemResource: Codable {
         self.turnId = turnId
         self.status = status
         self.action = action
-            try sdkValidateRawEnum("type", self.type, WebSearchCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, WebSearchCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
     }
 }
 
-extension WebSearchCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.action = try container.sdkDecodeIfPresent(.action)
-            try sdkValidateRawEnum("type", self.type, WebSearchCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        action = try container.sdkDecodeIfPresent(.action)
+        try sdkValidateRawEnum("type", type, WebSearchCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
     }
 }
 
@@ -150,44 +149,44 @@ public struct WebSearchLocationParam: Codable {
         self.timezone = timezone
         self.clear = clear
         if let value = self.country {
-            try validateLength("country", value, min: 0, max: 1048576)
+            try validateLength("country", value, min: 0, max: 1_048_576)
         }
         if let value = self.region {
-            try validateLength("region", value, min: 0, max: 1048576)
+            try validateLength("region", value, min: 0, max: 1_048_576)
         }
         if let value = self.city {
-            try validateLength("city", value, min: 0, max: 1048576)
+            try validateLength("city", value, min: 0, max: 1_048_576)
         }
         if let value = self.timezone {
-            try validateLength("timezone", value, min: 0, max: 1048576)
+            try validateLength("timezone", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension WebSearchLocationParam {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchLocationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        if let value = self.country {
-            try validateLength("country", value, min: 0, max: 1048576)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        if let value = country {
+            try validateLength("country", value, min: 0, max: 1_048_576)
         }
-        if let value = self.region {
-            try validateLength("region", value, min: 0, max: 1048576)
+        if let value = region {
+            try validateLength("region", value, min: 0, max: 1_048_576)
         }
-        if let value = self.city {
-            try validateLength("city", value, min: 0, max: 1048576)
+        if let value = city {
+            try validateLength("city", value, min: 0, max: 1_048_576)
         }
-        if let value = self.timezone {
-            try validateLength("timezone", value, min: 0, max: 1048576)
+        if let value = timezone {
+            try validateLength("timezone", value, min: 0, max: 1_048_576)
         }
     }
 }
 
-extension WebSearchLocationParam {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchLocationParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(country, forKey: .country)
         try container.encodeIfPresent(region, forKey: .region)
@@ -216,7 +215,7 @@ public struct WebSearchActionResourceFindInPage: Codable {
         self.type = type
         self.url = url
         self.pattern = pattern
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceFindInPageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionResourceFindInPageType.allCases.map(\.rawValue))
         if let value = self.url {
             try validateLength("url", value, min: 0, max: nil)
         }
@@ -226,17 +225,17 @@ public struct WebSearchActionResourceFindInPage: Codable {
     }
 }
 
-extension WebSearchActionResourceFindInPage {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionResourceFindInPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceFindInPageType.allCases.map(\.rawValue))
-        if let value = self.url {
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
+        try sdkValidateRawEnum("type", type, WebSearchActionResourceFindInPageType.allCases.map(\.rawValue))
+        if let value = url {
             try validateLength("url", value, min: 0, max: nil)
         }
-        if let value = self.pattern {
+        if let value = pattern {
             try validateLength("pattern", value, min: 0, max: nil)
         }
     }
@@ -280,23 +279,23 @@ public struct WebSearchLocationResource: Codable {
     }
 }
 
-extension WebSearchLocationResource {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchLocationResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        if let value = self.country {
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        if let value = country {
             try validateLength("country", value, min: 0, max: nil)
         }
-        if let value = self.region {
+        if let value = region {
             try validateLength("region", value, min: 0, max: nil)
         }
-        if let value = self.city {
+        if let value = city {
             try validateLength("city", value, min: 0, max: nil)
         }
-        if let value = self.timezone {
+        if let value = timezone {
             try validateLength("timezone", value, min: 0, max: nil)
         }
     }
@@ -321,7 +320,7 @@ public struct WebSearchActionResourceSearch: Codable {
         self.type = type
         self.query = query
         self.queries = queries
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionResourceSearchType.allCases.map(\.rawValue))
         if let value = self.query {
             try validateLength("query", value, min: 0, max: nil)
         }
@@ -331,17 +330,17 @@ public struct WebSearchActionResourceSearch: Codable {
     }
 }
 
-extension WebSearchActionResourceSearch {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionResourceSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.queries = try container.sdkDecodeIfPresent(.queries)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceSearchType.allCases.map(\.rawValue))
-        if let value = self.query {
+        type = try container.sdkDecodeRequired(.type)
+        query = try container.sdkDecodeIfPresent(.query)
+        queries = try container.sdkDecodeIfPresent(.queries)
+        try sdkValidateRawEnum("type", type, WebSearchActionResourceSearchType.allCases.map(\.rawValue))
+        if let value = query {
             try validateLength("query", value, min: 0, max: nil)
         }
-        if let value = self.queries {
+        if let value = queries {
             try validateItems("queries", value, min: 0, max: 2000)
         }
     }
@@ -358,15 +357,15 @@ public struct WebSearchActionResourceOther: Codable {
 
     public init(type: WebSearchActionResourceOtherType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOtherType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOtherType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionResourceOther {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionResourceOther {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOtherType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, WebSearchActionResourceOtherType.allCases.map(\.rawValue))
     }
 }
 
@@ -385,20 +384,20 @@ public struct WebSearchActionResourceOpenPage: Codable {
     public init(type: WebSearchActionResourceOpenPageType, url: String?) throws {
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOpenPageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOpenPageType.allCases.map(\.rawValue))
         if let value = self.url {
             try validateLength("url", value, min: 0, max: nil)
         }
     }
 }
 
-extension WebSearchActionResourceOpenPage {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionResourceOpenPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionResourceOpenPageType.allCases.map(\.rawValue))
-        if let value = self.url {
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateRawEnum("type", type, WebSearchActionResourceOpenPageType.allCases.map(\.rawValue))
+        if let value = url {
             try validateLength("url", value, min: 0, max: nil)
         }
     }

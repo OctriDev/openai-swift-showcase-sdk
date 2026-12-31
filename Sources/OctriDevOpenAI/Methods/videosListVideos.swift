@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VideosMethods {
+public extension VideosMethods {
     /// List recently generated videos for the current project.
     ///
     /// - Parameters:
@@ -17,14 +17,14 @@ extension VideosMethods {
     ///   - after: Identifier for the last item from the previous pagination request
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listVideos(
+    static func listVideos(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoListResource {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 100)
         }
 
@@ -40,7 +40,8 @@ extension VideosMethods {
             decoder: .json,
             operationId: "ListVideos",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "404": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension VideosMethods {
     ///   - after: Identifier for the last item from the previous pagination request
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listVideosPaginated(
+    static func listVideosPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
@@ -65,20 +66,20 @@ extension VideosMethods {
         ) { $0.items }
     }
 
-    public struct ListVideosPage {
+    struct ListVideosPage {
         public let data: VideoListResource
         public let items: [VideoResource]
         public let hasMore: Bool
     }
 
-    public static func listVideosPages(
+    static func listVideosPages(
         config: ClientConfig,
         limit: Int? = nil,
         order: OrderEnum? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListVideosPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listVideos(
@@ -89,11 +90,17 @@ extension VideosMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(ListVideosPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

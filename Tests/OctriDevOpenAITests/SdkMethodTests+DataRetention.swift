@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("retrieveOrganizationDataRetention", "403")
         await example.expectError(403) {
-        try await client.dataRetention.retrieveOrganization()
+            try await client.dataRetention.retrieveOrganization()
         }
     }
 
@@ -25,8 +25,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveProjectDataRetention")
         let actual = try await client.dataRetention.retrieve(
-                    projectId: "project-1"
-                )
+            projectId: "project-1"
+        )
         try example.expect(actual)
     }
 
@@ -34,9 +34,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveProjectDataRetention", "400")
         await example.expectError(400) {
-        try await client.dataRetention.retrieve(
-                    projectId: "project-1"
-                )
+            try await client.dataRetention.retrieve(
+                projectId: "project-1"
+            )
         }
     }
 
@@ -44,8 +44,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOrganizationDataRetention")
         let actual = try await client.dataRetention.updateOrganization(
-                    retentionType: example.argument("retentionType")
-                )
+            retentionType: example.argument("retentionType")
+        )
         try example.expect(actual)
     }
 
@@ -53,9 +53,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateOrganizationDataRetention", "400")
         await example.expectError(400) {
-        try await client.dataRetention.updateOrganization(
-                    retentionType: example.argument("retentionType")
-                )
+            try await client.dataRetention.updateOrganization(
+                retentionType: example.argument("retentionType")
+            )
         }
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectDataRetention")
         let actual = try await client.dataRetention.update(
-                    projectId: "project-1",
-                    retentionType: example.argument("retentionType")
-                )
+            projectId: "project-1",
+            retentionType: example.argument("retentionType")
+        )
         try example.expect(actual)
     }
 
@@ -73,10 +73,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateProjectDataRetention", "400")
         await example.expectError(400) {
-        try await client.dataRetention.update(
-                    projectId: "project-1",
-                    retentionType: example.argument("retentionType")
-                )
+            try await client.dataRetention.update(
+                projectId: "project-1",
+                retentionType: example.argument("retentionType")
+            )
         }
     }
 }

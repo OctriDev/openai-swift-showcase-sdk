@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
+public extension AssistantsMethods {
     /// Lists runs belonging to a thread. Use `order` to sort runs by creation time and `after` or `before` to navigate
     /// through the results. The returned run statuses show whether each run is queued, active, completed, or in another
     /// state.
@@ -28,7 +28,7 @@ extension AssistantsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listRuns(
+    static func listRuns(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -46,7 +46,8 @@ extension AssistantsMethods {
                 SdkQueryParameter("order", value: order),
                 SdkQueryParameter("after", value: after),
                 SdkQueryParameter("before", value: before),
-            ], decoder: .json, operationId: "listRuns", options: requestOptions, errors: ["429": ErrorResponse.self])
+            ], decoder: .json, operationId: "listRuns", options: requestOptions, errors: ["429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -70,7 +71,7 @@ extension AssistantsMethods {
     ///     defines your place in the list. For instance, if you make a list request and
     ///     receive 100 objects, starting with obj_foo, your subsequent call can include
     ///     before=obj_foo in order to fetch the previous page of the list.
-    public static func listRunsPaginated(
+    static func listRunsPaginated(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -92,13 +93,13 @@ extension AssistantsMethods {
         ) { $0.items }
     }
 
-    public struct ListRunsPage {
+    struct ListRunsPage {
         public let data: ListRunsResponse
         public let items: [RunObject]
         public let hasMore: Bool
     }
 
-    public static func listRunsPages(
+    static func listRunsPages(
         config: ClientConfig,
         threadId: String,
         limit: Int? = nil,
@@ -107,7 +108,7 @@ extension AssistantsMethods {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRunsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listRuns(
@@ -120,11 +121,17 @@ extension AssistantsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !pageResponse.lastId.isEmpty
                 pageContinuation.yield(ListRunsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                if pageResponse.lastId.isEmpty { break }
+                if !hasMore {
+                    break
+                }
+                if pageResponse.lastId.isEmpty {
+                    break
+                }
                 pageCursor = pageResponse.lastId
             }
         }

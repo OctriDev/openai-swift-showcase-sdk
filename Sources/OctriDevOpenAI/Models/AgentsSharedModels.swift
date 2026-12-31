@@ -48,31 +48,31 @@ public struct SendSubagentInputCallItemResource: Codable {
         self.senderAgentId = senderAgentId
         self.recipientAgentId = recipientAgentId
         self.content = content
-            try sdkValidateRawEnum("type", self.type, SendSubagentInputCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, SendSubagentInputCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        try validateItems("content", self.content, min: 0, max: 2000)
     }
 }
 
-extension SendSubagentInputCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension SendSubagentInputCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
-        self.content = try container.sdkDecodeRequired(.content)
-            try sdkValidateRawEnum("type", self.type, SendSubagentInputCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
+        content = try container.sdkDecodeRequired(.content)
+        try sdkValidateRawEnum("type", type, SendSubagentInputCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", recipientAgentId, min: 0, max: nil)
+        try validateItems("content", content, min: 0, max: 2000)
     }
 }
 
@@ -99,27 +99,27 @@ public struct SetupCommandParam: Codable {
         self.command = command
         self.cwd = cwd
         self.clear = clear
-            try validateLength("command", self.command, min: 0, max: 65536)
+        try validateLength("command", self.command, min: 0, max: 65536)
         if let value = self.cwd {
             try validateLength("cwd", value, min: 0, max: 4096)
         }
     }
 }
 
-extension SetupCommandParam {
-    public init(from decoder: Decoder) throws {
+public extension SetupCommandParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.cwd = try container.sdkDecodeIfPresent(.cwd)
-            try validateLength("command", self.command, min: 0, max: 65536)
-        if let value = self.cwd {
+        command = try container.sdkDecodeRequired(.command)
+        cwd = try container.sdkDecodeIfPresent(.cwd)
+        try validateLength("command", command, min: 0, max: 65536)
+        if let value = cwd {
             try validateLength("cwd", value, min: 0, max: 4096)
         }
     }
 }
 
-extension SetupCommandParam {
-    public func encode(to encoder: Encoder) throws {
+public extension SetupCommandParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(command, forKey: .command)
         try container.encodeIfPresent(cwd, forKey: .cwd)
@@ -170,27 +170,27 @@ public struct AssistantMessageItemResource: Codable {
         self.status = status
         self.content = content
         self.phase = phase
-            try sdkValidateRawEnum("type", self.type, AssistantMessageItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, AssistantMessageItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateItems("content", self.content, min: 0, max: 2000)
     }
 }
 
-extension AssistantMessageItemResource {
-    public init(from decoder: Decoder) throws {
+public extension AssistantMessageItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-            try sdkValidateRawEnum("type", self.type, AssistantMessageItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateItems("content", self.content, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        role = try container.sdkDecodeRequired(.role)
+        status = try container.sdkDecodeRequired(.status)
+        content = try container.sdkDecodeRequired(.content)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        try sdkValidateRawEnum("type", type, AssistantMessageItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateItems("content", content, min: 0, max: 2000)
     }
 }
 
@@ -232,28 +232,28 @@ public struct InterruptSubagentCallItemResource: Codable {
         self.status = status
         self.senderAgentId = senderAgentId
         self.recipientAgentId = recipientAgentId
-            try sdkValidateRawEnum("type", self.type, InterruptSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, InterruptSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
     }
 }
 
-extension InterruptSubagentCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension InterruptSubagentCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
-            try sdkValidateRawEnum("type", self.type, InterruptSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
+        try sdkValidateRawEnum("type", type, InterruptSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", recipientAgentId, min: 0, max: nil)
     }
 }
 
@@ -310,10 +310,10 @@ public struct CommandExecutionItemResource: Codable {
         self.output = output
         self.exitCode = exitCode
         self.durationMs = durationMs
-            try sdkValidateRawEnum("type", self.type, CommandExecutionItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("command", self.command, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, CommandExecutionItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("command", self.command, min: 0, max: nil)
         if let value = self.cwd {
             try validateLength("cwd", value, min: 0, max: nil)
         }
@@ -323,26 +323,26 @@ public struct CommandExecutionItemResource: Codable {
     }
 }
 
-extension CommandExecutionItemResource {
-    public init(from decoder: Decoder) throws {
+public extension CommandExecutionItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.cwd = try container.sdkDecodeIfPresent(.cwd)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.exitCode = try container.sdkDecodeIfPresent(.exitCode)
-        self.durationMs = try container.sdkDecodeIfPresent(.durationMs)
-            try sdkValidateRawEnum("type", self.type, CommandExecutionItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("command", self.command, min: 0, max: nil)
-        if let value = self.cwd {
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        command = try container.sdkDecodeRequired(.command)
+        cwd = try container.sdkDecodeIfPresent(.cwd)
+        status = try container.sdkDecodeRequired(.status)
+        output = try container.sdkDecodeIfPresent(.output)
+        exitCode = try container.sdkDecodeIfPresent(.exitCode)
+        durationMs = try container.sdkDecodeIfPresent(.durationMs)
+        try sdkValidateRawEnum("type", type, CommandExecutionItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("command", command, min: 0, max: nil)
+        if let value = cwd {
             try validateLength("cwd", value, min: 0, max: nil)
         }
-        if let value = self.output {
+        if let value = output {
             try validateLength("output", value, min: 0, max: nil)
         }
     }
@@ -386,28 +386,28 @@ public struct CloseSubagentCallItemResource: Codable {
         self.status = status
         self.senderAgentId = senderAgentId
         self.recipientAgentId = recipientAgentId
-            try sdkValidateRawEnum("type", self.type, CloseSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, CloseSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
     }
 }
 
-extension CloseSubagentCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension CloseSubagentCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
-            try sdkValidateRawEnum("type", self.type, CloseSubagentCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateLength("recipient_agent_id", self.recipientAgentId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentId = try container.sdkDecodeRequired(.recipientAgentId)
+        try sdkValidateRawEnum("type", type, CloseSubagentCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateLength("recipient_agent_id", recipientAgentId, min: 0, max: nil)
     }
 }
 
@@ -455,27 +455,27 @@ public struct PublicEnvironmentResource: Codable, SdkResource {
         self.files = files
         self.skills = skills
         self.plugins = plugins
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("files", self.files, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 2000)
-            try validateItems("plugins", self.plugins, min: 0, max: 2000)
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateItems("files", self.files, min: 0, max: 2000)
+        try validateItems("skills", self.skills, min: 0, max: 2000)
+        try validateItems("plugins", self.plugins, min: 0, max: 2000)
     }
 }
 
-extension PublicEnvironmentResource {
-    public init(from decoder: Decoder) throws {
+public extension PublicEnvironmentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.skills = try container.sdkDecodeRequired(.skills)
-        self.plugins = try container.sdkDecodeRequired(.plugins)
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateItems("files", self.files, min: 0, max: 2000)
-            try validateItems("skills", self.skills, min: 0, max: 2000)
-            try validateItems("plugins", self.plugins, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        status = try container.sdkDecodeRequired(.status)
+        files = try container.sdkDecodeRequired(.files)
+        skills = try container.sdkDecodeRequired(.skills)
+        plugins = try container.sdkDecodeRequired(.plugins)
+        try validateLength("id", id, min: 0, max: nil)
+        try validateItems("files", files, min: 0, max: 2000)
+        try validateItems("skills", skills, min: 0, max: 2000)
+        try validateItems("plugins", plugins, min: 0, max: 2000)
     }
 }
 
@@ -515,14 +515,14 @@ public struct TokenUsageResource: Codable {
     }
 }
 
-extension TokenUsageResource {
-    public init(from decoder: Decoder) throws {
+public extension TokenUsageResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -541,18 +541,18 @@ public struct EncryptedContentResource: Codable {
     public init(type: EncryptedContentResourceType, encryptedContent: String) throws {
         self.type = type
         self.encryptedContent = encryptedContent
-            try sdkValidateRawEnum("type", self.type, EncryptedContentResourceType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, EncryptedContentResourceType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", self.encryptedContent, min: 0, max: nil)
     }
 }
 
-extension EncryptedContentResource {
-    public init(from decoder: Decoder) throws {
+public extension EncryptedContentResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-            try sdkValidateRawEnum("type", self.type, EncryptedContentResourceType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        try sdkValidateRawEnum("type", type, EncryptedContentResourceType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", encryptedContent, min: 0, max: nil)
     }
 }
 
@@ -594,27 +594,27 @@ public struct WaitForSubagentsCallItemResource: Codable {
         self.status = status
         self.senderAgentId = senderAgentId
         self.recipientAgentIds = recipientAgentIds
-            try sdkValidateRawEnum("type", self.type, WaitForSubagentsCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateItems("recipient_agent_ids", self.recipientAgentIds, min: 0, max: 2000)
+        try sdkValidateRawEnum("type", self.type, WaitForSubagentsCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", self.id, min: 0, max: nil)
+        try validateLength("turn_id", self.turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
+        try validateItems("recipient_agent_ids", self.recipientAgentIds, min: 0, max: 2000)
     }
 }
 
-extension WaitForSubagentsCallItemResource {
-    public init(from decoder: Decoder) throws {
+public extension WaitForSubagentsCallItemResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.turnId = try container.sdkDecodeRequired(.turnId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
-        self.recipientAgentIds = try container.sdkDecodeRequired(.recipientAgentIds)
-            try sdkValidateRawEnum("type", self.type, WaitForSubagentsCallItemResourceType.allCases.map(\.rawValue))
-            try validateLength("id", self.id, min: 0, max: nil)
-            try validateLength("turn_id", self.turnId, min: 0, max: nil)
-            try validateLength("sender_agent_id", self.senderAgentId, min: 0, max: nil)
-            try validateItems("recipient_agent_ids", self.recipientAgentIds, min: 0, max: 2000)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        turnId = try container.sdkDecodeRequired(.turnId)
+        status = try container.sdkDecodeRequired(.status)
+        senderAgentId = try container.sdkDecodeRequired(.senderAgentId)
+        recipientAgentIds = try container.sdkDecodeRequired(.recipientAgentIds)
+        try sdkValidateRawEnum("type", type, WaitForSubagentsCallItemResourceType.allCases.map(\.rawValue))
+        try validateLength("id", id, min: 0, max: nil)
+        try validateLength("turn_id", turnId, min: 0, max: nil)
+        try validateLength("sender_agent_id", senderAgentId, min: 0, max: nil)
+        try validateItems("recipient_agent_ids", recipientAgentIds, min: 0, max: 2000)
     }
 }

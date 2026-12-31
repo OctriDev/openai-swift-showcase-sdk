@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentsMethods {
+public extension AgentsMethods {
     /// Lists items belonging to one turn of this subagent. See [subagent
     /// workflows](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
     ///
@@ -19,7 +19,7 @@ extension AgentsMethods {
     ///     Defaults to 20.
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
-    public static func listAgentSessionSubagentTurnItems(
+    static func listAgentSessionSubagentTurnItems(
         config: ClientConfig,
         sessionId: String,
         subagentId: String,
@@ -29,18 +29,18 @@ extension AgentsMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionItemListResource {
-        try validateLength("session_id", sessionId, min: 0, max: 1048576)
+        try validateLength("session_id", sessionId, min: 0, max: 1_048_576)
 
-        try validateLength("subagent_id", subagentId, min: 0, max: 1048576)
+        try validateLength("subagent_id", subagentId, min: 0, max: 1_048_576)
 
-        try validateLength("turn_id", turnId, min: 0, max: 1048576)
+        try validateLength("turn_id", turnId, min: 0, max: 1_048_576)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let after = after {
-            try validateLength("after", after, min: 0, max: 1048576)
+        if let after {
+            try validateLength("after", after, min: 0, max: 1_048_576)
         }
 
         let responseEnvelope: SdkResponse<SessionItemListResource> = try await sdkRequest(
@@ -52,7 +52,7 @@ extension AgentsMethods {
                 sdkPathParameter("subagent_id", subagentId),
                 "/turns/",
                 sdkPathParameter("turn_id", turnId),
-                "/items"
+                "/items",
             ].joined(),
             config: config,
             query: [
@@ -70,8 +70,9 @@ extension AgentsMethods {
                 "404": ErrorResponse2.self,
                 "409": ErrorResponse2.self,
                 "500": ErrorResponse2.self,
-                "503": ErrorResponse2.self
-            ])
+                "503": ErrorResponse2.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -86,7 +87,7 @@ extension AgentsMethods {
     ///     Defaults to 20.
     ///   - order: The order in which resources are returned. Defaults to `desc`.
     ///   - after: Return resources after this resource ID in the selected order.
-    public static func listAgentSessionSubagentTurnItemsPaginated(
+    static func listAgentSessionSubagentTurnItemsPaginated(
         config: ClientConfig,
         sessionId: String,
         subagentId: String,
@@ -110,13 +111,13 @@ extension AgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListAgentSessionSubagentTurnItemsPage {
+    struct ListAgentSessionSubagentTurnItemsPage {
         public let data: SessionItemListResource
         public let items: [SessionTurnItemResource]
         public let hasMore: Bool
     }
 
-    public static func listAgentSessionSubagentTurnItemsPages(
+    static func listAgentSessionSubagentTurnItemsPages(
         config: ClientConfig,
         sessionId: String,
         subagentId: String,
@@ -126,7 +127,7 @@ extension AgentsMethods {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAgentSessionSubagentTurnItemsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await listAgentSessionSubagentTurnItems(
@@ -140,13 +141,19 @@ extension AgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.lastId ?? "").isEmpty
                 pageContinuation.yield(
                     ListAgentSessionSubagentTurnItemsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

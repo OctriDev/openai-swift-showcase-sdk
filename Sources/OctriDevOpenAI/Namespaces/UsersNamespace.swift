@@ -13,8 +13,9 @@ public class UsersNamespace {
         self.config = config
     }
 
-/// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to control
-/// the page of results. The response includes pagination fields to help you retrieve additional users.
+    /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to
+    /// control
+    /// the page of results. The response includes pagination fields to help you retrieve additional users.
     ///
     /// Lists all of the users in the organization.
     public func list(
@@ -23,7 +24,7 @@ public class UsersNamespace {
         emails: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserListResponse {
-        return try await UsersMethods.listUsers(
+        try await UsersMethods.listUsers(
             config: config,
             limit: limit,
             after: after,
@@ -32,8 +33,9 @@ public class UsersNamespace {
         )
     }
 
-/// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to control
-/// the page of results. The response includes pagination fields to help you retrieve additional users.
+    /// Lists users in the organization. Use `emails` to filter the list by email address and `limit` and `after` to
+    /// control
+    /// the page of results. The response includes pagination fields to help you retrieve additional users.
     ///
     /// Lists all of the users in the organization.
     public func listPaginated(
@@ -42,7 +44,7 @@ public class UsersNamespace {
         emails: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<User, Swift.Error> {
-        return UsersMethods.listUsersPaginated(
+        UsersMethods.listUsersPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -51,16 +53,18 @@ public class UsersNamespace {
         )
     }
 
-/// Retrieves a user from the organization by their identifier. Use this operation to view the user's organization role,
-/// account details, and associated user metadata.
+    /// Retrieves a user from the organization by their identifier. Use this operation to view the user's organization
+    /// role,
+    /// account details, and associated user metadata.
     ///
     /// Retrieves a user by their identifier.
     public func retrieve(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.retrieveUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.retrieveUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
-/// Updates a user's role or metadata in the organization. Supply the body fields you want to change, such as `role`,
-/// `role_id`, `technical_level`, or `developer_persona`. The response contains the updated organization user.
+    /// Updates a user's role or metadata in the organization. Supply the body fields you want to change, such as
+    /// `role`,
+    /// `role_id`, `technical_level`, or `developer_persona`. The response contains the updated organization user.
     ///
     /// Modifies a user's role in the organization.
     public func modify(
@@ -71,7 +75,7 @@ public class UsersNamespace {
         developerPersona: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.modifyUser(
+        try await UsersMethods.modifyUser(
             config: config,
             userId: userId,
             role: role,
@@ -82,11 +86,12 @@ public class UsersNamespace {
         )
     }
 
-/// Deletes a user from the organization. Use this operation to remove a user who is no longer part of the organization.
-/// The response confirms deletion and includes the user's ID.
+    /// Deletes a user from the organization. Use this operation to remove a user who is no longer part of the
+    /// organization.
+    /// The response confirms deletion and includes the user's ID.
     ///
     /// Deletes a user from the organization.
     public func delete(userId: String, requestOptions: RequestOptions? = nil) async throws -> UserDeleteResponse {
-        return try await UsersMethods.deleteUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.deleteUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 }

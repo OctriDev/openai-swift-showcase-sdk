@@ -43,25 +43,25 @@ public struct CreateThreadRequestToolResourcesFileSearchVectorStoresItem: Codabl
         self.metadata = metadata
         self.clear = clear
         if let value = self.fileIds {
-            try validateItems("file_ids", value, min: nil, max: 100000000)
+            try validateItems("file_ids", value, min: nil, max: 100_000_000)
         }
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearchVectorStoresItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearchVectorStoresItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileIds = try container.sdkDecodeIfPresent(.fileIds)
-        self.chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        if let value = self.fileIds {
-            try validateItems("file_ids", value, min: nil, max: 100000000)
+        fileIds = try container.sdkDecodeIfPresent(.fileIds)
+        chunkingStrategy = try container.sdkDecodeIfPresent(.chunkingStrategy)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        if let value = fileIds {
+            try validateItems("file_ids", value, min: nil, max: 100_000_000)
         }
     }
 }
 
-extension CreateThreadRequestToolResourcesFileSearchVectorStoresItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateThreadRequestToolResourcesFileSearchVectorStoresItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fileIds, forKey: .fileIds)
         try container.encodeIfPresent(chunkingStrategy, forKey: .chunkingStrategy)
@@ -94,7 +94,7 @@ public enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingSt
 public enum CreateThreadRequestToolResourcesFileSearchVectorStoresItemChunkingStrategyStaticChunkingStrategyType: String,
     CaseIterable,
     Codable {
-    case `static` = "static"
+    case `static`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

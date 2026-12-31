@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Adds a user to the project. Users must already be members of the organization to be added to a project.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension ProjectsMethods {
     ///   - role: `owner` or `member`
     ///   - userId: The ID of the user.
     ///   - email: Email of the user to add.
-    public static func createProjectUser(
+    static func createProjectUser(
         config: ClientConfig,
         projectId: String,
         role: String,
@@ -38,7 +38,7 @@ extension ProjectsMethods {
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
                 "409": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,9 +56,9 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-            try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
-            try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
+            try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+            try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
+            try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
         }
     }
 
@@ -70,7 +70,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - projectId: The ID of the project.
     ///   - userId: The ID of the user.
-    public static func retrieveProjectUser(
+    static func retrieveProjectUser(
         config: ClientConfig,
         projectId: String,
         userId: String,
@@ -82,7 +82,7 @@ extension ProjectsMethods {
                 "/organization/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/users/",
-                sdkPathParameter("user_id", userId)
+                sdkPathParameter("user_id", userId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -92,7 +92,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

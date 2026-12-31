@@ -16,23 +16,23 @@ public struct BetaSpecificProgrammaticToolCallingParam: Codable {
 
     public init(type: BetaSpecificProgrammaticToolCallingParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaSpecificProgrammaticToolCallingParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpecificProgrammaticToolCallingParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaSpecificProgrammaticToolCallingParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -47,15 +47,15 @@ public struct BetaSpecificApplyPatchParam: Codable {
 
     public init(type: BetaSpecificApplyPatchParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSpecificApplyPatchParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSpecificApplyPatchParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSpecificApplyPatchParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpecificApplyPatchParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSpecificApplyPatchParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSpecificApplyPatchParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -70,15 +70,15 @@ public struct BetaSpecificFunctionShellParam: Codable {
 
     public init(type: BetaSpecificFunctionShellParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSpecificFunctionShellParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSpecificFunctionShellParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSpecificFunctionShellParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpecificFunctionShellParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSpecificFunctionShellParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSpecificFunctionShellParamType.allCases.map(\.rawValue))
     }
 }
 

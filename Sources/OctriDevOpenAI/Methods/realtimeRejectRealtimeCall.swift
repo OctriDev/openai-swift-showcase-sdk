@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Decline an incoming SIP call by returning a SIP status code to the caller.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension RealtimeMethods {
     ///     `realtime.call.incoming` webhook.
     ///   - statusCode: SIP response code to send back to the caller. Defaults to
     ///     `603` (Decline) when omitted.
-    public static func rejectRealtimeCall(
+    static func rejectRealtimeCall(
         config: ClientConfig,
         callId: String,
         statusCode: Int? = nil,
@@ -42,6 +42,6 @@ struct RejectRealtimeCallRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.statusCode, forKey: SdkCodingKey("status_code"))
+        try keyedContainer.encodeIfPresent(statusCode, forKey: SdkCodingKey("status_code"))
     }
 }

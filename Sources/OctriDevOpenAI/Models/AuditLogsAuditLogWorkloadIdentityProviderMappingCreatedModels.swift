@@ -27,12 +27,12 @@ public struct AuditLogWorkloadIdentityProviderMappingCreated: Codable {
     }
 }
 
-extension AuditLogWorkloadIdentityProviderMappingCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogWorkloadIdentityProviderMappingCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.identityProviderId = try container.sdkDecodeIfPresent(.identityProviderId)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        identityProviderId = try container.sdkDecodeIfPresent(.identityProviderId)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -50,10 +50,10 @@ public struct AuditLogGroupUpdatedChangesRequested: Codable {
     }
 }
 
-extension AuditLogGroupUpdatedChangesRequested {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogGroupUpdatedChangesRequested {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupName = try container.sdkDecodeIfPresent(.groupName)
+        groupName = try container.sdkDecodeIfPresent(.groupName)
     }
 }
 
@@ -75,11 +75,11 @@ public struct AuditLogRoleUpdated: Codable {
     }
 }
 
-extension AuditLogRoleUpdated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogRoleUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
+        id = try container.sdkDecodeIfPresent(.id)
+        changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
     }
 }
 
@@ -101,11 +101,11 @@ public struct AuditLogApiKeyCreated: Codable {
     }
 }
 
-extension AuditLogApiKeyCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogApiKeyCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -123,10 +123,10 @@ public struct AuditLogServiceAccountCreatedData: Codable {
     }
 }
 
-extension AuditLogServiceAccountCreatedData {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogServiceAccountCreatedData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -152,12 +152,12 @@ public struct AuditLogIpAllowlistCreated: Codable {
     }
 }
 
-extension AuditLogIpAllowlistCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogIpAllowlistCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.allowedIps = try container.sdkDecodeIfPresent(.allowedIps)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        allowedIps = try container.sdkDecodeIfPresent(.allowedIps)
     }
 }
 
@@ -179,11 +179,11 @@ public struct AuditLogUserAdded: Codable {
     }
 }
 
-extension AuditLogUserAdded {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogUserAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -218,13 +218,13 @@ public struct AuditLogActorApiKey: Codable {
     }
 }
 
-extension AuditLogActorApiKey {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogActorApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        user = try container.sdkDecodeIfPresent(.user)
+        serviceAccount = try container.sdkDecodeIfPresent(.serviceAccount)
     }
 }
 
@@ -246,11 +246,11 @@ public struct AuditLogCertificatesDeactivatedCertificatesItem: Codable {
     }
 }
 
-extension AuditLogCertificatesDeactivatedCertificatesItem {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogCertificatesDeactivatedCertificatesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -268,10 +268,10 @@ public struct AuditLogUserAddedData: Codable {
     }
 }
 
-extension AuditLogUserAddedData {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogUserAddedData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -293,11 +293,11 @@ public struct AuditLogProjectCreated: Codable {
     }
 }
 
-extension AuditLogProjectCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogProjectCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -337,14 +337,14 @@ public struct AuditLogRoleCreated: Codable {
     }
 }
 
-extension AuditLogRoleCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogRoleCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        id = try container.sdkDecodeIfPresent(.id)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
     }
 }
 
@@ -366,11 +366,11 @@ public struct AuditLogExternalStorageRegistered: Codable {
     }
 }
 
-extension AuditLogExternalStorageRegistered {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogExternalStorageRegistered {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -410,14 +410,14 @@ public struct AuditLogRoleAssignmentCreated: Codable {
     }
 }
 
-extension AuditLogRoleAssignmentCreated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogRoleAssignmentCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.principalId = try container.sdkDecodeIfPresent(.principalId)
-        self.principalType = try container.sdkDecodeIfPresent(.principalType)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        id = try container.sdkDecodeIfPresent(.id)
+        principalId = try container.sdkDecodeIfPresent(.principalId)
+        principalType = try container.sdkDecodeIfPresent(.principalType)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
     }
 }
 
@@ -439,11 +439,11 @@ public struct AuditLogInviteSentData: Codable {
     }
 }
 
-extension AuditLogInviteSentData {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogInviteSentData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        email = try container.sdkDecodeIfPresent(.email)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -465,11 +465,11 @@ public struct AuditLogOrganizationUpdated: Codable {
     }
 }
 
-extension AuditLogOrganizationUpdated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogOrganizationUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
+        id = try container.sdkDecodeIfPresent(.id)
+        changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
     }
 }
 
@@ -491,11 +491,11 @@ public struct AuditLogRateLimitUpdated: Codable {
     }
 }
 
-extension AuditLogRateLimitUpdated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogRateLimitUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
+        id = try container.sdkDecodeIfPresent(.id)
+        changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
     }
 }
 
@@ -513,10 +513,10 @@ public struct AuditLogApiKeyDeleted: Codable {
     }
 }
 
-extension AuditLogApiKeyDeleted {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogApiKeyDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -538,11 +538,11 @@ public struct AuditLogProjectUpdated: Codable {
     }
 }
 
-extension AuditLogProjectUpdated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogProjectUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
+        id = try container.sdkDecodeIfPresent(.id)
+        changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
     }
 }
 
@@ -564,11 +564,11 @@ public struct AuditLogWorkloadIdentityProviderUpdated: Codable {
     }
 }
 
-extension AuditLogWorkloadIdentityProviderUpdated {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogWorkloadIdentityProviderUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
+        id = try container.sdkDecodeIfPresent(.id)
+        changesRequested = try container.sdkDecodeIfPresent(.changesRequested)
     }
 }
 
@@ -586,10 +586,10 @@ public struct AuditLogProjectDeleted: Codable {
     }
 }
 
-extension AuditLogProjectDeleted {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogProjectDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -607,9 +607,9 @@ public struct AuditLogProjectArchived: Codable {
     }
 }
 
-extension AuditLogProjectArchived {
-    public init(from decoder: Decoder) throws {
+public extension AuditLogProjectArchived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

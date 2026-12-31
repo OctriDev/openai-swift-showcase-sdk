@@ -9,13 +9,13 @@ import Foundation
 
 public enum ChatkitMethods {}
 
-extension ChatkitMethods {
+public extension ChatkitMethods {
     /// Cancel an active ChatKit session and return its most recent metadata. Cancelling prevents new requests from
     /// using the issued client secret.
     ///
     /// - Parameters:
     ///   - sessionId: Unique identifier for the ChatKit session to cancel.
-    public static func cancelChatkitSession(
+    static func cancelChatkitSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -48,7 +48,7 @@ extension ChatkitMethods {
     ///     defaults to 10.
     ///   - chatkitConfiguration: Optional overrides for ChatKit runtime configuration
     ///     features
-    public static func createChatkitSession(
+    static func createChatkitSession(
         config: ClientConfig,
         workflow: WorkflowParam,
         user: String,
@@ -90,10 +90,10 @@ struct CreateChatkitSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.workflow, forKey: SdkCodingKey("workflow"))
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.expiresAfter, forKey: SdkCodingKey("expires_after"))
-        try keyedContainer.encodeIfPresent(self.rateLimits, forKey: SdkCodingKey("rate_limits"))
-        try keyedContainer.encodeIfPresent(self.chatkitConfiguration, forKey: SdkCodingKey("chatkit_configuration"))
+        try keyedContainer.encode(workflow, forKey: SdkCodingKey("workflow"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(expiresAfter, forKey: SdkCodingKey("expires_after"))
+        try keyedContainer.encodeIfPresent(rateLimits, forKey: SdkCodingKey("rate_limits"))
+        try keyedContainer.encodeIfPresent(chatkitConfiguration, forKey: SdkCodingKey("chatkit_configuration"))
     }
 }

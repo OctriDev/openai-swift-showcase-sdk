@@ -13,7 +13,6 @@ public indirect enum CreateChatCompletionRequestToolsItem {
 }
 
 extension CreateChatCompletionRequestToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension CreateChatCompletionRequestToolsItem: Codable {
 extension CreateChatCompletionRequestToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "function": return .chatCompletionTool(try ChatCompletionTool(from: decoder))
-        case "custom": return .customToolChatCompletions(try CustomToolChatCompletions(from: decoder))
-        default: return nil
+        case "function": try .chatCompletionTool(ChatCompletionTool(from: decoder))
+        case "custom": try .customToolChatCompletions(CustomToolChatCompletions(from: decoder))
+        default: nil
         }
     }
 }
@@ -66,11 +65,11 @@ public struct CreateChatCompletionStreamResponseChoicesItemLogprobs: Codable {
     }
 }
 
-extension CreateChatCompletionStreamResponseChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionStreamResponseChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -83,7 +82,6 @@ public indirect enum CreateChatCompletionRequestResponseFormat {
 }
 
 extension CreateChatCompletionRequestResponseFormat: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -112,10 +110,10 @@ extension CreateChatCompletionRequestResponseFormat: Codable {
 extension CreateChatCompletionRequestResponseFormat {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseFormatText(try ResponseFormatText(from: decoder))
-        case "json_schema": return .responseFormatJsonSchema(try ResponseFormatJsonSchema(from: decoder))
-        case "json_object": return .responseFormatJsonObject(try ResponseFormatJsonObject(from: decoder))
-        default: return nil
+        case "text": try .responseFormatText(ResponseFormatText(from: decoder))
+        case "json_schema": try .responseFormatJsonSchema(ResponseFormatJsonSchema(from: decoder))
+        case "json_object": try .responseFormatJsonObject(ResponseFormatJsonObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -400,52 +398,52 @@ public struct CreateChatCompletionRequest: Codable {
     }
 }
 
-extension CreateChatCompletionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.modalities = try container.sdkDecodeIfPresent(.modalities)
-        self.verbosity = try container.sdkDecodeIfPresent(.verbosity)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
-        self.presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
-        self.webSearchOptions = try container.sdkDecodeIfPresent(.webSearchOptions)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.stop = try container.sdkDecodeIfPresent(.stop)
-        self.logitBias = try container.sdkDecodeIfPresent(.logitBias)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.prediction = try container.sdkDecodeIfPresent(.prediction)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.functionCall = try container.sdkDecodeIfPresent(.functionCall)
-        self.functions = try container.sdkDecodeIfPresent(.functions)
+        messages = try container.sdkDecodeRequired(.messages)
+        model = try container.sdkDecodeRequired(.model)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        modalities = try container.sdkDecodeIfPresent(.modalities)
+        verbosity = try container.sdkDecodeIfPresent(.verbosity)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
+        presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
+        webSearchOptions = try container.sdkDecodeIfPresent(.webSearchOptions)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        store = try container.sdkDecodeIfPresent(.store)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        stop = try container.sdkDecodeIfPresent(.stop)
+        logitBias = try container.sdkDecodeIfPresent(.logitBias)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        n = try container.sdkDecodeIfPresent(.n)
+        prediction = try container.sdkDecodeIfPresent(.prediction)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        functionCall = try container.sdkDecodeIfPresent(.functionCall)
+        functions = try container.sdkDecodeIfPresent(.functions)
         try sdkValidateConstraints()
     }
 }
 
-extension CreateChatCompletionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateChatCompletionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(messages, forKey: .messages)
         try container.encode(model, forKey: .model)
@@ -490,8 +488,8 @@ extension CreateChatCompletionRequest {
 
 extension CreateChatCompletionRequest {
     func sdkValidateConstraints() throws {
-            try validateItems("messages", self.messages, min: 1, max: nil)
-        if let value = self.topLogprobs {
+        try validateItems("messages", messages, min: 1, max: nil)
+        if let value = topLogprobs {
             try validateRange(
                 "top_logprobs",
                 Double(value),
@@ -502,7 +500,7 @@ extension CreateChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.frequencyPenalty {
+        if let value = frequencyPenalty {
             try validateRange(
                 "frequency_penalty",
                 Double(value),
@@ -513,7 +511,7 @@ extension CreateChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.presencePenalty {
+        if let value = presencePenalty {
             try validateRange(
                 "presence_penalty",
                 Double(value),
@@ -524,7 +522,7 @@ extension CreateChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.n {
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -535,18 +533,18 @@ extension CreateChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.seed {
+        if let value = seed {
             try validateRange(
                 "seed",
                 Double(value),
-                min: -9223372036854775808,
-                max: 9223372036854775808,
+                min: -9_223_372_036_854_775_808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.functions {
+        if let value = functions {
             try validateItems("functions", value, min: 1, max: 128)
         }
     }
@@ -583,16 +581,16 @@ public struct CreateChatCompletionRequestWebSearchOptions: Codable {
     }
 }
 
-extension CreateChatCompletionRequestWebSearchOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateChatCompletionRequestWebSearchOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-        self.searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
     }
 }
 
-extension CreateChatCompletionRequestWebSearchOptions {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateChatCompletionRequestWebSearchOptions {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(userLocation, forKey: .userLocation)
         try container.encodeIfPresent(searchContextSize, forKey: .searchContextSize)

@@ -373,7 +373,7 @@ public enum BetaComparisonFilterType: String, CaseIterable, Codable {
     case gte
     case lt
     case lte
-    case `in` = "in"
+    case `in`
     case nin
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

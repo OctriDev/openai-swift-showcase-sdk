@@ -9,8 +9,8 @@ import Foundation
 
 public enum UsageMethods {}
 
-extension UsageMethods {
-    public struct UsageCostsOptions: Codable {
+public extension UsageMethods {
+    struct UsageCostsOptions: Codable {
         public var startTime: Int
         public var endTime: Int?
         public var bucketWidth: UsageCostsBucketWidth?
@@ -71,7 +71,7 @@ extension UsageMethods {
     ///     between 1 and 180, and the default is 7.
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageCosts(
+    static func usageCosts(
         config: ClientConfig,
         options: UsageCostsOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,8 @@ extension UsageMethods {
             decoder: .json,
             operationId: "usageCosts",
             options: requestOptions,
-            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self])
+            errors: ["400": ErrorResponse.self, "403": PermissionErrorResponse.self, "429": ErrorResponse.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -125,7 +126,7 @@ extension UsageMethods {
     ///     between 1 and 180, and the default is 7.
     ///   - page: A cursor for use in pagination. Corresponding to the `next_page`
     ///     field from the previous response.
-    public static func usageCostsPaginated(
+    static func usageCostsPaginated(
         config: ClientConfig,
         options: UsageCostsOptions,
         requestOptions: RequestOptions? = nil
@@ -133,13 +134,13 @@ extension UsageMethods {
         sdkItems(usageCostsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct UsageCostsPage {
+    struct UsageCostsPage {
         public let data: UsageResponse
         public let items: [UsageTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func usageCostsPages(
+    static func usageCostsPages(
         config: ClientConfig,
         options: UsageCostsOptions,
         requestOptions: RequestOptions? = nil
@@ -156,11 +157,17 @@ extension UsageMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(UsageCostsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

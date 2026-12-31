@@ -31,16 +31,16 @@ public struct ModerationParam: Codable {
     }
 }
 
-extension ModerationParam {
-    public init(from decoder: Decoder) throws {
+public extension ModerationParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
+        model = try container.sdkDecodeRequired(.model)
+        policy = try container.sdkDecodeIfPresent(.policy)
     }
 }
 
-extension ModerationParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ModerationParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encodeIfPresent(policy, forKey: .policy)
@@ -86,20 +86,20 @@ public struct ModerationResultBody: Codable {
         self.categories = categories
         self.categoryScores = categoryScores
         self.categoryAppliedInputTypes = categoryAppliedInputTypes
-            try sdkValidateRawEnum("type", self.type, ModerationResultBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ModerationResultBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension ModerationResultBody {
-    public init(from decoder: Decoder) throws {
+public extension ModerationResultBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.flagged = try container.sdkDecodeRequired(.flagged)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.categoryScores = try container.sdkDecodeRequired(.categoryScores)
-        self.categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
-            try sdkValidateRawEnum("type", self.type, ModerationResultBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        model = try container.sdkDecodeRequired(.model)
+        flagged = try container.sdkDecodeRequired(.flagged)
+        categories = try container.sdkDecodeRequired(.categories)
+        categoryScores = try container.sdkDecodeRequired(.categoryScores)
+        categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
+        try sdkValidateRawEnum("type", type, ModerationResultBodyType.allCases.map(\.rawValue))
     }
 }
 
@@ -134,16 +134,16 @@ public struct ModerationPolicyParam: Codable {
     }
 }
 
-extension ModerationPolicyParam {
-    public init(from decoder: Decoder) throws {
+public extension ModerationPolicyParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
-extension ModerationPolicyParam {
-    public func encode(to encoder: Encoder) throws {
+public extension ModerationPolicyParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(input, forKey: .input)
         try container.encodeIfPresent(output, forKey: .output)
@@ -165,10 +165,10 @@ public struct ModerationConfigParam: Codable {
     }
 }
 
-extension ModerationConfigParam {
-    public init(from decoder: Decoder) throws {
+public extension ModerationConfigParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 

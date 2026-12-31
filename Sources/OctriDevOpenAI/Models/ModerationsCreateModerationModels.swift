@@ -11,14 +11,11 @@ public indirect enum CreateModerationRequestInputItem {
 }
 
 extension CreateModerationRequestInputItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -39,11 +36,11 @@ extension CreateModerationRequestInputItem: Codable {
 extension CreateModerationRequestInputItem {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(CreateModerationRequestInputItemImageUrl.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createModerationRequestInputItemImageUrl(value)
         }
         if let value = try? container.decode(CreateModerationRequestInputItemText.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createModerationRequestInputItemText(value)
         }
         return nil
@@ -55,12 +52,12 @@ extension CreateModerationRequestInputItem {
         if let value = try? container.decode(
             CreateModerationRequestInputItemImageUrl.self
         ) {
-            return             .createModerationRequestInputItemImageUrl(value)
+            return .createModerationRequestInputItemImageUrl(value)
         }
         if let value = try? container.decode(
             CreateModerationRequestInputItemText.self
         ) {
-            return             .createModerationRequestInputItemText(value)
+            return .createModerationRequestInputItemText(value)
         }
         return nil
     }
@@ -149,22 +146,22 @@ public struct CreateModerationResponseResultsItemCategories: Codable {
     }
 }
 
-extension CreateModerationResponseResultsItemCategories {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationResponseResultsItemCategories {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hate = try container.sdkDecodeRequired(.hate)
-        self.hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
-        self.harassment = try container.sdkDecodeRequired(.harassment)
-        self.harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
-        self.illicit = try container.sdkDecodeIfPresent(.illicit)
-        self.illicitViolent = try container.sdkDecodeIfPresent(.illicitViolent)
-        self.selfHarm = try container.sdkDecodeRequired(.selfHarm)
-        self.selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
-        self.selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
-        self.sexual = try container.sdkDecodeRequired(.sexual)
-        self.sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
-        self.violence = try container.sdkDecodeRequired(.violence)
-        self.violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
+        hate = try container.sdkDecodeRequired(.hate)
+        hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
+        harassment = try container.sdkDecodeRequired(.harassment)
+        harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
+        illicit = try container.sdkDecodeIfPresent(.illicit)
+        illicitViolent = try container.sdkDecodeIfPresent(.illicitViolent)
+        selfHarm = try container.sdkDecodeRequired(.selfHarm)
+        selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
+        selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
+        sexual = try container.sdkDecodeRequired(.sexual)
+        sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
+        violence = try container.sdkDecodeRequired(.violence)
+        violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
     }
 }
 
@@ -189,11 +186,11 @@ public struct CreateModerationRequest: Codable {
     }
 }
 
-extension CreateModerationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        input = try container.sdkDecodeRequired(.input)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -327,22 +324,22 @@ public struct CreateModerationResponseResultsItemCategoryAppliedInputTypes: Coda
     }
 }
 
-extension CreateModerationResponseResultsItemCategoryAppliedInputTypes {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationResponseResultsItemCategoryAppliedInputTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hate = try container.sdkDecodeRequired(.hate)
-        self.hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
-        self.harassment = try container.sdkDecodeRequired(.harassment)
-        self.harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
-        self.illicit = try container.sdkDecodeRequired(.illicit)
-        self.illicitViolent = try container.sdkDecodeRequired(.illicitViolent)
-        self.selfHarm = try container.sdkDecodeRequired(.selfHarm)
-        self.selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
-        self.selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
-        self.sexual = try container.sdkDecodeRequired(.sexual)
-        self.sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
-        self.violence = try container.sdkDecodeRequired(.violence)
-        self.violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
+        hate = try container.sdkDecodeRequired(.hate)
+        hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
+        harassment = try container.sdkDecodeRequired(.harassment)
+        harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
+        illicit = try container.sdkDecodeRequired(.illicit)
+        illicitViolent = try container.sdkDecodeRequired(.illicitViolent)
+        selfHarm = try container.sdkDecodeRequired(.selfHarm)
+        selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
+        selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
+        sexual = try container.sdkDecodeRequired(.sexual)
+        sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
+        violence = try container.sdkDecodeRequired(.violence)
+        violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
     }
 }
 
@@ -364,24 +361,24 @@ public struct CreateModerationRequestInputItemImageUrl: Codable {
     ) throws {
         self.type = type
         self.imageUrl = imageUrl
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateModerationRequestInputItemImageUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateModerationRequestInputItemImageUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateModerationRequestInputItemImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationRequestInputItemImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateModerationRequestInputItemImageUrlType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateModerationRequestInputItemImageUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -461,22 +458,22 @@ public struct CreateModerationResponseResultsItemCategoryScores: Codable {
     }
 }
 
-extension CreateModerationResponseResultsItemCategoryScores {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationResponseResultsItemCategoryScores {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hate = try container.sdkDecodeRequired(.hate)
-        self.hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
-        self.harassment = try container.sdkDecodeRequired(.harassment)
-        self.harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
-        self.illicit = try container.sdkDecodeRequired(.illicit)
-        self.illicitViolent = try container.sdkDecodeRequired(.illicitViolent)
-        self.selfHarm = try container.sdkDecodeRequired(.selfHarm)
-        self.selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
-        self.selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
-        self.sexual = try container.sdkDecodeRequired(.sexual)
-        self.sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
-        self.violence = try container.sdkDecodeRequired(.violence)
-        self.violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
+        hate = try container.sdkDecodeRequired(.hate)
+        hateThreatening = try container.sdkDecodeRequired(.hateThreatening)
+        harassment = try container.sdkDecodeRequired(.harassment)
+        harassmentThreatening = try container.sdkDecodeRequired(.harassmentThreatening)
+        illicit = try container.sdkDecodeRequired(.illicit)
+        illicitViolent = try container.sdkDecodeRequired(.illicitViolent)
+        selfHarm = try container.sdkDecodeRequired(.selfHarm)
+        selfHarmIntent = try container.sdkDecodeRequired(.selfHarmIntent)
+        selfHarmInstructions = try container.sdkDecodeRequired(.selfHarmInstructions)
+        sexual = try container.sdkDecodeRequired(.sexual)
+        sexualMinors = try container.sdkDecodeRequired(.sexualMinors)
+        violence = try container.sdkDecodeRequired(.violence)
+        violenceGraphic = try container.sdkDecodeRequired(.violenceGraphic)
     }
 }
 
@@ -511,13 +508,13 @@ public struct CreateModerationResponseResultsItem: Codable {
     }
 }
 
-extension CreateModerationResponseResultsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationResponseResultsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.flagged = try container.sdkDecodeRequired(.flagged)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.categoryScores = try container.sdkDecodeRequired(.categoryScores)
-        self.categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
+        flagged = try container.sdkDecodeRequired(.flagged)
+        categories = try container.sdkDecodeRequired(.categories)
+        categoryScores = try container.sdkDecodeRequired(.categoryScores)
+        categoryAppliedInputTypes = try container.sdkDecodeRequired(.categoryAppliedInputTypes)
     }
 }
 
@@ -537,16 +534,16 @@ public struct CreateModerationRequestInputItemText: Codable {
     public init(type: CreateModerationRequestInputItemTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, CreateModerationRequestInputItemTextType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateModerationRequestInputItemTextType.allCases.map(\.rawValue))
     }
 }
 
-extension CreateModerationRequestInputItemText {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationRequestInputItemText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, CreateModerationRequestInputItemTextType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, CreateModerationRequestInputItemTextType.allCases.map(\.rawValue))
     }
 }
 
@@ -573,11 +570,11 @@ public struct CreateModerationResponse: Codable, SdkResource {
     }
 }
 
-extension CreateModerationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.results = try container.sdkDecodeRequired(.results)
+        id = try container.sdkDecodeRequired(.id)
+        model = try container.sdkDecodeRequired(.model)
+        results = try container.sdkDecodeRequired(.results)
     }
 }

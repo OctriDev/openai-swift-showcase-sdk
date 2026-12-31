@@ -13,7 +13,6 @@ public indirect enum InputContentParam {
 }
 
 extension InputContentParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension InputContentParam: Codable {
 extension InputContentParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputContentParamInputText(try InputContentParamInputText(from: decoder))
-        case "input_image": return .inputContentParamInputImage(try InputContentParamInputImage(from: decoder))
-        default: return nil
+        case "input_text": try .inputContentParamInputText(InputContentParamInputText(from: decoder))
+        case "input_image": try .inputContentParamInputImage(InputContentParamInputImage(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum InputContentResource {
 }
 
 extension InputContentResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,9 +82,9 @@ extension InputContentResource: Codable {
 extension InputContentResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_text": return .inputContentResourceInputText(try InputContentResourceInputText(from: decoder))
-        case "input_image": return .inputContentResourceInputImage(try InputContentResourceInputImage(from: decoder))
-        default: return nil
+        case "input_text": try .inputContentResourceInputText(InputContentResourceInputText(from: decoder))
+        case "input_image": try .inputContentResourceInputImage(InputContentResourceInputImage(from: decoder))
+        default: nil
         }
     }
 }
@@ -105,10 +103,10 @@ public struct InputTokensDetailsResource2: Codable {
     }
 }
 
-extension InputTokensDetailsResource2 {
-    public init(from decoder: Decoder) throws {
+public extension InputTokensDetailsResource2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
+        cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
     }
 }
 
@@ -127,18 +125,18 @@ public struct InputContentParamInputImage: Codable {
     public init(type: InputContentParamInputImageType, imageUrl: String) throws {
         self.type = type
         self.imageUrl = imageUrl
-            try sdkValidateRawEnum("type", self.type, InputContentParamInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, InputContentParamInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", self.imageUrl, min: 0, max: 1_048_576)
     }
 }
 
-extension InputContentParamInputImage {
-    public init(from decoder: Decoder) throws {
+public extension InputContentParamInputImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-            try sdkValidateRawEnum("type", self.type, InputContentParamInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        try sdkValidateRawEnum("type", type, InputContentParamInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", imageUrl, min: 0, max: 1_048_576)
     }
 }
 
@@ -157,18 +155,18 @@ public struct InputContentResourceInputImage: Codable {
     public init(type: InputContentResourceInputImageType, imageUrl: String) throws {
         self.type = type
         self.imageUrl = imageUrl
-            try sdkValidateRawEnum("type", self.type, InputContentResourceInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, InputContentResourceInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", self.imageUrl, min: 0, max: nil)
     }
 }
 
-extension InputContentResourceInputImage {
-    public init(from decoder: Decoder) throws {
+public extension InputContentResourceInputImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-            try sdkValidateRawEnum("type", self.type, InputContentResourceInputImageType.allCases.map(\.rawValue))
-            try validateLength("image_url", self.imageUrl, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        try sdkValidateRawEnum("type", type, InputContentResourceInputImageType.allCases.map(\.rawValue))
+        try validateLength("image_url", imageUrl, min: 0, max: nil)
     }
 }
 
@@ -187,18 +185,18 @@ public struct InputContentResourceInputText: Codable {
     public init(type: InputContentResourceInputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, InputContentResourceInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, InputContentResourceInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: nil)
     }
 }
 
-extension InputContentResourceInputText {
-    public init(from decoder: Decoder) throws {
+public extension InputContentResourceInputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, InputContentResourceInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, InputContentResourceInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: 0, max: nil)
     }
 }
 
@@ -217,18 +215,18 @@ public struct InputContentParamInputText: Codable {
     public init(type: InputContentParamInputTextType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, InputContentParamInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: 1048576)
+        try sdkValidateRawEnum("type", self.type, InputContentParamInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: 1_048_576)
     }
 }
 
-extension InputContentParamInputText {
-    public init(from decoder: Decoder) throws {
+public extension InputContentParamInputText {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, InputContentParamInputTextType.allCases.map(\.rawValue))
-            try validateLength("text", self.text, min: 0, max: 1048576)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, InputContentParamInputTextType.allCases.map(\.rawValue))
+        try validateLength("text", text, min: 0, max: 1_048_576)
     }
 }
 
@@ -251,17 +249,17 @@ public struct InputMessageParam: Codable {
         self.role = role
         self.content = content
         self.type = type
-            try validateItems("content", self.content, min: 0, max: 16384)
+        try validateItems("content", self.content, min: 0, max: 16384)
     }
 }
 
-extension InputMessageParam {
-    public init(from decoder: Decoder) throws {
+public extension InputMessageParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.type = try container.sdkDecodeIfPresent(.type)
-            try validateItems("content", self.content, min: 0, max: 16384)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeIfPresent(.type)
+        try validateItems("content", content, min: 0, max: 16384)
     }
 }
 

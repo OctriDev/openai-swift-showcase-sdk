@@ -23,10 +23,10 @@ public struct UploadCertificateRequest: Codable {
     }
 }
 
-extension UploadCertificateRequest {
-    public init(from decoder: Decoder) throws {
+public extension UploadCertificateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeRequired(.certificate)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        certificate = try container.sdkDecodeRequired(.certificate)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

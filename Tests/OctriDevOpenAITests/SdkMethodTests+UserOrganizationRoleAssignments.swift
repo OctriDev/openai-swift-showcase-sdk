@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("assignUserRole")
         let actual = try await client.userOrganizationRoleAssignments.assignUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            userId: "user-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("assignUserRole", "400")
         await example.expectError(400) {
-        try await client.userOrganizationRoleAssignments.assignUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            try await client.userOrganizationRoleAssignments.assignUserRole(
+                userId: "user-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUserRoleAssignments")
         let actual = try await client.userOrganizationRoleAssignments.listUserRoleAssignments(
-                    userId: "user-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            userId: "user-1",
+            limit: 0,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listUserRoleAssignments", "400")
         await example.expectError(400) {
-        try await client.userOrganizationRoleAssignments.listUserRoleAssignments(
-                    userId: "user-1",
-                    limit: 0,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.userOrganizationRoleAssignments.listUserRoleAssignments(
+                userId: "user-1",
+                limit: 0,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveUserRole")
         let actual = try await client.userOrganizationRoleAssignments.retrieveUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            userId: "user-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveUserRole", "400")
         await example.expectError(400) {
-        try await client.userOrganizationRoleAssignments.retrieveUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            try await client.userOrganizationRoleAssignments.retrieveUserRole(
+                userId: "user-1",
+                roleId: "role-1"
+            )
         }
     }
 
@@ -77,9 +77,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("unassignUserRole")
         let actual = try await client.userOrganizationRoleAssignments.unassignUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            userId: "user-1",
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -87,10 +87,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("unassignUserRole", "400")
         await example.expectError(400) {
-        try await client.userOrganizationRoleAssignments.unassignUserRole(
-                    userId: "user-1",
-                    roleId: "role-1"
-                )
+            try await client.userOrganizationRoleAssignments.unassignUserRole(
+                userId: "user-1",
+                roleId: "role-1"
+            )
         }
     }
 }

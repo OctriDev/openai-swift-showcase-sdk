@@ -13,9 +13,10 @@ public class RolesNamespace {
         self.config = config
     }
 
-/// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
-/// choose the sort direction. Continue through the results with the `after` cursor from the previous response's `next`
-/// field.
+    /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
+    /// choose the sort direction. Continue through the results with the `after` cursor from the previous response's
+    /// `next`
+    /// field.
     ///
     /// Lists the roles configured for the organization.
     public func list(
@@ -24,7 +25,7 @@ public class RolesNamespace {
         order: ListRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicRoleListResource {
-        return try await RolesMethods.listRoles(
+        try await RolesMethods.listRoles(
             config: config,
             limit: limit,
             after: after,
@@ -33,9 +34,10 @@ public class RolesNamespace {
         )
     }
 
-/// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
-/// choose the sort direction. Continue through the results with the `after` cursor from the previous response's `next`
-/// field.
+    /// Lists roles configured for the organization. Use `limit` to control the number of roles returned and `order` to
+    /// choose the sort direction. Continue through the results with the `after` cursor from the previous response's
+    /// `next`
+    /// field.
     ///
     /// Lists the roles configured for the organization.
     public func listPaginated(
@@ -44,7 +46,7 @@ public class RolesNamespace {
         order: ListRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Role, Swift.Error> {
-        return RolesMethods.listRolesPaginated(
+        RolesMethods.listRolesPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -53,8 +55,9 @@ public class RolesNamespace {
         )
     }
 
-/// Creates a custom role for the organization. Provide `role_name` and `permissions`; you can also include an optional
-/// `description`. The response includes the new role's identifier, permissions, and resource type.
+    /// Creates a custom role for the organization. Provide `role_name` and `permissions`; you can also include an
+    /// optional
+    /// `description`. The response includes the new role's identifier, permissions, and resource type.
     ///
     /// Creates a custom role for the organization.
     public func create(
@@ -63,7 +66,7 @@ public class RolesNamespace {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await RolesMethods.createRole(
+        try await RolesMethods.createRole(
             config: config,
             roleName: roleName,
             permissions: permissions,
@@ -72,16 +75,16 @@ public class RolesNamespace {
         )
     }
 
-/// Retrieves a role configured for the organization. Use `role_id` to identify the role and review its name,
-/// permissions, and resource type.
+    /// Retrieves a role configured for the organization. Use `role_id` to identify the role and review its name,
+    /// permissions, and resource type.
     ///
     /// Retrieves an organization role.
     public func retrieve(roleId: String, requestOptions: RequestOptions? = nil) async throws -> Role {
-        return try await RolesMethods.retrieveRole(config: config, roleId: roleId, requestOptions: requestOptions)
+        try await RolesMethods.retrieveRole(config: config, roleId: roleId, requestOptions: requestOptions)
     }
 
-/// Updates an existing organization role. Use `role_id` to identify the role and provide any of `permissions`,
-/// `description`, or `role_name` to change those values. The response contains the updated role details.
+    /// Updates an existing organization role. Use `role_id` to identify the role and provide any of `permissions`,
+    /// `description`, or `role_name` to change those values. The response contains the updated role details.
     ///
     /// Updates an existing organization role.
     public func update(
@@ -91,7 +94,7 @@ public class RolesNamespace {
         roleName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await RolesMethods.updateRole(
+        try await RolesMethods.updateRole(
             config: config,
             roleId: roleId,
             permissions: permissions,
@@ -101,16 +104,16 @@ public class RolesNamespace {
         )
     }
 
-/// Deletes a custom role from the organization. Use `role_id` to identify the role to remove. The response confirms
-/// whether the role was deleted and includes its identifier.
+    /// Deletes a custom role from the organization. Use `role_id` to identify the role to remove. The response confirms
+    /// whether the role was deleted and includes its identifier.
     ///
     /// Deletes a custom role from the organization.
     public func delete(roleId: String, requestOptions: RequestOptions? = nil) async throws -> RoleDeletedResource {
-        return try await RolesMethods.deleteRole(config: config, roleId: roleId, requestOptions: requestOptions)
+        try await RolesMethods.deleteRole(config: config, roleId: roleId, requestOptions: requestOptions)
     }
 
-/// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
-/// continue from a cursor, and `order` to choose the sort direction.
+    /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
+    /// continue from a cursor, and `order` to choose the sort direction.
     ///
     /// Lists the roles configured for a project.
     public func listProjectRoles(
@@ -120,7 +123,7 @@ public class RolesNamespace {
         order: ListRolesProjectRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PublicRoleListResource {
-        return try await RolesMethods.listRolesProjectRoles(
+        try await RolesMethods.listRolesProjectRoles(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -130,8 +133,8 @@ public class RolesNamespace {
         )
     }
 
-/// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
-/// continue from a cursor, and `order` to choose the sort direction.
+    /// Lists the roles configured for a project in a paginated response. Use `limit` to set the page size, `after` to
+    /// continue from a cursor, and `order` to choose the sort direction.
     ///
     /// Lists the roles configured for a project.
     public func listProjectRolesPaginated(
@@ -141,7 +144,7 @@ public class RolesNamespace {
         order: ListRolesProjectRolesOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Role, Swift.Error> {
-        return RolesMethods.listRolesProjectRolesPaginated(
+        RolesMethods.listRolesProjectRolesPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -152,19 +155,19 @@ public class RolesNamespace {
     }
 }
 
-extension RolesNamespace {
-/// Creates a custom role for a project with a unique name and a set of permissions. Supply `role_name` and
-/// `permissions`; you can also provide a description for the role.
+public extension RolesNamespace {
+    /// Creates a custom role for a project with a unique name and a set of permissions. Supply `role_name` and
+    /// `permissions`; you can also provide a description for the role.
     ///
     /// Creates a custom role for a project.
-    public func createProjectRole(
+    func createProjectRole(
         projectId: String,
         roleName: String,
         permissions: [String],
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await RolesMethods.createRolesProjectRole(
+        try await RolesMethods.createRolesProjectRole(
             config: config,
             projectId: projectId,
             roleName: roleName,
@@ -174,16 +177,17 @@ extension RolesNamespace {
         )
     }
 
-/// Retrieves a project role by its identifier. Use `project_id` and `role_id` to identify the project and role whose
-/// details you need.
+    /// Retrieves a project role by its identifier. Use `project_id` and `role_id` to identify the project and role
+    /// whose
+    /// details you need.
     ///
     /// Retrieves a project role.
-    public func retrieveProjectRole(
+    func retrieveProjectRole(
         projectId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await RolesMethods.retrieveRolesProjectRole(
+        try await RolesMethods.retrieveRolesProjectRole(
             config: config,
             projectId: projectId,
             roleId: roleId,
@@ -191,11 +195,12 @@ extension RolesNamespace {
         )
     }
 
-/// Updates an existing project role's name, permissions, or description. Provide the fields you want to change; each
-/// body field can be omitted or set to null when it does not need an update.
+    /// Updates an existing project role's name, permissions, or description. Provide the fields you want to change;
+    /// each
+    /// body field can be omitted or set to null when it does not need an update.
     ///
     /// Updates an existing project role.
-    public func updateProjectRole(
+    func updateProjectRole(
         projectId: String,
         roleId: String,
         permissions: [String]? = nil,
@@ -203,7 +208,7 @@ extension RolesNamespace {
         roleName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await RolesMethods.updateRolesProjectRole(
+        try await RolesMethods.updateRolesProjectRole(
             config: config,
             projectId: projectId,
             roleId: roleId,
@@ -214,16 +219,17 @@ extension RolesNamespace {
         )
     }
 
-/// Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project role to remove. A 200
-/// response confirms deletion and identifies the deleted role.
+    /// Deletes a custom role from a project. Use `project_id` and `role_id` to identify the project role to remove. A
+    /// 200
+    /// response confirms deletion and identifies the deleted role.
     ///
     /// Deletes a custom role from a project.
-    public func deleteProjectRole(
+    func deleteProjectRole(
         projectId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleDeletedResource {
-        return try await RolesMethods.deleteRolesProjectRole(
+        try await RolesMethods.deleteRolesProjectRole(
             config: config,
             projectId: projectId,
             roleId: roleId,

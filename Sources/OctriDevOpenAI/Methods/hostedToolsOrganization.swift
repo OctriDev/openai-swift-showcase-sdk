@@ -9,7 +9,7 @@ import Foundation
 
 public enum HostedToolsMethods {}
 
-extension HostedToolsMethods {
+public extension HostedToolsMethods {
     /// Retrieves the hosted tool permission settings for a project. Use `project_id` to identify the project whose
     /// permissions you want to inspect. The response includes an enabled state for each hosted tool.
     ///
@@ -17,7 +17,7 @@ extension HostedToolsMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project.
-    public static func retrieveProjectHostedToolPermissions(
+    static func retrieveProjectHostedToolPermissions(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension HostedToolsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AssistantsMethods {
-    public struct CreateRunStreamOptions {
+public extension AssistantsMethods {
+    struct CreateRunStreamOptions {
         public var threadId: String
         public var assistantId: String
         public var include: [CreateRunInclude]?
@@ -149,13 +149,12 @@ extension AssistantsMethods {
     ///     content may be partially cut off if `finish_reason="length"`, which
     ///     indicates the generation exceeded `max_tokens` or the conversation exceeded
     ///     the max context length.
-    public static func createRunStream(
+    static func createRunStream(
         config: ClientConfig,
         options: CreateRunStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<AssistantStreamEvent, Swift.Error> {
         let requestBody = CreateRunStreamStreamRequestBody(options: options)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -212,44 +211,44 @@ extension AssistantsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.assistantId, forKey: SdkCodingKey("assistant_id"))
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encode(assistantId, forKey: SdkCodingKey("assistant_id"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
             try keyedContainer.encodeIfPresent(
-                self.additionalInstructions,
+                additionalInstructions,
                 forKey: SdkCodingKey("additional_instructions")
             )
-            try keyedContainer.encodeIfPresent(self.additionalMessages, forKey: SdkCodingKey("additional_messages"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.maxPromptTokens, forKey: SdkCodingKey("max_prompt_tokens"))
-            try keyedContainer.encodeIfPresent(self.maxCompletionTokens, forKey: SdkCodingKey("max_completion_tokens"))
-            try keyedContainer.encodeIfPresent(self.truncationStrategy, forKey: SdkCodingKey("truncation_strategy"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
-            try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
+            try keyedContainer.encodeIfPresent(additionalMessages, forKey: SdkCodingKey("additional_messages"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(maxPromptTokens, forKey: SdkCodingKey("max_prompt_tokens"))
+            try keyedContainer.encodeIfPresent(maxCompletionTokens, forKey: SdkCodingKey("max_completion_tokens"))
+            try keyedContainer.encodeIfPresent(truncationStrategy, forKey: SdkCodingKey("truncation_strategy"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
+            try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
         }
 
         init(options: CreateRunStreamOptions) {
-            self.assistantId = options.assistantId
-            self.model = options.model
-            self.reasoningEffort = options.reasoningEffort
-            self.instructions = options.instructions
-            self.additionalInstructions = options.additionalInstructions
-            self.additionalMessages = options.additionalMessages
-            self.tools = options.tools
-            self.metadata = options.metadata
-            self.temperature = options.temperature
-            self.topP = options.topP
-            self.maxPromptTokens = options.maxPromptTokens
-            self.maxCompletionTokens = options.maxCompletionTokens
-            self.truncationStrategy = options.truncationStrategy
-            self.toolChoice = options.toolChoice
-            self.parallelToolCalls = options.parallelToolCalls
-            self.responseFormat = options.responseFormat
+            assistantId = options.assistantId
+            model = options.model
+            reasoningEffort = options.reasoningEffort
+            instructions = options.instructions
+            additionalInstructions = options.additionalInstructions
+            additionalMessages = options.additionalMessages
+            tools = options.tools
+            metadata = options.metadata
+            temperature = options.temperature
+            topP = options.topP
+            maxPromptTokens = options.maxPromptTokens
+            maxCompletionTokens = options.maxCompletionTokens
+            truncationStrategy = options.truncationStrategy
+            toolChoice = options.toolChoice
+            parallelToolCalls = options.parallelToolCalls
+            responseFormat = options.responseFormat
         }
     }
 }

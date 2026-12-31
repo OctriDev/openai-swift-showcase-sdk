@@ -7,33 +7,34 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
-/// Retrieves the model permission policy for a project. Use `project_id` to identify the project whose model access
-/// policy you want to inspect. The response includes the policy mode and the model IDs it applies to.
+public extension ProjectsNamespace {
+    /// Retrieves the model permission policy for a project. Use `project_id` to identify the project whose model access
+    /// policy you want to inspect. The response includes the policy mode and the model IDs it applies to.
     ///
     /// Returns model permissions for a project.
-    public func retrieveModelPermissions(
+    func retrieveModelPermissions(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectModelPermissions {
-        return try await ProjectsMethods.retrieveProjectModelPermissions(
+        try await ProjectsMethods.retrieveProjectModelPermissions(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates a project's model permission policy. Provide `mode` and `model_ids` to specify whether the listed models are
-/// allowed or denied. The response returns the updated policy.
+    /// Updates a project's model permission policy. Provide `mode` and `model_ids` to specify whether the listed models
+    /// are
+    /// allowed or denied. The response returns the updated policy.
     ///
     /// Updates model permissions for a project.
-    public func updateModelPermissions(
+    func updateModelPermissions(
         projectId: String,
         mode: ProjectModelPermissionsUpdateRequestMode,
         modelIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectModelPermissions {
-        return try await ProjectsMethods.updateProjectModelPermissions(
+        try await ProjectsMethods.updateProjectModelPermissions(
             config: config,
             projectId: projectId,
             mode: mode,
@@ -42,15 +43,16 @@ extension ProjectsNamespace {
         )
     }
 
-/// Deletes the model permission policy for a project. Use `project_id` to identify the project whose policy you want to
-/// remove. The response confirms whether the permissions were deleted.
+    /// Deletes the model permission policy for a project. Use `project_id` to identify the project whose policy you
+    /// want to
+    /// remove. The response confirms whether the permissions were deleted.
     ///
     /// Deletes model permissions for a project.
-    public func deleteModelPermissions(
+    func deleteModelPermissions(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectModelPermissionsDeleteResponse {
-        return try await ProjectsMethods.deleteProjectModelPermissions(
+        try await ProjectsMethods.deleteProjectModelPermissions(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions

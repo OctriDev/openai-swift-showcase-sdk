@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addGroupUser")
         let actual = try await client.groupUsers.add(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            groupId: "group-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("addGroupUser", "400")
         await example.expectError(400) {
-        try await client.groupUsers.add(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            try await client.groupUsers.add(
+                groupId: "group-1",
+                userId: "user-1"
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listGroupUsers")
         let actual = try await client.groupUsers.list(
-                    groupId: "group-1",
-                    limit: 100,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            groupId: "group-1",
+            limit: 100,
+            after: "after",
+            order: example.argument("order")
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listGroupUsers", "400")
         await example.expectError(400) {
-        try await client.groupUsers.list(
-                    groupId: "group-1",
-                    limit: 100,
-                    after: "after",
-                    order: example.argument("order")
-                )
+            try await client.groupUsers.list(
+                groupId: "group-1",
+                limit: 100,
+                after: "after",
+                order: example.argument("order")
+            )
         }
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeGroupUser")
         let actual = try await client.groupUsers.remove(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            groupId: "group-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("removeGroupUser", "400")
         await example.expectError(400) {
-        try await client.groupUsers.remove(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            try await client.groupUsers.remove(
+                groupId: "group-1",
+                userId: "user-1"
+            )
         }
     }
 
@@ -77,9 +77,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveGroupUser")
         let actual = try await client.groupUsers.retrieve(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            groupId: "group-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -87,10 +87,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveGroupUser", "400")
         await example.expectError(400) {
-        try await client.groupUsers.retrieve(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            try await client.groupUsers.retrieve(
+                groupId: "group-1",
+                userId: "user-1"
+            )
         }
     }
 }

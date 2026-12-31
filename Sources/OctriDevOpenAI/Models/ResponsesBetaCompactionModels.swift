@@ -43,25 +43,25 @@ public struct BetaCompactionSummaryItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaCompactionSummaryItemParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104857600)
+        try sdkValidateRawEnum("type", self.type, BetaCompactionSummaryItemParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104_857_600)
     }
 }
 
-extension BetaCompactionSummaryItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactionSummaryItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, BetaCompactionSummaryItemParamType.allCases.map(\.rawValue))
-            try validateLength("encrypted_content", self.encryptedContent, min: nil, max: 104857600)
+        type = try container.sdkDecodeRequired(.type)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, BetaCompactionSummaryItemParamType.allCases.map(\.rawValue))
+        try validateLength("encrypted_content", encryptedContent, min: nil, max: 104_857_600)
     }
 }
 
-extension BetaCompactionSummaryItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCompactionSummaryItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(encryptedContent, forKey: .encryptedContent)
@@ -104,22 +104,22 @@ public struct BetaCompactionTriggerItemParam: Codable {
         self.agent = agent
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaCompactionTriggerItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCompactionTriggerItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCompactionTriggerItemParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactionTriggerItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, BetaCompactionTriggerItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, BetaCompactionTriggerItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCompactionTriggerItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCompactionTriggerItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(agent, forKey: .agent)
@@ -161,19 +161,19 @@ public struct BetaCompactionBody: Codable {
         self.encryptedContent = encryptedContent
         self.agent = agent
         self.createdBy = createdBy
-            try sdkValidateRawEnum("type", self.type, BetaCompactionBodyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCompactionBodyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCompactionBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactionBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-            try sdkValidateRawEnum("type", self.type, BetaCompactionBodyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        try sdkValidateRawEnum("type", type, BetaCompactionBodyType.allCases.map(\.rawValue))
     }
 }
 

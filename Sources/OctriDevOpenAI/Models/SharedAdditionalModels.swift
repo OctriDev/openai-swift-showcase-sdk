@@ -42,23 +42,23 @@ public struct AdditionalToolsItemParam: Codable {
         self.tools = tools
         self.id = id
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, AdditionalToolsItemParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AdditionalToolsItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension AdditionalToolsItemParam {
-    public init(from decoder: Decoder) throws {
+public extension AdditionalToolsItemParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum("type", self.type, AdditionalToolsItemParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        tools = try container.sdkDecodeRequired(.tools)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum("type", type, AdditionalToolsItemParamType.allCases.map(\.rawValue))
     }
 }
 
-extension AdditionalToolsItemParam {
-    public func encode(to encoder: Encoder) throws {
+public extension AdditionalToolsItemParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(role, forKey: .role)
@@ -91,18 +91,18 @@ public struct AdditionalTools: Codable {
         self.id = id
         self.role = role
         self.tools = tools
-            try sdkValidateRawEnum("type", self.type, AdditionalToolsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AdditionalToolsType.allCases.map(\.rawValue))
     }
 }
 
-extension AdditionalTools {
-    public init(from decoder: Decoder) throws {
+public extension AdditionalTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try sdkValidateRawEnum("type", self.type, AdditionalToolsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        role = try container.sdkDecodeRequired(.role)
+        tools = try container.sdkDecodeRequired(.tools)
+        try sdkValidateRawEnum("type", type, AdditionalToolsType.allCases.map(\.rawValue))
     }
 }
 

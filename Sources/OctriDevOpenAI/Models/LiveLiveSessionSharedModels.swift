@@ -14,7 +14,6 @@ public indirect enum LiveSessionCreateParamsDelegation {
 }
 
 extension LiveSessionCreateParamsDelegation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension LiveSessionCreateParamsDelegation: Codable {
 extension LiveSessionCreateParamsDelegation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "client": return .liveClientDelegationParam(try LiveClientDelegationParam(from: decoder))
-        case "responses": return .liveResponsesDelegationParam(try LiveResponsesDelegationParam(from: decoder))
-        case "decisions": return .liveDecisionsDelegationParam2(try LiveDecisionsDelegationParam2(from: decoder))
-        default: return nil
+        case "client": try .liveClientDelegationParam(LiveClientDelegationParam(from: decoder))
+        case "responses": try .liveResponsesDelegationParam(LiveResponsesDelegationParam(from: decoder))
+        case "decisions": try .liveDecisionsDelegationParam2(LiveDecisionsDelegationParam2(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum LiveSessionCreateRequestTransport {
 }
 
 extension LiveSessionCreateRequestTransport: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -87,9 +85,9 @@ extension LiveSessionCreateRequestTransport: Codable {
 extension LiveSessionCreateRequestTransport {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "webrtc": return .liveWebRtcTransport(try LiveWebRTCTransport(from: decoder))
-        case "sip": return .liveSipTransport(try LiveSIPTransport(from: decoder))
-        default: return nil
+        case "webrtc": try .liveWebRtcTransport(LiveWebRTCTransport(from: decoder))
+        case "sip": try .liveSipTransport(LiveSIPTransport(from: decoder))
+        default: nil
         }
     }
 }
@@ -103,7 +101,6 @@ public indirect enum LiveSessionResourceParamDelegation {
 }
 
 extension LiveSessionResourceParamDelegation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -132,10 +129,10 @@ extension LiveSessionResourceParamDelegation: Codable {
 extension LiveSessionResourceParamDelegation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "client": return .liveClientDelegationParam(try LiveClientDelegationParam(from: decoder))
-        case "responses": return .liveResponsesDelegationParam(try LiveResponsesDelegationParam(from: decoder))
-        case "decisions": return .liveDecisionsDelegationParam2(try LiveDecisionsDelegationParam2(from: decoder))
-        default: return nil
+        case "client": try .liveClientDelegationParam(LiveClientDelegationParam(from: decoder))
+        case "responses": try .liveResponsesDelegationParam(LiveResponsesDelegationParam(from: decoder))
+        case "decisions": try .liveDecisionsDelegationParam2(LiveDecisionsDelegationParam2(from: decoder))
+        default: nil
         }
     }
 }
@@ -149,7 +146,6 @@ public indirect enum LiveSessionUpdateParamsDelegation {
 }
 
 extension LiveSessionUpdateParamsDelegation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -178,14 +174,14 @@ extension LiveSessionUpdateParamsDelegation: Codable {
 extension LiveSessionUpdateParamsDelegation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "client": return .liveClientDelegationParam(try LiveClientDelegationParam(from: decoder))
-        case "responses": return .liveResponsesDelegationUpdateParam(
-            try LiveResponsesDelegationUpdateParam(from: decoder)
-        )
-        case "decisions": return .liveDecisionsDelegationUpdateParam(
-            try LiveDecisionsDelegationUpdateParam(from: decoder)
-        )
-        default: return nil
+        case "client": try .liveClientDelegationParam(LiveClientDelegationParam(from: decoder))
+        case "responses": try .liveResponsesDelegationUpdateParam(
+                LiveResponsesDelegationUpdateParam(from: decoder)
+            )
+        case "decisions": try .liveDecisionsDelegationUpdateParam(
+                LiveDecisionsDelegationUpdateParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -231,20 +227,20 @@ public struct LiveSessionClosed: Codable {
         self.session = session
         self.usage = usage
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveSessionClosedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSessionClosedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSessionClosed {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionClosed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveSessionClosedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        reason = try container.sdkDecodeRequired(.reason)
+        session = try container.sdkDecodeRequired(.session)
+        usage = try container.sdkDecodeRequired(.usage)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveSessionClosedType.allCases.map(\.rawValue))
     }
 }
 
@@ -282,19 +278,19 @@ public struct LiveSessionUsageUpdated: Codable {
         self.usage = usage
         self.clientEventId = clientEventId
         self.contextWindow = contextWindow
-            try sdkValidateRawEnum("type", self.type, LiveSessionUsageUpdatedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSessionUsageUpdatedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSessionUsageUpdated {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionUsageUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-            try sdkValidateRawEnum("type", self.type, LiveSessionUsageUpdatedType.allCases.map(\.rawValue))
+        eventId = try container.sdkDecodeRequired(.eventId)
+        type = try container.sdkDecodeRequired(.type)
+        usage = try container.sdkDecodeRequired(.usage)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        try sdkValidateRawEnum("type", type, LiveSessionUsageUpdatedType.allCases.map(\.rawValue))
     }
 }
 
@@ -370,7 +366,7 @@ public struct LiveSessionResourceParam: Codable {
         self.triggers = triggers
         self.store = store
         self.client = client
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
+        try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
         if let value = self.input {
             try validateItems("input", value, min: nil, max: 128)
         }
@@ -380,25 +376,25 @@ public struct LiveSessionResourceParam: Codable {
     }
 }
 
-extension LiveSessionResourceParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionResourceParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.audio = try container.sdkDecodeIfPresent(.audio)
-        self.delegation = try container.sdkDecodeIfPresent(.delegation)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.store = try container.sdkDecodeIfPresent(.store)
-        self.client = try container.sdkDecodeIfPresent(.client)
-            try validateLength("model", sdkWireString(self.model), min: 1, max: nil)
-        if let value = self.input {
+        model = try container.sdkDecodeRequired(.model)
+        id = try container.sdkDecodeRequired(.id)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        status = try container.sdkDecodeRequired(.status)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        input = try container.sdkDecodeIfPresent(.input)
+        audio = try container.sdkDecodeIfPresent(.audio)
+        delegation = try container.sdkDecodeIfPresent(.delegation)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        store = try container.sdkDecodeIfPresent(.store)
+        client = try container.sdkDecodeIfPresent(.client)
+        try validateLength("model", sdkWireString(model), min: 1, max: nil)
+        if let value = input {
             try validateItems("input", value, min: nil, max: 128)
         }
-        if let value = self.triggers {
+        if let value = triggers {
             try validateItems("triggers", value, min: nil, max: 2)
         }
     }
@@ -419,34 +415,34 @@ public struct LiveSessionAudioFormatPCMParam: Codable {
     public init(type: LiveSessionAudioFormatPCMParamType, rate: Int) throws {
         self.type = type
         self.rate = rate
-            try sdkValidateRawEnum("type", self.type, LiveSessionAudioFormatPCMParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 16000,
-                max: 24000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, LiveSessionAudioFormatPCMParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "rate",
+            Double(self.rate),
+            min: 16000,
+            max: 24000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension LiveSessionAudioFormatPCMParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionAudioFormatPCMParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.rate = try container.sdkDecodeRequired(.rate)
-            try sdkValidateRawEnum("type", self.type, LiveSessionAudioFormatPCMParamType.allCases.map(\.rawValue))
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 16000,
-                max: 24000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        rate = try container.sdkDecodeRequired(.rate)
+        try sdkValidateRawEnum("type", type, LiveSessionAudioFormatPCMParamType.allCases.map(\.rawValue))
+        try validateRange(
+            "rate",
+            Double(rate),
+            min: 16000,
+            max: 24000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -465,10 +461,10 @@ public struct LiveSessionUsage: Codable {
     }
 }
 
-extension LiveSessionUsage {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.seconds = try container.sdkDecodeRequired(.seconds)
+        seconds = try container.sdkDecodeRequired(.seconds)
     }
 }
 
@@ -492,11 +488,11 @@ public struct LiveSessionCreateRequest: Codable {
     }
 }
 
-extension LiveSessionCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.transport = try container.sdkDecodeRequired(.transport)
+        session = try container.sdkDecodeRequired(.session)
+        transport = try container.sdkDecodeRequired(.transport)
     }
 }
 
@@ -528,18 +524,18 @@ public struct LiveSessionUpdated: Codable {
         self.eventId = eventId
         self.session = session
         self.clientEventId = clientEventId
-            try sdkValidateRawEnum("type", self.type, LiveSessionUpdatedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSessionUpdatedType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSessionUpdated {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
-            try sdkValidateRawEnum("type", self.type, LiveSessionUpdatedType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        session = try container.sdkDecodeRequired(.session)
+        clientEventId = try container.sdkDecodeIfPresent(.clientEventId)
+        try sdkValidateRawEnum("type", type, LiveSessionUpdatedType.allCases.map(\.rawValue))
     }
 }
 
@@ -565,17 +561,17 @@ public struct LiveSessionStartEvent: Codable {
         self.type = type
         self.session = session
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveSessionStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSessionStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSessionStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveSessionStartEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveSessionStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -600,16 +596,16 @@ public struct LiveSessionUpdateParam: Codable {
         self.type = type
         self.session = session
         self.eventId = eventId
-            try sdkValidateRawEnum("type", self.type, LiveSessionUpdateParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, LiveSessionUpdateParamType.allCases.map(\.rawValue))
     }
 }
 
-extension LiveSessionUpdateParam {
-    public init(from decoder: Decoder) throws {
+public extension LiveSessionUpdateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-            try sdkValidateRawEnum("type", self.type, LiveSessionUpdateParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        session = try container.sdkDecodeRequired(.session)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        try sdkValidateRawEnum("type", type, LiveSessionUpdateParamType.allCases.map(\.rawValue))
     }
 }

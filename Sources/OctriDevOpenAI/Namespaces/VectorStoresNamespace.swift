@@ -13,9 +13,11 @@ public class VectorStoresNamespace {
         self.config = config
     }
 
-/// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use the
-/// cursor parameters to move forward or backward through the results, and set `order` to control sorting by creation
-/// time.
+    /// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use
+    /// the
+    /// cursor parameters to move forward or backward through the results, and set `order` to control sorting by
+    /// creation
+    /// time.
     ///
     /// Returns a list of vector stores.
     public func list(
@@ -25,7 +27,7 @@ public class VectorStoresNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVectorStoresResponse {
-        return try await VectorStoresMethods.listVectorStores(
+        try await VectorStoresMethods.listVectorStores(
             config: config,
             limit: limit,
             order: order,
@@ -35,9 +37,11 @@ public class VectorStoresNamespace {
         )
     }
 
-/// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use the
-/// cursor parameters to move forward or backward through the results, and set `order` to control sorting by creation
-/// time.
+    /// Lists vector stores, which are collections of processed files that you can use with the `file_search` tool. Use
+    /// the
+    /// cursor parameters to move forward or backward through the results, and set `order` to control sorting by
+    /// creation
+    /// time.
     ///
     /// Returns a list of vector stores.
     public func listPaginated(
@@ -47,7 +51,7 @@ public class VectorStoresNamespace {
         before: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VectorStoreObject, Swift.Error> {
-        return VectorStoresMethods.listVectorStoresPaginated(
+        VectorStoresMethods.listVectorStoresPaginated(
             config: config,
             limit: limit,
             order: order,
@@ -57,8 +61,8 @@ public class VectorStoresNamespace {
         )
     }
 
-/// Creates a vector store to collect processed files for use with the `file_search` tool. Supply `file_ids` to add
-/// files at creation, and optionally set a name, description, expiration policy, chunking strategy, or metadata.
+    /// Creates a vector store to collect processed files for use with the `file_search` tool. Supply `file_ids` to add
+    /// files at creation, and optionally set a name, description, expiration policy, chunking strategy, or metadata.
     ///
     /// Create a vector store.
     public func create(
@@ -70,7 +74,7 @@ public class VectorStoresNamespace {
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreObject {
-        return try await VectorStoresMethods.createVectorStore(
+        try await VectorStoresMethods.createVectorStore(
             config: config,
             fileIds: fileIds,
             name: name,
@@ -82,20 +86,21 @@ public class VectorStoresNamespace {
         )
     }
 
-/// Retrieves a vector store by its ID. Use this operation to inspect the store's status, file counts, usage, expiration
-/// details, and metadata.
+    /// Retrieves a vector store by its ID. Use this operation to inspect the store's status, file counts, usage,
+    /// expiration
+    /// details, and metadata.
     ///
     /// Retrieves a vector store.
     public func get(vectorStoreId: String, requestOptions: RequestOptions? = nil) async throws -> VectorStoreObject {
-        return try await VectorStoresMethods.getVectorStore(
+        try await VectorStoresMethods.getVectorStore(
             config: config,
             vectorStoreId: vectorStoreId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates a vector store's name, expiration policy, or metadata. Provide only the properties you want to change;
-/// omitted properties are not part of the update.
+    /// Updates a vector store's name, expiration policy, or metadata. Provide only the properties you want to change;
+    /// omitted properties are not part of the update.
     ///
     /// Modifies a vector store.
     public func modify(
@@ -105,7 +110,7 @@ public class VectorStoresNamespace {
         metadata: Metadata? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreObject {
-        return try await VectorStoresMethods.modifyVectorStore(
+        try await VectorStoresMethods.modifyVectorStore(
             config: config,
             vectorStoreId: vectorStoreId,
             name: name,
@@ -115,24 +120,25 @@ public class VectorStoresNamespace {
         )
     }
 
-/// Deletes a vector store. Use this operation when you no longer need the store or its associated collection of
-/// processed files.
+    /// Deletes a vector store. Use this operation when you no longer need the store or its associated collection of
+    /// processed files.
     ///
     /// Delete a vector store.
     public func delete(
         vectorStoreId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteVectorStoreResponse {
-        return try await VectorStoresMethods.deleteVectorStore(
+        try await VectorStoresMethods.deleteVectorStore(
             config: config,
             vectorStoreId: vectorStoreId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a batch to attach files to a vector store for processing. Provide `file_ids` or `files`, and optionally set
-/// a shared chunking strategy or shared attributes when using `file_ids`. Use per-file settings in `files` when
-/// different files need different attributes or chunking strategies.
+    /// Creates a batch to attach files to a vector store for processing. Provide `file_ids` or `files`, and optionally
+    /// set
+    /// a shared chunking strategy or shared attributes when using `file_ids`. Use per-file settings in `files` when
+    /// different files need different attributes or chunking strategies.
     ///
     /// Create a vector store file batch.
     public func createFileBatch(
@@ -143,7 +149,7 @@ public class VectorStoresNamespace {
         attributes: VectorStoreFileAttributes? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileBatchObject {
-        return try await VectorStoresMethods.createVectorStoreFileBatch(
+        try await VectorStoresMethods.createVectorStoreFileBatch(
             config: config,
             vectorStoreId: vectorStoreId,
             fileIds: fileIds,
@@ -154,8 +160,9 @@ public class VectorStoresNamespace {
         )
     }
 
-/// Retrieves a file batch associated with a vector store. Use the batch status and file counts to check the progress
-/// and outcome of file processing.
+    /// Retrieves a file batch associated with a vector store. Use the batch status and file counts to check the
+    /// progress
+    /// and outcome of file processing.
     ///
     /// Retrieves a vector store file batch.
     public func getFileBatch(
@@ -163,7 +170,7 @@ public class VectorStoresNamespace {
         batchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileBatchObject {
-        return try await VectorStoresMethods.getVectorStoreFileBatch(
+        try await VectorStoresMethods.getVectorStoreFileBatch(
             config: config,
             vectorStoreId: vectorStoreId,
             batchId: batchId,
@@ -172,18 +179,19 @@ public class VectorStoresNamespace {
     }
 }
 
-extension VectorStoresNamespace {
-/// Attempts to stop processing files in a vector store file batch as soon as possible. Check the returned batch status
-/// to see whether processing has been cancelled.
+public extension VectorStoresNamespace {
+    /// Attempts to stop processing files in a vector store file batch as soon as possible. Check the returned batch
+    /// status
+    /// to see whether processing has been cancelled.
     ///
     /// Cancel a vector store file batch. This attempts to cancel the processing of files in this batch as soon as
     /// possible.
-    public func cancelFileBatch(
+    func cancelFileBatch(
         vectorStoreId: String,
         batchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileBatchObject {
-        return try await VectorStoresMethods.cancelVectorStoreFileBatch(
+        try await VectorStoresMethods.cancelVectorStoreFileBatch(
             config: config,
             vectorStoreId: vectorStoreId,
             batchId: batchId,
@@ -191,11 +199,11 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Lists the files in a vector store file batch. Use `filter` to limit results by processing status and the cursor
-/// parameters to navigate through the batch's files.
+    /// Lists the files in a vector store file batch. Use `filter` to limit results by processing status and the cursor
+    /// parameters to navigate through the batch's files.
     ///
     /// Returns a list of vector store files in a batch.
-    public func listFilesInBatch(
+    func listFilesInBatch(
         vectorStoreId: String,
         batchId: String,
         limit: Int? = nil,
@@ -205,7 +213,7 @@ extension VectorStoresNamespace {
         filter: ListFilesInVectorStoreBatchFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVectorStoreFilesResponse {
-        return try await VectorStoresMethods.listFilesInVectorStoreBatch(
+        try await VectorStoresMethods.listFilesInVectorStoreBatch(
             config: config,
             vectorStoreId: vectorStoreId,
             batchId: batchId,
@@ -218,11 +226,11 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Lists the files in a vector store file batch. Use `filter` to limit results by processing status and the cursor
-/// parameters to navigate through the batch's files.
+    /// Lists the files in a vector store file batch. Use `filter` to limit results by processing status and the cursor
+    /// parameters to navigate through the batch's files.
     ///
     /// Returns a list of vector store files in a batch.
-    public func listFilesInBatchPaginated(
+    func listFilesInBatchPaginated(
         vectorStoreId: String,
         batchId: String,
         limit: Int? = nil,
@@ -232,7 +240,7 @@ extension VectorStoresNamespace {
         filter: ListFilesInVectorStoreBatchFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VectorStoreFileObject, Swift.Error> {
-        return VectorStoresMethods.listFilesInVectorStoreBatchPaginated(
+        VectorStoresMethods.listFilesInVectorStoreBatchPaginated(
             config: config,
             vectorStoreId: vectorStoreId,
             batchId: batchId,
@@ -245,11 +253,12 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Lists files attached to a vector store, with pagination and an optional status filter. Use `after` or `before` to
-/// navigate the list, and `filter` to select files by processing status.
+    /// Lists files attached to a vector store, with pagination and an optional status filter. Use `after` or `before`
+    /// to
+    /// navigate the list, and `filter` to select files by processing status.
     ///
     /// Returns a list of vector store files.
-    public func listFiles(
+    func listFiles(
         vectorStoreId: String,
         limit: Int? = nil,
         order: ListVectorStoreFilesOrder? = nil,
@@ -258,7 +267,7 @@ extension VectorStoresNamespace {
         filter: ListVectorStoreFilesFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVectorStoreFilesResponse {
-        return try await VectorStoresMethods.listVectorStoreFiles(
+        try await VectorStoresMethods.listVectorStoreFiles(
             config: config,
             vectorStoreId: vectorStoreId,
             limit: limit,
@@ -270,11 +279,12 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Lists files attached to a vector store, with pagination and an optional status filter. Use `after` or `before` to
-/// navigate the list, and `filter` to select files by processing status.
+    /// Lists files attached to a vector store, with pagination and an optional status filter. Use `after` or `before`
+    /// to
+    /// navigate the list, and `filter` to select files by processing status.
     ///
     /// Returns a list of vector store files.
-    public func listFilesPaginated(
+    func listFilesPaginated(
         vectorStoreId: String,
         limit: Int? = nil,
         order: ListVectorStoreFilesOrder? = nil,
@@ -283,7 +293,7 @@ extension VectorStoresNamespace {
         filter: ListVectorStoreFilesFilter? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VectorStoreFileObject, Swift.Error> {
-        return VectorStoresMethods.listVectorStoreFilesPaginated(
+        VectorStoresMethods.listVectorStoreFilesPaginated(
             config: config,
             vectorStoreId: vectorStoreId,
             limit: limit,
@@ -295,20 +305,20 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Creates an attachment between a file and a vector store. Supply the file's `file_id` and optionally configure
-/// `chunking_strategy` or attach `attributes`; use file batches for multi-file ingestion. The response includes the
-/// attached file's processing status.
+    /// Creates an attachment between a file and a vector store. Supply the file's `file_id` and optionally configure
+    /// `chunking_strategy` or attach `attributes`; use file batches for multi-file ingestion. The response includes the
+    /// attached file's processing status.
     ///
     /// Create a vector store file by attaching a [File](https://developers.openai.com/api/reference/resources/files) to
     /// a [vector store](https://developers.openai.com/api/reference/resources/vector_stores).
-    public func createFile(
+    func createFile(
         vectorStoreId: String,
         fileId: String,
         chunkingStrategy: ChunkingStrategyRequestParam? = nil,
         attributes: VectorStoreFileAttributes? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileObject {
-        return try await VectorStoresMethods.createVectorStoreFile(
+        try await VectorStoresMethods.createVectorStoreFile(
             config: config,
             vectorStoreId: vectorStoreId,
             fileId: fileId,
@@ -318,16 +328,17 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Retrieves a file attachment and its processing details from a vector store. Use `vector_store_id` and `file_id` to
-/// identify the attachment whose status and configuration you need.
+    /// Retrieves a file attachment and its processing details from a vector store. Use `vector_store_id` and `file_id`
+    /// to
+    /// identify the attachment whose status and configuration you need.
     ///
     /// Retrieves a vector store file.
-    public func getFile(
+    func getFile(
         vectorStoreId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileObject {
-        return try await VectorStoresMethods.getVectorStoreFile(
+        try await VectorStoresMethods.getVectorStoreFile(
             config: config,
             vectorStoreId: vectorStoreId,
             fileId: fileId,
@@ -335,17 +346,18 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Deletes a file attachment from a vector store without deleting the underlying file. Use the file deletion operation
-/// separately if you also need to delete the file itself.
+    /// Deletes a file attachment from a vector store without deleting the underlying file. Use the file deletion
+    /// operation
+    /// separately if you also need to delete the file itself.
     ///
     /// Delete a vector store file. This will remove the file from the vector store but the file itself will not be
     /// deleted. To delete the file, use the delete file endpoint.
-    public func deleteFile(
+    func deleteFile(
         vectorStoreId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteVectorStoreFileResponse {
-        return try await VectorStoresMethods.deleteVectorStoreFile(
+        try await VectorStoresMethods.deleteVectorStoreFile(
             config: config,
             vectorStoreId: vectorStoreId,
             fileId: fileId,
@@ -354,18 +366,18 @@ extension VectorStoresNamespace {
     }
 }
 
-extension VectorStoresNamespace {
-/// Updates the attributes attached to a file in a vector store. Supply `attributes` to replace the file's attribute
-/// set, or use `null` to clear it.
+public extension VectorStoresNamespace {
+    /// Updates the attributes attached to a file in a vector store. Supply `attributes` to replace the file's attribute
+    /// set, or use `null` to clear it.
     ///
     /// Update attributes on a vector store file.
-    public func updateFileAttributes(
+    func updateFileAttributes(
         vectorStoreId: String,
         fileId: String,
         attributes: VectorStoreFileAttributes?,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileObject {
-        return try await VectorStoresMethods.updateVectorStoreFileAttributes(
+        try await VectorStoresMethods.updateVectorStoreFileAttributes(
             config: config,
             vectorStoreId: vectorStoreId,
             fileId: fileId,
@@ -374,16 +386,17 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Retrieves parsed content from a file attached to a vector store. Use `vector_store_id` and `file_id` to identify the
-/// file, then follow `next_page` when `has_more` indicates that additional content pages are available.
+    /// Retrieves parsed content from a file attached to a vector store. Use `vector_store_id` and `file_id` to identify
+    /// the
+    /// file, then follow `next_page` when `has_more` indicates that additional content pages are available.
     ///
     /// Retrieve the parsed contents of a vector store file.
-    public func retrieveFileContent(
+    func retrieveFileContent(
         vectorStoreId: String,
         fileId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreFileContentResponse {
-        return try await VectorStoresMethods.retrieveVectorStoreFileContent(
+        try await VectorStoresMethods.retrieveVectorStoreFileContent(
             config: config,
             vectorStoreId: vectorStoreId,
             fileId: fileId,
@@ -391,12 +404,13 @@ extension VectorStoresNamespace {
         )
     }
 
-/// Searches a vector store for relevant file chunks using one or more queries and optional file-attribute filters. Set
-/// `max_num_results` to control the result count and `ranking_options` to configure ranking; use `next_page` to
-/// continue when more results are available.
+    /// Searches a vector store for relevant file chunks using one or more queries and optional file-attribute filters.
+    /// Set
+    /// `max_num_results` to control the result count and `ranking_options` to configure ranking; use `next_page` to
+    /// continue when more results are available.
     ///
     /// Search a vector store for relevant chunks based on a query and file attributes filter.
-    public func search(
+    func search(
         vectorStoreId: String,
         query: VectorStoreSearchRequestQuery,
         rewriteQuery: Bool? = nil,
@@ -405,7 +419,7 @@ extension VectorStoresNamespace {
         rankingOptions: VectorStoreSearchRequestRankingOptions? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectorStoreSearchResultsPage {
-        return try await VectorStoresMethods.searchVectorStore(
+        try await VectorStoresMethods.searchVectorStore(
             config: config,
             vectorStoreId: vectorStoreId,
             query: query,

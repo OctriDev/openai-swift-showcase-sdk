@@ -13,8 +13,10 @@ public class AudioNamespace {
         self.config = config
     }
 
-/// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and `voice`,
-/// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio events.
+    /// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and
+    /// `voice`,
+    /// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio
+    /// events.
     ///
     /// Generates audio from the input text. Returns the audio file content, or a stream of audio events.
     public func createSpeech(
@@ -27,7 +29,7 @@ public class AudioNamespace {
         streamFormat: CreateSpeechRequestStreamFormat? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await AudioMethods.createSpeech(
+        try await AudioMethods.createSpeech(
             config: config,
             model: model,
             input: input,
@@ -40,8 +42,10 @@ public class AudioNamespace {
         )
     }
 
-/// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and `voice`,
-/// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio events.
+    /// Generates audio from text using a selected text-to-speech model and voice. Provide `model`, `input`, and
+    /// `voice`,
+    /// then choose an output format or streaming mode as needed. The response contains audio data or streamed audio
+    /// events.
     ///
     /// Generates audio from the input text. Returns the audio file content, or a stream of audio events.
     public func createSpeechStream(
@@ -54,7 +58,7 @@ public class AudioNamespace {
         streamFormat: CreateSpeechRequestStreamFormat? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateSpeechResponseStreamEvent, Swift.Error> {
-        return try await AudioMethods.createSpeechStream(
+        try await AudioMethods.createSpeechStream(
             config: config,
             model: model,
             input: input,
@@ -67,10 +71,11 @@ public class AudioNamespace {
         )
     }
 
-/// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
-/// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or `timestamp_granularities` to
-/// guide or shape the output. Use multipart form data and include enough file metadata for the audio format to be
-/// identified.
+    /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
+    /// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or
+    /// `timestamp_granularities` to
+    /// guide or shape the output. Use multipart form data and include enough file metadata for the audio format to be
+    /// identified.
     ///
     /// Transcribes audio into the input language. Returns a transcription object in `json`, `diarized_json`, or
     /// `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported
@@ -79,17 +84,18 @@ public class AudioNamespace {
         options: AudioMethods.CreateTranscriptionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTranscriptionResponse {
-        return try await AudioMethods.createTranscription(
+        try await AudioMethods.createTranscription(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
-/// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or `timestamp_granularities` to
-/// guide or shape the output. Use multipart form data and include enough file metadata for the audio format to be
-/// identified.
+    /// Transcribes an audio file and returns the transcript in a selected format or as a stream of transcript events.
+    /// Provide the audio `file` and `model`, then use options such as `language`, `prompt`, or
+    /// `timestamp_granularities` to
+    /// guide or shape the output. Use multipart form data and include enough file metadata for the audio format to be
+    /// identified.
     ///
     /// Transcribes audio into the input language. Returns a transcription object in `json`, `diarized_json`, or
     /// `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported
@@ -98,16 +104,18 @@ public class AudioNamespace {
         options: AudioMethods.CreateTranscriptionStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateTranscriptionResponseStreamEvent, Swift.Error> {
-        return try await AudioMethods.createTranscriptionStream(
+        try await AudioMethods.createTranscriptionStream(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Translates an audio file into English and returns the result in a selected format. Provide the `file` and `model`,
-/// then optionally use `prompt` to guide the translation style. Send the file as multipart form data with metadata that
-/// lets the service identify its audio format.
+    /// Translates an audio file into English and returns the result in a selected format. Provide the `file` and
+    /// `model`,
+    /// then optionally use `prompt` to guide the translation style. Send the file as multipart form data with metadata
+    /// that
+    /// lets the service identify its audio format.
     ///
     /// Translates audio into English.
     public func createTranslation(
@@ -118,7 +126,7 @@ public class AudioNamespace {
         temperature: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTranslationResponse {
-        return try await AudioMethods.createTranslation(
+        try await AudioMethods.createTranslation(
             config: config,
             file: file,
             model: model,
@@ -129,9 +137,10 @@ public class AudioNamespace {
         )
     }
 
-/// Creates a voice consent recording by uploading its audio file with a label and language tag. Provide `name`,
-/// `recording`, and `language`, and send the recording as multipart form data in a supported audio format. The response
-/// includes the new recording's identifier and creation timestamp.
+    /// Creates a voice consent recording by uploading its audio file with a label and language tag. Provide `name`,
+    /// `recording`, and `language`, and send the recording as multipart form data in a supported audio format. The
+    /// response
+    /// includes the new recording's identifier and creation timestamp.
     ///
     /// Upload a voice consent recording.
     public func createVoiceConsent(
@@ -140,7 +149,7 @@ public class AudioNamespace {
         language: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceConsentResource {
-        return try await AudioMethods.createVoiceConsent(
+        try await AudioMethods.createVoiceConsent(
             config: config,
             name: name,
             recording: recording,
@@ -149,9 +158,11 @@ public class AudioNamespace {
         )
     }
 
-/// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue from
-/// a previous page and `limit` to control the number of records returned. The response includes pagination cursors and
-/// indicates whether more records are available.
+    /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue
+    /// from
+    /// a previous page and `limit` to control the number of records returned. The response includes pagination cursors
+    /// and
+    /// indicates whether more records are available.
     ///
     /// Returns a list of voice consent recordings.
     public func listVoiceConsents(
@@ -159,7 +170,7 @@ public class AudioNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceConsentListResource {
-        return try await AudioMethods.listVoiceConsents(
+        try await AudioMethods.listVoiceConsents(
             config: config,
             after: after,
             limit: limit,
@@ -167,9 +178,11 @@ public class AudioNamespace {
         )
     }
 
-/// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue from
-/// a previous page and `limit` to control the number of records returned. The response includes pagination cursors and
-/// indicates whether more records are available.
+    /// Lists voice consent recordings used to authorize creation of custom voices. Use the `after` cursor to continue
+    /// from
+    /// a previous page and `limit` to control the number of records returned. The response includes pagination cursors
+    /// and
+    /// indicates whether more records are available.
     ///
     /// Returns a list of voice consent recordings.
     public func listVoiceConsentsPaginated(
@@ -177,7 +190,7 @@ public class AudioNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VoiceConsentResource, Swift.Error> {
-        return AudioMethods.listVoiceConsentsPaginated(
+        AudioMethods.listVoiceConsentsPaginated(
             config: config,
             after: after,
             limit: limit,
@@ -186,32 +199,33 @@ public class AudioNamespace {
     }
 }
 
-extension AudioNamespace {
-/// Retrieves a voice consent recording by its identifier. Use `consent_id` to select the recording whose metadata you
-/// need.
+public extension AudioNamespace {
+    /// Retrieves a voice consent recording by its identifier. Use `consent_id` to select the recording whose metadata
+    /// you
+    /// need.
     ///
     /// Retrieves a voice consent recording.
-    public func getVoiceConsent(
+    func getVoiceConsent(
         consentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceConsentResource {
-        return try await AudioMethods.getVoiceConsent(
+        try await AudioMethods.getVoiceConsent(
             config: config,
             consentId: consentId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the metadata for a voice consent recording. Supply the required `name` field to change its label; this
-/// operation does not update the recording itself.
+    /// Updates the metadata for a voice consent recording. Supply the required `name` field to change its label; this
+    /// operation does not update the recording itself.
     ///
     /// Updates a voice consent recording (metadata only).
-    public func updateVoiceConsent(
+    func updateVoiceConsent(
         consentId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceConsentResource {
-        return try await AudioMethods.updateVoiceConsent(
+        try await AudioMethods.updateVoiceConsent(
             config: config,
             consentId: consentId,
             name: name,
@@ -219,33 +233,34 @@ extension AudioNamespace {
         )
     }
 
-/// Deletes a voice consent recording. Use `consent_id` to identify the recording to remove.
+    /// Deletes a voice consent recording. Use `consent_id` to identify the recording to remove.
     ///
     /// Deletes a voice consent recording.
-    public func deleteVoiceConsent(
+    func deleteVoiceConsent(
         consentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceConsentDeletedResource {
-        return try await AudioMethods.deleteVoiceConsent(
+        try await AudioMethods.deleteVoiceConsent(
             config: config,
             consentId: consentId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
-/// `name`, `audio_sample`, and `consent` as multipart form data; `type` defaults to `audio_sample` when omitted. Custom
-/// voices are limited to eligible customers.
+    /// Creates a custom voice for audio output from an audio sample and a previously uploaded consent recording. Send
+    /// `name`, `audio_sample`, and `consent` as multipart form data; `type` defaults to `audio_sample` when omitted.
+    /// Custom
+    /// voices are limited to eligible customers.
     ///
     /// Create a custom voice you can use for audio output (for example, in Text-to-Speech and the Realtime API). This
     /// requires an audio sample and a previously uploaded consent recording. Send `name`, `audio_sample`, and the
     /// `consent` recording ID as multipart form data. The optional `type` defaults to `audio_sample`. Returns the saved
     /// voice's metadata. See the custom voices guide for requirements and best practices. Custom voices are limited to
     /// eligible customers.
-    public func createVoice(
+    func createVoice(
         body: CreateVoiceRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> VoiceResource {
-        return try await AudioMethods.createVoice(config: config, body: body, requestOptions: requestOptions)
+        try await AudioMethods.createVoice(config: config, body: body, requestOptions: requestOptions)
     }
 }

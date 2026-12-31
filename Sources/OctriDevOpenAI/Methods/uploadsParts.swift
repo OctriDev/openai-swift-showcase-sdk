@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UploadsMethods {
+public extension UploadsMethods {
     /// Adds a chunk of file bytes as a part of an existing upload. Send the chunk in the `data` field; each part can be
     /// at most 64 MB, and the upload can contain up to 8 GB in total. You can add parts in parallel and specify their
     /// order when you complete the upload.
@@ -20,7 +20,7 @@ extension UploadsMethods {
     /// - Parameters:
     ///   - uploadId: The ID of the Upload.
     ///   - data: The chunk of bytes for this Part.
-    public static func addUploadPart(
+    static func addUploadPart(
         config: ClientConfig,
         uploadId: String,
         data: SdkUploadFile,
@@ -44,7 +44,7 @@ extension UploadsMethods {
                 "404": ErrorResponse.self,
                 "410": ErrorResponse.self,
                 "429": ErrorResponse.self,
-                "500": ErrorResponse.self
+                "500": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

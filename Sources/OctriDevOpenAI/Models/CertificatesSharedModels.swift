@@ -16,15 +16,15 @@ public struct ToggleCertificatesRequest: Codable {
 
     public init(certificateIds: [String]) throws {
         self.certificateIds = certificateIds
-            try validateItems("certificate_ids", self.certificateIds, min: 1, max: 10)
+        try validateItems("certificate_ids", self.certificateIds, min: 1, max: 10)
     }
 }
 
-extension ToggleCertificatesRequest {
-    public init(from decoder: Decoder) throws {
+public extension ToggleCertificatesRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificateIds = try container.sdkDecodeRequired(.certificateIds)
-            try validateItems("certificate_ids", self.certificateIds, min: 1, max: 10)
+        certificateIds = try container.sdkDecodeRequired(.certificateIds)
+        try validateItems("certificate_ids", certificateIds, min: 1, max: 10)
     }
 }
 
@@ -74,15 +74,15 @@ public struct Certificate: Codable, SdkResource {
     }
 }
 
-extension Certificate {
-    public init(from decoder: Decoder) throws {
+public extension Certificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
-        self.active = try container.sdkDecodeIfPresent(.active)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
+        active = try container.sdkDecodeIfPresent(.active)
     }
 }
 
@@ -104,11 +104,11 @@ public struct OrganizationProjectCertificateCertificateDetails: Codable {
     }
 }
 
-extension OrganizationProjectCertificateCertificateDetails {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationProjectCertificateCertificateDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.validAt = try container.sdkDecodeIfPresent(.validAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        validAt = try container.sdkDecodeIfPresent(.validAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -153,15 +153,15 @@ public struct OrganizationCertificate: Codable {
     }
 }
 
-extension OrganizationCertificate {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
-        self.active = try container.sdkDecodeRequired(.active)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
+        active = try container.sdkDecodeRequired(.active)
     }
 }
 
@@ -183,11 +183,11 @@ public struct OrganizationCertificateCertificateDetails: Codable {
     }
 }
 
-extension OrganizationCertificateCertificateDetails {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationCertificateCertificateDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.validAt = try container.sdkDecodeIfPresent(.validAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        validAt = try container.sdkDecodeIfPresent(.validAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -213,12 +213,12 @@ public struct CertificateCertificateDetails: Codable {
     }
 }
 
-extension CertificateCertificateDetails {
-    public init(from decoder: Decoder) throws {
+public extension CertificateCertificateDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.validAt = try container.sdkDecodeIfPresent(.validAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.content = try container.sdkDecodeIfPresent(.content)
+        validAt = try container.sdkDecodeIfPresent(.validAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        content = try container.sdkDecodeIfPresent(.content)
     }
 }
 
@@ -263,15 +263,15 @@ public struct OrganizationProjectCertificate: Codable {
     }
 }
 
-extension OrganizationProjectCertificate {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationProjectCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
-        self.active = try container.sdkDecodeRequired(.active)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        certificateDetails = try container.sdkDecodeRequired(.certificateDetails)
+        active = try container.sdkDecodeRequired(.active)
     }
 }
 

@@ -57,52 +57,52 @@ public struct SessionEventAgentSessionTurnContentPartAdded: Codable {
     }
 }
 
-extension SessionEventAgentSessionTurnContentPartAdded {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionTurnContentPartAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.turnId = try container.sdkDecodeIfPresent(.turnId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.contentIndex = try container.sdkDecodeRequired(.contentIndex)
-        self.part = try container.sdkDecodeRequired(.part)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        turnId = try container.sdkDecodeIfPresent(.turnId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        contentIndex = try container.sdkDecodeRequired(.contentIndex)
+        part = try container.sdkDecodeRequired(.part)
         try sdkValidateConstraints()
     }
 }
 
 extension SessionEventAgentSessionTurnContentPartAdded {
     func sdkValidateConstraints() throws {
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionEventAgentSessionTurnContentPartAddedType.allCases.map(\.rawValue)
-            )
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-        if let value = self.turnId {
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionEventAgentSessionTurnContentPartAddedType.allCases.map(\.rawValue)
+        )
+        try validateLength("event_id", eventId, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        if let value = turnId {
             try validateLength("turn_id", value, min: 0, max: nil)
         }
-            try validateLength("item_id", self.itemId, min: 0, max: nil)
-            try validateRange(
-                "output_index",
-                Double(self.outputIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "content_index",
-                Double(self.contentIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("item_id", itemId, min: 0, max: nil)
+        try validateRange(
+            "output_index",
+            Double(outputIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "content_index",
+            Double(contentIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -125,27 +125,27 @@ public struct SessionEventAgentSessionRequiresAction: Codable {
         self.type = type
         self.eventId = eventId
         self.session = session
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionEventAgentSessionRequiresActionType.allCases.map(\.rawValue)
-            )
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            SessionEventAgentSessionRequiresActionType.allCases.map(\.rawValue)
+        )
+        try validateLength("event_id", self.eventId, min: 0, max: nil)
     }
 }
 
-extension SessionEventAgentSessionRequiresAction {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionRequiresAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionEventAgentSessionRequiresActionType.allCases.map(\.rawValue)
-            )
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionEventAgentSessionRequiresActionType.allCases.map(\.rawValue)
+        )
+        try validateLength("event_id", eventId, min: 0, max: nil)
     }
 }
 
@@ -168,19 +168,19 @@ public struct SessionEventAgentSessionIdle: Codable {
         self.type = type
         self.eventId = eventId
         self.session = session
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionIdleType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionIdleType.allCases.map(\.rawValue))
+        try validateLength("event_id", self.eventId, min: 0, max: nil)
     }
 }
 
-extension SessionEventAgentSessionIdle {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionIdle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionIdleType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum("type", type, SessionEventAgentSessionIdleType.allCases.map(\.rawValue))
+        try validateLength("event_id", eventId, min: 0, max: nil)
     }
 }
 
@@ -236,53 +236,53 @@ public struct SessionEventAgentSessionTurnReasoningSummaryTextDelta: Codable {
     }
 }
 
-extension SessionEventAgentSessionTurnReasoningSummaryTextDelta {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionTurnReasoningSummaryTextDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.turnId = try container.sdkDecodeIfPresent(.turnId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.summaryIndex = try container.sdkDecodeRequired(.summaryIndex)
-        self.delta = try container.sdkDecodeRequired(.delta)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        turnId = try container.sdkDecodeIfPresent(.turnId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        summaryIndex = try container.sdkDecodeRequired(.summaryIndex)
+        delta = try container.sdkDecodeRequired(.delta)
         try sdkValidateConstraints()
     }
 }
 
 extension SessionEventAgentSessionTurnReasoningSummaryTextDelta {
     func sdkValidateConstraints() throws {
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionEventAgentSessionTurnReasoningSummaryTextDeltaType.allCases.map(\.rawValue)
-            )
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-        if let value = self.turnId {
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionEventAgentSessionTurnReasoningSummaryTextDeltaType.allCases.map(\.rawValue)
+        )
+        try validateLength("event_id", eventId, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        if let value = turnId {
             try validateLength("turn_id", value, min: 0, max: nil)
         }
-            try validateLength("item_id", self.itemId, min: 0, max: nil)
-            try validateRange(
-                "output_index",
-                Double(self.outputIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "summary_index",
-                Double(self.summaryIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateLength("delta", self.delta, min: 0, max: nil)
+        try validateLength("item_id", itemId, min: 0, max: nil)
+        try validateRange(
+            "output_index",
+            Double(outputIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "summary_index",
+            Double(summaryIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateLength("delta", delta, min: 0, max: nil)
     }
 }
 
@@ -305,19 +305,19 @@ public struct SessionEventAgentSessionInProgress: Codable {
         self.type = type
         self.eventId = eventId
         self.session = session
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionInProgressType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionInProgressType.allCases.map(\.rawValue))
+        try validateLength("event_id", self.eventId, min: 0, max: nil)
     }
 }
 
-extension SessionEventAgentSessionInProgress {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionInProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionInProgressType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum("type", type, SessionEventAgentSessionInProgressType.allCases.map(\.rawValue))
+        try validateLength("event_id", eventId, min: 0, max: nil)
     }
 }
 
@@ -373,52 +373,52 @@ public struct SessionEventAgentSessionTurnReasoningSummaryPartAdded: Codable {
     }
 }
 
-extension SessionEventAgentSessionTurnReasoningSummaryPartAdded {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionTurnReasoningSummaryPartAdded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.turnId = try container.sdkDecodeIfPresent(.turnId)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.summaryIndex = try container.sdkDecodeRequired(.summaryIndex)
-        self.part = try container.sdkDecodeRequired(.part)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        turnId = try container.sdkDecodeIfPresent(.turnId)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        summaryIndex = try container.sdkDecodeRequired(.summaryIndex)
+        part = try container.sdkDecodeRequired(.part)
         try sdkValidateConstraints()
     }
 }
 
 extension SessionEventAgentSessionTurnReasoningSummaryPartAdded {
     func sdkValidateConstraints() throws {
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                SessionEventAgentSessionTurnReasoningSummaryPartAddedType.allCases.map(\.rawValue)
-            )
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-        if let value = self.turnId {
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            SessionEventAgentSessionTurnReasoningSummaryPartAddedType.allCases.map(\.rawValue)
+        )
+        try validateLength("event_id", eventId, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        if let value = turnId {
             try validateLength("turn_id", value, min: 0, max: nil)
         }
-            try validateLength("item_id", self.itemId, min: 0, max: nil)
-            try validateRange(
-                "output_index",
-                Double(self.outputIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "summary_index",
-                Double(self.summaryIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("item_id", itemId, min: 0, max: nil)
+        try validateRange(
+            "output_index",
+            Double(outputIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "summary_index",
+            Double(summaryIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -441,19 +441,19 @@ public struct SessionEventAgentSessionCreated: Codable {
         self.type = type
         self.eventId = eventId
         self.session = session
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionCreatedType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionCreatedType.allCases.map(\.rawValue))
+        try validateLength("event_id", self.eventId, min: 0, max: nil)
     }
 }
 
-extension SessionEventAgentSessionCreated {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.session = try container.sdkDecodeRequired(.session)
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionCreatedType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        session = try container.sdkDecodeRequired(.session)
+        try sdkValidateRawEnum("type", type, SessionEventAgentSessionCreatedType.allCases.map(\.rawValue))
+        try validateLength("event_id", eventId, min: 0, max: nil)
     }
 }
 
@@ -495,47 +495,47 @@ public struct SessionEventAgentSessionTurnItemDone: Codable {
         self.turnId = turnId
         self.outputIndex = outputIndex
         self.item = item
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionTurnItemDoneType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
+        try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionTurnItemDoneType.allCases.map(\.rawValue))
+        try validateLength("event_id", self.eventId, min: 0, max: nil)
+        try validateLength("session_id", self.sessionId, min: 0, max: nil)
         if let value = self.turnId {
             try validateLength("turn_id", value, min: 0, max: nil)
         }
-            try validateRange(
-                "output_index",
-                Double(self.outputIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "output_index",
+            Double(self.outputIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension SessionEventAgentSessionTurnItemDone {
-    public init(from decoder: Decoder) throws {
+public extension SessionEventAgentSessionTurnItemDone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.turnId = try container.sdkDecodeIfPresent(.turnId)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.item = try container.sdkDecodeRequired(.item)
-            try sdkValidateRawEnum("type", self.type, SessionEventAgentSessionTurnItemDoneType.allCases.map(\.rawValue))
-            try validateLength("event_id", self.eventId, min: 0, max: nil)
-            try validateLength("session_id", self.sessionId, min: 0, max: nil)
-        if let value = self.turnId {
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        turnId = try container.sdkDecodeIfPresent(.turnId)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        item = try container.sdkDecodeRequired(.item)
+        try sdkValidateRawEnum("type", type, SessionEventAgentSessionTurnItemDoneType.allCases.map(\.rawValue))
+        try validateLength("event_id", eventId, min: 0, max: nil)
+        try validateLength("session_id", sessionId, min: 0, max: nil)
+        if let value = turnId {
             try validateLength("turn_id", value, min: 0, max: nil)
         }
-            try validateRange(
-                "output_index",
-                Double(self.outputIndex),
-                min: 0,
-                max: 4294967295,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "output_index",
+            Double(outputIndex),
+            min: 0,
+            max: 4_294_967_295,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

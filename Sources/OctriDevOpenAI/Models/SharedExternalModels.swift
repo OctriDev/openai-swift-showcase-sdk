@@ -15,7 +15,6 @@ public indirect enum ExternalStorageResponseProvider {
 }
 
 extension ExternalStorageResponseProvider: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,13 +44,13 @@ extension ExternalStorageResponseProvider: Codable {
 extension ExternalStorageResponseProvider {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "aws": return .awsExternalStorageProviderResponse(try AwsExternalStorageProviderResponse(from: decoder))
-        case "azure": return .azureExternalStorageProviderResponse(
-            try AzureExternalStorageProviderResponse(from: decoder)
-        )
-        case "gcp": return .gcpExternalStorageProviderResponse(try GcpExternalStorageProviderResponse(from: decoder))
-        case "oci": return .ociExternalStorageProviderResponse(try OciExternalStorageProviderResponse(from: decoder))
-        default: return nil
+        case "aws": try .awsExternalStorageProviderResponse(AwsExternalStorageProviderResponse(from: decoder))
+        case "azure": try .azureExternalStorageProviderResponse(
+                AzureExternalStorageProviderResponse(from: decoder)
+            )
+        case "gcp": try .gcpExternalStorageProviderResponse(GcpExternalStorageProviderResponse(from: decoder))
+        case "oci": try .ociExternalStorageProviderResponse(OciExternalStorageProviderResponse(from: decoder))
+        default: nil
         }
     }
 }
@@ -103,16 +102,16 @@ public struct ExternalStorageResponse: Codable, SdkResource {
     }
 }
 
-extension ExternalStorageResponse {
-    public init(from decoder: Decoder) throws {
+public extension ExternalStorageResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.geography = try container.sdkDecodeRequired(.geography)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        provider = try container.sdkDecodeRequired(.provider)
+        geography = try container.sdkDecodeRequired(.geography)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 

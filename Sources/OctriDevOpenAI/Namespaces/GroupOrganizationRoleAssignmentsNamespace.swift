@@ -13,7 +13,7 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         self.config = config
     }
 
-/// Lists the organization roles assigned to a group within the organization.
+    /// Lists the organization roles assigned to a group within the organization.
     public func listGroupRoleAssignments(
         groupId: String,
         limit: Int? = nil,
@@ -21,7 +21,7 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         order: ListGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleListResource {
-        return try await GroupOrganizationRoleAssignmentsMethods.listGroupRoleAssignments(
+        try await GroupOrganizationRoleAssignmentsMethods.listGroupRoleAssignments(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -31,7 +31,7 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Lists the organization roles assigned to a group within the organization.
+    /// Lists the organization roles assigned to a group within the organization.
     public func listGroupRoleAssignmentsPaginated(
         groupId: String,
         limit: Int? = nil,
@@ -39,7 +39,7 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         order: ListGroupRoleAssignmentsOrder? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AssignedRoleDetails, Swift.Error> {
-        return GroupOrganizationRoleAssignmentsMethods.listGroupRoleAssignmentsPaginated(
+        GroupOrganizationRoleAssignmentsMethods.listGroupRoleAssignmentsPaginated(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -49,13 +49,13 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Assigns an organization role to a group within the organization.
+    /// Assigns an organization role to a group within the organization.
     public func assignGroupRole(
         groupId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GroupRoleAssignment {
-        return try await GroupOrganizationRoleAssignmentsMethods.assignGroupRole(
+        try await GroupOrganizationRoleAssignmentsMethods.assignGroupRole(
             config: config,
             groupId: groupId,
             roleId: roleId,
@@ -63,13 +63,13 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Retrieves an organization role assigned to a group.
+    /// Retrieves an organization role assigned to a group.
     public func retrieveGroupRole(
         groupId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedRoleDetails {
-        return try await GroupOrganizationRoleAssignmentsMethods.retrieveGroupRole(
+        try await GroupOrganizationRoleAssignmentsMethods.retrieveGroupRole(
             config: config,
             groupId: groupId,
             roleId: roleId,
@@ -77,13 +77,13 @@ public class GroupOrganizationRoleAssignmentsNamespace {
         )
     }
 
-/// Unassigns an organization role from a group within the organization.
+    /// Unassigns an organization role from a group within the organization.
     public func unassignGroupRole(
         groupId: String,
         roleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedRoleAssignmentResource {
-        return try await GroupOrganizationRoleAssignmentsMethods.unassignGroupRole(
+        try await GroupOrganizationRoleAssignmentsMethods.unassignGroupRole(
             config: config,
             groupId: groupId,
             roleId: roleId,

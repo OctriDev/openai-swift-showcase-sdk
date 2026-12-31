@@ -13,7 +13,6 @@ public indirect enum RealtimeSessionCreateRequestTracing {
 }
 
 extension RealtimeSessionCreateRequestTracing: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -48,7 +47,6 @@ public indirect enum RealtimeSessionCreateResponseTracing {
 }
 
 extension RealtimeSessionCreateResponseTracing: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -97,12 +95,12 @@ public struct RealtimeSessionCreateRequestTracingTracingConfiguration: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestTracingTracingConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestTracingTracingConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflowName = try container.sdkDecodeIfPresent(.workflowName)
-        self.groupId = try container.sdkDecodeIfPresent(.groupId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        workflowName = try container.sdkDecodeIfPresent(.workflowName)
+        groupId = try container.sdkDecodeIfPresent(.groupId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -138,13 +136,13 @@ public struct RealtimeSessionCreateRequestToolsItem: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestToolsItem {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestToolsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
     }
 }
 
@@ -154,7 +152,6 @@ public indirect enum RealtimeSessionCreateResponseMaxOutputTokens {
 }
 
 extension RealtimeSessionCreateResponseMaxOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -200,7 +197,6 @@ public indirect enum RealtimeSessionCreateRequestMaxResponseOutputTokens {
 }
 
 extension RealtimeSessionCreateRequestMaxResponseOutputTokens: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -274,13 +270,13 @@ public struct RealtimeSessionCreateRequestTurnDetection: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestTurnDetection {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestTurnDetection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
-        self.silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
+        type = try container.sdkDecodeIfPresent(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
+        silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
     }
 }
 
@@ -315,13 +311,13 @@ public struct RealtimeSessionCreateResponseAudioInputTurnDetection: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseAudioInputTurnDetection {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseAudioInputTurnDetection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
-        self.silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
+        type = try container.sdkDecodeIfPresent(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        prefixPaddingMs = try container.sdkDecodeIfPresent(.prefixPaddingMs)
+        silenceDurationMs = try container.sdkDecodeIfPresent(.silenceDurationMs)
     }
 }
 
@@ -344,11 +340,11 @@ public struct RealtimeSessionCreateRequestClientSecret: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestClientSecret {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestClientSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        value = try container.sdkDecodeRequired(.value)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
     }
 }
 
@@ -483,26 +479,26 @@ public struct RealtimeSessionCreateRequest: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-        self.modalities = try container.sdkDecodeIfPresent(.modalities)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
-        self.inputAudioFormat = try container.sdkDecodeIfPresent(.inputAudioFormat)
-        self.outputAudioFormat = try container.sdkDecodeIfPresent(.outputAudioFormat)
-        self.inputAudioTranscription = try container.sdkDecodeIfPresent(.inputAudioTranscription)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.tracing = try container.sdkDecodeIfPresent(.tracing)
-        self.turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.maxResponseOutputTokens = try container.sdkDecodeIfPresent(.maxResponseOutputTokens)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        if let value = self.speed {
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        modalities = try container.sdkDecodeIfPresent(.modalities)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        voice = try container.sdkDecodeIfPresent(.voice)
+        inputAudioFormat = try container.sdkDecodeIfPresent(.inputAudioFormat)
+        outputAudioFormat = try container.sdkDecodeIfPresent(.outputAudioFormat)
+        inputAudioTranscription = try container.sdkDecodeIfPresent(.inputAudioTranscription)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        tracing = try container.sdkDecodeIfPresent(.tracing)
+        turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        maxResponseOutputTokens = try container.sdkDecodeIfPresent(.maxResponseOutputTokens)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        if let value = speed {
             try validateRange(
                 "speed",
                 Double(value),
@@ -516,8 +512,8 @@ extension RealtimeSessionCreateRequest {
     }
 }
 
-extension RealtimeSessionCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension RealtimeSessionCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(clientSecret, forKey: .clientSecret)
         try container.encodeIfPresent(modalities, forKey: .modalities)
@@ -555,10 +551,10 @@ public struct RealtimeSessionCreateRequestInputAudioTranscription: Codable {
     }
 }
 
-extension RealtimeSessionCreateRequestInputAudioTranscription {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateRequestInputAudioTranscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -593,12 +589,12 @@ public struct RealtimeSessionCreateResponseAudioInput: Codable {
     }
 }
 
-extension RealtimeSessionCreateResponseAudioInput {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSessionCreateResponseAudioInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.transcription = try container.sdkDecodeIfPresent(.transcription)
-        self.noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
-        self.turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
+        format = try container.sdkDecodeIfPresent(.format)
+        transcription = try container.sdkDecodeIfPresent(.transcription)
+        noiseReduction = try container.sdkDecodeIfPresent(.noiseReduction)
+        turnDetection = try container.sdkDecodeIfPresent(.turnDetection)
     }
 }

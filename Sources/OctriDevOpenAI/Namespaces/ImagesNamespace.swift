@@ -13,9 +13,10 @@ public class ImagesNamespace {
         self.config = config
     }
 
-/// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
-/// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the output
-/// format, size, and quality, and optionally stream partial image results.
+    /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
+    /// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the
+    /// output
+    /// format, size, and quality, and optionally stream partial image results.
     ///
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
     /// Image models.
@@ -24,7 +25,7 @@ public class ImagesNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesResponse {
-        return try await ImagesMethods.createImageEdit(
+        try await ImagesMethods.createImageEdit(
             config: config,
             body: body,
             contentType: contentType,
@@ -32,9 +33,10 @@ public class ImagesNamespace {
         )
     }
 
-/// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
-/// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the output
-/// format, size, and quality, and optionally stream partial image results.
+    /// Creates an edited image from one or more source images and a text prompt. Send multipart form data with uploaded
+    /// image files, or JSON with image references; use `mask` to limit edits to designated areas. You can choose the
+    /// output
+    /// format, size, and quality, and optionally stream partial image results.
     ///
     /// Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT
     /// Image models.
@@ -43,7 +45,7 @@ public class ImagesNamespace {
         contentType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageEditStreamEvent, Swift.Error> {
-        return try await ImagesMethods.createImageEditStream(
+        try await ImagesMethods.createImageEditStream(
             config: config,
             body: body,
             contentType: contentType,
@@ -51,9 +53,10 @@ public class ImagesNamespace {
         )
     }
 
-/// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
-/// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control the
-/// generated images.
+    /// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
+    /// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control
+    /// the
+    /// generated images.
     ///
     /// Creates an image given a prompt using a GPT Image model. [Learn
     /// more](https://developers.openai.com/api/docs/guides/images-vision).
@@ -61,12 +64,13 @@ public class ImagesNamespace {
         options: ImagesMethods.CreateImageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesResponse {
-        return try await ImagesMethods.createImage(config: config, options: options, requestOptions: requestOptions)
+        try await ImagesMethods.createImage(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
-/// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control the
-/// generated images.
+    /// Creates one or more images from a text prompt using the specified image model. Provide `model` and `prompt`; `n`
+    /// defaults to 1, and you can enable streaming with `stream`. Use `size`, `quality`, and `output_format` to control
+    /// the
+    /// generated images.
     ///
     /// Creates an image given a prompt using a GPT Image model. [Learn
     /// more](https://developers.openai.com/api/docs/guides/images-vision).
@@ -74,16 +78,17 @@ public class ImagesNamespace {
         options: ImagesMethods.CreateImageStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageGenStreamEvent, Swift.Error> {
-        return try await ImagesMethods.createImageStream(
+        try await ImagesMethods.createImageStream(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates image variations based on an uploaded image using the legacy image variations contract. This operation is
-/// retired and no longer available; use the image edits endpoint with a GPT Image model and a prompt to create a
-/// variation. The legacy request schema requires a square PNG image smaller than 4 MB.
+    /// Creates image variations based on an uploaded image using the legacy image variations contract. This operation
+    /// is
+    /// retired and no longer available; use the image edits endpoint with a GPT Image model and a prompt to create a
+    /// variation. The legacy request schema requires a square PNG image smaller than 4 MB.
     ///
     /// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a
     /// prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
@@ -98,7 +103,7 @@ public class ImagesNamespace {
         user: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesResponse {
-        return try await ImagesMethods.createImageVariation(
+        try await ImagesMethods.createImageVariation(
             config: config,
             image: image,
             model: model,

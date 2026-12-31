@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
-    public struct AcceptRealtimeCallOptions: Codable {
+public extension RealtimeMethods {
+    struct AcceptRealtimeCallOptions: Codable {
         public var callId: String
         public var type: RealtimeSessionCreateRequestGAType
         public var outputModalities: [RealtimeSessionCreateRequestGAOutputModalitiesItem]?
@@ -122,7 +122,7 @@ extension RealtimeMethods {
     ///     server will never truncate but would instead return an error if the
     ///     conversation exceeds the model's input token limit.
     ///   - prompt: Reference to a prompt template and its variables. Learn more.
-    public static func acceptRealtimeCall(
+    static func acceptRealtimeCall(
         config: ClientConfig,
         options: AcceptRealtimeCallOptions,
         requestOptions: RequestOptions? = nil
@@ -165,37 +165,37 @@ extension RealtimeMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.outputModalities, forKey: SdkCodingKey("output_modalities"))
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.audio, forKey: SdkCodingKey("audio"))
-            try keyedContainer.encodeIfPresent(self.include, forKey: SdkCodingKey("include"))
-            try keyedContainer.encodeIfPresent(self.tracing, forKey: SdkCodingKey("tracing"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
-            try keyedContainer.encodeIfPresent(self.reasoning, forKey: SdkCodingKey("reasoning"))
-            try keyedContainer.encodeIfPresent(self.maxOutputTokens, forKey: SdkCodingKey("max_output_tokens"))
-            try keyedContainer.encodeIfPresent(self.truncation, forKey: SdkCodingKey("truncation"))
-            try keyedContainer.encodeIfPresent(self.prompt, forKey: SdkCodingKey("prompt"))
+            try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(outputModalities, forKey: SdkCodingKey("output_modalities"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(audio, forKey: SdkCodingKey("audio"))
+            try keyedContainer.encodeIfPresent(include, forKey: SdkCodingKey("include"))
+            try keyedContainer.encodeIfPresent(tracing, forKey: SdkCodingKey("tracing"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(parallelToolCalls, forKey: SdkCodingKey("parallel_tool_calls"))
+            try keyedContainer.encodeIfPresent(reasoning, forKey: SdkCodingKey("reasoning"))
+            try keyedContainer.encodeIfPresent(maxOutputTokens, forKey: SdkCodingKey("max_output_tokens"))
+            try keyedContainer.encodeIfPresent(truncation, forKey: SdkCodingKey("truncation"))
+            try keyedContainer.encodeIfPresent(prompt, forKey: SdkCodingKey("prompt"))
         }
 
         init(options: AcceptRealtimeCallOptions) {
-            self.type = options.type
-            self.outputModalities = options.outputModalities
-            self.model = options.model
-            self.instructions = options.instructions
-            self.audio = options.audio
-            self.include = options.include
-            self.tracing = options.tracing
-            self.tools = options.tools
-            self.toolChoice = options.toolChoice
-            self.parallelToolCalls = options.parallelToolCalls
-            self.reasoning = options.reasoning
-            self.maxOutputTokens = options.maxOutputTokens
-            self.truncation = options.truncation
-            self.prompt = options.prompt
+            type = options.type
+            outputModalities = options.outputModalities
+            model = options.model
+            instructions = options.instructions
+            audio = options.audio
+            include = options.include
+            tracing = options.tracing
+            tools = options.tools
+            toolChoice = options.toolChoice
+            parallelToolCalls = options.parallelToolCalls
+            reasoning = options.reasoning
+            maxOutputTokens = options.maxOutputTokens
+            truncation = options.truncation
+            prompt = options.prompt
         }
     }
 }

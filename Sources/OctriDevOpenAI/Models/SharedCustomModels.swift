@@ -13,7 +13,6 @@ public indirect enum CustomToolParamFormat {
 }
 
 extension CustomToolParamFormat: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension CustomToolParamFormat: Codable {
 extension CustomToolParamFormat {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .customTextFormatParam(try CustomTextFormatParam(from: decoder))
-        case "grammar": return .customGrammarFormatParam(try CustomGrammarFormatParam(from: decoder))
-        default: return nil
+        case "text": try .customTextFormatParam(CustomTextFormatParam(from: decoder))
+        case "grammar": try .customGrammarFormatParam(CustomGrammarFormatParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,15 +58,15 @@ public struct CustomTextFormatParam: Codable {
 
     public init(type: CustomTextFormatParamType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, CustomTextFormatParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomTextFormatParamType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomTextFormatParam {
-    public init(from decoder: Decoder) throws {
+public extension CustomTextFormatParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, CustomTextFormatParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, CustomTextFormatParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -90,17 +89,17 @@ public struct CustomGrammarFormatParam: Codable {
         self.type = type
         self.syntax = syntax
         self.definition = definition
-            try sdkValidateRawEnum("type", self.type, CustomGrammarFormatParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomGrammarFormatParamType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomGrammarFormatParam {
-    public init(from decoder: Decoder) throws {
+public extension CustomGrammarFormatParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.syntax = try container.sdkDecodeRequired(.syntax)
-        self.definition = try container.sdkDecodeRequired(.definition)
-            try sdkValidateRawEnum("type", self.type, CustomGrammarFormatParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        syntax = try container.sdkDecodeRequired(.syntax)
+        definition = try container.sdkDecodeRequired(.definition)
+        try sdkValidateRawEnum("type", type, CustomGrammarFormatParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -146,24 +145,24 @@ public struct CustomToolCallOutput: Codable {
         self.id = id
         self.caller = caller
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCallOutput {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolCallOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-            try sdkValidateRawEnum("type", self.type, CustomToolCallOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeRequired(.output)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        try sdkValidateRawEnum("type", type, CustomToolCallOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCallOutput {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomToolCallOutput {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)
@@ -180,7 +179,6 @@ public indirect enum CustomToolCallOutputOutput {
 }
 
 extension CustomToolCallOutputOutput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -260,32 +258,32 @@ public struct CustomToolParam: Codable {
         self.deferLoading = deferLoading
         self.allowedCallers = allowedCallers
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CustomToolParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolParamType.allCases.map(\.rawValue))
         if let value = self.allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension CustomToolParam {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.async = try container.sdkDecodeIfPresent(.async)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-            try sdkValidateRawEnum("type", self.type, CustomToolParamType.allCases.map(\.rawValue))
-        if let value = self.allowedCallers {
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        async = try container.sdkDecodeIfPresent(.async)
+        description = try container.sdkDecodeIfPresent(.description)
+        format = try container.sdkDecodeIfPresent(.format)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        try sdkValidateRawEnum("type", type, CustomToolParamType.allCases.map(\.rawValue))
+        if let value = allowedCallers {
             try validateItems("allowed_callers", value, min: 1, max: nil)
         }
     }
 }
 
-extension CustomToolParam {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomToolParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
@@ -355,27 +353,27 @@ public struct CustomToolCall: Codable {
         self.namespace = namespace
         self.async = async
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCall {
-    public init(from decoder: Decoder) throws {
+public extension CustomToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.async = try container.sdkDecodeIfPresent(.async)
-            try sdkValidateRawEnum("type", self.type, CustomToolCallType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        callId = try container.sdkDecodeRequired(.callId)
+        name = try container.sdkDecodeRequired(.name)
+        input = try container.sdkDecodeRequired(.input)
+        id = try container.sdkDecodeIfPresent(.id)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        async = try container.sdkDecodeIfPresent(.async)
+        try sdkValidateRawEnum("type", type, CustomToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension CustomToolCall {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomToolCall {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(callId, forKey: .callId)

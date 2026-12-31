@@ -13,7 +13,6 @@ public indirect enum MessageContentTextObjectTextAnnotationsItem {
 }
 
 extension MessageContentTextObjectTextAnnotationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,14 +41,14 @@ extension MessageContentTextObjectTextAnnotationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "file_citation":
-        return .messageContentTextAnnotationsFileCitationObject(
-            try MessageContentTextAnnotationsFileCitationObject(from: decoder)
-        )
+            try .messageContentTextAnnotationsFileCitationObject(
+                MessageContentTextAnnotationsFileCitationObject(from: decoder)
+            )
         case "file_path":
-        return .messageContentTextAnnotationsFilePathObject(
-            try MessageContentTextAnnotationsFilePathObject(from: decoder)
-        )
-        default: return nil
+            try .messageContentTextAnnotationsFilePathObject(
+                MessageContentTextAnnotationsFilePathObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -62,7 +61,6 @@ public indirect enum MessageDeltaContentTextObjectTextAnnotationsItem {
 }
 
 extension MessageDeltaContentTextObjectTextAnnotationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -91,14 +89,14 @@ extension MessageDeltaContentTextObjectTextAnnotationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "file_citation":
-        return .messageDeltaContentTextAnnotationsFileCitationObject(
-            try MessageDeltaContentTextAnnotationsFileCitationObject(from: decoder)
-        )
+            try .messageDeltaContentTextAnnotationsFileCitationObject(
+                MessageDeltaContentTextAnnotationsFileCitationObject(from: decoder)
+            )
         case "file_path":
-        return .messageDeltaContentTextAnnotationsFilePathObject(
-            try MessageDeltaContentTextAnnotationsFilePathObject(from: decoder)
-        )
-        default: return nil
+            try .messageDeltaContentTextAnnotationsFilePathObject(
+                MessageDeltaContentTextAnnotationsFilePathObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -113,7 +111,6 @@ public indirect enum MessageDeltaObjectDeltaContentItem {
 }
 
 extension MessageDeltaObjectDeltaContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -143,15 +140,15 @@ extension MessageDeltaObjectDeltaContentItem: Codable {
 extension MessageDeltaObjectDeltaContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "image_file": return .messageDeltaContentImageFileObject(
-            try MessageDeltaContentImageFileObject(from: decoder)
-        )
-        case "text": return .messageDeltaContentTextObject(try MessageDeltaContentTextObject(from: decoder))
-        case "refusal": return .messageDeltaContentRefusalObject(try MessageDeltaContentRefusalObject(from: decoder))
-        case "image_url": return .messageDeltaContentImageUrlObject(
-            try MessageDeltaContentImageUrlObject(from: decoder)
-        )
-        default: return nil
+        case "image_file": try .messageDeltaContentImageFileObject(
+                MessageDeltaContentImageFileObject(from: decoder)
+            )
+        case "text": try .messageDeltaContentTextObject(MessageDeltaContentTextObject(from: decoder))
+        case "refusal": try .messageDeltaContentRefusalObject(MessageDeltaContentRefusalObject(from: decoder))
+        case "image_url": try .messageDeltaContentImageUrlObject(
+                MessageDeltaContentImageUrlObject(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -164,7 +161,6 @@ public indirect enum MessageObjectAttachmentsItemToolsItem {
 }
 
 extension MessageObjectAttachmentsItemToolsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -192,11 +188,11 @@ extension MessageObjectAttachmentsItemToolsItem: Codable {
 extension MessageObjectAttachmentsItemToolsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "code_interpreter": return .assistantToolsCode(try AssistantToolsCode(from: decoder))
-        case "file_search": return .assistantToolsFileSearchTypeOnly(
-            try AssistantToolsFileSearchTypeOnly(from: decoder)
-        )
-        default: return nil
+        case "code_interpreter": try .assistantToolsCode(AssistantToolsCode(from: decoder))
+        case "file_search": try .assistantToolsFileSearchTypeOnly(
+                AssistantToolsFileSearchTypeOnly(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -211,7 +207,6 @@ public indirect enum MessageObjectContentItem {
 }
 
 extension MessageObjectContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -241,11 +236,11 @@ extension MessageObjectContentItem: Codable {
 extension MessageObjectContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "image_file": return .messageContentImageFileObject(try MessageContentImageFileObject(from: decoder))
-        case "image_url": return .messageContentImageUrlObject(try MessageContentImageUrlObject(from: decoder))
-        case "text": return .messageContentTextObject(try MessageContentTextObject(from: decoder))
-        case "refusal": return .messageContentRefusalObject(try MessageContentRefusalObject(from: decoder))
-        default: return nil
+        case "image_file": try .messageContentImageFileObject(MessageContentImageFileObject(from: decoder))
+        case "image_url": try .messageContentImageUrlObject(MessageContentImageUrlObject(from: decoder))
+        case "text": try .messageContentTextObject(MessageContentTextObject(from: decoder))
+        case "refusal": try .messageContentRefusalObject(MessageContentRefusalObject(from: decoder))
+        default: nil
         }
     }
 }
@@ -259,14 +254,11 @@ public indirect enum MessageStreamEvent {
 }
 
 extension MessageStreamEvent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -290,23 +282,23 @@ extension MessageStreamEvent: Codable {
 extension MessageStreamEvent {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(MessageStreamEventThreadMessageCreated.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .messageStreamEventThreadMessageCreated(value)
         }
         if let value = try? container.decode(MessageStreamEventThreadMessageInProgress.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .messageStreamEventThreadMessageInProgress(value)
         }
         if let value = try? container.decode(MessageStreamEventThreadMessageDelta.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .messageStreamEventThreadMessageDelta(value)
         }
         if let value = try? container.decode(MessageStreamEventThreadMessageCompleted.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .messageStreamEventThreadMessageCompleted(value)
         }
         if let value = try? container.decode(MessageStreamEventThreadMessageIncomplete.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .messageStreamEventThreadMessageIncomplete(value)
         }
         return nil
@@ -318,27 +310,27 @@ extension MessageStreamEvent {
         if let value = try? container.decode(
             MessageStreamEventThreadMessageCreated.self
         ) {
-            return             .messageStreamEventThreadMessageCreated(value)
+            return .messageStreamEventThreadMessageCreated(value)
         }
         if let value = try? container.decode(
             MessageStreamEventThreadMessageInProgress.self
         ) {
-            return             .messageStreamEventThreadMessageInProgress(value)
+            return .messageStreamEventThreadMessageInProgress(value)
         }
         if let value = try? container.decode(
             MessageStreamEventThreadMessageDelta.self
         ) {
-            return             .messageStreamEventThreadMessageDelta(value)
+            return .messageStreamEventThreadMessageDelta(value)
         }
         if let value = try? container.decode(
             MessageStreamEventThreadMessageCompleted.self
         ) {
-            return             .messageStreamEventThreadMessageCompleted(value)
+            return .messageStreamEventThreadMessageCompleted(value)
         }
         if let value = try? container.decode(
             MessageStreamEventThreadMessageIncomplete.self
         ) {
-            return             .messageStreamEventThreadMessageIncomplete(value)
+            return .messageStreamEventThreadMessageIncomplete(value)
         }
         return nil
     }
@@ -362,11 +354,11 @@ public struct MessageDeltaObjectDelta: Codable {
     }
 }
 
-extension MessageDeltaObjectDelta {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaObjectDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
+        role = try container.sdkDecodeIfPresent(.role)
+        content = try container.sdkDecodeIfPresent(.content)
     }
 }
 
@@ -390,11 +382,11 @@ public struct MessageContentImageFileObjectImageFile: Codable {
     }
 }
 
-extension MessageContentImageFileObjectImageFile {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentImageFileObjectImageFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        detail = try container.sdkDecodeIfPresent(.detail)
     }
 }
 
@@ -417,17 +409,17 @@ public struct MessageDeltaContentRefusalObject: Codable {
         self.index = index
         self.type = type
         self.refusal = refusal
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentRefusalObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageDeltaContentRefusalObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageDeltaContentRefusalObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentRefusalObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-            try sdkValidateRawEnum("type", self.type, MessageDeltaContentRefusalObjectType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        try sdkValidateRawEnum("type", type, MessageDeltaContentRefusalObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -446,16 +438,16 @@ public struct MessageContentTextObject: Codable {
     public init(type: MessageContentTextObjectType, text: MessageContentTextObjectText) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, MessageContentTextObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageContentTextObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageContentTextObject {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentTextObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, MessageContentTextObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, MessageContentTextObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -481,12 +473,12 @@ public struct MessageDeltaContentImageUrlObjectImageUrl: Codable {
     }
 }
 
-extension MessageDeltaContentImageUrlObjectImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaContentImageUrlObjectImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.detail = try container.sdkDecodeIfPresent(.detail)
-        if let value = self.url {
+        url = try container.sdkDecodeIfPresent(.url)
+        detail = try container.sdkDecodeIfPresent(.detail)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -506,24 +498,24 @@ public struct MessageStreamEventThreadMessageCompleted: Codable {
     public init(event: MessageStreamEventThreadMessageCompletedEvent, data: MessageObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageCompletedEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            MessageStreamEventThreadMessageCompletedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension MessageStreamEventThreadMessageCompleted {
-    public init(from decoder: Decoder) throws {
+public extension MessageStreamEventThreadMessageCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                MessageStreamEventThreadMessageCompletedEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            MessageStreamEventThreadMessageCompletedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -541,9 +533,9 @@ public struct MessageContentTextAnnotationsFileCitationObjectFileCitation: Codab
     }
 }
 
-extension MessageContentTextAnnotationsFileCitationObjectFileCitation {
-    public init(from decoder: Decoder) throws {
+public extension MessageContentTextAnnotationsFileCitationObjectFileCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
+        fileId = try container.sdkDecodeRequired(.fileId)
     }
 }

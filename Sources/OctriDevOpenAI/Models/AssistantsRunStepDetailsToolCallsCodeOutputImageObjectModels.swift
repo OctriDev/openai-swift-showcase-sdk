@@ -23,24 +23,24 @@ public struct RunStepDetailsToolCallsCodeOutputImageObject: Codable {
     ) throws {
         self.type = type
         self.image = image
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDetailsToolCallsCodeOutputImageObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsCodeOutputImageObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.image = try container.sdkDecodeRequired(.image)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        image = try container.sdkDecodeRequired(.image)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDetailsToolCallsCodeOutputImageObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -62,24 +62,24 @@ public struct RunStepDeltaStepDetailsMessageCreationObject: Codable {
     ) throws {
         self.type = type
         self.messageCreation = messageCreation
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsMessageCreationObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsMessageCreationObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsMessageCreationObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsMessageCreationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.messageCreation = try container.sdkDecodeIfPresent(.messageCreation)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsMessageCreationObjectType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        messageCreation = try container.sdkDecodeIfPresent(.messageCreation)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsMessageCreationObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -102,11 +102,11 @@ public struct RunStepDetailsToolCallsCodeObjectCodeInterpreter: Codable {
     }
 }
 
-extension RunStepDetailsToolCallsCodeObjectCodeInterpreter {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsCodeObjectCodeInterpreter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.outputs = try container.sdkDecodeRequired(.outputs)
+        input = try container.sdkDecodeRequired(.input)
+        outputs = try container.sdkDecodeRequired(.outputs)
     }
 }
 
@@ -128,16 +128,16 @@ public struct RunStepDetailsMessageCreationObject: Codable {
     ) throws {
         self.type = type
         self.messageCreation = messageCreation
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsMessageCreationObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RunStepDetailsMessageCreationObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension RunStepDetailsMessageCreationObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsMessageCreationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.messageCreation = try container.sdkDecodeRequired(.messageCreation)
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsMessageCreationObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        messageCreation = try container.sdkDecodeRequired(.messageCreation)
+        try sdkValidateRawEnum("type", type, RunStepDetailsMessageCreationObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -169,26 +169,26 @@ public struct RunStepDeltaStepDetailsToolCallsFunctionObject: Codable {
         self.type = type
         self.id = id
         self.function = function
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsFunctionObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsToolCallsFunctionObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsToolCallsFunctionObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsToolCallsFunctionObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.function = try container.sdkDecodeIfPresent(.function)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsFunctionObjectType.allCases.map(\.rawValue)
-            )
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        function = try container.sdkDecodeIfPresent(.function)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsToolCallsFunctionObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -206,24 +206,24 @@ public struct RunStepStreamEventThreadRunStepDelta: Codable {
     public init(event: RunStepStreamEventThreadRunStepDeltaEvent, data: RunStepDeltaObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepDeltaEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            RunStepStreamEventThreadRunStepDeltaEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepStreamEventThreadRunStepDelta {
-    public init(from decoder: Decoder) throws {
+public extension RunStepStreamEventThreadRunStepDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepDeltaEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            RunStepStreamEventThreadRunStepDeltaEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -245,11 +245,11 @@ public struct RunStepDetailsToolCallsFileSearchResultObjectContentItem: Codable 
     }
 }
 
-extension RunStepDetailsToolCallsFileSearchResultObjectContentItem {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsFileSearchResultObjectContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -267,24 +267,24 @@ public struct RunStepStreamEventThreadRunStepCancelled: Codable {
     public init(event: RunStepStreamEventThreadRunStepCancelledEvent, data: RunStepObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepCancelledEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            RunStepStreamEventThreadRunStepCancelledEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepStreamEventThreadRunStepCancelled {
-    public init(from decoder: Decoder) throws {
+public extension RunStepStreamEventThreadRunStepCancelled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepCancelledEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            RunStepStreamEventThreadRunStepCancelledEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -307,16 +307,16 @@ public struct RunStepDetailsToolCallsObject: Codable {
     ) throws {
         self.type = type
         self.toolCalls = toolCalls
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension RunStepDetailsToolCallsObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolCalls = try container.sdkDecodeRequired(.toolCalls)
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsObjectType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        toolCalls = try container.sdkDecodeRequired(.toolCalls)
+        try sdkValidateRawEnum("type", type, RunStepDetailsToolCallsObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -338,11 +338,11 @@ public struct RunObjectLastError: Codable {
     }
 }
 
-extension RunObjectLastError {
-    public init(from decoder: Decoder) throws {
+public extension RunObjectLastError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -369,17 +369,17 @@ public struct RunStepDetailsToolCallsCodeObject: Codable {
         self.id = id
         self.type = type
         self.codeInterpreter = codeInterpreter
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsCodeObjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsCodeObjectType.allCases.map(\.rawValue))
     }
 }
 
-extension RunStepDetailsToolCallsCodeObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsToolCallsCodeObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.codeInterpreter = try container.sdkDecodeRequired(.codeInterpreter)
-            try sdkValidateRawEnum("type", self.type, RunStepDetailsToolCallsCodeObjectType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        codeInterpreter = try container.sdkDecodeRequired(.codeInterpreter)
+        try sdkValidateRawEnum("type", type, RunStepDetailsToolCallsCodeObjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -397,10 +397,10 @@ public struct RunStepDetailsMessageCreationObjectMessageCreation: Codable {
     }
 }
 
-extension RunStepDetailsMessageCreationObjectMessageCreation {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDetailsMessageCreationObjectMessageCreation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageId = try container.sdkDecodeRequired(.messageId)
+        messageId = try container.sdkDecodeRequired(.messageId)
     }
 }
 
@@ -418,24 +418,24 @@ public struct RunStepStreamEventThreadRunStepFailed: Codable {
     public init(event: RunStepStreamEventThreadRunStepFailedEvent, data: RunStepObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepFailedEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            RunStepStreamEventThreadRunStepFailedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepStreamEventThreadRunStepFailed {
-    public init(from decoder: Decoder) throws {
+public extension RunStepStreamEventThreadRunStepFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepFailedEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            RunStepStreamEventThreadRunStepFailedEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -453,16 +453,16 @@ public struct RunStreamEventThreadRunCancelling: Codable {
     public init(event: RunStreamEventThreadRunCancellingEvent, data: RunObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunCancellingEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunCancellingEvent.allCases.map(\.rawValue))
     }
 }
 
-extension RunStreamEventThreadRunCancelling {
-    public init(from decoder: Decoder) throws {
+public extension RunStreamEventThreadRunCancelling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunCancellingEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, RunStreamEventThreadRunCancellingEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -494,26 +494,26 @@ public struct RunStepDeltaStepDetailsToolCallsFileSearchObject: Codable {
         self.type = type
         self.fileSearch = fileSearch
         self.id = id
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsFileSearchObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsToolCallsFileSearchObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsToolCallsFileSearchObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsToolCallsFileSearchObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fileSearch = try container.sdkDecodeRequired(.fileSearch)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsFileSearchObjectType.allCases.map(\.rawValue)
-            )
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        fileSearch = try container.sdkDecodeRequired(.fileSearch)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsToolCallsFileSearchObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -531,16 +531,16 @@ public struct RunStreamEventThreadRunFailed: Codable {
     public init(event: RunStreamEventThreadRunFailedEvent, data: RunObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunFailedEvent.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunFailedEvent.allCases.map(\.rawValue))
     }
 }
 
-extension RunStreamEventThreadRunFailed {
-    public init(from decoder: Decoder) throws {
+public extension RunStreamEventThreadRunFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("event", self.event, RunStreamEventThreadRunFailedEvent.allCases.map(\.rawValue))
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("event", event, RunStreamEventThreadRunFailedEvent.allCases.map(\.rawValue))
     }
 }
 
@@ -563,24 +563,24 @@ public struct RunStepDeltaStepDetailsToolCallsObject: Codable {
     ) throws {
         self.type = type
         self.toolCalls = toolCalls
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsObjectType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RunStepDeltaStepDetailsToolCallsObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepDeltaStepDetailsToolCallsObject {
-    public init(from decoder: Decoder) throws {
+public extension RunStepDeltaStepDetailsToolCallsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RunStepDeltaStepDetailsToolCallsObjectType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RunStepDeltaStepDetailsToolCallsObjectType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -598,23 +598,23 @@ public struct RunStepStreamEventThreadRunStepInProgress: Codable {
     public init(event: RunStepStreamEventThreadRunStepInProgressEvent, data: RunStepObject) throws {
         self.event = event
         self.data = data
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepInProgressEvent.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "event",
+            self.event,
+            RunStepStreamEventThreadRunStepInProgressEvent.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RunStepStreamEventThreadRunStepInProgress {
-    public init(from decoder: Decoder) throws {
+public extension RunStepStreamEventThreadRunStepInProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum(
-                "event",
-                self.event,
-                RunStepStreamEventThreadRunStepInProgressEvent.allCases.map(\.rawValue)
-            )
+        event = try container.sdkDecodeRequired(.event)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum(
+            "event",
+            event,
+            RunStepStreamEventThreadRunStepInProgressEvent.allCases.map(\.rawValue)
+        )
     }
 }

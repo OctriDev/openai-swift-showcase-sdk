@@ -12,7 +12,6 @@ public indirect enum CreateModerationRequestInput {
 }
 
 extension CreateModerationRequestInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -60,15 +59,15 @@ public struct CreateModerationRequestInputItemImageUrlImageUrl: Codable {
 
     public init(url: String) throws {
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension CreateModerationRequestInputItemImageUrlImageUrl {
-    public init(from decoder: Decoder) throws {
+public extension CreateModerationRequestInputItemImageUrlImageUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 

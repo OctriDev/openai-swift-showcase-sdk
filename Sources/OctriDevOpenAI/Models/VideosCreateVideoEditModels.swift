@@ -11,7 +11,6 @@ public indirect enum CreateVideoEditMultipartBodyVideo {
 }
 
 extension CreateVideoEditMultipartBodyVideo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Data.self) {
@@ -36,7 +35,9 @@ extension CreateVideoEditMultipartBodyVideo: Codable {
 
 extension CreateVideoEditMultipartBodyVideo: SdkFileContent {
     var fileContent: Data? {
-        if case let .data(value) = self { return value }
+        if case let .data(value) = self {
+            return value
+        }
         return nil
     }
 }
@@ -56,16 +57,16 @@ public struct CreateVideoEditMultipartBody: Codable {
     public init(video: CreateVideoEditMultipartBodyVideo, prompt: String) throws {
         self.video = video
         self.prompt = prompt
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoEditMultipartBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoEditMultipartBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.video = try container.sdkDecodeRequired(.video)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        video = try container.sdkDecodeRequired(.video)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }
 
@@ -84,15 +85,15 @@ public struct CreateVideoEditJsonBody: Codable {
     public init(video: VideoReferenceInputParam, prompt: String) throws {
         self.video = video
         self.prompt = prompt
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        try validateLength("prompt", self.prompt, min: 1, max: 32000)
     }
 }
 
-extension CreateVideoEditJsonBody {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoEditJsonBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.video = try container.sdkDecodeRequired(.video)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-            try validateLength("prompt", self.prompt, min: 1, max: 32000)
+        video = try container.sdkDecodeRequired(.video)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        try validateLength("prompt", prompt, min: 1, max: 32000)
     }
 }

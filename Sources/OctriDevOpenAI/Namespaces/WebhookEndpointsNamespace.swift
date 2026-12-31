@@ -13,13 +13,13 @@ public class WebhookEndpointsNamespace {
         self.config = config
     }
 
-/// Returns webhook endpoints for the authenticated project in newest-first order.
+    /// Returns webhook endpoints for the authenticated project in newest-first order.
     public func list(
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointListResource {
-        return try await WebhookEndpointsMethods.listWebhookEndpoints(
+        try await WebhookEndpointsMethods.listWebhookEndpoints(
             config: config,
             limit: limit,
             after: after,
@@ -27,13 +27,13 @@ public class WebhookEndpointsNamespace {
         )
     }
 
-/// Returns webhook endpoints for the authenticated project in newest-first order.
+    /// Returns webhook endpoints for the authenticated project in newest-first order.
     public func listPaginated(
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<WebhookEndpointBody, Swift.Error> {
-        return WebhookEndpointsMethods.listWebhookEndpointsPaginated(
+        WebhookEndpointsMethods.listWebhookEndpointsPaginated(
             config: config,
             limit: limit,
             after: after,
@@ -41,14 +41,14 @@ public class WebhookEndpointsNamespace {
         )
     }
 
-/// Creates a webhook endpoint for the authenticated project.
+    /// Creates a webhook endpoint for the authenticated project.
     public func create(
         name: String,
         url: String,
         eventTypes: [ProjectEventTypeEnum],
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointWithSecretResource {
-        return try await WebhookEndpointsMethods.createWebhookEndpoint(
+        try await WebhookEndpointsMethods.createWebhookEndpoint(
             config: config,
             name: name,
             url: url,
@@ -57,19 +57,19 @@ public class WebhookEndpointsNamespace {
         )
     }
 
-/// Retrieves a webhook endpoint for the authenticated project.
+    /// Retrieves a webhook endpoint for the authenticated project.
     public func retrieve(
         webhookEndpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointBody {
-        return try await WebhookEndpointsMethods.retrieveWebhookEndpoint(
+        try await WebhookEndpointsMethods.retrieveWebhookEndpoint(
             config: config,
             webhookEndpointId: webhookEndpointId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates a webhook endpoint for the authenticated project.
+    /// Updates a webhook endpoint for the authenticated project.
     public func update(
         webhookEndpointId: String,
         name: String? = nil,
@@ -77,7 +77,7 @@ public class WebhookEndpointsNamespace {
         eventTypes: [ProjectEventTypeEnum]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointBody {
-        return try await WebhookEndpointsMethods.updateWebhookEndpoint(
+        try await WebhookEndpointsMethods.updateWebhookEndpoint(
             config: config,
             webhookEndpointId: webhookEndpointId,
             name: name,
@@ -87,25 +87,25 @@ public class WebhookEndpointsNamespace {
         )
     }
 
-/// Deletes a webhook endpoint for the authenticated project.
+    /// Deletes a webhook endpoint for the authenticated project.
     public func delete(
         webhookEndpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedWebhookEndpointResource {
-        return try await WebhookEndpointsMethods.deleteWebhookEndpoint(
+        try await WebhookEndpointsMethods.deleteWebhookEndpoint(
             config: config,
             webhookEndpointId: webhookEndpointId,
             requestOptions: requestOptions
         )
     }
 
-/// Rotates the signing secret for a webhook endpoint in the authenticated project.
+    /// Rotates the signing secret for a webhook endpoint in the authenticated project.
     public func rotateSigningSecret(
         webhookEndpointId: String,
         keepOldSecretActiveFor24Hours: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointWithSecretResource {
-        return try await WebhookEndpointsMethods.rotateWebhookEndpointSigningSecret(
+        try await WebhookEndpointsMethods.rotateWebhookEndpointSigningSecret(
             config: config,
             webhookEndpointId: webhookEndpointId,
             keepOldSecretActiveFor24Hours: keepOldSecretActiveFor24Hours,
@@ -113,13 +113,13 @@ public class WebhookEndpointsNamespace {
         )
     }
 
-/// Sends a sample event to a webhook endpoint for the authenticated project.
+    /// Sends a sample event to a webhook endpoint for the authenticated project.
     public func test(
         webhookEndpointId: String,
         eventType: ProjectEventTypeEnum,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookEndpointTestResultResource {
-        return try await WebhookEndpointsMethods.testWebhookEndpoint(
+        try await WebhookEndpointsMethods.testWebhookEndpoint(
             config: config,
             webhookEndpointId: webhookEndpointId,
             eventType: eventType,

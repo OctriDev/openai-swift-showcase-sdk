@@ -39,17 +39,17 @@ public struct ResponseIncompleteEvent: Codable {
         self.type = type
         self.response = response
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseIncompleteEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseIncompleteEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseIncompleteEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseIncompleteEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseIncompleteEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseIncompleteEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -68,10 +68,10 @@ public struct ResponseConversation: Codable {
     }
 }
 
-extension ResponseConversation {
-    public init(from decoder: Decoder) throws {
+public extension ResponseConversation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -103,26 +103,26 @@ public struct ResponseCompactionCompactingStreamingEvent: Codable {
         self.sequenceNumber = sequenceNumber
         self.outputIndex = outputIndex
         self.itemId = itemId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseCompactionCompactingStreamingEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCompactionCompactingStreamingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.outputIndex = try container.sdkDecodeRequired(.outputIndex)
-        self.itemId = try container.sdkDecodeRequired(.itemId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        outputIndex = try container.sdkDecodeRequired(.outputIndex)
+        itemId = try container.sdkDecodeRequired(.itemId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseCompactionCompactingStreamingEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -158,17 +158,17 @@ public struct ResponseFailedEvent: Codable {
         self.type = type
         self.sequenceNumber = sequenceNumber
         self.response = response
-            try sdkValidateRawEnum("type", self.type, ResponseFailedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseFailedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseFailedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseFailedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-        self.response = try container.sdkDecodeRequired(.response)
-            try sdkValidateRawEnum("type", self.type, ResponseFailedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        response = try container.sdkDecodeRequired(.response)
+        try sdkValidateRawEnum("type", type, ResponseFailedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -388,46 +388,46 @@ public struct Response: Codable, SdkResource {
     }
 }
 
-extension Response {
-    public init(from decoder: Decoder) throws {
+public extension Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.toolChoice = try container.sdkDecodeRequired(.toolChoice)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        model = try container.sdkDecodeRequired(.model)
+        tools = try container.sdkDecodeRequired(.tools)
+        toolChoice = try container.sdkDecodeRequired(.toolChoice)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        accessPrograms = try container.sdkDecodeIfPresent(.accessPrograms)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.incompleteDetails = try container.sdkDecodeIfPresent(.incompleteDetails)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.parallelToolCalls = try container.sdkDecodeRequired(.parallelToolCalls)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
-        self.promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
-        self.promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
-        self.previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.truncation = try container.sdkDecodeIfPresent(.truncation)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.outputText = try container.sdkDecodeIfPresent(.outputText)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-        self.promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
-        self.promptCacheDiagnostics = try container.sdkDecodeIfPresent(.promptCacheDiagnostics)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        incompleteDetails = try container.sdkDecodeIfPresent(.incompleteDetails)
+        output = try container.sdkDecodeRequired(.output)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        parallelToolCalls = try container.sdkDecodeRequired(.parallelToolCalls)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        user = try container.sdkDecodeIfPresent(.user)
+        safetyIdentifier = try container.sdkDecodeIfPresent(.safetyIdentifier)
+        promptCacheKey = try container.sdkDecodeIfPresent(.promptCacheKey)
+        promptCacheRetention = try container.sdkDecodeIfPresent(.promptCacheRetention)
+        previousResponseId = try container.sdkDecodeIfPresent(.previousResponseId)
+        background = try container.sdkDecodeIfPresent(.background)
+        maxToolCalls = try container.sdkDecodeIfPresent(.maxToolCalls)
+        text = try container.sdkDecodeIfPresent(.text)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        truncation = try container.sdkDecodeIfPresent(.truncation)
+        status = try container.sdkDecodeIfPresent(.status)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        outputText = try container.sdkDecodeIfPresent(.outputText)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        promptCacheOptions = try container.sdkDecodeIfPresent(.promptCacheOptions)
+        promptCacheDiagnostics = try container.sdkDecodeIfPresent(.promptCacheDiagnostics)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
     }
 }
 
@@ -463,17 +463,17 @@ public struct ResponseCreatedEvent: Codable {
         self.type = type
         self.response = response
         self.sequenceNumber = sequenceNumber
-            try sdkValidateRawEnum("type", self.type, ResponseCreatedEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseCreatedEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseCreatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension ResponseCreatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.response = try container.sdkDecodeRequired(.response)
-        self.sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
-            try sdkValidateRawEnum("type", self.type, ResponseCreatedEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        response = try container.sdkDecodeRequired(.response)
+        sequenceNumber = try container.sdkDecodeRequired(.sequenceNumber)
+        try sdkValidateRawEnum("type", type, ResponseCreatedEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -483,7 +483,6 @@ public indirect enum ResponseInstructions {
 }
 
 extension ResponseInstructions: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -528,11 +527,11 @@ public struct ResponseLogProbTopLogprobsItem: Codable {
     }
 }
 
-extension ResponseLogProbTopLogprobsItem {
-    public init(from decoder: Decoder) throws {
+public extension ResponseLogProbTopLogprobsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.logprob = try container.sdkDecodeIfPresent(.logprob)
+        token = try container.sdkDecodeIfPresent(.token)
+        logprob = try container.sdkDecodeIfPresent(.logprob)
     }
 }
 
@@ -573,13 +572,13 @@ public struct ResponseUsage: Codable {
     }
 }
 
-extension ResponseUsage {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }

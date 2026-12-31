@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves a project in the organization by its identifier. Use `project_id` to select the project whose name,
     /// status, and residency configuration you need to inspect.
     ///
@@ -15,7 +15,7 @@ extension ProjectsMethods {
     ///
     /// - Parameters:
     ///   - projectId: The ID of the project.
-    public static func retrieveProject(
+    static func retrieveProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -45,7 +45,7 @@ extension ProjectsMethods {
     ///   - geography: Geography for the project. Deprecated: use `residency` when
     ///     creating a project to configure data residency. This field is retained for
     ///     backward compatibility.
-    public static func modifyProject(
+    static func modifyProject(
         config: ClientConfig,
         projectId: String,
         name: String? = nil,
@@ -67,7 +67,7 @@ extension ProjectsMethods {
                 "400": ErrorResponse.self,
                 "403": PermissionErrorResponse.self,
                 "404": ErrorResponse.self,
-                "429": ErrorResponse.self
+                "429": ErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -86,9 +86,9 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.externalKeyId, forKey: SdkCodingKey("external_key_id"))
-            try keyedContainer.encodeIfPresent(self.geography, forKey: SdkCodingKey("geography"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(externalKeyId, forKey: SdkCodingKey("external_key_id"))
+            try keyedContainer.encodeIfPresent(geography, forKey: SdkCodingKey("geography"))
         }
     }
 }

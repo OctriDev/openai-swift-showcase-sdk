@@ -14,7 +14,6 @@ public indirect enum WebSearchToolCallAction {
 }
 
 extension WebSearchToolCallAction: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension WebSearchToolCallAction: Codable {
 extension WebSearchToolCallAction {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "search": return .webSearchActionSearch(try WebSearchActionSearch(from: decoder))
-        case "open_page": return .webSearchActionOpenPage(try WebSearchActionOpenPage(from: decoder))
-        case "find_in_page": return .webSearchActionFind(try WebSearchActionFind(from: decoder))
-        default: return nil
+        case "search": try .webSearchActionSearch(WebSearchActionSearch(from: decoder))
+        case "open_page": try .webSearchActionOpenPage(WebSearchActionOpenPage(from: decoder))
+        case "find_in_page": try .webSearchActionFind(WebSearchActionFind(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,23 +88,23 @@ public struct WebSearchPreviewTool: Codable {
         self.searchContextSize = searchContextSize
         self.searchContentTypes = searchContentTypes
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, WebSearchPreviewToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchPreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchPreviewTool {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchPreviewTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-        self.searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
-        self.searchContentTypes = try container.sdkDecodeIfPresent(.searchContentTypes)
-            try sdkValidateRawEnum("type", self.type, WebSearchPreviewToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
+        searchContentTypes = try container.sdkDecodeIfPresent(.searchContentTypes)
+        try sdkValidateRawEnum("type", type, WebSearchPreviewToolType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchPreviewTool {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchPreviewTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(userLocation, forKey: .userLocation)
@@ -162,24 +161,24 @@ public struct WebSearchTool: Codable {
         self.userLocation = userLocation
         self.searchContextSize = searchContextSize
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, WebSearchToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchTool {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.externalWebAccess = try container.sdkDecodeIfPresent(.externalWebAccess)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-        self.searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
-            try sdkValidateRawEnum("type", self.type, WebSearchToolType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        externalWebAccess = try container.sdkDecodeIfPresent(.externalWebAccess)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        searchContextSize = try container.sdkDecodeIfPresent(.searchContextSize)
+        try sdkValidateRawEnum("type", type, WebSearchToolType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchTool {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchTool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(externalWebAccess, forKey: .externalWebAccess)
@@ -238,19 +237,19 @@ public struct WebSearchApproximateLocation: Codable {
     }
 }
 
-extension WebSearchApproximateLocation {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchApproximateLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
+        type = try container.sdkDecodeIfPresent(.type)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
     }
 }
 
-extension WebSearchApproximateLocation {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchApproximateLocation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(country, forKey: .country)
@@ -276,16 +275,16 @@ public struct WebSearchActionSearchSourcesItem: Codable {
     public init(type: WebSearchActionSearchSourcesItemType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebSearchActionSearchSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionSearchSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -312,21 +311,21 @@ public struct WebSearchActionOpenPage: Codable {
         self.type = type
         self.url = url
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, WebSearchActionOpenPageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionOpenPageType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionOpenPage {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionOpenPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionOpenPageType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateRawEnum("type", type, WebSearchActionOpenPageType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionOpenPage {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchActionOpenPage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(url, forKey: .url)
@@ -362,18 +361,18 @@ public struct WebSearchActionSearch: Codable {
         self.query = query
         self.queries = queries
         self.sources = sources
-            try sdkValidateRawEnum("type", self.type, WebSearchActionSearchType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionSearchType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionSearch {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.queries = try container.sdkDecodeIfPresent(.queries)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionSearchType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        query = try container.sdkDecodeIfPresent(.query)
+        queries = try container.sdkDecodeIfPresent(.queries)
+        sources = try container.sdkDecodeIfPresent(.sources)
+        try sdkValidateRawEnum("type", type, WebSearchActionSearchType.allCases.map(\.rawValue))
     }
 }
 
@@ -406,18 +405,18 @@ public struct WebSearchToolCall: Codable {
         self.type = type
         self.status = status
         self.action = action
-            try sdkValidateRawEnum("type", self.type, WebSearchToolCallType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchToolCall {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.action = try container.sdkDecodeIfPresent(.action)
-            try sdkValidateRawEnum("type", self.type, WebSearchToolCallType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        action = try container.sdkDecodeIfPresent(.action)
+        try sdkValidateRawEnum("type", type, WebSearchToolCallType.allCases.map(\.rawValue))
     }
 }
 
@@ -444,15 +443,15 @@ public struct WebSearchToolFilters: Codable {
     }
 }
 
-extension WebSearchToolFilters {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchToolFilters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
     }
 }
 
-extension WebSearchToolFilters {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchToolFilters {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedDomains, forKey: .allowedDomains)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -491,22 +490,22 @@ public struct WebSearchActionFind: Codable {
         self.pattern = pattern
         self.url = url
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, WebSearchActionFindType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebSearchActionFindType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionFind {
-    public init(from decoder: Decoder) throws {
+public extension WebSearchActionFind {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.url = try container.sdkDecodeIfPresent(.url)
-            try sdkValidateRawEnum("type", self.type, WebSearchActionFindType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        url = try container.sdkDecodeIfPresent(.url)
+        try sdkValidateRawEnum("type", type, WebSearchActionFindType.allCases.map(\.rawValue))
     }
 }
 
-extension WebSearchActionFind {
-    public func encode(to encoder: Encoder) throws {
+public extension WebSearchActionFind {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(pattern, forKey: .pattern)
